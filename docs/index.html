@@ -101,6 +101,21 @@
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Montserrat,Arial,sans-serif">
+<form id="gateForm" style="background:#fff;padding:28px;border-radius:10px;width:280px;text-align:center;border-top:5px solid #ff0000">
+<div style="font-weight:700;font-size:18px;margin-bottom:6px">Toolforce Price Watch</div>
+<div style="font-size:13px;color:#555;margin-bottom:14px">Enter the team password</div>
+<input id="gatePw" type="password" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px">
+<button style="margin-top:12px;width:100%;padding:10px;background:#ff0000;color:#fff;border:0;border-radius:6px;font-weight:700;font-size:15px">Open</button>
+<div id="gateErr" style="color:#ff0000;font-size:13px;margin-top:8px;display:none">Wrong password</div>
+</form></div>
+<script>
+(function(){var H="9bd46a8fcb84e66a9a068e4d672f3512bb62fd4d0ca9938909bfad61d6f2d785",g=document.getElementById("gate");
+async function sha(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+if(localStorage.getItem("tfGate")===H){g.remove();return}
+document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("gatePw").value.trim())===H){localStorage.setItem("tfGate",H);g.remove()}else{document.getElementById("gateErr").style.display="block"}};})();
+</script>
+
 <div class="top"><div class="in">
   <div class="brand">
     <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce">
