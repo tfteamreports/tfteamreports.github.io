@@ -4,7 +4,7 @@
    "name": "Munster Auto",
    "requests": 125,
    "errors": 0,
-   "found": 33,
+   "found": 32,
    "status": "ok"
   },
   {
@@ -37,7 +37,7 @@
   },
   {
    "name": "Powertool",
-   "requests": 140,
+   "requests": 141,
    "errors": 1,
    "found": 20,
    "status": "ok"
@@ -51,13 +51,13 @@
   },
   {
    "name": "ToolGuy",
-   "requests": 138,
+   "requests": 139,
    "errors": 1,
    "found": 28,
    "status": "ok"
   }
  ],
- "updated_utc": "2026-11-30T19:44:42Z",
+ "updated_utc": "2026-11-30T20:01:26Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -71,7 +71,7 @@
  "summary": {
   "checked": 100,
   "matched": 64,
-  "undercut": 34,
+  "undercut": 33,
   "hold": 2,
   "biggest_gap_eur": 35.0
  },
@@ -176,7 +176,7 @@
      "title": "DCR020 18 Volt DAB(+)/FM Compact Radio",
      "in_stock": true,
      "gap": 33.28,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -185,7 +185,7 @@
      "title": "DCR020 18V DAB(+)/FM Compact Radio",
      "in_stock": true,
      "gap": 27.76,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -194,7 +194,7 @@
      "title": "DeWalt DCR020 XR DAB+/FM Compact Radio",
      "in_stock": true,
      "gap": -16.24,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -203,7 +203,7 @@
      "title": "DCR020 DAB Digital Radio 240V & Li-ion Bare Unit",
      "in_stock": true,
      "gap": -44.42,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -371,7 +371,7 @@
      "title": "DCB548 XR FLEXVOLT® Slide Battery 18/54V 12.0/4.0Ah",
      "in_stock": false,
      "gap": -21.63,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -380,7 +380,7 @@
      "title": "DeWalt DCB548 XR Flexvolt Battery - 12Ah",
      "in_stock": true,
      "gap": -51.04,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -483,7 +483,7 @@
      "title": "DCG405N 18V XR 125mm Brushless Angle Grinder (Bare Unit)",
      "in_stock": true,
      "gap": 27.92,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -492,7 +492,7 @@
      "title": "DCG405N XR Brushless Grinder 125mm 18V Bare Unit",
      "in_stock": true,
      "gap": -8.64,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -501,7 +501,7 @@
      "title": "DeWalt DCG405N 18V XR Brushless Angle Grinder - 125mm",
      "in_stock": true,
      "gap": -13.08,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1323,7 +1323,7 @@
      "title": "DeWalt DCB547 XR Flexvolt Battery - 9.0Ah",
      "in_stock": true,
      "gap": -41.32,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1332,7 +1332,7 @@
      "title": "DCB547 XR FLEXVOLT® Slide Battery 18/54V 9.0/3.0Ah Li-ion",
      "in_stock": true,
      "gap": -51.4,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -1645,44 +1645,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Sealey 42 Piece TRX/Hex/Spline Key Set AK219",
-   "sku": "AK219",
-   "brand": "Sealey",
-   "rank": 106,
-   "price": 33.16,
-   "url": "https://toolforce.ie/sealey-42pc-trx-hex-spline-key-set-dual-drive-ak219/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1682/116689/spline_key_set_toolforce__96773_16320784_1794454975__81322.1794953027.png?c=1",
-   "competitors": [
-    {
-     "competitor": "Munster Auto",
-     "price": 27.0,
-     "url": "https://munsterauto.ie/premier-trx-star-hex-spline-bit-set-3-8-1-2sq-drive-42pc/",
-     "title": "Premier TRX-Star*/Hex/Spline Bit Set 3/8\" & 1/2\"Sq Drive 42pc",
-     "in_stock": true,
-     "gap": 6.16,
-     "change": 0.0
-    },
-    {
-     "competitor": "One Stop Motorshop",
-     "price": 35.5,
-     "url": "https://onestopmotorshop.ie/products/sealey-hex-spline-bit-set",
-     "title": "Sealey 42pc 3/8\" & 1/2\"Sq Drive TRX-Star*/Hex/Spline Bit Set AK219",
-     "in_stock": true,
-     "gap": -2.34,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 27.0,
-   "gap_eur": 6.16,
-   "gap_pct": 18.6,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee M18 8.0 AH High Output Battery M18HB8",
    "sku": "M18HB8",
    "brand": "Milwaukee",
@@ -1746,7 +1708,7 @@
      "title": "DCB546 XR FLEXVOLT® Slide Battery 18/54V 6.0/2.0Ah Li-ion",
      "in_stock": true,
      "gap": -15.32,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1755,7 +1717,7 @@
      "title": "DeWalt DCB546 XR Flexvolt Battery - 6.0Ah",
      "in_stock": true,
      "gap": -33.09,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -1914,6 +1876,35 @@
    "cheapest_price": 31.2,
    "gap_eur": -1.53,
    "gap_pct": -5.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 42 Piece TRX/Hex/Spline Key Set AK219",
+   "sku": "AK219",
+   "brand": "Sealey",
+   "rank": 106,
+   "price": 33.16,
+   "url": "https://toolforce.ie/sealey-42pc-trx-hex-spline-key-set-dual-drive-ak219/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1682/116689/spline_key_set_toolforce__96773_16320784_1794454975__81322.1794953027.png?c=1",
+   "competitors": [
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 35.5,
+     "url": "https://onestopmotorshop.ie/products/sealey-hex-spline-bit-set",
+     "title": "Sealey 42pc 3/8\" & 1/2\"Sq Drive TRX-Star*/Hex/Spline Bit Set AK219",
+     "in_stock": true,
+     "gap": -2.34,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "One Stop Motorshop",
+   "cheapest_price": 35.5,
+   "gap_eur": -2.34,
+   "gap_pct": -7.1,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2666,7 +2657,7 @@
      "title": "DCMPH566N - 18v XR Pole Hedge Trimmer - Bare unit",
      "in_stock": true,
      "gap": -27.32,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2675,7 +2666,7 @@
      "title": "DeWalt DCMPH566N 18V XR Pole Hedge Trimmer - 550mm",
      "in_stock": true,
      "gap": -52.04,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -2684,7 +2675,7 @@
      "title": "DCMPH566N XR Pole Hedge Trimmer 18V Bare Unit",
      "in_stock": true,
      "gap": -84.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -2778,7 +2769,7 @@
      "title": "DCB549 XR FLEXVOLT® Slide Battery 18/54V 15.0/5.0Ah",
      "in_stock": true,
      "gap": -24.77,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
