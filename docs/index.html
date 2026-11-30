@@ -310,7 +310,7 @@ fetch((location.hostname.endsWith("githack.com") ? "https://raw.githubuserconten
       <div class="who">${esc(c.competitor)} <span class="dn2">▼${eur(-c.change)}</span></div>
       <div class="nm">${esc(p.name)}</div>
       <div class="pp"><s>${eur(c.price - c.change)}</s><b>${eur(c.price)}</b> · ours ${eur(p.price)}</div>
-      ${hit ? '<span class="tag">Undercuts us</span>' : ""}</div></a>`; }).join("")
+      ${hit ? '<span class="tag">Cheaper than ours</span>' : ""}</div></a>`; }).join("")
     : '<div class="nodrops">No competitor price drops since the last check.</div>';
   buildNotes(d);
   render();
