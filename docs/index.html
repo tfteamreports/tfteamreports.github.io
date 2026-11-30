@@ -246,7 +246,7 @@ function spark(sku){
   let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 1) { hi += 1; lo -= 1; }
   const x = i => (i / (pts.length - 1) * (W - 4) + 2).toFixed(1), y = v => (H - 3 - (v - lo) / (hi - lo) * (H - 6)).toFixed(1);
   const line = k => { let d = "", pen = false; pts.forEach((p,i) => { if (p[k] == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i) + " " + y(p[k]); pen = true; }); return d; };
-  return `<div class="spark"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${line(1)}" fill="none" stroke="#111" stroke-width="1.6"/><path d="${line(2)}" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-dasharray="3 2"/></svg><span class="k"><i style="background:#111"></i>us</span><span class="k"><i style="background:#ff0000"></i>cheapest</span></div>`;
+  return `<div class="spark"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${line(1)}" fill="none" stroke="#111" stroke-width="1.6"/><path d="${line(2)}" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-dasharray="3 2"/></svg><span class="k"><i style="background:#111"></i>Toolforce</span><span class="k"><i style="background:#ff0000"></i>cheapest</span></div>`;
 }
 const thumb = p => `<span class="thumb" style="${p.image ? `background-image:url('${esc(p.image)}')` : ""}"></span>`;
 let data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1;
