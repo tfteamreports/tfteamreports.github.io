@@ -16,9 +16,9 @@
   },
   {
    "name": "Carey Tools",
-   "requests": 127,
-   "errors": 1,
-   "found": 9,
+   "requests": 128,
+   "errors": 0,
+   "found": 10,
    "status": "ok"
   },
   {
@@ -37,27 +37,27 @@
   },
   {
    "name": "Powertool",
-   "requests": 142,
-   "errors": 34,
-   "found": 19,
-   "status": "partial"
+   "requests": 139,
+   "errors": 1,
+   "found": 23,
+   "status": "ok"
   },
   {
    "name": "Toolfix",
-   "requests": 130,
-   "errors": 35,
-   "found": 32,
-   "status": "partial"
+   "requests": 125,
+   "errors": 1,
+   "found": 38,
+   "status": "ok"
   },
   {
    "name": "ToolGuy",
-   "requests": 141,
-   "errors": 34,
-   "found": 24,
-   "status": "partial"
+   "requests": 138,
+   "errors": 1,
+   "found": 28,
+   "status": "ok"
   }
  ],
- "updated_utc": "2026-11-30T19:19:07Z",
+ "updated_utc": "2026-11-30T19:30:50Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -70,9 +70,9 @@
  ],
  "summary": {
   "checked": 100,
-  "matched": 61,
-  "undercut": 35,
-  "hold": 0,
+  "matched": 63,
+  "undercut": 36,
+  "hold": 1,
   "biggest_gap_eur": 35.0
  },
  "products": [
@@ -102,7 +102,7 @@
      "title": "4932464712 Milwaukee M18HB5.5 5.5AH RED LITHIUM-ION HIGH OUTPUT BATTERY",
      "in_stock": true,
      "gap": 21.01,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -176,7 +176,7 @@
      "title": "4933478439 Milwaukee M18FSAGF125XPDB-0X 125mm Braking Flathead Angle Grinder Gen II (Bare Unit)",
      "in_stock": true,
      "gap": 32.79,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -335,7 +335,7 @@
      "title": "4933478706 Milwaukee M18BI-0 M18 INFLATOR (BARE UNIT)",
      "in_stock": true,
      "gap": 29.25,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -447,7 +447,7 @@
      "title": "4933471641 Milwaukee M18CRAD2-0X M18 FUEL RIGHT ANGLE DRILL (BARE UNIT)",
      "in_stock": true,
      "gap": 20.49,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -521,7 +521,7 @@
      "title": "4933478774 Milwaukee M18FSAGV115XPDB-0 M18 FUEL 115MM ANGLE GRINDER (BARE UNIT)",
      "in_stock": null,
      "gap": 0.48,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -586,7 +586,7 @@
      "title": "4932492533 Milwaukee M18FB6 FORGE BATTERY 6.0 AH",
      "in_stock": true,
      "gap": -6.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -774,7 +774,7 @@
      "title": "4932430392 Milwaukee M18AL-0 TRUEVIEW LED Rover Area Light (BARE UNIT)",
      "in_stock": true,
      "gap": 6.27,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -811,6 +811,15 @@
      "in_stock": true,
      "gap": -14.52,
      "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 147.42,
+     "url": "https://www.careytools.com/products/135960",
+     "title": "M18 AL-0 LED Area Light 18V Bare Unit",
+     "in_stock": false,
+     "gap": -27.87,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -877,7 +886,7 @@
      "title": "4933498148 Milwaukee M18ALIS-0 M18 Service Area Light",
      "in_stock": true,
      "gap": -12.29,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1027,7 +1036,7 @@
      "title": "4932464960 Milwaukee M18FOPH-EXA Extension Attachment",
      "in_stock": true,
      "gap": -1.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1083,7 +1092,7 @@
      "title": "4932430483 Milwaukee M18B5 LI-ION  5.0AH BATTERY",
      "in_stock": null,
      "gap": 9.3,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1202,7 +1211,7 @@
      "title": "4932479638 Milwaukee  Packout First Aid Kit Bs 8599 - 1 Pc",
      "in_stock": false,
      "gap": -23.55,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1287,7 +1296,7 @@
      "title": "4932430063 Milwaukee M18B4 LI-ION  4.0AH BATTERY",
      "in_stock": true,
      "gap": -35.42,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -1325,7 +1334,7 @@
      "title": "4933471699 Milwaukee M12FRAIWF12-0 1/2 RIGHT ANGLE IMPACT WRENCH (BARE UNIT)",
      "in_stock": true,
      "gap": 4.42,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1544,6 +1553,53 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee M18 Brushless Angle Grinder 115mm with Paddle Switch M18BLSAG115XPD-0",
+   "sku": "M18BLSAG115XPD-0",
+   "brand": "Milwaukee",
+   "rank": 173,
+   "price": 156.95,
+   "url": "https://toolforce.ie/milwaukee-m18-brushless-angle-grinder-115mm-with-paddle-switch-m18blsag115xpd-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52204/246435/M18BLSAG115XPD_0__82387_1707215426_1280__1794803545__72206.1795514488.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 149.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18blsag115xpd-0-18v-115mm-brushless-angle-grinder-with-paddle-switch-bare-unit/4933492647",
+     "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
+     "in_stock": true,
+     "gap": 7.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 158.61,
+     "url": "https://munsterauto.ie/m18blsag115xpd-0-18v-115mm-brushless-angle-grinder-with-paddle-switch-bare-unit/",
+     "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
+     "in_stock": true,
+     "gap": -1.66,
+     "change": 0.0
+    },
+    {
+     "competitor": "THMP",
+     "price": 168.99,
+     "url": "https://thmp.ie/products/milwaukee-m18-brushless-115mm-angle-grinder-with-paddle-switch-m18blsag115xpd-0",
+     "title": "Milwaukee M18 Brushless 115mm angle grinder with paddle switch M18BLSAG115XPD-0",
+     "in_stock": true,
+     "gap": -12.04,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 149.95,
+   "gap_eur": 7.0,
+   "gap_pct": 4.5,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey 42 Piece TRX/Hex/Spline Key Set AK219",
    "sku": "AK219",
    "brand": "Sealey",
@@ -1625,7 +1681,7 @@
      "title": "4932492375 Milwaukee Fastback Camo Folding Knife",
      "in_stock": false,
      "gap": -9.83,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -1748,7 +1804,7 @@
      "title": "4932493560 Milwaukee Rubber Sleeve For M18FHIW2F12",
      "in_stock": false,
      "gap": -28.03,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -1795,7 +1851,7 @@
      "title": "4932492009 Milwaukee Shockwave Impact Duty CD Set - 38 pc",
      "in_stock": true,
      "gap": -6.58,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -1898,7 +1954,7 @@
      "title": "4932498514 Milwaukee  Blower Attachment Kit",
      "in_stock": false,
      "gap": -3.6,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -1963,51 +2019,13 @@
      "title": "4932492454 Milwaukee 5IN1 FOLDING KNIFE - 1 PC",
      "in_stock": true,
      "gap": -10.6,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
    "cheapest_price": 29.99,
    "gap_eur": -0.04,
    "gap_pct": -0.1,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee M18 Brushless Angle Grinder 115mm with Paddle Switch M18BLSAG115XPD-0",
-   "sku": "M18BLSAG115XPD-0",
-   "brand": "Milwaukee",
-   "rank": 173,
-   "price": 156.95,
-   "url": "https://toolforce.ie/milwaukee-m18-brushless-angle-grinder-115mm-with-paddle-switch-m18blsag115xpd-0/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52204/246435/M18BLSAG115XPD_0__82387_1707215426_1280__1794803545__72206.1795514488.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Munster Auto",
-     "price": 158.61,
-     "url": "https://munsterauto.ie/m18blsag115xpd-0-18v-115mm-brushless-angle-grinder-with-paddle-switch-bare-unit/",
-     "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
-     "in_stock": true,
-     "gap": -1.66,
-     "change": 0.0
-    },
-    {
-     "competitor": "THMP",
-     "price": 168.99,
-     "url": "https://thmp.ie/products/milwaukee-m18-brushless-115mm-angle-grinder-with-paddle-switch-m18blsag115xpd-0",
-     "title": "Milwaukee M18 Brushless 115mm angle grinder with paddle switch M18BLSAG115XPD-0",
-     "in_stock": true,
-     "gap": -12.04,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 158.61,
-   "gap_eur": -1.66,
-   "gap_pct": -1.1,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2068,7 +2086,7 @@
      "title": "4933459771 Milwaukee M18BHG-0 HOT AIR BLOWER (BARE UNIT)",
      "in_stock": true,
      "gap": -11.46,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2187,7 +2205,7 @@
      "title": "4933459728 Milwaukee M18ONEFHIWF12-502X ONE-KEY 1/2\" Impact Wrench (2 x 5.0Ah Batteries)",
      "in_stock": true,
      "gap": -37.71,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -2234,7 +2252,7 @@
      "title": "4933459159 Milwaukee M18SLED-0 M18 TRUEVIEW LED Spot Light (Bare unit - no batteries or charger)",
      "in_stock": true,
      "gap": -14.29,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -2391,7 +2409,7 @@
      "title": "4933459726 Milwaukee M18ONEFHIWF12-0X 1/2  IMPACT WRENCH (BARE UNIT)",
      "in_stock": true,
      "gap": -59.74,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -2452,6 +2470,33 @@
      "change": 0.0
     },
     {
+     "competitor": "Powertool",
+     "price": 576.87,
+     "url": "https://www.powertool.ie/p/milwaukee-18v---75-litre---air-compressor---m18fac-0---4933472166/4933472166",
+     "title": "18v - 7.5 Litre - Air Compressor - M18FAC-0 - 4933472166",
+     "in_stock": true,
+     "gap": -42.54,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 609.94,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18fac-0-m18-air-compressor-bare-unit/4933472166",
+     "title": "M18FAC-0 M18 Air Compressor (Bare Unit)",
+     "in_stock": false,
+     "gap": -75.61,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 610.63,
+     "url": "https://www.toolguy.ie/p/4933472166-milwaukee-m18fac-0-fuel-air-compressor-bare-unit/4933472166",
+     "title": "4933472166 Milwaukee M18FAC-0 FUEL AIR COMPRESSOR (BARE UNIT)",
+     "in_stock": true,
+     "gap": -76.3,
+     "change": null
+    },
+    {
      "competitor": "The Tool Shed",
      "price": 649.95,
      "url": "https://www.thetoolshed.ie/products/milwaukee-m18-air-compressor-m18-fac-0",
@@ -2496,7 +2541,7 @@
      "title": "4932471069 Milwaukee M18HB3 3AH RED LITHIUM-ION HIGH OUTPUT BATTERY",
      "in_stock": true,
      "gap": -14.55,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -2679,6 +2724,109 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee M18 Tradesman Area Light M18TAL-0",
+   "sku": "M18TAL-0",
+   "brand": "Milwaukee",
+   "rank": 174,
+   "price": 150.84,
+   "url": "https://toolforce.ie/milwaukee-m18-tradesman-area-light-m18tal-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48142/155038/M18TAL_0_resized__69256_1766390591_1280__1794702000__88842.1795131937.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 179.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18tal-0-m18-radius-compact-jobsite-light-with-flood-mode-bare-unit/4933464134",
+     "title": "M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
+     "in_stock": true,
+     "gap": -29.11,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 185.99,
+     "url": "https://thmp.ie/products/milwaukee-m18tm-tradesman-area-light-m18tal-0",
+     "title": "Milwaukee M18™ Tradesman Area Light M18TAL-0",
+     "in_stock": true,
+     "gap": -35.15,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 189.95,
+     "url": "https://www.thetoolshed.ie/products/copy-of-milwaukee-led-rechargeable-head-torch-irhl450",
+     "title": "Milwaukee M18TAL-0 Tradesman Area Light",
+     "in_stock": true,
+     "gap": -39.11,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 195.51,
+     "url": "https://munsterauto.ie/m18tal-0-m18-radius-compact-jobsite-light-with-flood-mode-bare-unit/",
+     "title": "M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
+     "in_stock": true,
+     "gap": -44.67,
+     "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 202.95,
+     "url": "https://www.powertool.ie/p/milwaukee-m18tal-0---area-light---4933464134/4933464134",
+     "title": "M18TAL-0 - Area Light - 4933464134",
+     "in_stock": true,
+     "gap": -52.11,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 304.46,
+     "url": "https://www.toolguy.ie/p/4933464134-milwaukee-m18tal-0-trueview-radius-area-light-bare-unit/4933464134",
+     "title": "4933464134 Milwaukee M18TAL-0 TRUEVIEW Radius Area Light (BARE UNIT)",
+     "in_stock": false,
+     "gap": -153.62,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 179.95,
+   "gap_eur": -29.11,
+   "gap_pct": -19.3,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt DCB549-XJ XR FlexVolt 15.0Ah Li-ion Battery",
+   "sku": "DCB549-XJ",
+   "brand": "DeWalt",
+   "rank": 154,
+   "price": 317.66,
+   "url": "https://toolforce.ie/dewalt-dcb549-xj-xr-flexvolt-15-0ah-li-ion-battery/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51119/170993/DCB549_XJ__89183_1688138149_1280_1280_1794769963__44227.1795199851.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 349.98,
+     "url": "https://www.toolfix.ie/p/dewalt-dcb549-xj-18_54-volt-xr-flexvolt-150ah-battery-pack/dcb549-xj",
+     "title": "DCB549-XJ 18/54 Volt XR FlexVolt 15.0Ah Battery Pack",
+     "in_stock": true,
+     "gap": -32.32,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 349.98,
+   "gap_eur": -32.32,
+   "gap_pct": -10.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Fuel Cordless Random Orbital Polisher with 15mm Stroke M18FROP15-0",
    "sku": "M18FROP15-0",
    "brand": "Milwaukee",
@@ -2717,53 +2865,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee M18 Tradesman Area Light M18TAL-0",
-   "sku": "M18TAL-0",
-   "brand": "Milwaukee",
-   "rank": 174,
-   "price": 150.84,
-   "url": "https://toolforce.ie/milwaukee-m18-tradesman-area-light-m18tal-0/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48142/155038/M18TAL_0_resized__69256_1766390591_1280__1794702000__88842.1795131937.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "THMP",
-     "price": 185.99,
-     "url": "https://thmp.ie/products/milwaukee-m18tm-tradesman-area-light-m18tal-0",
-     "title": "Milwaukee M18™ Tradesman Area Light M18TAL-0",
-     "in_stock": true,
-     "gap": -35.15,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 189.95,
-     "url": "https://www.thetoolshed.ie/products/copy-of-milwaukee-led-rechargeable-head-torch-irhl450",
-     "title": "Milwaukee M18TAL-0 Tradesman Area Light",
-     "in_stock": true,
-     "gap": -39.11,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 195.51,
-     "url": "https://munsterauto.ie/m18tal-0-m18-radius-compact-jobsite-light-with-flood-mode-bare-unit/",
-     "title": "M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
-     "in_stock": true,
-     "gap": -44.67,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "THMP",
-   "cheapest_price": 185.99,
-   "gap_eur": -35.15,
-   "gap_pct": -23.3,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee M18 Stand Light  Cordless Tower Light Kit  M18SAL2-502B",
    "sku": "M18SAL2-502B",
    "brand": "Milwaukee",
@@ -2787,6 +2888,53 @@
    "cheapest_price": 587.93,
    "gap_eur": -40.98,
    "gap_pct": -7.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 MDTL 18V Multi-Directional Task Light",
+   "sku": "M18MDTL-0",
+   "brand": "Milwaukee",
+   "rank": 150,
+   "price": 252.66,
+   "url": "https://toolforce.ie/milwaukee-m18-mdtl-18v-multi-directional-task-light/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54005/252923/M18MDTL_1__70860_1730819159_1280_1280_1794845990__89039.1795533805.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "ToolGuy",
+     "price": 285.64,
+     "url": "https://www.toolguy.ie/p/4933499000-milwaukee-m18mdtl-0-directional-task-light/4933499000",
+     "title": "4933499000 Milwaukee M18MDTL-0 Directional Task Light",
+     "in_stock": false,
+     "gap": -32.98,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 293.97,
+     "url": "https://www.powertool.ie/p/milwaukee-m18mdtl-0---18v-directional-task-light--4933499000/4933499000",
+     "title": "M18MDTL-0 - 18V Directional Task Light  4933499000",
+     "in_stock": null,
+     "gap": -41.31,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 302.14,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-mdtl-0-directional-task-light-4933499000",
+     "title": "Milwaukee M18 MDTL-0 DIRECTIONAL TASK LIGHT",
+     "in_stock": true,
+     "gap": -49.48,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Powertool",
+   "cheapest_price": 293.97,
+   "gap_eur": -41.31,
+   "gap_pct": -16.4,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2822,29 +2970,56 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee M18 MDTL 18V Multi-Directional Task Light",
-   "sku": "M18MDTL-0",
-   "brand": "Milwaukee",
-   "rank": 150,
-   "price": 252.66,
-   "url": "https://toolforce.ie/milwaukee-m18-mdtl-18v-multi-directional-task-light/",
+   "name": "Makita 18v Cordless Leaf Blower Vacuum DUB187Z",
+   "sku": "DUB187Z",
+   "brand": "Makita",
+   "rank": 157,
+   "price": 177.66,
+   "url": "https://toolforce.ie/makita-18v-cordless-leaf-blower-vacuum-dub187z/",
    "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54005/252923/M18MDTL_1__70860_1730819159_1280_1280_1794845990__89039.1795533805.jpg?c=1",
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50721/243302/DUB187Z__28404_1685116041_1280_1280_1794756302__51814.1795505027.jpg?c=1",
    "competitors": [
     {
-     "competitor": "One Stop Motorshop",
-     "price": 302.14,
-     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-mdtl-0-directional-task-light-4933499000",
-     "title": "Milwaukee M18 MDTL-0 DIRECTIONAL TASK LIGHT",
+     "competitor": "ToolGuy",
+     "price": 202.74,
+     "url": "https://www.toolguy.ie/p/dub187z-makita-18v-blower-lxt/dub187z",
+     "title": "DUB187Z Makita 18V BLOWER LXT",
+     "in_stock": false,
+     "gap": -25.08,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 232.47,
+     "url": "https://www.powertool.ie/p/makita-dub187z-lxt---cordless-leaf-blower---vacuum-body-only---dub187z/dub187z",
+     "title": "DUB187Z LXT - Cordless Leaf Blower - Vacuum Body Only - DUB187Z",
      "in_stock": true,
-     "gap": -49.48,
+     "gap": -54.81,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 259.95,
+     "url": "https://www.toolfix.ie/p/makita-dub187z-18v-lxt-brushless-blower-_-vacuum-bare-unit/dub187z",
+     "title": "DUB187Z 18V LXT Brushless Blower / Vacuum (Bare unit)",
+     "in_stock": true,
+     "gap": -82.29,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 312.73,
+     "url": "https://www.careytools.com/products/152351",
+     "title": "DUB187Z LXT BL Blower Vacuum 18V Bare Unit",
+     "in_stock": true,
+     "gap": -135.07,
      "change": 0.0
     }
    ],
-   "cheapest": "One Stop Motorshop",
-   "cheapest_price": 302.14,
-   "gap_eur": -49.48,
-   "gap_pct": -19.6,
+   "cheapest": "Powertool",
+   "cheapest_price": 232.47,
+   "gap_eur": -54.81,
+   "gap_pct": -30.9,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2876,42 +3051,13 @@
      "title": "4933492426 Milwaukee M18FPP2BD-502P 18V Wrench and Grinder Power Pack",
      "in_stock": null,
      "gap": -104.32,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "ToolGuy",
    "cheapest_price": 794.27,
    "gap_eur": -104.32,
    "gap_pct": -15.1,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Makita 18v Cordless Leaf Blower Vacuum DUB187Z",
-   "sku": "DUB187Z",
-   "brand": "Makita",
-   "rank": 157,
-   "price": 177.66,
-   "url": "https://toolforce.ie/makita-18v-cordless-leaf-blower-vacuum-dub187z/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50721/243302/DUB187Z__28404_1685116041_1280_1280_1794756302__51814.1795505027.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Carey Tools",
-     "price": 312.73,
-     "url": "https://www.careytools.com/products/152351",
-     "title": "DUB187Z LXT BL Blower Vacuum 18V Bare Unit",
-     "in_stock": true,
-     "gap": -135.07,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Carey Tools",
-   "cheapest_price": 312.73,
-   "gap_eur": -135.07,
-   "gap_pct": -76.0,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -3621,33 +3767,24 @@
    "url": "https://toolforce.ie/dewalt-18v-xr-brushless-cordless-axial-leaf-blower-dcmbl562n-xj/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51197/171734/DeWalt_Leaf_Blower_18v_Battery_XR__04530_1794772288__87772.1795202476.jpg?c=1",
-   "competitors": [],
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 179.99,
+     "url": "https://www.toolfix.ie/p/dewalt-dcmbl562n-xj-18v-xr-brushless-blower-bare-unit/dcmbl562n",
+     "title": "DCMBL562N-XJ 18V XR Brushless Blower (Bare Unit)",
+     "in_stock": false,
+     "gap": 6.56,
+     "change": null
+    }
+   ],
    "cheapest": null,
    "cheapest_price": null,
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt DCB549-XJ XR FlexVolt 15.0Ah Li-ion Battery",
-   "sku": "DCB549-XJ",
-   "brand": "DeWalt",
-   "rank": 154,
-   "price": 317.66,
-   "url": "https://toolforce.ie/dewalt-dcb549-xj-xr-flexvolt-15-0ah-li-ion-battery/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51119/170993/DCB549_XJ__89183_1688138149_1280_1280_1794769963__44227.1795199851.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
+   "hold": true,
+   "hold_by": "Toolfix",
    "match_margin_pct": null
   },
   {
