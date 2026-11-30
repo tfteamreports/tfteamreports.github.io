@@ -218,6 +218,36 @@
   .hp.partial{background:#fff4d6;color:#8a5a00}.hp.partial i{background:var(--amber)}
   .hp.down{background:#ffecec;color:#b00000}.hp.down i{background:var(--red)}
   .rivwarn{background:#fff8e6;border:1px solid #f3d98b;border-radius:8px;padding:10px 14px;font-size:14px;color:#5c4300;margin-bottom:12px}
+  .hbtn{display:inline-block;margin-top:6px;margin-left:6px;background:none;border:1px solid var(--line);border-radius:4px;padding:2px 8px;font:700 12px Karla,sans-serif;color:#333;cursor:pointer}
+  .hbtn:hover{border-color:var(--red);color:var(--red)}
+  .spark{cursor:pointer}
+  .hmodal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+  .hmodal[hidden]{display:none}
+  .hcard{position:relative;background:#fff;border-radius:12px;border-top:5px solid var(--red);width:100%;max-width:720px;max-height:90vh;overflow:auto;padding:22px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .hx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:28px;line-height:1;color:#777;cursor:pointer}
+  .hx:hover{color:var(--red)}
+  .hhead{display:flex;gap:14px;align-items:center;padding-right:30px}
+  .hhead h3{margin:2px 0 0;font:800 18px/1.25 Montserrat,Arial,sans-serif;color:var(--ink)}
+  .hchips{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:16px 0}
+  .hchip{background:#f6f6f6;border-radius:8px;padding:9px 12px}
+  .hchip small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+  .hchip b{font:800 17px Montserrat,Arial,sans-serif;color:var(--ink)}
+  .hchip.bad{background:#ffecec}.hchip.bad b{color:var(--red)}
+  .hchip.good{background:#e8f5ed}.hchip.good b{color:#137a3b}
+  .hlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:4px;align-items:center}
+  .hlegend i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
+  .hspan{margin-left:auto}
+  .hchart{width:100%;height:230px;display:block}
+  .hcard h4{margin:16px 0 6px;font:800 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
+  .hlist{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .hrow{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);font-size:14px}
+  .hrow:last-child{border-bottom:0}.hrow:hover{background:#fafafa}
+  .hrow em{font-style:normal;font-size:11px;color:var(--mut)}
+  .hrow.cheaper b{color:var(--red)}
+  .hnone{color:var(--mut);font-size:14px;padding:10px 0}
+  .hopen{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font:700 13px Montserrat,Arial,sans-serif;padding:10px 16px;border-radius:6px}
+  .hopen:hover{background:var(--red-d)}
+  @media (max-width:760px){.hmodal{padding:0;align-items:flex-end}.hcard{border-radius:14px 14px 0 0;max-height:92vh;padding:18px 16px}.hchart{height:180px}.hspan{margin-left:0}}
   html{scroll-behavior:smooth;scroll-padding-top:110px}
   @media (max-width:760px){
     .top .in{padding:10px 14px}
@@ -354,6 +384,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
   </section>
 
 </main>
+<div class="hmodal" id="hmodal" hidden><div class="hcard" role="dialog" aria-modal="true"><button class="hx" id="hx" aria-label="Close">×</button><div id="hbody"></div></div></div>
 <div class="ftband"><div class="in"><footer class="ft">
     All prices include VAT. Gap = our price minus the cheapest competitor. "To match" is the cheapest competitor price.
     ▼ / ▲ shows a competitor's price change since the previous check. Checks run automatically every hour.
@@ -569,7 +600,7 @@ function render(){
       : `<span class="gap ok">${p.gap_eur <= 0 ? "Cheapest" : "Level"}</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span>${spark(p.sku)}</div></div></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span>${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></td>
       <td class="num" data-l="Our price"><span class="ours">${eur(p.price)}</span></td>
       <td class="comps">${cs}${sfx}</td>
       <td class="num" data-l="Gap">${gap}</td>
@@ -578,6 +609,52 @@ function render(){
   }).join("");
 }
 
+function fmtT(t){ return t.toLocaleString("en-IE",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}); }
+function bigChart(pts){
+  const W = 640, H = 230, L = 56, R = 14, T = 14, B = 30;
+  const vals = pts.flatMap(p => [p[1], p[2]]).filter(v => v != null);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max((hi - lo) * .12, 2); lo -= pad; hi += pad;
+  const ts = pts.map(p => parseTime(p[0]).getTime()), t0 = ts[0], t1 = ts[ts.length - 1] === t0 ? t0 + 1 : ts[ts.length - 1];
+  const x = t => (L + (t - t0) / (t1 - t0) * (W - L - R)).toFixed(1), y = v => (T + (hi - v) / (hi - lo) * (H - T - B)).toFixed(1);
+  const path = k => { let d = "", pen = false; pts.forEach((p,i) => { if (p[k] == null) { pen = false; return; } d += (pen ? "L" : "M") + x(ts[i]) + " " + y(p[k]); pen = true; }); return d; };
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4;
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${+y(v) + 4}" text-anchor="end" font-size="11" fill="#777">€${v.toFixed(0)}</text>`; }
+  const lab = t => new Date(t).toLocaleString("en-IE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
+  g += `<text x="${L}" y="${H - 8}" font-size="11" fill="#777">${lab(t0)}</text><text x="${W - R}" y="${H - 8}" font-size="11" fill="#777" text-anchor="end">${lab(ts[ts.length - 1])}</text>`;
+  const last = pts[pts.length - 1], lx = x(ts[ts.length - 1]);
+  const dots = (last[1] != null ? `<circle cx="${lx}" cy="${y(last[1])}" r="4" fill="#111"/>` : "") + (last[2] != null ? `<circle cx="${lx}" cy="${y(last[2])}" r="4" fill="#ff0000"/>` : "");
+  return `<svg class="hchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}<path d="${path(2)}" fill="none" stroke="#ff0000" stroke-width="2.2" stroke-dasharray="5 3"/><path d="${path(1)}" fill="none" stroke="#111" stroke-width="2.4"/>${dots}</svg>`;
+}
+function openHistory(sku){
+  const p = data.products.find(x => x.sku === sku); if (!p) return;
+  const pts = (trend[sku] || []).filter(q => q[1] != null && !isNaN(parseTime(q[0])));
+  const riv = pts.map(q => q[2]).filter(v => v != null), ours = pts.map(q => q[1]);
+  const changes = ours.filter((v,i) => i && v !== ours[i - 1]).length;
+  const ranks = pts.map(q => q[3]).filter(v => v != null);
+  const chip = (k, v, c="") => `<div class="hchip ${c}"><small>${k}</small><b>${v}</b></div>`;
+  const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map(c => `<a class="hrow ${c.gap > 0.5 && c.in_stock !== false ? "cheaper" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener"><span>${esc(c.competitor)}${c.in_stock === false ? ' <em>out of stock</em>' : ''}</span><b>${eur(c.price)}</b></a>`).join("") || '<div class="hnone">Not found at any rival we check.</div>';
+  document.getElementById("hbody").innerHTML = `
+    <div class="hhead">${thumb(p)}<div><div class="eyebrow">${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</div><h3>${esc(p.name)}</h3></div></div>
+    <div class="hchips">
+      ${chip("Toolforce now", eur(p.price))}
+      ${chip("Cheapest rival", p.cheapest_price != null ? eur(p.cheapest_price) : "–", p.undercut ? "bad" : "")}
+      ${chip("Gap", p.gap_eur != null ? (p.gap_eur > 0 ? "−" + eur(p.gap_eur) : "+" + eur(-p.gap_eur)) : "–", p.undercut ? "bad" : "good")}
+      ${chip("Lowest rival seen", riv.length ? eur(Math.min(...riv)) : "–")}
+      ${chip("Our changes", changes)}
+      ${ranks.length > 1 ? chip("Rank", "#" + ranks[0] + " → #" + ranks[ranks.length - 1]) : ""}
+    </div>
+    ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span><span class="hspan">${pts.length} checks since ${fmtT(parseTime(pts[0][0]))}</span></div>${bigChart(pts)}` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}
+    <h4>Rival prices now</h4><div class="hlist">${cs}</div>
+    <a class="hopen" href="${esc(p.url)}" target="_blank" rel="noopener">Open on toolforce.ie ↗</a>`;
+  document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
+}
+function closeHistory(){ document.getElementById("hmodal").hidden = true; document.body.style.overflow = ""; }
+document.getElementById("rows").addEventListener("click", e => { const b = e.target.closest(".hbtn, .spark"); if (!b) return;
+  const sku = b.dataset.sku || b.closest("td").querySelector(".hbtn")?.dataset.sku; if (sku) openHistory(sku); });
+document.getElementById("hx").onclick = closeHistory;
+document.getElementById("hmodal").addEventListener("click", e => { if (e.target.id === "hmodal") closeHistory(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeHistory(); });
 document.querySelectorAll(".itab").forEach(b => b.onclick = () => {
   document.querySelectorAll(".itab").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === b.dataset.p)); });
