@@ -546,13 +546,21 @@ def main():
         except Exception:  # noqa: BLE001
             pass
 
+    aliases = {norm(k): v for k, v in (CFG.get("aliases") or {}).items()}
+    for p in products:  # other codes rivals use for the same item (e.g. Makita body-only "Z")
+        p["codes"] = list(dict.fromkeys([*p["codes"], *aliases.get(norm(p["sku"]), [])]))
+
     rows = []
     for i, p in enumerate(products, 1):
         print(f"[{i}/{len(products)}] {p['name']}")
         found = []
         def look(comp):
             try:
-                return comp, ADAPTERS[comp["type"]](comp, p)
+                res = ADAPTERS[comp["type"]](comp, p)
+                if not res and comp["type"] != "url_map":
+                    # hand-checked page in competitor_urls.csv for titles with no code
+                    res = url_map(comp, p)
+                return comp, res
             except Exception as e:  # noqa: BLE001
                 print(f"  {comp['name']}: {e}")
                 return comp, None

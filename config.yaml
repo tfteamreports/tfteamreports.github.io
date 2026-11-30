@@ -116,3 +116,7 @@ competitors:
     type: shopify_suggest             # suggest.json gives ex VAT prices here; 23% added
     base_url: https://powertoolsireland.ie
     prices_include_vat: false
+
+# Extra codes rivals use for the same Toolforce item
+aliases:
+  DUN461W: [DUN461WZ]
