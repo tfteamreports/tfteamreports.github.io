@@ -68,16 +68,31 @@ def _host(url: str) -> str:
     return urlparse(url).netloc.lower().removeprefix("www.")
 
 
+HOST_DELAY: dict[str, float] = {}  # grows when a site starts refusing us
+
+
 def get(url: str, **kw):
-    time.sleep(DELAY)
-    h = HEALTH.setdefault(_host(url), [0, 0])
+    host = _host(url)
+    h = HEALTH.setdefault(host, [0, 0])
     h[0] += 1
-    try:
-        r = S.get(url, timeout=25, **kw)
-        r.raise_for_status()
-    except Exception:
-        h[1] += 1
-        raise
+    for attempt in range(3):
+        time.sleep(HOST_DELAY.get(host, DELAY))
+        try:
+            r = S.get(url, timeout=25, **kw)
+            if r.status_code in (403, 429, 500, 502, 503) and attempt < 2:
+                HOST_DELAY[host] = min(HOST_DELAY.get(host, DELAY) * 2, 8.0)  # slow down for this site
+                time.sleep(10 * (attempt + 1))
+                continue
+            r.raise_for_status()
+            return r
+        except requests.RequestException:
+            if attempt < 2:
+                time.sleep(5)
+                continue
+            h[1] += 1
+            raise
+    h[1] += 1
+    r.raise_for_status()
     return r
 
 
