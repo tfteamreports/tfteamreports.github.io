@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Team Insights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{--red:#ff0000;--red-d:#d40000;--ink:#1a1a1a;--txt:#333;--mut:#757575;--line:#e5e5e5;--bg:#f5f5f5;--green:#148e44;--amber:#e08a00}
@@ -82,7 +83,7 @@
   /* mobile: rows become cards */
 
   .pwrap{display:flex;gap:12px;align-items:flex-start}
-  .thumb{width:56px;height:56px;flex:0 0 56px;border:1px solid var(--line);border-radius:6px;background:#fff center/contain no-repeat}
+  .thumb{width:56px;height:56px;flex:0 0 56px;border:1px solid var(--line);border-radius:6px;background:#fff;object-fit:contain;display:block}
   .pinfo{min-width:0}
   .spark{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--mut)}
   .spark svg{display:block}
@@ -238,7 +239,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let trend = {};
-fetch("data/trend.json?" + Date.now()).then(r => r.ok ? r.json() : {}).then(t => { trend = t || {}; if (data) render(); }).catch(() => {});
+fetch("data/trend.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(t => { trend = t || {}; if (data) render(); }).catch(() => {});
 function spark(sku){
   const pts = (trend[sku] || []).filter(p => p[1] != null);
   if (pts.length < 2) return "";
@@ -248,7 +249,7 @@ function spark(sku){
   const line = k => { let d = "", pen = false; pts.forEach((p,i) => { if (p[k] == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i) + " " + y(p[k]); pen = true; }); return d; };
   return `<div class="spark"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${line(1)}" fill="none" stroke="#111" stroke-width="1.6"/><path d="${line(2)}" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-dasharray="3 2"/></svg><span class="k"><i style="background:#111"></i>Toolforce</span><span class="k"><i style="background:#ff0000"></i>cheapest</span></div>`;
 }
-const thumb = p => `<span class="thumb" style="${p.image ? `background-image:url('${esc(p.image)}')` : ""}"></span>`;
+const thumb = p => p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
 let data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1;
 
 function parseTime(s){
@@ -262,12 +263,12 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
   if (m < 1) return "just now"; if (m < 60) return m + " min ago";
   const h = Math.round(m / 60); return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago"; }
 
-fetch((location.hostname.endsWith("githack.com") ? "https://raw.githubusercontent.com/RONAN205/tf-reports/main/docs/" : "") + "data/latest.json?" + Date.now()).then(r => r.json()).then(d => {
+fetch("data/latest.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   data = d;
   const t = parseTime(d.updated_utc);
   if (!isNaN(t)) {
     document.getElementById("upd").innerHTML = "Updated <b>" + ago(t) + "</b> · " + t.toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
-    if (Date.now() - t > 7 * 3600e3) document.getElementById("dot").classList.add("stale");
+    if (Date.now() - t > 3 * 3600e3) document.getElementById("dot").classList.add("stale");
   } else document.getElementById("upd").textContent = "Updated " + d.updated_utc;
 
   const P = d.products, matched = P.filter(p => p.competitors.length), under = P.filter(p => p.undercut);
@@ -383,7 +384,9 @@ function render(){
 
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
   view = b.dataset.v; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); });
-document.getElementById("q").addEventListener("input", render);
+let qt; document.getElementById("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(render, 150); });
+const opened = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - opened > 15 * 60e3) location.reload(); });
 document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
   const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1); sortKey = k;
   document.querySelectorAll("th").forEach(x => x.classList.remove("sorted","asc"));
