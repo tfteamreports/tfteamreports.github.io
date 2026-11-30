@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>TF Team Reports</title>
+<title>TF Insights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -101,25 +101,52 @@
 </style>
 </head>
 <body>
-<div id="gate" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Montserrat,Arial,sans-serif">
-<form id="gateForm" style="background:#fff;padding:28px;border-radius:10px;width:280px;text-align:center;border-top:5px solid #ff0000">
-<div style="font-weight:700;font-size:18px;margin-bottom:6px">TF Team Reports</div>
-<div style="font-size:13px;color:#555;margin-bottom:14px">Enter the team password</div>
-<input id="gatePw" type="password" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px">
-<button style="margin-top:12px;width:100%;padding:10px;background:#ff0000;color:#fff;border:0;border-radius:6px;font-weight:700;font-size:15px">Open</button>
-<div id="gateErr" style="color:#ff0000;font-size:13px;margin-top:8px;display:none">Wrong password</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;
+background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font-family:Karla,Arial,sans-serif}
+#gate:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+#gate .gcard{position:relative;width:100%;max-width:360px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:gIn .5s ease}
+@keyframes gIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#gate .ghead{background:#000;padding:22px 24px 18px;text-align:center;border-bottom:4px solid #ff0000}
+#gate .ghead img{max-width:190px;width:70%;height:auto;display:block;margin:0 auto}
+#gate .gbody{padding:26px 24px 22px;text-align:center}
+#gate h2{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:20px;margin:0 0 4px;color:#111;letter-spacing:.3px}
+#gate h2 span{color:#ff0000}
+#gate p{margin:0 0 18px;color:#666;font-size:14px}
+#gate .gfield{position:relative}
+#gate input{width:100%;box-sizing:border-box;padding:13px 44px 13px 14px;font-size:16px;border:2px solid #e3e3e3;border-radius:8px;outline:none;font-family:inherit;transition:border-color .2s}
+#gate input:focus{border-color:#ff0000}
+#gate .geye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#888;font-size:13px;cursor:pointer;font-family:inherit}
+#gate .gbtn{margin-top:14px;width:100%;padding:13px;background:#ff0000;color:#fff;border:0;border-radius:8px;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px;cursor:pointer;transition:background .2s,transform .1s}
+#gate .gbtn:hover{background:#d90000} #gate .gbtn:active{transform:scale(.98)}
+#gate .gerr{color:#ff0000;font-size:13px;margin-top:10px;min-height:16px}
+#gate .gfoot{font-size:12px;color:#999;padding:0 24px 18px;text-align:center}
+#gate .shake{animation:gShake .35s}
+@keyframes gShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<div id="gate"><form id="gateForm" class="gcard">
+<div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
+<div class="gbody">
+<h2>TF <span>Insights</span></h2>
+<p>Team access only. Enter the password to continue.</p>
+<div class="gfield"><input id="gatePw" type="password" placeholder="Password" autofocus>
+<button type="button" class="geye" onclick="var i=document.getElementById('gatePw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'">Show</button></div>
+<button class="gbtn" type="submit">ENTER</button>
+<div class="gerr" id="gateErr"></div>
+</div>
+<div class="gfoot">Toolforce.ie &middot; internal</div>
 </form></div>
 <script>
 (function(){var H="9bd46a8fcb84e66a9a068e4d672f3512bb62fd4d0ca9938909bfad61d6f2d785",g=document.getElementById("gate");
 async function sha(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
 if(localStorage.getItem("tfGate")===H){g.remove();return}
-document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("gatePw").value.trim())===H){localStorage.setItem("tfGate",H);g.remove()}else{document.getElementById("gateErr").style.display="block"}};})();
+document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("gatePw").value.trim())===H){localStorage.setItem("tfGate",H);g.remove()}else{var f=document.getElementById("gateForm");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");document.getElementById("gateErr").textContent="Wrong password, try again"}};})();
 </script>
 
 <div class="top"><div class="in">
   <div class="brand">
     <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce">
-    <span>Team Reports</span>
+    <span>Insights</span>
   </div>
   <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span></div>
 </div></div>
