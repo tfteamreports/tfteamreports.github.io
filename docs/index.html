@@ -150,6 +150,79 @@
     .pct{display:inline;margin-left:8px}
     .tabs{width:100%} .tab{flex:1;padding:10px 6px}
   }
+
+  /* ===== professional theme layer ===== */
+  :root{--sh:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);--r:10px}
+  body{background:#f2f2f2}
+  .top{position:sticky;top:0;z-index:40}
+  .top .in{padding:12px 24px}
+  .snav{background:#141414;border-bottom:1px solid #000;position:sticky;top:58px;z-index:39}
+  .snav .in{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+  .snav a{font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#aaa;text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+  .snav a:hover{color:#fff}.snav a.on{color:#fff;border-bottom-color:var(--red)}
+  .hero{background:#fff;border-bottom:1px solid var(--line)}
+  .hero .in{max-width:1200px;margin:0 auto;padding:26px 24px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .eyebrow{font:700 11px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .hero h1{margin:4px 0 4px;font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.15}
+  .hsub{color:var(--mut);font-size:14px}
+  .hside{display:flex;gap:10px}
+  .hstat{border:1px solid var(--line);border-radius:8px;padding:8px 14px;text-align:center;min-width:110px}
+  .hstat b{display:block;font:800 22px Montserrat,Arial,sans-serif;color:var(--ink)}
+  .hstat span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
+  main{padding:22px 24px}
+  .kpi{border:0;border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px 16px}
+  .kpi.hot{border-top:0;box-shadow:inset 0 4px 0 var(--red),var(--sh)}
+  .kpi .kic{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:8px;background:#f4f4f4;color:#111;display:grid;place-items:center}
+  .kpi.hot .kic{background:#ffecec;color:var(--red)}
+  .kpi .kic svg{width:18px;height:18px}
+  .kpi b{font-size:34px;letter-spacing:-.02em;margin-top:6px}
+  .sec{margin-top:30px}
+  .sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding-left:12px;border-left:4px solid var(--red)}
+  .sech h2{margin:0;font-size:16px}
+  .sech p{margin:0;color:var(--mut);font-size:13px}
+  .ipanel{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+  .itabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);background:#fafafa}
+  .itab{flex:0 0 auto;border:0;background:none;padding:14px 18px;font:700 13px Montserrat,Arial,sans-serif;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .itab:hover{color:var(--ink)}
+  .itab.on{color:var(--ink);border-bottom-color:var(--red);background:#fff}
+  .ic{display:inline-block;margin-left:8px;min-width:22px;padding:1px 7px;border-radius:11px;background:var(--red);color:#fff;font:700 11px/18px Karla,sans-serif;text-align:center}
+  .ic.g{background:#1a9e4b}.ic.k{background:#333}
+  .ipane{display:none;padding:14px 16px 6px}.ipane.on{display:block}
+  .idesc{margin:0 0 12px;color:var(--mut);font-size:13px}
+  .drop{border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .12s,box-shadow .12s}
+  .drop:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.09)}
+  .comp{border:0;border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;position:relative}
+  .comp.on{box-shadow:inset 0 0 0 2px var(--red),var(--sh)}
+  .comp:hover{box-shadow:inset 0 0 0 1px var(--red),var(--sh)}
+  .meter{height:8px;border-radius:4px;background:#eee}
+  .bar{margin:0 0 12px;background:#fff;padding:10px;border-radius:var(--r);box-shadow:var(--sh)}
+  .bar input[type=search]{background:#f7f7f7;border-color:#eee}
+  .card{border:0;border-radius:var(--r);box-shadow:var(--sh);overflow:visible}
+  th:first-child{border-top-left-radius:var(--r)} th:last-child{border-top-right-radius:var(--r)}
+  th{position:sticky;top:101px;z-index:2;background:#111;color:#bbb;border-bottom:0}
+  th.sorted{color:#fff}
+  tbody tr{transition:background .1s}
+  tbody tr:hover{background:#fcfcfc}
+  tbody tr.under{background:#fffafa}
+  .thumb{border-radius:8px}
+  .gap{border-radius:6px}
+  .ftband{background:#000;color:#999;border-top:4px solid var(--red);margin-top:40px}
+  .ftband .in{max-width:1200px;margin:0 auto;padding:22px 24px 28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .ftband .ft{margin:0;color:#999;max-width:720px}
+  .ftlogo{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .ftlogo img{height:22px}.ftlogo span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#666}
+  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  @media (max-width:760px){
+    .top .in{padding:10px 14px}
+    .snav{position:static}.snav .in{padding:0 8px}.snav a{padding:11px 10px;font-size:11px}
+    .hero .in{padding:18px 14px 16px}.hero h1{font-size:22px}
+    .hside{width:100%}.hstat{flex:1}
+    main{padding:14px}
+    .kpi .kic{width:28px;height:28px;top:10px;right:10px}.kpi b{font-size:26px}
+    .itab{padding:12px 12px;font-size:12px}
+    .bar{padding:8px}
+    .ftlogo{align-items:flex-start}
+  }
 </style>
 </head>
 <body>
@@ -205,31 +278,47 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 </div></div>
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
+<nav class="snav"><div class="in">
+  <a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#rivals">Rivals</a><a href="#products">Products</a>
+</div></nav>
+<header class="hero"><div class="in">
+  <div><div class="eyebrow">Competitor price report</div><h1>Toolforce vs Irish rivals</h1>
+  <div class="hsub" id="hsub">Top 100 best sellers · checked hourly</div></div>
+  <div class="hside"><div class="hstat"><b id="h-rivals">–</b><span>rivals tracked</span></div><div class="hstat"><b id="h-checks">–</b><span>checks this week</span></div></div>
+</div></header>
 <main>
-  <section class="kpis">
-    <div class="kpi"><small>Top sellers checked</small><b id="k-checked">–</b><em id="k-matched">&nbsp;</em></div>
-    <div class="kpi hot"><small>Being undercut</small><b id="k-under">–</b><em id="k-underpct">&nbsp;</em></div>
-    <div class="kpi hot"><small>Biggest gap</small><b id="k-gap">–</b><em id="k-gapname">&nbsp;</em></div>
-    <div class="kpi"><small>We're cheapest</small><b id="k-best">–</b><em>of matched products</em></div>
+  <section class="kpis" id="overview">
+    <div class="kpi"><small>Top sellers checked</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg></i><b id="k-checked">–</b><em id="k-matched">&nbsp;</em></div>
+    <div class="kpi hot"><small>Being undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M6 11l6 6 6-6"/><path d="M4 21h16"/></svg></i><b id="k-under">–</b><em id="k-underpct">&nbsp;</em></div>
+    <div class="kpi hot"><small>Biggest gap</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><b id="k-gap">–</b><em id="k-gapname">&nbsp;</em></div>
+    <div class="kpi"><small>We're cheapest</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best">–</b><em>of matched products</em></div>
   </section>
 
-  <h2>Urgent <span class="h2s">top sellers where rivals beat us most</span></h2>
-  <section class="drops" id="urgent"><div class="nodrops">Loading…</div></section>
+  <section class="sec" id="insights">
+    <div class="sech"><h2>Insights</h2><p>What needs a decision today, updated every check</p></div>
+    <div class="ipanel">
+      <div class="itabs" role="tablist">
+        <button class="itab on" data-p="urgent">Urgent<span class="ic" id="n-urgent">0</span></button>
+        <button class="itab" data-p="raise">Room to raise<span class="ic g" id="n-raise">0</span></button>
+        <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
+        <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
+        <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
+      </div>
+      <div class="ipane on" data-p="urgent"><p class="idesc">Top sellers where in-stock rivals beat our price, ranked by gap, sales rank and how many rivals are cheaper.</p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane" data-p="raise"><p class="idesc">We're €5 or more below every in-stock rival. Margin we may be leaving on the table.</p><section class="drops" id="raise"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane" data-p="only"><p class="idesc" id="onlyn">Top sellers no rival we check stocks.</p><section class="drops" id="only"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane" data-p="ours"><p class="idesc">Toolforce price changes this week, and how each item's best-seller rank moved since.</p><section class="drops" id="ours"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane" data-p="drops"><p class="idesc">Competitor prices that fell since the previous check.</p><section class="drops" id="drops"><div class="nodrops">Loading…</div></section></div>
+    </div>
+  </section>
 
-  <h2>Room to raise <span class="h2s">we're €5+ below every in-stock rival</span></h2>
-  <section class="drops" id="raise"><div class="nodrops">Loading…</div></section>
+  <section class="sec" id="rivals">
+    <div class="sech"><h2>Who's undercutting us</h2><p>Tap a rival to filter the product list</p></div>
+    <section class="comps" id="comps"></section>
+  </section>
 
-  <h2>Only at Toolforce <span class="h2s" id="onlyn">top sellers no rival stocks</span></h2>
-  <section class="drops" id="only"><div class="nodrops">Loading…</div></section>
-
-  <h2>Did our price change work? <span class="h2s">Toolforce price changes this week and best-seller rank since</span></h2>
-  <section class="drops" id="ours"><div class="nodrops">Loading…</div></section>
-
-  <h2>Price drops since last check</h2>
-  <section class="drops" id="drops"><div class="nodrops">Loading…</div></section>
-
-  <h2>Who's undercutting us</h2>
-  <section class="comps" id="comps"></section>
+  <section class="sec" id="products">
+    <div class="sech"><h2>Product price check</h2><p>Toolforce top sellers against every rival, all prices inc VAT</p></div>
 
   <div class="bar">
     <div class="tabs">
@@ -254,12 +343,13 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     </table>
     <div class="empty" id="empty" hidden>Nothing here. Nice.</div>
   </div>
+  </section>
 
-  <footer>
+</main>
+<div class="ftband"><div class="in"><footer class="ft">
     All prices include VAT. Gap = our price minus the cheapest competitor. "To match" is the cheapest competitor price.
     ▼ / ▲ shows a competitor's price change since the previous check. Checks run automatically every hour.
-  </footer>
-</main>
+  </footer><div class="ftlogo"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"><span>Internal use only</span></div></div></div>
 
 <script>
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -393,6 +483,12 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
       <div class="pp"><s>${eur(c.price - c.change)}</s><b>${eur(c.price)}</b> · ours ${eur(p.price)}</div>
       ${hit ? '<span class="tag">Cheaper than ours</span>' : ""}</div></a>`; }).join("")
     : '<div class="nodrops">No competitor price drops since the last check.</div>';
+  ["urgent","raise","only","ours","drops"].forEach(id => {
+    document.getElementById("n-" + id).textContent = document.querySelectorAll("#" + id + " .drop").length; });
+  document.getElementById("n-only").textContent = only.length;
+  document.getElementById("h-rivals").textContent = d.competitors.length + (SFX.items ? 1 : 0);
+  document.getElementById("h-checks").textContent = Math.max(0, ...Object.values(trend).map(v => v.length));
+  document.getElementById("hsub").textContent = `Top ${P.length} best sellers · ${matched.length} found at a rival · checked hourly`;
   buildNotes(d);
   render();
 }).catch(() => document.getElementById("upd").textContent = "No data yet");
@@ -466,6 +562,13 @@ function render(){
   }).join("");
 }
 
+document.querySelectorAll(".itab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".itab").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === b.dataset.p)); });
+const navA = [...document.querySelectorAll(".snav a")];
+const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
+addEventListener("scroll", () => { let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
+  navA.forEach((a, i) => a.classList.toggle("on", i === k)); }, {passive: true});
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
   view = b.dataset.v; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); });
 let qt; document.getElementById("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(render, 150); });
