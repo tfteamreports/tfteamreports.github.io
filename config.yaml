@@ -19,6 +19,8 @@ toolforce:
     - SIP Industrial
     - Autel
     - Ring
+    - WD-40
+    - Valvoline
   source: storefront     # reads best sellers + live prices from the public site, no API key needed
                          # (BigCommerce API keys, if ever added as secrets, take priority; or use: csv)
 
@@ -68,3 +70,49 @@ competitors:
     type: powertool_search            # same shop platform as Powertool/Toolfix; sale price + Inc. VAT tag
     base_url: https://www.toolguy.ie
     prices_include_vat: true
+
+  - name: McQuillan Tools
+    type: bigcommerce_search
+    base_url: https://mcquillantools.ie
+    prices_include_vat: true
+
+  - name: Triace
+    type: woo_store                   # WooCommerce Store API; big Sealey range, titles omit "Sealey"
+    base_url: https://www.triace.ie
+    prices_include_vat: true
+    brand_in_title: false
+
+  - name: Joe McKenna
+    type: powertool_search
+    base_url: https://www.joemckenna.ie
+    prices_include_vat: true
+
+  - name: Caulfield Industrial
+    type: powertool_search            # trade site, prices shown ex VAT; 23% added
+    base_url: https://www.caulfieldindustrial.com
+    prices_include_vat: false
+
+  - name: Toolequip
+    type: woo_store
+    base_url: https://toolequip.ie
+    prices_include_vat: true
+
+  - name: Tool Depot Ireland
+    type: woo_store
+    base_url: https://www.tooldepotireland.ie
+    prices_include_vat: true
+
+  - name: Mallow Tools
+    type: shopify_suggest             # suggest.json gives ex VAT prices here; 23% added
+    base_url: https://mallowtools.ie
+    prices_include_vat: false
+
+  - name: Keans
+    type: shopify_suggest
+    base_url: https://www.keanscm.ie
+    prices_include_vat: true
+
+  - name: Powertools Ireland
+    type: shopify_suggest             # suggest.json gives ex VAT prices here; 23% added
+    base_url: https://powertoolsireland.ie
+    prices_include_vat: false

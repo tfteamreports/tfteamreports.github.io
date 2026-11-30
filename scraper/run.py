@@ -480,7 +480,44 @@ def carey_search(comp: dict, product: dict):
     return None
 
 
+def woo_store(comp: dict, product: dict):
+    """WooCommerce Store API: /wp-json/wc/store/v1/products?search=CODE.
+    Matches on the title and the shop's own SKU field (some titles omit the brand)."""
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        url = f"{base}/wp-json/wc/store/v1/products?search={quote_plus(code)}&per_page=5"
+        try:
+            items = get(url).json()
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        if not isinstance(items, list):
+            continue
+        for it in items:
+            title = re.sub(r"<[^>]+>", " ", it.get("name") or "")
+            extra = (it.get("sku") or "") + " " + (it.get("slug") or "").replace("-", " ")
+            if comp.get("brand_in_title") is False:
+                extra += " " + (product.get("brand") or "")
+            if not matches(product, title, extra):
+                continue
+            pr = it.get("prices") or {}
+            try:
+                val = int(pr.get("price")) / 10 ** int(pr.get("currency_minor_unit", 2))
+            except (TypeError, ValueError):
+                continue
+            if not val:
+                continue
+            return {
+                "price": inc_vat(val, comp["prices_include_vat"]),
+                "url": it.get("permalink"),
+                "title": title.strip(),
+                "in_stock": it.get("is_in_stock"),
+            }
+    return None
+
+
 ADAPTERS = {
+    "woo_store": woo_store,
     "shopify_suggest": shopify_suggest,
     "bigcommerce_search": bigcommerce_search,
     "url_map": url_map,
