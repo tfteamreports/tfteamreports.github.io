@@ -107,6 +107,8 @@
   .drop.urg{border-left-color:var(--red)}
   .drop .urk{font-size:11px;font-weight:700;color:#fff;background:#111;border-radius:3px;padding:1px 5px;margin-right:4px}
   .drop .gp{color:var(--red);font-weight:700}
+  .drop.rse{border-left-color:#1a9e4b}
+  .drop .gu{color:#1a9e4b;font-weight:700}
   .nodrops{color:var(--mut);font-size:14px;padding:4px 0 10px}
 
   .tright{display:flex;align-items:center;gap:16px}
@@ -210,6 +212,9 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 
   <h2>Urgent <span class="h2s">top sellers where rivals beat us most</span></h2>
   <section class="drops" id="urgent"><div class="nodrops">Loading…</div></section>
+
+  <h2>Room to raise <span class="h2s">we're €5+ below every in-stock rival</span></h2>
+  <section class="drops" id="raise"><div class="nodrops">Loading…</div></section>
 
   <h2>Price drops since last check</h2>
   <section class="drops" id="drops"><div class="nodrops">Loading…</div></section>
@@ -330,6 +335,18 @@ fetch("data/latest.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
       <div class="pp">Ours ${eur(p.price)} · <b>${eur(p.cheapest_price)}</b> ${esc(p.cheapest)}</div>
       <div class="pp gp">${eur(p.gap_eur)} dearer</div></div></a>`).join("")
     : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
+  // Room to raise: we're well under the cheapest in-stock rival
+  const rse = P.map(p => { const cs = p.competitors.filter(c => c.in_stock !== false);
+      if (!cs.length) return null; const lo = cs.reduce((a,b) => b.price < a.price ? b : a);
+      return {p, lo, n: cs.length, room: lo.price - p.price}; })
+    .filter(x => x && x.room >= 5).sort((a,b) => (b.room * Math.min(b.n, 3)) - (a.room * Math.min(a.n, 3))).slice(0, 8);
+  document.getElementById("raise").innerHTML = rse.length ? rse.map(({p, lo, n, room}) =>
+    `<a class="drop rse" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
+      <div class="who">${p.rank ? `<span class="urk">#${p.rank} seller</span>` : ""}${n} rival${n === 1 ? "" : "s"} dearer</div>
+      <div class="nm">${esc(p.name)}</div>
+      <div class="pp">Ours ${eur(p.price)} · cheapest rival <b>${eur(lo.price)}</b> ${esc(lo.competitor)}</div>
+      <div class="pp gu">${eur(room)} headroom</div></div></a>`).join("")
+    : '<div class="nodrops">No clear room to raise right now.</div>';
   const drops = [];
   P.forEach(p => p.competitors.forEach(c => { if (c.change && c.change < 0) drops.push({p, c}); }));
   drops.sort((a,b) => a.c.change - b.c.change);
