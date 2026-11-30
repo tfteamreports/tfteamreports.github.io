@@ -2,35 +2,35 @@
  "rival_health": [
   {
    "name": "Munster Auto",
-   "requests": 120,
+   "requests": 121,
    "errors": 0,
    "found": 32,
    "status": "ok"
   },
   {
    "name": "THMP",
-   "requests": 120,
+   "requests": 121,
    "errors": 0,
    "found": 25,
    "status": "ok"
   },
   {
    "name": "Carey Tools",
-   "requests": 138,
+   "requests": 140,
    "errors": 0,
-   "found": 17,
+   "found": 18,
    "status": "ok"
   },
   {
    "name": "One Stop Motorshop",
-   "requests": 122,
+   "requests": 123,
    "errors": 0,
    "found": 20,
    "status": "ok"
   },
   {
    "name": "The Tool Shed",
-   "requests": 120,
+   "requests": 121,
    "errors": 0,
    "found": 34,
    "status": "ok"
@@ -39,88 +39,88 @@
    "name": "Powertool",
    "requests": 136,
    "errors": 0,
-   "found": 19,
+   "found": 20,
    "status": "ok"
   },
   {
    "name": "Toolfix",
-   "requests": 121,
+   "requests": 123,
    "errors": 0,
-   "found": 30,
+   "found": 33,
    "status": "ok"
   },
   {
    "name": "ToolGuy",
    "requests": 134,
    "errors": 0,
-   "found": 27,
+   "found": 28,
    "status": "ok"
   },
   {
    "name": "McQuillan Tools",
-   "requests": 122,
+   "requests": 123,
    "errors": 0,
    "found": 1,
    "status": "ok"
   },
   {
    "name": "Triace",
-   "requests": 123,
+   "requests": 125,
    "errors": 0,
-   "found": 21,
+   "found": 22,
    "status": "ok"
   },
   {
    "name": "Joe McKenna",
-   "requests": 150,
+   "requests": 152,
    "errors": 0,
-   "found": 2,
+   "found": 3,
    "status": "ok"
   },
   {
    "name": "Caulfield Industrial",
    "requests": 131,
    "errors": 0,
-   "found": 25,
+   "found": 26,
    "status": "ok"
   },
   {
    "name": "Toolequip",
-   "requests": 113,
+   "requests": 114,
    "errors": 0,
    "found": 21,
    "status": "ok"
   },
   {
    "name": "Tool Depot Ireland",
-   "requests": 121,
+   "requests": 122,
    "errors": 0,
    "found": 16,
    "status": "ok"
   },
   {
    "name": "Mallow Tools",
-   "requests": 115,
+   "requests": 117,
    "errors": 0,
-   "found": 39,
+   "found": 40,
    "status": "ok"
   },
   {
    "name": "Keans",
-   "requests": 120,
+   "requests": 121,
    "errors": 0,
    "found": 11,
    "status": "ok"
   },
   {
    "name": "Powertools Ireland",
-   "requests": 121,
+   "requests": 122,
    "errors": 0,
    "found": 9,
    "status": "ok"
   }
  ],
- "updated_utc": "2026-11-30T21:00:38Z",
+ "updated_utc": "2026-11-30T21:25:15Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -142,12 +142,68 @@
  ],
  "summary": {
   "checked": 100,
-  "matched": 82,
-  "undercut": 45,
+  "matched": 87,
+  "undercut": 49,
   "hold": 3,
-  "biggest_gap_eur": 42.95
+  "biggest_gap_eur": 65.4
  },
  "products": [
+  {
+   "name": "Makita DUN461W 18v LXT 46cm Pole Hedge Trimmer (Body Only)",
+   "sku": "DUN461W",
+   "brand": "Makita",
+   "rank": 121,
+   "price": 248.06,
+   "url": "https://toolforce.ie/makita-dun461w-18v-lxt-46cm-pole-hedge-trimmer-body-only/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41404/138227/Makita_18v_Pole_Hedge_Trimmer_46cm_body__1794613596__95120.1795057317.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 182.66,
+     "url": "https://www.caulfieldindustrial.com/p/makita-dun461wz-18v-lxt-460mm-pole-hedge-trimmer-bare-unit/h15893",
+     "title": "DUN461WZ 18V LXT 460mm Pole Hedge Trimmer, Bare Unit",
+     "in_stock": true,
+     "gap": 65.4,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 199.95,
+     "url": "https://www.toolfix.ie/p/makita-dun461wz-18v-lxt-460mm-pole-hedge-trimmer--bare-unit/dun461wz",
+     "title": "DUN461WZ 18V LXT 460mm Pole Hedge Trimmer  (Bare Unit)",
+     "in_stock": null,
+     "gap": 48.11,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 209.26,
+     "url": "https://www.toolguy.ie/p/dun461wz-makita-18v-lxt-brushless-pole-hedge-trimmer-46cm/dun461wz",
+     "title": "DUN461WZ Makita 18v LXT Brushless Pole Hedge Trimmer 46cm",
+     "in_stock": null,
+     "gap": 38.8,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 220.17,
+     "url": "https://www.powertool.ie/p/makita-dun461wz---lxt-pole-hedge-trimmer---body-only/dun461z",
+     "title": "DUN461WZ - LXT® Pole Hedge Trimmer - Body Only",
+     "in_stock": null,
+     "gap": 27.89,
+     "change": null
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 182.66,
+   "gap_eur": 65.4,
+   "gap_pct": 26.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
   {
    "name": "MILWAUKEE M18 FUEL HIGH TORQUE IMPACT WRENCH 1/2\" ONE-KEY M18ONEFHIWF12-0X",
    "sku": "M18ONEFHIWF12-0X",
@@ -2571,6 +2627,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Air Needle Scaler - Pistol Type SA501",
+   "sku": "SA501",
+   "brand": "Sealey",
+   "rank": 105,
+   "price": 67.95,
+   "url": "https://toolforce.ie/sealey-air-needle-scaler-pistol-type-sa501/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47782/153372/63273__79408_1660833265_1280_1280_1794694933__19159.1795124343.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Joe McKenna",
+     "price": 59.5,
+     "url": "https://www.joemckenna.ie/p/sealey-air-needle-scaler-pistol-type/sa501",
+     "title": "SEALEY AIR NEEDLE SCALER PISTOL TYPE | Joe McKenna's Top Branded Tool Specialists",
+     "in_stock": true,
+     "gap": 8.45,
+     "change": null
+    }
+   ],
+   "cheapest": "Joe McKenna",
+   "cheapest_price": 59.5,
+   "gap_eur": 8.45,
+   "gap_pct": 12.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee Quik-Lok Edger Attachment M18 FOPH-EA",
    "sku": "M18FOPH-EA",
    "brand": "Milwaukee",
@@ -2847,6 +2932,53 @@
    "cheapest_price": 33.15,
    "gap_eur": 5.8,
    "gap_pct": 14.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "WD-40 5 Litre with Spray Applicator WD405L",
+   "sku": "WD405L",
+   "brand": "WD-40",
+   "rank": 29,
+   "price": 54.95,
+   "url": "https://toolforce.ie/wd-40-trade-pack-5ltr-with-applicator-bottle/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1140/115801/WD40_TRADE_PACK_5L__40677_1778174264_128_1794449798__85686.1795098274.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 49.95,
+     "url": "https://mallowtools.ie/products/wd40-5-litre-spray-can",
+     "title": "WD-40® Multi-Use Product & Spray Bottle 5 litre",
+     "in_stock": true,
+     "gap": 5.0,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 56.95,
+     "url": "https://www.toolfix.ie/p/wd-40-multi-use-product-and-spray-bottle-5-litre-44506/44506",
+     "title": "WD-40 Multi-Use Product & Spray Bottle 5 Litre 44506",
+     "in_stock": true,
+     "gap": -2.0,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 66.68,
+     "url": "https://www.careytools.com/products/145981",
+     "title": "WD‑40® Multi-Use Product &amp; Spray Bottle 5 litre",
+     "in_stock": false,
+     "gap": -11.73,
+     "change": null
+    }
+   ],
+   "cheapest": "Mallow Tools",
+   "cheapest_price": 49.95,
+   "gap_eur": 5.0,
+   "gap_pct": 9.1,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3299,6 +3431,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Non Slip Tool Chest Drawer Liner  AP/NSL",
+   "sku": "AP/NSL",
+   "brand": "Sealey",
+   "rank": 69,
+   "price": 30.95,
+   "url": "https://toolforce.ie/sealey-non-slip-drawer-liner-2845-x-450mm-ap-nsl/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/3186/118983/AP_NSL_V3_DFC0404615__81381_1687784857_1_1794467426__33931.1794963229.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 30.38,
+     "url": "https://www.triace.ie/p/storage-workstations/non-slip-liner-2845-x-450mm_ap-nsl/",
+     "title": "Non-Slip Liner",
+     "in_stock": true,
+     "gap": 0.57,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 30.38,
+   "gap_eur": 0.57,
+   "gap_pct": 1.8,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 2.0 Ah Battery M18B2",
    "sku": "M18B2",
    "brand": "Milwaukee",
@@ -3416,6 +3577,35 @@
    "cheapest_price": 31.2,
    "gap_eur": -1.53,
    "gap_pct": -5.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Impact Demolition Gloves",
+   "sku": "Impact Demolition Gloves",
+   "brand": "Milwaukee",
+   "rank": 87,
+   "price": 32.95,
+   "url": "https://toolforce.ie/milwaukee-impact-demolition-gloves/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4106/119755/Milwaukee_Impact_Demolition_Gloves_49324_1794472133__19610.1794966110.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 36.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-impact-demolition-work-gloves/mil-imptglv",
+     "title": "Milwaukee Impact Demolition Work Gloves | Toolfix | Dundalk | Co. Louth |Ireland",
+     "in_stock": true,
+     "gap": -4.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 36.95,
+   "gap_eur": -4.0,
+   "gap_pct": -12.1,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -4872,25 +5062,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "WD-40 5 Litre with Spray Applicator WD405L",
-   "sku": "WD405L",
-   "brand": "WD-40",
-   "rank": 29,
-   "price": 54.95,
-   "url": "https://toolforce.ie/wd-40-trade-pack-5ltr-with-applicator-bottle/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1140/115801/WD40_TRADE_PACK_5L__40677_1778174264_128_1794449798__85686.1795098274.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Ring RTC1000 Rapid Digital Tyre Inflator",
    "sku": "RTC1000",
    "brand": "Ring",
@@ -4918,25 +5089,6 @@
    "url": "https://toolforce.ie/valvoline-10w40-semi-synthetic-engine-oil-5l-914956/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1980/117133/908778__44836_1787640965_1280_1280_1794457011__92347.1794953610.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Sealey Non Slip Tool Chest Drawer Liner  AP/NSL",
-   "sku": "AP/NSL",
-   "brand": "Sealey",
-   "rank": 69,
-   "price": 30.95,
-   "url": "https://toolforce.ie/sealey-non-slip-drawer-liner-2845-x-450mm-ap-nsl/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/3186/118983/AP_NSL_V3_DFC0404615__81381_1687784857_1_1794467426__33931.1794963229.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -5034,25 +5186,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee Impact Demolition Gloves",
-   "sku": "Impact Demolition Gloves",
-   "brand": "Milwaukee",
-   "rank": 87,
-   "price": 32.95,
-   "url": "https://toolforce.ie/milwaukee-impact-demolition-gloves/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4106/119755/Milwaukee_Impact_Demolition_Gloves_49324_1794472133__19610.1794966110.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "DeWalt Pro-X1 Jobsite True Wireless Earbuds with Charging Case",
    "sku": "1902092DWE",
    "brand": "DeWalt",
@@ -5101,25 +5234,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Sealey Air Needle Scaler - Pistol Type SA501",
-   "sku": "SA501",
-   "brand": "Sealey",
-   "rank": 105,
-   "price": 67.95,
-   "url": "https://toolforce.ie/sealey-air-needle-scaler-pistol-type-sa501/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47782/153372/63273__79408_1660833265_1280_1280_1794694933__19159.1795124343.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "DeWalt 18V XR  115mm  Paddle Angle Grinder DCG413N",
    "sku": "DCG413N-XJ",
    "brand": "DeWalt",
@@ -5128,25 +5242,6 @@
    "url": "https://toolforce.ie/dewalt-18v-xr-115mm-paddle-angle-grinder-dcg413n/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53724/251362/DCG413N_XJ__60442_1723893102_1280_1280_1794836363__49771.1795529479.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Makita DUN461W 18v LXT 46cm Pole Hedge Trimmer (Body Only)",
-   "sku": "DUN461W",
-   "brand": "Makita",
-   "rank": 121,
-   "price": 248.06,
-   "url": "https://toolforce.ie/makita-dun461w-18v-lxt-46cm-pole-hedge-trimmer-body-only/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41404/138227/Makita_18v_Pole_Hedge_Trimmer_46cm_body__1794613596__95120.1795057317.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
