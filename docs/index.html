@@ -211,6 +211,13 @@
   .ftband .ft{margin:0;color:#999;max-width:720px}
   .ftlogo{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
   .ftlogo img{height:22px}.ftlogo span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#666}
+  .comp .n{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .hp{display:inline-flex;align-items:center;gap:5px;font:700 10px Karla,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:10px;white-space:nowrap}
+  .hp i{width:7px;height:7px;border-radius:50%;display:block}
+  .hp.ok{background:#e8f5ed;color:#137a3b}.hp.ok i{background:#1a9e4b}
+  .hp.partial{background:#fff4d6;color:#8a5a00}.hp.partial i{background:var(--amber)}
+  .hp.down{background:#ffecec;color:#b00000}.hp.down i{background:var(--red)}
+  .rivwarn{background:#fff8e6;border:1px solid #f3d98b;border-radius:8px;padding:10px 14px;font-size:14px;color:#5c4300;margin-bottom:12px}
   html{scroll-behavior:smooth;scroll-padding-top:110px}
   @media (max-width:760px){
     .top .in{padding:10px 14px}
@@ -314,6 +321,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 
   <section class="sec" id="rivals">
     <div class="sech"><h2>Who's undercutting us</h2><p>Tap a rival to filter the product list</p></div>
+    <div class="rivwarn" id="rivwarn" hidden></div>
     <section class="comps" id="comps"></section>
   </section>
 
@@ -404,6 +412,14 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   document.getElementById("c-matched").textContent = matched.length;
   document.getElementById("c-all").textContent = P.length;
 
+  const HL = {}; (d.rival_health || []).forEach(h => HL[h.name] = h);
+  window.hpill = name => { const h = HL[name]; if (!h) return "";
+    const t = h.status === "ok" ? "Checked OK" : h.status === "partial" ? "Partly checked" : "Site didn't respond";
+    const tip = `${h.requests} lookups, ${h.errors} failed this check`;
+    return `<span class="hp ${h.status}" title="${tip}"><i></i>${t}</span>`; };
+  const down = (d.rival_health || []).filter(h => h.status !== "ok");
+  if (down.length) document.getElementById("rivwarn").innerHTML = `<b>Heads up:</b> ${down.map(h => esc(h.name) + (h.status === "down" ? " didn't respond" : " was only partly checked")).join(", ")} on the last check, so a missing price there may not mean they don't stock it.`;
+  document.getElementById("rivwarn").hidden = !down.length;
   const stats = d.competitors.map(name => {
     const listed = P.filter(p => p.competitors.some(c => c.competitor === name));
     const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && c.gap > 0.5 && c.in_stock !== false));
@@ -412,7 +428,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   }).sort((a,b) => b.cheaper - a.cheaper);
   document.getElementById("comps").innerHTML = stats.map(s => `
     <div class="comp" data-c="${esc(s.name)}">
-      <div class="n">${esc(s.name)}</div>
+      <div class="n">${esc(s.name)}${hpill(s.name)}</div>
       <div class="s">${s.listed ? `Cheaper on <b>${s.cheaper}</b> of ${s.listed} shared products` : "No matches found yet"}${s.cheaper ? ` · avg ${eur(s.total / s.cheaper)} under` : ""}</div>
       <div class="meter"><i style="width:${s.listed ? s.cheaper / s.listed * 100 : 0}%"></i></div>
     </div>`).join("");
