@@ -2,51 +2,51 @@
  "rival_health": [
   {
    "name": "Munster Auto",
-   "requests": 116,
+   "requests": 125,
    "errors": 0,
    "found": 33,
    "status": "ok"
   },
   {
    "name": "THMP",
-   "requests": 116,
+   "requests": 125,
    "errors": 0,
    "found": 26,
    "status": "ok"
   },
   {
    "name": "Carey Tools",
-   "requests": 128,
+   "requests": 143,
    "errors": 0,
-   "found": 10,
+   "found": 17,
    "status": "ok"
   },
   {
    "name": "One Stop Motorshop",
-   "requests": 118,
+   "requests": 127,
    "errors": 0,
    "found": 21,
    "status": "ok"
   },
   {
    "name": "The Tool Shed",
-   "requests": 116,
+   "requests": 124,
    "errors": 0,
-   "found": 30,
+   "found": 36,
    "status": "ok"
   },
   {
    "name": "Powertool",
-   "requests": 139,
+   "requests": 140,
    "errors": 1,
-   "found": 23,
+   "found": 20,
    "status": "ok"
   },
   {
    "name": "Toolfix",
    "requests": 125,
    "errors": 1,
-   "found": 38,
+   "found": 31,
    "status": "ok"
   },
   {
@@ -57,7 +57,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-11-30T19:30:50Z",
+ "updated_utc": "2026-11-30T19:44:42Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -70,9 +70,9 @@
  ],
  "summary": {
   "checked": 100,
-  "matched": 63,
-  "undercut": 36,
-  "hold": 1,
+  "matched": 64,
+  "undercut": 34,
+  "hold": 2,
   "biggest_gap_eur": 35.0
  },
  "products": [
@@ -153,6 +153,62 @@
    "cheapest": "The Tool Shed",
    "cheapest_price": 114.95,
    "gap_eur": 35.0,
+   "gap_pct": 23.3,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt 18v XR Compact Digital DAB Jobsite Radio DCR020-GB",
+   "sku": "DCR020-GB",
+   "brand": "DeWalt",
+   "rank": 46,
+   "price": 142.75,
+   "url": "https://toolforce.ie/dewalt-18v-xr-compact-digital-dab-jobsite-radio-dcr020-gb/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50767/168179/DCR020_GB__47339_1780052053_1280_1280_1794757933__29378.1795187273.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertool",
+     "price": 109.47,
+     "url": "https://www.powertool.ie/p/dewalt-dcr020-18-volt-dab_fm-compact-radio/dcr020",
+     "title": "DCR020 18 Volt DAB(+)/FM Compact Radio",
+     "in_stock": true,
+     "gap": 33.28,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 114.99,
+     "url": "https://www.toolfix.ie/p/dewalt-dcr020-18v-dab_fm-compact-radio/dcr020",
+     "title": "DCR020 18V DAB(+)/FM Compact Radio",
+     "in_stock": true,
+     "gap": 27.76,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 158.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcr020-xr-dab-fm-compact-radio",
+     "title": "DeWalt DCR020 XR DAB+/FM Compact Radio",
+     "in_stock": true,
+     "gap": -16.24,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 187.17,
+     "url": "https://www.careytools.com/products/124035",
+     "title": "DCR020 DAB Digital Radio 240V & Li-ion Bare Unit",
+     "in_stock": true,
+     "gap": -44.42,
+     "change": null
+    }
+   ],
+   "cheapest": "Powertool",
+   "cheapest_price": 109.47,
+   "gap_eur": 33.28,
    "gap_pct": 23.3,
    "undercut": true,
    "hold": false,
@@ -307,6 +363,24 @@
      "in_stock": true,
      "gap": 29.96,
      "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 271.58,
+     "url": "https://www.careytools.com/products/123881",
+     "title": "DCB548 XR FLEXVOLT® Slide Battery 18/54V 12.0/4.0Ah",
+     "in_stock": false,
+     "gap": -21.63,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 300.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcb548-xr-flexvolt-battery-12ah",
+     "title": "DeWalt DCB548 XR Flexvolt Battery - 12Ah",
+     "in_stock": true,
+     "gap": -51.04,
+     "change": null
     }
    ],
    "cheapest": "Toolfix",
@@ -387,6 +461,62 @@
    "cheapest_price": 182.05,
    "gap_eur": 29.25,
    "gap_pct": 13.8,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt 18v XR 125mm Brushless Angle Grinder (Body Only) DCG405N-XJ",
+   "sku": "DCG405N-XJ",
+   "brand": "DeWalt",
+   "rank": 76,
+   "price": 172.91,
+   "url": "https://toolforce.ie/dewalt-18v-xr-125mm-brushless-angle-grinder-body-only-dcg405n-xj/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50720/167734/Ecomm_Medium_DCG405N_1__04812_1710835483_1794756291__97380.1795184972.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 144.99,
+     "url": "https://www.toolfix.ie/p/dewalt-dcg405n-18v-xr-125mm-brushless-angle-grinder-bare-unit/dcg405n-xj",
+     "title": "DCG405N 18V XR 125mm Brushless Angle Grinder (Bare Unit)",
+     "in_stock": true,
+     "gap": 27.92,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 181.55,
+     "url": "https://www.careytools.com/products/123938",
+     "title": "DCG405N XR Brushless Grinder 125mm 18V Bare Unit",
+     "in_stock": true,
+     "gap": -8.64,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 185.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcg405n-18v-xr-brushless-angle-grinder-125mm",
+     "title": "DeWalt DCG405N 18V XR Brushless Angle Grinder - 125mm",
+     "in_stock": true,
+     "gap": -13.08,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 220.17,
+     "url": "https://www.powertool.ie/p/dewalt-dcg405n-xj-18v-125mm-brushless-angle-grinder-body-only/dcg405n-xj",
+     "title": "DCG405N-XJ 18v 125mm Brushless Angle Grinder (Body Only)",
+     "in_stock": true,
+     "gap": -47.26,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 144.99,
+   "gap_eur": 27.92,
+   "gap_pct": 16.1,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -673,44 +803,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee Fixtec To Sds+ Replacement Chuck  Adapter 4932352299",
-   "sku": "4932352299",
-   "brand": "Milwaukee",
-   "rank": 80,
-   "price": 46.95,
-   "url": "https://toolforce.ie/milwaukee-fixtec-to-sds-replacement-chuck-adapter-4932352299/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42800/142104/4932352299__53678_1757587426_1280_1280_1794636069__06275.1795075203.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 29.95,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932352299-fixtec-sds-chuck-adaptor/4932352299",
-     "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
-     "in_stock": true,
-     "gap": 17.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 33.15,
-     "url": "https://munsterauto.ie/4932352299-fixtec-sds-chuck-adaptor/",
-     "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
-     "in_stock": false,
-     "gap": 13.8,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 29.95,
-   "gap_eur": 17.0,
-   "gap_pct": 36.2,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Sealey Long-Arm Threaded Nut Riveter AK3985",
    "sku": "AK3985",
    "brand": "Sealey",
@@ -819,7 +911,7 @@
      "title": "M18 AL-0 LED Area Light 18V Bare Unit",
      "in_stock": false,
      "gap": -27.87,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1178,24 +1270,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Toolfix",
-     "price": 79.99,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932479638-packout-first-aid-kit/4932479638",
-     "title": "4932479638 Packout First Aid Kit",
-     "in_stock": true,
-     "gap": -5.04,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertool",
-     "price": 86.04,
-     "url": "https://www.powertool.ie/p/milwaukee-first-aid-kit---packout-system-compatible---4932479638/4932479638",
-     "title": "First Aid Kit - Packout System Compatible - 4932479638",
-     "in_stock": true,
-     "gap": -11.09,
-     "change": 0.0
-    },
-    {
      "competitor": "One Stop Motorshop",
      "price": 89.63,
      "url": "https://onestopmotorshop.ie/products/milwaukee-packout-first-aid-kit-bs-8599-1-pc-4932479638",
@@ -1241,6 +1315,24 @@
      "in_stock": true,
      "gap": 9.68,
      "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 200.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcb546-xr-flexvolt-battery-6ah-copy",
+     "title": "DeWalt DCB547 XR Flexvolt Battery - 9.0Ah",
+     "in_stock": true,
+     "gap": -41.32,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 211.07,
+     "url": "https://www.careytools.com/products/123880",
+     "title": "DCB547 XR FLEXVOLT® Slide Battery 18/54V 9.0/3.0Ah Li-ion",
+     "in_stock": true,
+     "gap": -51.4,
+     "change": null
     }
    ],
    "cheapest": "Toolfix",
@@ -1450,53 +1542,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee Hex Shank Forstner Self-Feed Bit Contractors 8 Piece Kit 4932479488",
-   "sku": "4932479488",
-   "brand": "Milwaukee",
-   "rank": 68,
-   "price": 122.55,
-   "url": "https://toolforce.ie/milwaukee-hex-shank-forstner-self-feed-bit-contractors-8-piece-kit-4932479488/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53984/252767/4932479488__00546_1729685092_1280_1280_1794844556__99219.1795533359.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 114.99,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932479488-8-piece-contractors-self-feed-bit-kit/4932479488",
-     "title": "4932479488 8 Piece Contractor's Self Feed Bit Kit",
-     "in_stock": true,
-     "gap": 7.56,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 120.48,
-     "url": "https://munsterauto.ie/4932479488-8-piece-contractors-self-feed-bit-kit/",
-     "title": "4932479488 8 Piece Contractor's Self Feed Bit Kit",
-     "in_stock": true,
-     "gap": 2.07,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertool",
-     "price": 121.77,
-     "url": "https://www.powertool.ie/p/milwaukee-8-piece-selfeed-drill-bit-set---4932479488/4932479488",
-     "title": "8 Piece Selfeed Drill Bit Set - 4932479488",
-     "in_stock": true,
-     "gap": 0.78,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 114.99,
-   "gap_eur": 7.56,
-   "gap_pct": 6.2,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "MILWAUKEE QUIK-LOK HEDGE TRIMMER ATTACHMENT M18FOPH-HTA",
    "sku": "M18FOPH-HTA",
    "brand": "Milwaukee",
@@ -1569,7 +1614,7 @@
      "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
      "in_stock": true,
      "gap": 7.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1638,62 +1683,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee Fastback Camo Folding Knife 4932492375",
-   "sku": "4932492375",
-   "brand": "Milwaukee",
-   "rank": 32,
-   "price": 26.97,
-   "url": "https://toolforce.ie/milwaukee-fastback-camo-folding-knife-4932492375/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52840/249265/4932492375__22983_1721118435_1280_1280_1794820680__24226.1795522728.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 21.99,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932492375-factback-camo-folding-knife/4932492375",
-     "title": "4932492375 Factback Camo Folding Knife",
-     "in_stock": true,
-     "gap": 4.98,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 24.54,
-     "url": "https://munsterauto.ie/4932492375-factback-camo-folding-knife/",
-     "title": "4932492375 Factback Camo Folding Knife",
-     "in_stock": true,
-     "gap": 2.43,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertool",
-     "price": 29.46,
-     "url": "https://www.powertool.ie/p/milwaukee-fastback-camo-folding-knife---4932492375/4932492375",
-     "title": "FASTBACK Camo Folding Knife - 4932492375",
-     "in_stock": true,
-     "gap": -2.49,
-     "change": 0.0
-    },
-    {
-     "competitor": "ToolGuy",
-     "price": 36.8,
-     "url": "https://www.toolguy.ie/p/4932492375-milwaukee-fastback-camo-folding-knife/4932492375",
-     "title": "4932492375 Milwaukee Fastback Camo Folding Knife",
-     "in_stock": false,
-     "gap": -9.83,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 21.99,
-   "gap_eur": 4.98,
-   "gap_pct": 18.5,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee M18 8.0 AH High Output Battery M18HB8",
    "sku": "M18HB8",
    "brand": "Milwaukee",
@@ -1749,12 +1738,68 @@
      "in_stock": true,
      "gap": 4.91,
      "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 140.22,
+     "url": "https://www.careytools.com/products/123879",
+     "title": "DCB546 XR FLEXVOLT® Slide Battery 18/54V 6.0/2.0Ah Li-ion",
+     "in_stock": true,
+     "gap": -15.32,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 157.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcb548-xr-flexvolt-battery-12ah-copy",
+     "title": "DeWalt DCB546 XR Flexvolt Battery - 6.0Ah",
+     "in_stock": true,
+     "gap": -33.09,
+     "change": null
     }
    ],
    "cheapest": "Toolfix",
    "cheapest_price": 119.99,
    "gap_eur": 4.91,
    "gap_pct": 3.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Fastback Camo Folding Knife 4932492375",
+   "sku": "4932492375",
+   "brand": "Milwaukee",
+   "rank": 32,
+   "price": 26.97,
+   "url": "https://toolforce.ie/milwaukee-fastback-camo-folding-knife-4932492375/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52840/249265/4932492375__22983_1721118435_1280_1280_1794820680__24226.1795522728.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 24.54,
+     "url": "https://munsterauto.ie/4932492375-factback-camo-folding-knife/",
+     "title": "4932492375 Factback Camo Folding Knife",
+     "in_stock": true,
+     "gap": 2.43,
+     "change": 0.0
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 36.8,
+     "url": "https://www.toolguy.ie/p/4932492375-milwaukee-fastback-camo-folding-knife/4932492375",
+     "title": "4932492375 Milwaukee Fastback Camo Folding Knife",
+     "in_stock": false,
+     "gap": -9.83,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 24.54,
+   "gap_eur": 2.43,
+   "gap_pct": 9.0,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1777,15 +1822,6 @@
      "title": "4932493560 Rubber Boot Sleeve (for M18-FHIW2F12)",
      "in_stock": true,
      "gap": 2.42,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 49.95,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932493560-rubber-boot-sleeve-for-m18-fhiw2f12/4932493560",
-     "title": "4932493560 Rubber Boot Sleeve (for M18-FHIW2F12)",
-     "in_stock": true,
-     "gap": -7.0,
      "change": 0.0
     },
     {
@@ -1817,103 +1853,29 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee Shockwave Impact Bit 38 Piece 4932492009",
-   "sku": "4932492009",
+   "name": "Milwaukee Hex Shank Forstner Self-Feed Bit Contractors 8 Piece Kit 4932479488",
+   "sku": "4932479488",
    "brand": "Milwaukee",
-   "rank": 27,
-   "price": 26.95,
-   "url": "https://toolforce.ie/milwaukee-shockwave-impact-bit-38-piece-4932492009/",
+   "rank": 68,
+   "price": 122.55,
+   "url": "https://toolforce.ie/milwaukee-hex-shank-forstner-self-feed-bit-contractors-8-piece-kit-4932479488/",
    "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48884/158636/4932492009__41798_1665475925_1280_1280_1794717585__88369.1795147032.jpg?c=1",
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53984/252767/4932479488__00546_1729685092_1280_1280_1794844556__99219.1795533359.jpg?c=1",
    "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 24.99,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932492009-shockwave-impact-rated-38-piece-bit-set/4932492009",
-     "title": "4932492009 SHOCKWAVE Impact Rated 38 Piece Bit Set",
-     "in_stock": true,
-     "gap": 1.96,
-     "change": 0.0
-    },
-    {
-     "competitor": "One Stop Motorshop",
-     "price": 31.29,
-     "url": "https://onestopmotorshop.ie/products/milwaukee-shockwave-impact-duty-cd-set-38-pc-4932492009",
-     "title": "Milwaukee SHOCKWAVE Impact Duty CD Set - 38 pc",
-     "in_stock": true,
-     "gap": -4.34,
-     "change": 0.0
-    },
-    {
-     "competitor": "ToolGuy",
-     "price": 33.53,
-     "url": "https://www.toolguy.ie/p/4932492009-milwaukee-shockwave-impact-duty-cd-set---38-pc/4932492009",
-     "title": "4932492009 Milwaukee Shockwave Impact Duty CD Set - 38 pc",
-     "in_stock": true,
-     "gap": -6.58,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 24.99,
-   "gap_eur": 1.96,
-   "gap_pct": 7.3,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee 12 Pc Tri-Lobe VDE Screwdriver Set  4932479095",
-   "sku": "4932479095",
-   "brand": "Milwaukee",
-   "rank": 63,
-   "price": 72.95,
-   "url": "https://toolforce.ie/milwaukee-12-pc-tri-lobe-vde-screwdriver-set-4932479095/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48251/155668/Milwaukee_4932479095_6__46695_1760421042_1794705057__37903.1795134452.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Powertool",
-     "price": 71.16,
-     "url": "https://www.powertool.ie/p/milwaukee-tri-lobe-vde-screwdriver---12pc-set---4932479095/4932479095",
-     "title": "Tri-Lobe VDE Screwdriver - 12pc Set - 4932479095",
-     "in_stock": true,
-     "gap": 1.79,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 74.99,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932479095-vde-screwdriver-set-12-piece/4932479095",
-     "title": "4932479095 VDE Screwdriver Set (12 Piece)",
-     "in_stock": true,
-     "gap": -2.04,
-     "change": 0.0
-    },
     {
      "competitor": "Munster Auto",
-     "price": 79.89,
-     "url": "https://munsterauto.ie/4932479095-vde-screwdriver-set-12-piece/",
-     "title": "4932479095 VDE Screwdriver Set (12 Piece)",
+     "price": 120.48,
+     "url": "https://munsterauto.ie/4932479488-8-piece-contractors-self-feed-bit-kit/",
+     "title": "4932479488 8 Piece Contractor's Self Feed Bit Kit",
      "in_stock": true,
-     "gap": -6.94,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 79.95,
-     "url": "https://www.thetoolshed.ie/products/copy-of-milwaukee-m18-heat-gun-m18-bhg-0",
-     "title": "Milwaukee 4932479095 Tri-Lobe VDE Screwdriver with High-Leverage Handle Set",
-     "in_stock": true,
-     "gap": -7.0,
+     "gap": 2.07,
      "change": 0.0
     }
    ],
-   "cheapest": "Powertool",
-   "cheapest_price": 71.16,
-   "gap_eur": 1.79,
-   "gap_pct": 2.5,
+   "cheapest": "Munster Auto",
+   "cheapest_price": 120.48,
+   "gap_eur": 2.07,
+   "gap_pct": 1.7,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1929,15 +1891,6 @@
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54600/256256/4932498514__87719_1749626708_1280_1280_1794866772__03611.1795543816.jpg?c=1",
    "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 27.95,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932498514-blower-nozzle-attachment-kit/4932498514",
-     "title": "4932498514 Blower Nozzle Attachment Kit",
-     "in_stock": true,
-     "gap": 1.72,
-     "change": 0.0
-    },
     {
      "competitor": "One Stop Motorshop",
      "price": 31.2,
@@ -1957,75 +1910,10 @@
      "change": 0.0
     }
    ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 27.95,
-   "gap_eur": 1.72,
-   "gap_pct": 5.8,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee Fastback 5 in 1 Folding Knife 4932492454",
-   "sku": "4932492454",
-   "brand": "Milwaukee",
-   "rank": 19,
-   "price": 29.95,
-   "url": "https://toolforce.ie/milwaukee-fastback-5-in-1-folding-knife-4932492454/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54106/253645/4932492454__Hero_1__69971_1758098736_128_1794850173__76488.1795535724.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 29.99,
-     "url": "https://www.toolfix.ie/p/milwaukee-4932492454-fastback-5-in-1-folding-knife/4932492454",
-     "title": "4932492454 FASTBACK 5 in 1 Folding Knife",
-     "in_stock": true,
-     "gap": -0.04,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertool",
-     "price": 36.84,
-     "url": "https://www.powertool.ie/p/milwaukee-fastback-5-in-1-folding-knife---4932492454/4932492454",
-     "title": "FASTBACK 5 in 1 Folding Knife - 4932492454",
-     "in_stock": true,
-     "gap": -6.89,
-     "change": 0.0
-    },
-    {
-     "competitor": "One Stop Motorshop",
-     "price": 37.49,
-     "url": "https://onestopmotorshop.ie/products/milwaukee-5-in1-folding-knife-1-pc-4932492454",
-     "title": "MILWAUKEE 5 IN1 FOLDING KNIFE - 1 PC",
-     "in_stock": true,
-     "gap": -7.54,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 38.07,
-     "url": "https://munsterauto.ie/4932492454-fastback-5-in-1-folding-knife/",
-     "title": "4932492454 FASTBACK 5 in 1 Folding Knife",
-     "in_stock": true,
-     "gap": -8.12,
-     "change": 0.0
-    },
-    {
-     "competitor": "ToolGuy",
-     "price": 40.55,
-     "url": "https://www.toolguy.ie/p/4932492454-milwaukee-5in1-folding-knife---1-pc/4932492454",
-     "title": "4932492454 Milwaukee 5IN1 FOLDING KNIFE - 1 PC",
-     "in_stock": true,
-     "gap": -10.6,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 29.99,
-   "gap_eur": -0.04,
-   "gap_pct": -0.1,
+   "cheapest": "One Stop Motorshop",
+   "cheapest_price": 31.2,
+   "gap_eur": -1.53,
+   "gap_pct": -5.2,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2055,6 +1943,44 @@
    "cheapest_price": 35.99,
    "gap_eur": -3.04,
    "gap_pct": -9.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Shockwave Impact Bit 38 Piece 4932492009",
+   "sku": "4932492009",
+   "brand": "Milwaukee",
+   "rank": 27,
+   "price": 26.95,
+   "url": "https://toolforce.ie/milwaukee-shockwave-impact-bit-38-piece-4932492009/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48884/158636/4932492009__41798_1665475925_1280_1280_1794717585__88369.1795147032.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 31.29,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-shockwave-impact-duty-cd-set-38-pc-4932492009",
+     "title": "Milwaukee SHOCKWAVE Impact Duty CD Set - 38 pc",
+     "in_stock": true,
+     "gap": -4.34,
+     "change": 0.0
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 33.53,
+     "url": "https://www.toolguy.ie/p/4932492009-milwaukee-shockwave-impact-duty-cd-set---38-pc/4932492009",
+     "title": "4932492009 Milwaukee Shockwave Impact Duty CD Set - 38 pc",
+     "in_stock": true,
+     "gap": -6.58,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "One Stop Motorshop",
+   "cheapest_price": 31.29,
+   "gap_eur": -4.34,
+   "gap_pct": -16.1,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2310,6 +2236,91 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee 12 Pc Tri-Lobe VDE Screwdriver Set  4932479095",
+   "sku": "4932479095",
+   "brand": "Milwaukee",
+   "rank": 63,
+   "price": 72.95,
+   "url": "https://toolforce.ie/milwaukee-12-pc-tri-lobe-vde-screwdriver-set-4932479095/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48251/155668/Milwaukee_4932479095_6__46695_1760421042_1794705057__37903.1795134452.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 79.89,
+     "url": "https://munsterauto.ie/4932479095-vde-screwdriver-set-12-piece/",
+     "title": "4932479095 VDE Screwdriver Set (12 Piece)",
+     "in_stock": true,
+     "gap": -6.94,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 79.95,
+     "url": "https://www.thetoolshed.ie/products/copy-of-milwaukee-m18-heat-gun-m18-bhg-0",
+     "title": "Milwaukee 4932479095 Tri-Lobe VDE Screwdriver with High-Leverage Handle Set",
+     "in_stock": true,
+     "gap": -7.0,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 79.89,
+   "gap_eur": -6.94,
+   "gap_pct": -9.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Fastback 5 in 1 Folding Knife 4932492454",
+   "sku": "4932492454",
+   "brand": "Milwaukee",
+   "rank": 19,
+   "price": 29.95,
+   "url": "https://toolforce.ie/milwaukee-fastback-5-in-1-folding-knife-4932492454/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54106/253645/4932492454__Hero_1__69971_1758098736_128_1794850173__76488.1795535724.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 37.49,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-5-in1-folding-knife-1-pc-4932492454",
+     "title": "MILWAUKEE 5 IN1 FOLDING KNIFE - 1 PC",
+     "in_stock": true,
+     "gap": -7.54,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 38.07,
+     "url": "https://munsterauto.ie/4932492454-fastback-5-in-1-folding-knife/",
+     "title": "4932492454 FASTBACK 5 in 1 Folding Knife",
+     "in_stock": true,
+     "gap": -8.12,
+     "change": 0.0
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 40.55,
+     "url": "https://www.toolguy.ie/p/4932492454-milwaukee-5in1-folding-knife---1-pc/4932492454",
+     "title": "4932492454 Milwaukee 5IN1 FOLDING KNIFE - 1 PC",
+     "in_stock": true,
+     "gap": -10.6,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "One Stop Motorshop",
+   "cheapest_price": 37.49,
+   "gap_eur": -7.54,
+   "gap_pct": -25.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "MILWAUKEE QUIK-LOK CHAINSAW ATTACHMENT M18FOPH-CSA",
    "sku": "M18FOPH-CSA",
    "brand": "Milwaukee",
@@ -2476,7 +2487,7 @@
      "title": "18v - 7.5 Litre - Air Compressor - M18FAC-0 - 4933472166",
      "in_stock": true,
      "gap": -42.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2485,7 +2496,7 @@
      "title": "M18FAC-0 M18 Air Compressor (Bare Unit)",
      "in_stock": false,
      "gap": -75.61,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -2494,7 +2505,7 @@
      "title": "4933472166 Milwaukee M18FAC-0 FUEL AIR COMPRESSOR (BARE UNIT)",
      "in_stock": true,
      "gap": -76.3,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2647,6 +2658,33 @@
      "in_stock": true,
      "gap": -21.0,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 306.27,
+     "url": "https://www.powertool.ie/p/dewalt-dcmph566n---18v-xr-pole-hedge-trimmer---bare-unit/dcmph566n",
+     "title": "DCMPH566N - 18v XR Pole Hedge Trimmer - Bare unit",
+     "in_stock": true,
+     "gap": -27.32,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 330.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcmph566n-18v-xr-pole-hedge-trimmer",
+     "title": "DeWalt DCMPH566N 18V XR Pole Hedge Trimmer - 550mm",
+     "in_stock": true,
+     "gap": -52.04,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 363.65,
+     "url": "https://www.careytools.com/products/125050",
+     "title": "DCMPH566N XR Pole Hedge Trimmer 18V Bare Unit",
+     "in_stock": true,
+     "gap": -84.7,
+     "change": null
     }
    ],
    "cheapest": "Toolfix",
@@ -2724,6 +2762,44 @@
    "match_margin_pct": null
   },
   {
+   "name": "DeWalt DCB549-XJ XR FlexVolt 15.0Ah Li-ion Battery",
+   "sku": "DCB549-XJ",
+   "brand": "DeWalt",
+   "rank": 154,
+   "price": 317.66,
+   "url": "https://toolforce.ie/dewalt-dcb549-xj-xr-flexvolt-15-0ah-li-ion-battery/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51119/170993/DCB549_XJ__89183_1688138149_1280_1280_1794769963__44227.1795199851.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Carey Tools",
+     "price": 342.43,
+     "url": "https://www.careytools.com/products/148596",
+     "title": "DCB549 XR FLEXVOLT® Slide Battery 18/54V 15.0/5.0Ah",
+     "in_stock": true,
+     "gap": -24.77,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 349.98,
+     "url": "https://www.toolfix.ie/p/dewalt-dcb549-xj-18_54-volt-xr-flexvolt-150ah-battery-pack/dcb549-xj",
+     "title": "DCB549-XJ 18/54 Volt XR FlexVolt 15.0Ah Battery Pack",
+     "in_stock": true,
+     "gap": -32.32,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Carey Tools",
+   "cheapest_price": 342.43,
+   "gap_eur": -24.77,
+   "gap_pct": -7.8,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Tradesman Area Light M18TAL-0",
    "sku": "M18TAL-0",
    "brand": "Milwaukee",
@@ -2740,7 +2816,7 @@
      "title": "M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
      "in_stock": true,
      "gap": -29.11,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -2776,7 +2852,7 @@
      "title": "M18TAL-0 - Area Light - 4933464134",
      "in_stock": true,
      "gap": -52.11,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -2785,42 +2861,13 @@
      "title": "4933464134 Milwaukee M18TAL-0 TRUEVIEW Radius Area Light (BARE UNIT)",
      "in_stock": false,
      "gap": -153.62,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
    "cheapest_price": 179.95,
    "gap_eur": -29.11,
    "gap_pct": -19.3,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt DCB549-XJ XR FlexVolt 15.0Ah Li-ion Battery",
-   "sku": "DCB549-XJ",
-   "brand": "DeWalt",
-   "rank": 154,
-   "price": 317.66,
-   "url": "https://toolforce.ie/dewalt-dcb549-xj-xr-flexvolt-15-0ah-li-ion-battery/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51119/170993/DCB549_XJ__89183_1688138149_1280_1280_1794769963__44227.1795199851.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 349.98,
-     "url": "https://www.toolfix.ie/p/dewalt-dcb549-xj-18_54-volt-xr-flexvolt-150ah-battery-pack/dcb549-xj",
-     "title": "DCB549-XJ 18/54 Volt XR FlexVolt 15.0Ah Battery Pack",
-     "in_stock": true,
-     "gap": -32.32,
-     "change": null
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 349.98,
-   "gap_eur": -32.32,
-   "gap_pct": -10.2,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2910,7 +2957,7 @@
      "title": "4933499000 Milwaukee M18MDTL-0 Directional Task Light",
      "in_stock": false,
      "gap": -32.98,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -2919,7 +2966,7 @@
      "title": "M18MDTL-0 - 18V Directional Task Light  4933499000",
      "in_stock": null,
      "gap": -41.31,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -2935,35 +2982,6 @@
    "cheapest_price": 293.97,
    "gap_eur": -41.31,
    "gap_pct": -16.4,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt 18v XR 125mm Brushless Angle Grinder (Body Only) DCG405N-XJ",
-   "sku": "DCG405N-XJ",
-   "brand": "DeWalt",
-   "rank": 76,
-   "price": 172.91,
-   "url": "https://toolforce.ie/dewalt-18v-xr-125mm-brushless-angle-grinder-body-only-dcg405n-xj/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50720/167734/Ecomm_Medium_DCG405N_1__04812_1710835483_1794756291__97380.1795184972.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Powertool",
-     "price": 220.17,
-     "url": "https://www.powertool.ie/p/dewalt-dcg405n-xj-18v-125mm-brushless-angle-grinder-body-only/dcg405n-xj",
-     "title": "DCG405N-XJ 18v 125mm Brushless Angle Grinder (Body Only)",
-     "in_stock": true,
-     "gap": -47.26,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Powertool",
-   "cheapest_price": 220.17,
-   "gap_eur": -47.26,
-   "gap_pct": -27.3,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -2986,7 +3004,7 @@
      "title": "DUB187Z Makita 18V BLOWER LXT",
      "in_stock": false,
      "gap": -25.08,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -2995,7 +3013,7 @@
      "title": "DUB187Z LXT - Cordless Leaf Blower - Vacuum Body Only - DUB187Z",
      "in_stock": true,
      "gap": -54.81,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3004,7 +3022,7 @@
      "title": "DUB187Z 18V LXT Brushless Blower / Vacuum (Bare unit)",
      "in_stock": true,
      "gap": -82.29,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -3207,25 +3225,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "DeWalt 18v XR Compact Digital DAB Jobsite Radio DCR020-GB",
-   "sku": "DCR020-GB",
-   "brand": "DeWalt",
-   "rank": 46,
-   "price": 142.75,
-   "url": "https://toolforce.ie/dewalt-18v-xr-compact-digital-dab-jobsite-radio-dcr020-gb/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50767/168179/DCR020_GB__47339_1780052053_1280_1280_1794757933__29378.1795187273.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Sealey Non Slip Tool Chest Drawer Liner  AP/NSL",
    "sku": "AP/NSL",
    "brand": "Sealey",
@@ -3299,6 +3298,35 @@
    "undercut": false,
    "hold": false,
    "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Fixtec To Sds+ Replacement Chuck  Adapter 4932352299",
+   "sku": "4932352299",
+   "brand": "Milwaukee",
+   "rank": 80,
+   "price": 46.95,
+   "url": "https://toolforce.ie/milwaukee-fixtec-to-sds-replacement-chuck-adapter-4932352299/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42800/142104/4932352299__53678_1757587426_1280_1280_1794636069__06275.1795075203.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 33.15,
+     "url": "https://munsterauto.ie/4932352299-fixtec-sds-chuck-adaptor/",
+     "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
+     "in_stock": false,
+     "gap": 13.8,
+     "change": 0.0
+    }
+   ],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Munster Auto",
    "match_margin_pct": null
   },
   {
@@ -3775,7 +3803,7 @@
      "title": "DCMBL562N-XJ 18V XR Brushless Blower (Bare Unit)",
      "in_stock": false,
      "gap": 6.56,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": null,
