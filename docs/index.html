@@ -248,6 +248,41 @@
   .hopen{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font:700 13px Montserrat,Arial,sans-serif;padding:10px 16px;border-radius:6px}
   .hopen:hover{background:var(--red-d)}
   @media (max-width:760px){.hmodal{padding:0;align-items:flex-end}.hcard{border-radius:14px 14px 0 0;max-height:92vh;padding:18px 16px}.hchart{height:180px}.hspan{margin-left:0}}
+  .btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:var(--red-d)}
+  .hside{align-items:center}
+  .prdate{display:none}
+  @media (max-width:760px){.hprt{display:none}}
+  @media print{
+    @page{size:A4;margin:12mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;font-size:11px}
+    #gate,.snav,.bell,.npanel,.bar,.hbtn,.sfx,.hmodal,.hprt,.itabs,.hstat:last-child,.live,.rivwarn:empty{display:none!important}
+    .top{position:static}.top .in{padding:8px 0}
+    .hero .in,main,.ftband .in{padding-left:0;padding-right:0;max-width:none}
+    .hero{border:0}.hero .in{padding-top:12px;padding-bottom:8px}
+    .prdate{display:block;width:100%;font-size:10px;color:#555;order:9}
+    .kpi,.comp,.ipanel,.card,.drop{box-shadow:none!important;border:1px solid #ddd!important}
+    .kpi.hot{border-top:3px solid var(--red)!important}
+    .ipane{display:block!important;padding:8px 10px;break-inside:avoid}
+    .ipane[data-p="ours"],.ipane[data-p="only"]{display:none!important}
+    .ipane::before{display:block;font:800 11px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#111;margin-bottom:4px}
+    .ipane[data-p="urgent"]::before{content:"Urgent"}
+    .ipane[data-p="raise"]::before{content:"Room to raise"}
+    .ipane[data-p="drops"]::before{content:"Rival price drops"}
+    .drops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:0}
+    .drop{flex:none;padding:6px;transform:none!important}
+    .drop .thumb{width:32px;height:32px;flex-basis:32px}
+    .sec{margin-top:14px;break-inside:auto}
+    .comps{grid-template-columns:repeat(4,1fr);gap:6px}
+    #products{break-before:page}
+    th{position:static;font-size:9px;padding:6px 8px}
+    td{padding:6px 8px}
+    tr{break-inside:avoid}
+    .thumb{width:36px;height:36px;flex-basis:36px}
+    .spark{display:none}
+    .ftband{margin-top:14px}
+    a{text-decoration:none}
+  }
   html{scroll-behavior:smooth;scroll-padding-top:110px}
   @media (max-width:760px){
     .top .in{padding:10px 14px}
@@ -318,10 +353,10 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 <nav class="snav"><div class="in">
   <a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#rivals">Rivals</a><a href="#products">Products</a>
 </div></nav>
-<header class="hero"><div class="in">
+<header class="hero"><div class="in"><div class="prdate" id="prdate"></div>
   <div><div class="eyebrow">Competitor price report</div><h1>Toolforce vs Irish rivals</h1>
   <div class="hsub" id="hsub">Top 100 best sellers · checked hourly</div></div>
-  <div class="hside"><div class="hstat"><b id="h-rivals">–</b><span>rivals tracked</span></div><div class="hstat"><b id="h-checks">–</b><span>checks this week</span></div></div>
+  <div class="hside"><button class="btn red hprt" onclick="printReport()">Print report</button><div class="hstat"><b id="h-rivals">–</b><span>rivals tracked</span></div><div class="hstat"><b id="h-checks">–</b><span>checks this week</span></div></div>
 </div></header>
 <main>
   <section class="kpis" id="overview">
@@ -366,6 +401,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     </div>
     <input type="search" id="q" placeholder="Search product or part number">
     <button class="btn" id="csv">Download CSV</button>
+    <button class="btn red" id="prt">Print / PDF report</button>
   </div>
 
   <div class="card">
@@ -655,6 +691,12 @@ document.getElementById("rows").addEventListener("click", e => { const b = e.tar
 document.getElementById("hx").onclick = closeHistory;
 document.getElementById("hmodal").addEventListener("click", e => { if (e.target.id === "hmodal") closeHistory(); });
 addEventListener("keydown", e => { if (e.key === "Escape") closeHistory(); });
+function printReport(){
+  const prev = view; view = "under"; render();
+  document.getElementById("prdate").textContent = "Printed " + new Date().toLocaleString("en-IE",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
+  setTimeout(() => { window.print(); view = prev; render(); }, 150);
+}
+document.getElementById("prt").onclick = printReport;
 document.querySelectorAll(".itab").forEach(b => b.onclick = () => {
   document.querySelectorAll(".itab").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === b.dataset.p)); });
