@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-30T13:22:04Z",
+ "updated_utc": "2026-11-30T13:28:07Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -8,43 +8,10 @@
  "summary": {
   "checked": 40,
   "matched": 21,
-  "undercut": 13,
-  "biggest_gap_eur": 148.07
+  "undercut": 12,
+  "biggest_gap_eur": 19.68
  },
  "products": [
-  {
-   "name": "MILWAUKEE QUIK-LOK CHAINSAW ATTACHMENT M18FOPH-CSA",
-   "sku": "M18FOPH-CSA",
-   "price": 170.15,
-   "url": "https://toolforce.ie/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa/",
-   "total_sold": null,
-   "competitors": [
-    {
-     "competitor": "Munster Auto",
-     "price": 22.08,
-     "url": "https://munsterauto.ie/4932471329-3-8x254x1-1-replacement-saw-chain-to-fit-the-m18foph-csa-1pc/",
-     "title": "4932471329 3/8x254x1.1 Replacement Saw Chain to fit the M18FOPH-CSA - 1pc",
-     "in_stock": true,
-     "gap": 148.07,
-     "change": null
-    },
-    {
-     "competitor": "THMP",
-     "price": 180.99,
-     "url": "https://thmp.ie/products/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa",
-     "title": "Milwaukee QUIK-LOK chainsaw attachment M18FOPH-CSA",
-     "in_stock": true,
-     "gap": -10.84,
-     "change": null
-    }
-   ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 22.08,
-   "gap_eur": 148.07,
-   "gap_pct": 87.0,
-   "undercut": true,
-   "match_margin_pct": null
-  },
   {
    "name": "Milwaukee M18 Fuel 4.5\" Rapid Stop Grinder M18FSAGV115XPDB-0",
    "sku": "M18 FSAGV115XPDB-0",
@@ -116,7 +83,7 @@
      "title": "Milwaukee M18 FORGE 6.0 Ah battery M18FB6",
      "in_stock": true,
      "gap": 18.03,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -125,7 +92,7 @@
      "title": "M18FB6 FORGE BATTERY 6.0 AH",
      "in_stock": true,
      "gap": -26.19,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -149,7 +116,7 @@
      "title": "Milwaukee M18 Area Light M18ALIS-0",
      "in_stock": true,
      "gap": 14.65,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -230,7 +197,7 @@
      "title": "Milwaukee QUIK-LOK extension attachment M18FOPH-EXA",
      "in_stock": true,
      "gap": 10.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -239,7 +206,7 @@
      "title": "M18FOPH-EXA QUIK-LOK Extension Attachment (Bare Unit)",
      "in_stock": true,
      "gap": -8.55,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -296,7 +263,7 @@
      "title": "4932479228 3 Piece ShockWave Impact Duty Adaptor Set",
      "in_stock": true,
      "gap": 7.4,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -377,7 +344,7 @@
      "title": "4932492375 Factback Camo Folding Knife",
      "in_stock": true,
      "gap": 2.43,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -458,7 +425,7 @@
      "title": "M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
      "in_stock": true,
      "gap": -5.79,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -467,7 +434,7 @@
      "title": "Milwaukee FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah) M18ONEFHIWF12-502X",
      "in_stock": true,
      "gap": -18.04,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -491,13 +458,46 @@
      "title": "4932492454 FASTBACK 5 in 1 Folding Knife",
      "in_stock": true,
      "gap": -8.12,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
    "cheapest_price": 38.07,
    "gap_eur": -8.12,
    "gap_pct": -27.1,
+   "undercut": false,
+   "match_margin_pct": null
+  },
+  {
+   "name": "MILWAUKEE QUIK-LOK CHAINSAW ATTACHMENT M18FOPH-CSA",
+   "sku": "M18FOPH-CSA",
+   "price": 170.15,
+   "url": "https://toolforce.ie/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa/",
+   "total_sold": null,
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 180.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa",
+     "title": "Milwaukee QUIK-LOK chainsaw attachment M18FOPH-CSA",
+     "in_stock": true,
+     "gap": -10.84,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 221.34,
+     "url": "https://munsterauto.ie/m18foph-csa-m18-fuel-outdoor/",
+     "title": "M18FOPH-CSA M18 FUEL Outdoor Power Head Attachment Chain Saw Attachment (Attachment only)",
+     "in_stock": true,
+     "gap": -51.19,
+     "change": 199.26
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 180.99,
+   "gap_eur": -10.84,
+   "gap_pct": -6.4,
    "undercut": false,
    "match_margin_pct": null
   },
@@ -515,7 +515,7 @@
      "title": "M18HB8 M18 8.0Ah REDLITHIUM-ION HIGH OUTPUT Battery",
      "in_stock": false,
      "gap": -36.15,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -539,7 +539,7 @@
      "title": "Milwaukee One-Key M18 ½″ High Torque Impact Wrench M18ONEFHIWF12-0X",
      "in_stock": true,
      "gap": -40.04,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -563,7 +563,7 @@
      "title": "M18FSAG115X-0 Angle Grinder 18V 115mm (Bare Unit)",
      "in_stock": false,
      "gap": -45.96,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -587,7 +587,7 @@
      "title": "M18FPP2BD-502P 18V Wrench and Grinder Power Pack (2x5Ah)",
      "in_stock": false,
      "gap": -61.52,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
