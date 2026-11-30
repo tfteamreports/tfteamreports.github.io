@@ -109,6 +109,7 @@
   .drop .gp{color:var(--red);font-weight:700}
   .drop.rse{border-left-color:#1a9e4b}
   .drop .gu{color:#1a9e4b;font-weight:700}
+  .drop.onl{border-left-color:#111}
   .nodrops{color:var(--mut);font-size:14px;padding:4px 0 10px}
 
   .tright{display:flex;align-items:center;gap:16px}
@@ -216,6 +217,9 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
   <h2>Room to raise <span class="h2s">we're €5+ below every in-stock rival</span></h2>
   <section class="drops" id="raise"><div class="nodrops">Loading…</div></section>
 
+  <h2>Only at Toolforce <span class="h2s" id="onlyn">top sellers no rival stocks</span></h2>
+  <section class="drops" id="only"><div class="nodrops">Loading…</div></section>
+
   <h2>Price drops since last check</h2>
   <section class="drops" id="drops"><div class="nodrops">Loading…</div></section>
 
@@ -256,7 +260,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let trend = {}, SFX = {};
-fetch("data/screwfix.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { SFX = j || {}; if (data) render(); }).catch(() => {});
+const sfxP = fetch("data/screwfix.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { SFX = j || {}; }).catch(() => {});
 fetch("data/trend.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(t => { trend = t || {}; if (data) render(); }).catch(() => {});
 function spark(sku){
   const pts = (trend[sku] || []).filter(p => p[1] != null);
@@ -281,7 +285,7 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
   if (m < 1) return "just now"; if (m < 60) return m + " min ago";
   const h = Math.round(m / 60); return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago"; }
 
-fetch("data/latest.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+sfxP.then(() => fetch("data/latest.json", {cache: "no-cache"})).then(r => r.json()).then(d => {
   data = d;
   const t = parseTime(d.updated_utc);
   if (!isNaN(t)) {
@@ -347,6 +351,15 @@ fetch("data/latest.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
       <div class="pp">Ours ${eur(p.price)} · cheapest rival <b>${eur(lo.price)}</b> ${esc(lo.competitor)}</div>
       <div class="pp gu">${eur(room)} headroom</div></div></a>`).join("")
     : '<div class="nodrops">No clear room to raise right now.</div>';
+  // Only at Toolforce: no rival lists it (and not in the Screwfix snapshot)
+  const only = P.filter(p => !p.competitors.length && !(SFX.items && SFX.items[p.sku])).sort((a,b) => (a.rank || 999) - (b.rank || 999));
+  document.getElementById("onlyn").textContent = only.length ? `${only.length} top sellers no rival stocks, so you set the price` : "top sellers no rival stocks";
+  document.getElementById("only").innerHTML = only.length ? only.slice(0, 15).map(p =>
+    `<a class="drop onl" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
+      <div class="who">${p.rank ? `<span class="urk">#${p.rank} seller</span>` : ""}${esc(p.brand || "")}</div>
+      <div class="nm">${esc(p.name)}</div>
+      <div class="pp">Ours <b>${eur(p.price)}</b> · no rival found</div></div></a>`).join("")
+    : '<div class="nodrops">Every top seller is stocked by at least one rival.</div>';
   const drops = [];
   P.forEach(p => p.competitors.forEach(c => { if (c.change && c.change < 0) drops.push({p, c}); }));
   drops.sort((a,b) => a.c.change - b.c.change);
