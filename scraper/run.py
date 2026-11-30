@@ -126,8 +126,10 @@ def storefront_top_sellers() -> list[dict]:
                 continue
             sku = (p.get("sku") or "").strip()
             codes = list(dict.fromkeys([c for c in [sku, *name_codes(p["name"])] if c]))
+            img = ((p.get("image") or {}).get("data") or "").replace("{:size}", "160x160")
             out.append({
                 "name": p["name"].strip(),
+                "image": img,
                 "sku": sku,
                 "codes": codes,
                 "price": round(float(price), 2),
@@ -336,12 +338,14 @@ def main():
     comps = CFG["competitors"]
     min_gap = float(CFG.get("min_undercut_eur", 0.5))
 
-    prev = {}
+    prev, prev_img = {}, {}
     latest = DATA / "latest.json"
     if latest.exists():
         try:
             for row in json.loads(latest.read_text())["products"]:
                 prev[row["sku"]] = {c["competitor"]: c["price"] for c in row["competitors"]}
+                if row.get("image"):
+                    prev_img[row["sku"]] = row["image"]
         except Exception:  # noqa: BLE001
             pass
 
@@ -365,6 +369,7 @@ def main():
         undercut = bool(cheapest and p["price"] - cheapest["price"] >= min_gap)
         row = {
             **{k: p[k] for k in ("name", "sku", "price", "url", "total_sold")},
+            "image": p.get("image") or prev_img.get(p["sku"]),
             "competitors": sorted(found, key=lambda c: c["price"]),
             "cheapest": cheapest["competitor"] if cheapest else None,
             "cheapest_price": cheapest["price"] if cheapest else None,
@@ -394,7 +399,28 @@ def main():
     HIST.mkdir(parents=True, exist_ok=True)
     latest.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     (HIST / f"{now:%Y-%m-%d}.json").write_text(json.dumps(out, ensure_ascii=False))
+    update_trend(out)
     print(f"Done: {out['summary']}")
+
+
+def update_trend(out: dict, keep: int = 56) -> None:
+    """docs/data/trend.json: per SKU, the last `keep` checks (about a week at
+    3-hourly) of [time, our price, cheapest competitor price]."""
+    path = DATA / "trend.json"
+    try:
+        trend = json.loads(path.read_text())
+    except Exception:  # noqa: BLE001
+        trend = {}
+    t = out["updated_utc"]
+    for r in out["products"]:
+        pts = trend.setdefault(r["sku"], [])
+        if pts and pts[-1][0] == t:
+            continue
+        pts.append([t, r["price"], r["cheapest_price"]])
+        del pts[:-keep]
+    live = {r["sku"] for r in out["products"]}
+    trend = {k: v for k, v in trend.items() if k in live}
+    path.write_text(json.dumps(trend, separators=(",", ":")))
 
 
 if __name__ == "__main__":
