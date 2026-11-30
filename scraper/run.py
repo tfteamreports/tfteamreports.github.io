@@ -356,8 +356,10 @@ def powertool_search(comp: dict, product: dict):
             title = t.get_text(" ", strip=True) if t else ""
             if matches(product, title):
                 canon = soup.select_one('link[rel="canonical"]')
+                av = soup.select_one('meta[itemprop="availability"]')
+                stock = None if not av else "instock" in av.get("content", "").lower()
                 return {"price": inc_vat(money(det.get_text(" ", strip=True)), comp["prices_include_vat"]),
-                        "url": canon["href"] if canon else r.url, "title": title, "in_stock": True}
+                        "url": canon["href"] if canon else r.url, "title": title, "in_stock": stock}
             continue
         for h3 in soup.select(".mz_list_priInfo h3")[:15]:
             a = h3.find("a")
@@ -372,7 +374,7 @@ def powertool_search(comp: dict, product: dict):
             if price is None:
                 continue
             return {"price": inc_vat(price, comp["prices_include_vat"]),
-                    "url": urljoin(base, a["href"].split("?")[0]), "title": title, "in_stock": True}
+                    "url": urljoin(base, a["href"].split("?")[0]), "title": title, "in_stock": None}
     return None
 
 
@@ -458,8 +460,12 @@ def main():
                 "gap": round(p["price"] - res["price"], 2),
                 "change": round(res["price"] - before, 2) if before else None,
             })
-        cheapest = min(found, key=lambda c: c["price"]) if found else None
+        # Stock watch: only a shop that can actually sell it counts as undercutting us.
+        live = [c for c in found if c.get("in_stock") is not False]
+        cheapest = min(live, key=lambda c: c["price"]) if live else None
         undercut = bool(cheapest and p["price"] - cheapest["price"] >= min_gap)
+        oos_cheaper = [c for c in found if c.get("in_stock") is False and p["price"] - c["price"] >= min_gap]
+        hold = bool(oos_cheaper) and not undercut
         row = {
             **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold")},
             "image": p.get("image") or prev_img.get(p["sku"]),
@@ -469,6 +475,8 @@ def main():
             "gap_eur": round(p["price"] - cheapest["price"], 2) if cheapest else None,
             "gap_pct": round((p["price"] - cheapest["price"]) / p["price"] * 100, 1) if cheapest else None,
             "undercut": undercut,
+            "hold": hold,
+            "hold_by": min(oos_cheaper, key=lambda c: c["price"])["competitor"] if hold else None,
             "match_margin_pct": None,
         }
         if undercut and p.get("cost_ex_vat"):
@@ -484,6 +492,7 @@ def main():
             "checked": len(rows),
             "matched": sum(1 for r in rows if r["competitors"]),
             "undercut": sum(1 for r in rows if r["undercut"]),
+            "hold": sum(1 for r in rows if r.get("hold")),
             "biggest_gap_eur": max((r["gap_eur"] for r in rows if r["undercut"]), default=0),
         },
         "products": sorted(rows, key=lambda r: (not r["undercut"], -(r["gap_eur"] or -1e9))),

@@ -84,6 +84,7 @@
 
   .pwrap{display:flex;gap:12px;align-items:flex-start}
   .rk{color:#ff0000;font-weight:700}
+  .gap.hold{background:#fff4d6;color:#8a5a00}
   .thumb{width:56px;height:56px;flex:0 0 56px;border:1px solid var(--line);border-radius:6px;background:#fff;object-fit:contain;display:block}
   .pinfo{min-width:0}
   .spark{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--mut)}
@@ -279,6 +280,8 @@ fetch("data/latest.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   document.getElementById("k-matched").textContent = matched.length + " found at a competitor";
   document.getElementById("k-under").textContent = under.length;
   document.getElementById("k-underpct").textContent = matched.length ? Math.round(under.length / matched.length * 100) + "% of matched" : "";
+  const holds = P.filter(p => p.hold).length;
+  if (holds) document.getElementById("k-underpct").textContent += " · " + holds + " more where rival is out of stock";
   document.getElementById("k-gap").textContent = top ? eur(top.gap_eur) : "€0";
   document.getElementById("k-gapname").textContent = top ? top.sku + " vs " + top.cheapest : "";
   document.getElementById("k-best").textContent = best;
@@ -288,7 +291,7 @@ fetch("data/latest.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
 
   const stats = d.competitors.map(name => {
     const listed = P.filter(p => p.competitors.some(c => c.competitor === name));
-    const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && c.gap > 0.5));
+    const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && c.gap > 0.5 && c.in_stock !== false));
     return {name, listed: listed.length, cheaper: cheaper.length,
       total: cheaper.reduce((s,p) => s + p.competitors.find(c => c.competitor === name).gap, 0)};
   }).sort((a,b) => b.cheaper - a.cheaper);
@@ -366,10 +369,11 @@ function render(){
   document.getElementById("rows").innerHTML = rows.map(p => {
     const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map(c => {
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
-      const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 ? "cheaper" : "");
+      const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
       return `<div class="cp ${cls}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
     }).join("") || '<span class="oos">Not found at competitors</span>';
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
+      : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
       : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span>`
       : `<span class="gap ok">${p.gap_eur <= 0 ? "Cheapest" : "Level"}</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';

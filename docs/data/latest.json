@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-30T17:46:16Z",
+ "updated_utc": "2026-11-30T17:59:29Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -11,7 +11,8 @@
  "summary": {
   "checked": 100,
   "matched": 57,
-  "undercut": 27,
+  "undercut": 26,
+  "hold": 1,
   "biggest_gap_eur": 35.0
  },
  "products": [
@@ -32,7 +33,7 @@
      "title": "Milwaukee M18HB5.5  High Output Battery - 5.5Ah",
      "in_stock": true,
      "gap": 35.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -50,7 +51,7 @@
      "title": "18v 5.5Ah Red Lithium-Ion (High Demand) Battery - M18HB5.5 - 4932464712",
      "in_stock": true,
      "gap": -3.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -68,7 +69,7 @@
      "title": "Milwaukee M18 HB5.5 5.5 AH RED LITHIUM-ION HIGH OUTPUT BATTERY",
      "in_stock": true,
      "gap": -8.55,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -76,6 +77,8 @@
    "gap_eur": 35.0,
    "gap_pct": 23.3,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -95,7 +98,7 @@
      "title": "Sealey Premier AK5818M Deep Impact Socket 16pc Set - 1/2\"",
      "in_stock": true,
      "gap": 22.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -104,7 +107,7 @@
      "title": "Premier Deep Impact Socket Set 1/2\"Sq Drive 16pc",
      "in_stock": true,
      "gap": 19.68,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -112,6 +115,8 @@
    "gap_eur": 22.99,
    "gap_pct": 18.7,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -140,7 +145,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 Fuel Variable Speed Rapid Stop Grinder - 115mm\"",
      "in_stock": true,
      "gap": -18.9,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -149,7 +154,7 @@
      "title": "M18 FSAGV115XPDB-0 FUEL™ Angle Grinder with Paddle Switch 18V Bare Unit",
      "in_stock": true,
      "gap": -28.78,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -158,7 +163,7 @@
      "title": "M18 FUEL – M18 FSAGV115XPDB-0 - 115mm Paddle Switch Angle Grinder - 4933478774",
      "in_stock": true,
      "gap": -41.82,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -166,6 +171,8 @@
    "gap_eur": 19.68,
    "gap_pct": 11.9,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -203,7 +210,7 @@
      "title": "Milwaukee M18BI-0 Inflator",
      "in_stock": true,
      "gap": -8.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -212,7 +219,7 @@
      "title": "M18BI-0 - 18v Inflator - 4933478706",
      "in_stock": true,
      "gap": -33.47,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -220,6 +227,8 @@
    "gap_eur": 18.31,
    "gap_pct": 8.7,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -257,7 +266,7 @@
      "title": "Milwaukee M18FB6 Forge Battery - 6.0Ah",
      "in_stock": true,
      "gap": -35.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -266,7 +275,7 @@
      "title": "Milwaukee M18 FB6 FORGE BATTERY 6.0 AH",
      "in_stock": true,
      "gap": -81.25,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -275,7 +284,7 @@
      "title": "M18 FB6 Forge™ Slide Battery Pack 18V 6.0Ah",
      "in_stock": true,
      "gap": -120.96,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -283,6 +292,8 @@
    "gap_eur": 18.03,
    "gap_pct": 7.4,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -302,7 +313,7 @@
      "title": "Sealey Premier AK63255 Combination Spanner 16pc Set",
      "in_stock": true,
      "gap": 18.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -310,6 +321,8 @@
    "gap_eur": 18.0,
    "gap_pct": 28.6,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -329,7 +342,7 @@
      "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter",
      "in_stock": true,
      "gap": 16.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -337,6 +350,8 @@
    "gap_eur": 16.0,
    "gap_pct": 13.8,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -356,7 +371,7 @@
      "title": "Milwaukee M18 area light M18AL-0",
      "in_stock": true,
      "gap": 15.56,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -365,7 +380,7 @@
      "title": "M18AL-0 M18 TRUEVIEW LED Rover Area Light (Bare unit - no batteries or charger)",
      "in_stock": true,
      "gap": 1.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -374,7 +389,7 @@
      "title": "Milwaukee M18 AL-0 TRUEVIEW LED Rover Area Light (BARE UNIT)",
      "in_stock": true,
      "gap": -0.28,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -383,7 +398,7 @@
      "title": "Milwaukee M18AL-0 Led Area Light",
      "in_stock": true,
      "gap": -10.44,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -392,7 +407,7 @@
      "title": "18V Rover Area Light - Body Only - M18AL-0 - 4932430392",
      "in_stock": true,
      "gap": -14.52,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -401,7 +416,7 @@
      "title": "M18 AL-0 LED Area Light 18V Bare Unit",
      "in_stock": false,
      "gap": -27.87,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -409,6 +424,8 @@
    "gap_eur": 15.56,
    "gap_pct": 13.0,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -428,7 +445,7 @@
      "title": "Gold Series Gravity Feed Spray Gun 1.4mm Set-Up",
      "in_stock": true,
      "gap": 14.76,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -436,6 +453,8 @@
    "gap_eur": 14.76,
    "gap_pct": 24.0,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -464,7 +483,7 @@
      "title": "Milwaukee M18 ALIS-0 M18 SERVICE AREA LIGHT",
      "in_stock": true,
      "gap": -18.52,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -473,7 +492,7 @@
      "title": "M18ALIS-0 - M18 USB Multi-Directional Area Light - 1000L - Bare Unit - 4933498148",
      "in_stock": true,
      "gap": -38.43,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -481,6 +500,8 @@
    "gap_eur": 14.65,
    "gap_pct": 15.3,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -509,7 +530,7 @@
      "title": "Milwaukee M12 HIGH OUTPUT™ 5.0Ah Battery",
      "in_stock": true,
      "gap": -5.46,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -518,7 +539,7 @@
      "title": "Milwaukee M12HB5 High Output Battery - 5.0Ah",
      "in_stock": true,
      "gap": -10.65,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -526,33 +547,8 @@
    "gap_eur": 14.08,
    "gap_pct": 18.9,
    "undercut": true,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee Fixtec To Sds+ Replacement Chuck  Adapter 4932352299",
-   "sku": "4932352299",
-   "brand": "Milwaukee",
-   "rank": 80,
-   "price": 46.95,
-   "url": "https://toolforce.ie/milwaukee-fixtec-to-sds-replacement-chuck-adapter-4932352299/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42800/142104/4932352299__53678_1757587426_1280_1280_1794636069__06275.1795075203.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Munster Auto",
-     "price": 33.15,
-     "url": "https://munsterauto.ie/4932352299-fixtec-sds-chuck-adaptor/",
-     "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
-     "in_stock": false,
-     "gap": 13.8,
-     "change": null
-    }
-   ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 33.15,
-   "gap_eur": 13.8,
-   "gap_pct": 29.4,
-   "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -572,7 +568,7 @@
      "title": "Pry Bar Set 4pc",
      "in_stock": true,
      "gap": 13.56,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -580,6 +576,8 @@
    "gap_eur": 13.56,
    "gap_pct": 42.4,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -599,7 +597,7 @@
      "title": "Milwaukee M18 FUEL™ 125 Mm Flathead Braking Angle Grinder With Paddle Switch M18FSAGF125XPDB-0X",
      "in_stock": true,
      "gap": 11.16,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -608,7 +606,7 @@
      "title": "M18FSAGF125XPDB-0X 18V Flathead Angle Grinder 125 mm (Bare Unit)",
      "in_stock": true,
      "gap": -24.01,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -617,7 +615,7 @@
      "title": "Milwaukee M18FSAGF125XPDB-0X Fuel Flathead  Angle Grinder - 125mm",
      "in_stock": true,
      "gap": -60.8,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -625,6 +623,8 @@
    "gap_eur": 11.16,
    "gap_pct": 4.7,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -662,7 +662,7 @@
      "title": "Milwaukee M18FOPH-EXA Quik-Lok Extension Attachment",
      "in_stock": true,
      "gap": -15.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -670,6 +670,8 @@
    "gap_eur": 10.96,
    "gap_pct": 13.7,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -698,7 +700,7 @@
      "title": "Milwaukee M18B5 M18 Red Lithium-Ion Battery - 5.0Ah",
      "in_stock": true,
      "gap": -13.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -707,7 +709,7 @@
      "title": "Milwaukee M18™ 5.0Ah REDLITHIUM™ Battery",
      "in_stock": true,
      "gap": -13.57,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -716,7 +718,7 @@
      "title": "M18 B5 REDLITHIUM-ION™ Slide Battery Pack 18V 5.0Ah Li-ion",
      "in_stock": false,
      "gap": -15.09,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -734,7 +736,7 @@
      "title": "18v 5.0Ah Red Lithium-Ion Battery - M18B5 - 4932430483",
      "in_stock": true,
      "gap": -40.43,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -742,6 +744,8 @@
    "gap_eur": 10.0,
    "gap_pct": 13.1,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -761,7 +765,7 @@
      "title": "Milwaukee PACKOUT™First Aid Kit BS 8599",
      "in_stock": true,
      "gap": 9.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -770,7 +774,7 @@
      "title": "Packout First Aid Kit 4932479638",
      "in_stock": true,
      "gap": 1.21,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -779,7 +783,7 @@
      "title": "First Aid Kit - Packout System Compatible - 4932479638",
      "in_stock": true,
      "gap": -11.09,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -788,7 +792,7 @@
      "title": "Milwaukee PACKOUT FIRST AID KIT BS 8599 - 1 PC",
      "in_stock": true,
      "gap": -14.68,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -796,6 +800,8 @@
    "gap_eur": 9.96,
    "gap_pct": 13.3,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -815,7 +821,7 @@
      "title": "Milwaukee M12 FUEL ½ right angle impact wrench with friction ring M12FRAIWF12-0",
      "in_stock": true,
      "gap": 8.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -824,7 +830,7 @@
      "title": "Milwaukee M12FRAIWF12-0 Fuel Right Angle Impact Wrench - 1/2\"",
      "in_stock": true,
      "gap": -10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -833,7 +839,7 @@
      "title": "Milwaukee M12 FRAIWF12-0 1/2 RIGHT ANGLE IMPACT WRENCH (BARE UNIT)",
      "in_stock": true,
      "gap": -14.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -842,7 +848,7 @@
      "title": "12v Right Angle Impact Wrench, 1/2\" Drive - BodyOnly - M12FRAIWF12-0 - 4933471699",
      "in_stock": true,
      "gap": -54.82,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -850,6 +856,8 @@
    "gap_eur": 8.96,
    "gap_pct": 4.7,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -869,7 +877,7 @@
      "title": "Milwaukee QUIK-LOK edger attachment M18FOPH-EA",
      "in_stock": true,
      "gap": 8.16,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -878,7 +886,7 @@
      "title": "Milwaukee M18FOPH-EA Quik-Lok Edger Attachment",
      "in_stock": true,
      "gap": -22.84,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -886,6 +894,8 @@
    "gap_eur": 8.16,
    "gap_pct": 5.5,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -905,7 +915,7 @@
      "title": "Milwaukee QUIK-LOK grass trimmer attachment M18FOPH-LTA",
      "in_stock": true,
      "gap": 7.96,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -913,6 +923,8 @@
    "gap_eur": 7.96,
    "gap_pct": 5.2,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -941,7 +953,7 @@
      "title": "Milwaukee M18FOPH-HTA Quik-Lok Hedge Trimmer Attachment - 508mm",
      "in_stock": true,
      "gap": -25.85,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -958,6 +970,8 @@
    "gap_eur": 7.16,
    "gap_pct": 3.7,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -977,7 +991,7 @@
      "title": "Premier TRX-Star*/Hex/Spline Bit Set 3/8\" & 1/2\"Sq Drive 42pc",
      "in_stock": true,
      "gap": 6.16,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -986,7 +1000,7 @@
      "title": "Sealey 42pc 3/8\" & 1/2\"Sq Drive TRX-Star*/Hex/Spline Bit Set AK219",
      "in_stock": true,
      "gap": -2.34,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -994,6 +1008,8 @@
    "gap_eur": 6.16,
    "gap_pct": 18.6,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1013,7 +1029,7 @@
      "title": "Milwaukee M18 HB8 High Output Battery - 8.0Ah",
      "in_stock": true,
      "gap": 4.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1030,6 +1046,8 @@
    "gap_eur": 4.95,
    "gap_pct": 2.5,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1058,7 +1076,7 @@
      "title": "FASTBACK Camo Folding Knife - 4932492375",
      "in_stock": true,
      "gap": -2.49,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -1066,6 +1084,8 @@
    "gap_eur": 2.43,
    "gap_pct": 9.0,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1085,7 +1105,7 @@
      "title": "4932493560 Rubber Boot Sleeve (for M18-FHIW2F12)",
      "in_stock": true,
      "gap": 2.42,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1094,7 +1114,7 @@
      "title": "Milwaukee RUBBER SLEEVE FOR M18 FHIW2 F12",
      "in_stock": true,
      "gap": -25.52,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -1102,6 +1122,8 @@
    "gap_eur": 2.42,
    "gap_pct": 5.6,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1121,7 +1143,7 @@
      "title": "4932479488 8 Piece Contractor's Self Feed Bit Kit",
      "in_stock": true,
      "gap": 2.07,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1130,7 +1152,7 @@
      "title": "8 Piece Selfeed Drill Bit Set - 4932479488",
      "in_stock": true,
      "gap": 0.78,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -1138,6 +1160,8 @@
    "gap_eur": 2.07,
    "gap_pct": 1.7,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1157,7 +1181,7 @@
      "title": "Tri-Lobe VDE Screwdriver - 12pc Set - 4932479095",
      "in_stock": true,
      "gap": 1.79,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1166,7 +1190,7 @@
      "title": "4932479095 VDE Screwdriver Set (12 Piece)",
      "in_stock": true,
      "gap": -6.94,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1175,7 +1199,7 @@
      "title": "Milwaukee 4932479095 Tri-Lobe VDE Screwdriver with High-Leverage Handle Set",
      "in_stock": true,
      "gap": -7.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -1183,6 +1207,8 @@
    "gap_eur": 1.79,
    "gap_pct": 2.5,
    "undercut": true,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1202,7 +1228,7 @@
      "title": "Milwaukee Blower Attachment Ki",
      "in_stock": true,
      "gap": -1.53,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -1210,6 +1236,8 @@
    "gap_eur": -1.53,
    "gap_pct": -5.2,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1229,7 +1257,7 @@
      "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
      "in_stock": true,
      "gap": -1.66,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -1238,7 +1266,7 @@
      "title": "Milwaukee M18 Brushless 115mm angle grinder with paddle switch M18BLSAG115XPD-0",
      "in_stock": true,
      "gap": -12.04,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -1246,6 +1274,8 @@
    "gap_eur": -1.66,
    "gap_pct": -1.1,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1265,7 +1295,7 @@
      "title": "Milwaukee Impact Demolition Gloves",
      "in_stock": true,
      "gap": -3.04,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -1273,6 +1303,8 @@
    "gap_eur": -3.04,
    "gap_pct": -9.2,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1292,7 +1324,7 @@
      "title": "Milwaukee SHOCKWAVE Impact Duty CD Set - 38 pc",
      "in_stock": true,
      "gap": -4.34,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -1300,6 +1332,8 @@
    "gap_eur": -4.34,
    "gap_pct": -16.1,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1337,7 +1371,7 @@
      "title": "Milwaukee M18 BHG-0 HOT AIR BLOWER (BARE UNIT)",
      "in_stock": true,
      "gap": -26.35,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1346,7 +1380,7 @@
      "title": "Milwaukee M18BHG-0 Heat Gun",
      "in_stock": true,
      "gap": -43.51,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1355,7 +1389,7 @@
      "title": "18v Heat Gun - Body Only - M18BHG-0 - 4933459771",
      "in_stock": true,
      "gap": -64.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1364,7 +1398,7 @@
      "title": "M18 BHG-0 Cordless Heat Gun 18V Bare Unit",
      "in_stock": true,
      "gap": -91.34,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1372,6 +1406,8 @@
    "gap_eur": -4.55,
    "gap_pct": -4.3,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1391,7 +1427,7 @@
      "title": "Milwaukee M18ONEFHIWF12-502X Fuel One-Key High Torque Impact Wrench Kit - 1/2\"",
      "in_stock": true,
      "gap": -5.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1417,33 +1453,8 @@
    "gap_eur": -5.05,
    "gap_pct": -0.9,
    "undercut": false,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee M18 Fuel Angle Grinder & Gen 4 Percussion Drill Pack M18FPP2H3-502X",
-   "sku": "M18FPP2H3-502X",
-   "brand": "Milwaukee",
-   "rank": 88,
-   "price": 599.95,
-   "url": "https://toolforce.ie/milwaukee-m18-fuel-angle-grinder-gen-4-percussion-drill-pack-m18fpp2h3-502x/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50124/163963/M18FPP2H3_502X__45330_1677258185_1280_12_1794740494__17413.1795169766.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Munster Auto",
-     "price": 605.1,
-     "url": "https://munsterauto.ie/m18fpp2h3-502x-power-pack-2x5ah/",
-     "title": "M18FPP2H3-502X POWER PACK (2x5Ah)",
-     "in_stock": false,
-     "gap": -5.15,
-     "change": null
-    }
-   ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 605.1,
-   "gap_eur": -5.15,
-   "gap_pct": -0.9,
-   "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1463,7 +1474,7 @@
      "title": "Milwaukee M18™ TRUEVIEW™ LED Spot Light M18SLED-0",
      "in_stock": true,
      "gap": -5.57,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1472,7 +1483,7 @@
      "title": "M18SLED-0 M18 LED Search Light (Bare Unit)",
      "in_stock": true,
      "gap": -15.36,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1481,7 +1492,7 @@
      "title": "Milwaukee M18 SLED-0 M18 TRUEVIEW LED Spot Light (Bare unit - no batteries or charger)",
      "in_stock": true,
      "gap": -26.19,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1490,7 +1501,7 @@
      "title": "Milwaukee M18SLED-0 LED Search Light",
      "in_stock": true,
      "gap": -32.58,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1499,7 +1510,7 @@
      "title": "M18 SLED-0 18V TRUEVIEW™ LED Search Light 18V Bare Unit",
      "in_stock": false,
      "gap": -44.84,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1508,7 +1519,7 @@
      "title": "M18SLED-0 18v - Led search Light/Spotlight - 4933459159",
      "in_stock": true,
      "gap": -53.55,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1516,6 +1527,8 @@
    "gap_eur": -5.57,
    "gap_pct": -4.7,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1535,7 +1548,7 @@
      "title": "FASTBACK 5 in 1 Folding Knife - 4932492454",
      "in_stock": true,
      "gap": -6.89,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1544,7 +1557,7 @@
      "title": "MILWAUKEE 5 IN1 FOLDING KNIFE - 1 PC",
      "in_stock": true,
      "gap": -7.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1561,6 +1574,8 @@
    "gap_eur": -6.89,
    "gap_pct": -23.0,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1580,7 +1595,7 @@
      "title": "Milwaukee M18 FUEL™ Right Angle Drill M18CRAD2-0X",
      "in_stock": true,
      "gap": -9.64,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1589,7 +1604,7 @@
      "title": "M18CRAD2-0X M18 FUEL Hole Hawg Right Angle Drill (Bare Unit)",
      "in_stock": true,
      "gap": -34.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1597,6 +1612,8 @@
    "gap_eur": -9.64,
    "gap_pct": -3.3,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1616,7 +1633,7 @@
      "title": "18v 4.0Ah Red Lithium-Ion Battery - M18B4 - 4932430063",
      "in_stock": true,
      "gap": -10.7,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1625,7 +1642,7 @@
      "title": "M18 B4 REDLITHIUM-ION™ Slide Battery Pack 18V 4.0Ah Li-ion",
      "in_stock": false,
      "gap": -23.74,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1634,7 +1651,7 @@
      "title": "Milwaukee M18 B4 LI-ION 4.0 AH BATTERY",
      "in_stock": true,
      "gap": -32.85,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -1642,6 +1659,8 @@
    "gap_eur": -10.7,
    "gap_pct": -15.5,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1670,7 +1689,7 @@
      "title": "Milwaukee M18FOPH-CSA QUIK-LOK Chainsaw Attachment - 254mm",
      "in_stock": true,
      "gap": -48.85,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1687,6 +1706,8 @@
    "gap_eur": -10.84,
    "gap_pct": -6.4,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1706,7 +1727,7 @@
      "title": "Milwaukee Freeflex Softshell Hooded Jacket Blk X L",
      "in_stock": true,
      "gap": -11.81,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -1714,6 +1735,8 @@
    "gap_eur": -11.81,
    "gap_pct": -9.5,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1733,7 +1756,7 @@
      "title": "Milwaukee M18 FUEL air compressor M18FAC-0",
      "in_stock": true,
      "gap": -13.66,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1742,7 +1765,7 @@
      "title": "18v - 7.5 Litre - Air Compressor - M18FAC-0 - 4933472166",
      "in_stock": true,
      "gap": -42.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1751,7 +1774,7 @@
      "title": "Milwaukee M18FAC-0 Air Compressor",
      "in_stock": true,
      "gap": -115.62,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1760,7 +1783,7 @@
      "title": "Milwaukee M18 FAC-0 FUEL AIR COMPRESSOR (BARE UNIT)",
      "in_stock": true,
      "gap": -131.42,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1768,6 +1791,8 @@
    "gap_eur": -13.66,
    "gap_pct": -2.6,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1787,7 +1812,7 @@
      "title": "Sealey RS1200 12V Lithium-ion Jump Starter Power Pack 1200A",
      "in_stock": true,
      "gap": -15.32,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -1795,6 +1820,8 @@
    "gap_eur": -15.32,
    "gap_pct": -10.6,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1814,7 +1841,7 @@
      "title": "Milwaukee USB RECHARGEABLE HEARING ASSIST EARPLUGS W/BLUETOOTH L4RLEPB-301",
      "in_stock": true,
      "gap": -16.44,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1823,7 +1850,7 @@
      "title": "L4 RLEPB-301 - USB Rechargeable Hearing Assist Earplugs W/Bluetooth - 4933478750",
      "in_stock": true,
      "gap": -28.3,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1832,7 +1859,7 @@
      "title": "Milwaukee L4RLEPB-301 Red Lithium USB Bluetooth Jobsite Ear Buds with Hearing Protection",
      "in_stock": true,
      "gap": -28.44,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1841,7 +1868,7 @@
      "title": "EARBUDS W/BLUETOOTH® L4 RLEPB-",
      "in_stock": false,
      "gap": -40.54,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1849,6 +1876,8 @@
    "gap_eur": -16.44,
    "gap_pct": -7.8,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1868,7 +1897,7 @@
      "title": "Milwaukee M18FLAG230XPDB-0 Fuel Angle Grinder with Rapid Stop - 9\"",
      "in_stock": true,
      "gap": -20.05,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -1876,6 +1905,8 @@
    "gap_eur": -20.05,
    "gap_pct": -4.9,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1895,7 +1926,7 @@
      "title": "Milwaukee M18 HB3 3 AH RED LITHIUM-ION HIGH OUTPUT BATTERY",
      "in_stock": true,
      "gap": -20.47,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1904,7 +1935,7 @@
      "title": "18v 3.0Ah Red Lithium-Ion (High Demand) Battery - M18HB3 - 4932471069",
      "in_stock": true,
      "gap": -58.42,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -1912,6 +1943,8 @@
    "gap_eur": -20.47,
    "gap_pct": -23.3,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1931,7 +1964,7 @@
      "title": "Milwaukee M18FROP15-0 Fuel Random Orbital Polisher with Stroke - 15mm",
      "in_stock": true,
      "gap": -34.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1940,7 +1973,7 @@
      "title": "Milwaukee M18 FROP15-0 X RANDOM ORBITAL POLISHER (BARE UNIT)",
      "in_stock": true,
      "gap": -87.44,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -1948,6 +1981,8 @@
    "gap_eur": -34.0,
    "gap_pct": -12.3,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -1967,7 +2002,7 @@
      "title": "Milwaukee M18™ Tradesman Area Light M18TAL-0",
      "in_stock": true,
      "gap": -35.15,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1976,7 +2011,7 @@
      "title": "Milwaukee M18TAL-0 Tradesman Area Light",
      "in_stock": true,
      "gap": -39.11,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1985,7 +2020,7 @@
      "title": "M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
      "in_stock": true,
      "gap": -44.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1994,7 +2029,7 @@
      "title": "M18TAL-0 - Area Light - 4933464134",
      "in_stock": true,
      "gap": -52.11,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -2002,6 +2037,8 @@
    "gap_eur": -35.15,
    "gap_pct": -23.3,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2021,7 +2058,7 @@
      "title": "Milwaukee M18FN16GA-0 Fuel Angled Nail Finish Nailer - 16 Gauge",
      "in_stock": true,
      "gap": -38.4,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -2030,7 +2067,7 @@
      "title": "Milwaukee M18 FUEL™ 16 GA Angled Nail Finish Nailer M18FN16GA-0X",
      "in_stock": true,
      "gap": -55.44,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -2039,7 +2076,7 @@
      "title": "M18FN16GA-0 - M18F 16 GA Angled Nail Finish Nailer 2-Mode - 4933499154",
      "in_stock": true,
      "gap": -86.12,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -2048,7 +2085,7 @@
      "title": "M18FN16GA-0X M18 Fuel 16GA Angled Finish Nailer (Bare Unit)",
      "in_stock": true,
      "gap": -98.36,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -2056,6 +2093,8 @@
    "gap_eur": -38.4,
    "gap_pct": -8.7,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2084,7 +2123,7 @@
      "title": "M18 ONEFHIWF12-0X 1/2 HIGH TOR",
      "in_stock": true,
      "gap": -42.52,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -2092,6 +2131,8 @@
    "gap_eur": -40.04,
    "gap_pct": -11.8,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2111,7 +2152,7 @@
      "title": "M18 SAL2-502B LED TRUEVIEW™ Stand Light 18V 2 x5.0Ah Li-ion",
      "in_stock": true,
      "gap": -40.98,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Carey Tools",
@@ -2119,6 +2160,8 @@
    "gap_eur": -40.98,
    "gap_pct": -7.5,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2136,9 +2179,9 @@
      "price": 293.97,
      "url": "https://www.powertool.ie/p/milwaukee-m18mdtl-0---18v-directional-task-light--4933499000/4933499000",
      "title": "M18MDTL-0 - 18V Directional Task Light  4933499000",
-     "in_stock": true,
+     "in_stock": null,
      "gap": -41.31,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -2147,7 +2190,7 @@
      "title": "Milwaukee M18 MDTL-0 DIRECTIONAL TASK LIGHT",
      "in_stock": true,
      "gap": -49.48,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -2155,60 +2198,8 @@
    "gap_eur": -41.31,
    "gap_pct": -16.4,
    "undercut": false,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt Pro-X1 Jobsite True Wireless Earbuds with Charging Case",
-   "sku": "1902092DWE",
-   "brand": "DeWalt",
-   "rank": 92,
-   "price": 129.95,
-   "url": "https://toolforce.ie/dewalt-pro-x1-jobsite-true-wireless-earbuds-with-charging-case/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52127/246145/190_2092_dwe__22692_1705583267_1280_1280_1794801771__70457.1795513760.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Carey Tools",
-     "price": 171.7,
-     "url": "https://www.careytools.com/products/156684",
-     "title": "Jobsite Pro-X1 True Wireless Earbuds with Charging Case",
-     "in_stock": false,
-     "gap": -41.75,
-     "change": null
-    }
-   ],
-   "cheapest": "Carey Tools",
-   "cheapest_price": 171.7,
-   "gap_eur": -41.75,
-   "gap_pct": -32.1,
-   "undercut": false,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee M18 Fuel 115 mm Angle Grinder With Slide Switch M18FSAG115X-0",
-   "sku": "M18 FSAG115X-0",
-   "brand": "Milwaukee",
-   "rank": 18,
-   "price": 144.63,
-   "url": "https://toolforce.ie/milwaukee-m18-fuel-115-mm-angle-grinder-with-slide-switch-m18fsag115x-0/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46713/149031/m18_fsag115x__00353_1772715662_1280_1280_1794674589__77111.1795106156.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Munster Auto",
-     "price": 190.59,
-     "url": "https://munsterauto.ie/m18fsag115x-0-angle-grinder-18v-115mm-bare-unit/",
-     "title": "M18FSAG115X-0 Angle Grinder 18V 115mm (Bare Unit)",
-     "in_stock": false,
-     "gap": -45.96,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 190.59,
-   "gap_eur": -45.96,
-   "gap_pct": -31.8,
-   "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2228,7 +2219,7 @@
      "title": "DCG405N-XJ 18v 125mm Brushless Angle Grinder (Body Only)",
      "in_stock": true,
      "gap": -47.26,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -2236,6 +2227,113 @@
    "gap_eur": -47.26,
    "gap_pct": -27.3,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Makita 18v Cordless Leaf Blower Vacuum DUB187Z",
+   "sku": "DUB187Z",
+   "brand": "Makita",
+   "rank": 157,
+   "price": 177.66,
+   "url": "https://toolforce.ie/makita-18v-cordless-leaf-blower-vacuum-dub187z/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50721/243302/DUB187Z__28404_1685116041_1280_1280_1794756302__51814.1795505027.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertool",
+     "price": 306.27,
+     "url": "https://www.powertool.ie/p/makita-dub187z-lxt---cordless-leaf-blower---vacuum-body-only---dub187z/dub187z",
+     "title": "DUB187Z LXT - Cordless Leaf Blower - Vacuum Body Only - DUB187Z",
+     "in_stock": true,
+     "gap": -128.61,
+     "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 312.73,
+     "url": "https://www.careytools.com/products/152351",
+     "title": "DUB187Z LXT BL Blower Vacuum 18V Bare Unit",
+     "in_stock": true,
+     "gap": -135.07,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Powertool",
+   "cheapest_price": 306.27,
+   "gap_eur": -128.61,
+   "gap_pct": -72.4,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel Framing Nailer M18FFN-0",
+   "sku": "M18FFN-0",
+   "brand": "Milwaukee",
+   "rank": 66,
+   "price": 484.84,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-framing-nailer-m18ffn-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/2771/118599/M18FFN_0C_resized__26059_1782066623_1280_1794465411__96394.1794960939.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "The Tool Shed",
+     "price": 649.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m18-fuel-framing-nailer-m18-ffn-0",
+     "title": "Milwaukee M18FFN-0 Fuel Framing Nailer",
+     "in_stock": true,
+     "gap": -164.16,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "The Tool Shed",
+   "cheapest_price": 649.0,
+   "gap_eur": -164.16,
+   "gap_pct": -33.9,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt XR 18/54V FlexVolt 6.0Ah Li-ion Battery DCB546-XJ",
+   "sku": "DCB546-XJ",
+   "brand": "DeWalt",
+   "rank": 10,
+   "price": 124.9,
+   "url": "https://toolforce.ie/dewalt-xr-18-54v-flexvolt-6-0ah-li-ion-battery-dcb546-xj/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51114/170966/DCB546_XJ__03840_1688129537_1280_1280_1794769884__42950.1795199820.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel 4.5\" Rapid Stop Grinder M18FSAGV115XPDB-0X",
+   "sku": "M18 FSAGV115XPDB-0X",
+   "brand": "Milwaukee",
+   "rank": 14,
+   "price": 183.95,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-4-5-rapid-stop-grinder-m18fsagv115xpdb-0x-1/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42803/142113/M18FSAGV115XPDB_0X__76324_1641558013_128_1794636108__28527.1795075215.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2258,108 +2356,42 @@
      "change": 0.0
     }
    ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 751.47,
-   "gap_eur": -61.52,
-   "gap_pct": -8.9,
-   "undercut": false,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Makita 18v Cordless Leaf Blower Vacuum DUB187Z",
-   "sku": "DUB187Z",
-   "brand": "Makita",
-   "rank": 157,
-   "price": 177.66,
-   "url": "https://toolforce.ie/makita-18v-cordless-leaf-blower-vacuum-dub187z/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50721/243302/DUB187Z__28404_1685116041_1280_1280_1794756302__51814.1795505027.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Powertool",
-     "price": 306.27,
-     "url": "https://www.powertool.ie/p/makita-dub187z-lxt---cordless-leaf-blower---vacuum-body-only---dub187z/dub187z",
-     "title": "DUB187Z LXT - Cordless Leaf Blower - Vacuum Body Only - DUB187Z",
-     "in_stock": true,
-     "gap": -128.61,
-     "change": null
-    },
-    {
-     "competitor": "Carey Tools",
-     "price": 312.73,
-     "url": "https://www.careytools.com/products/152351",
-     "title": "DUB187Z LXT BL Blower Vacuum 18V Bare Unit",
-     "in_stock": true,
-     "gap": -135.07,
-     "change": null
-    }
-   ],
-   "cheapest": "Powertool",
-   "cheapest_price": 306.27,
-   "gap_eur": -128.61,
-   "gap_pct": -72.4,
-   "undercut": false,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee M18 Fuel Framing Nailer M18FFN-0",
-   "sku": "M18FFN-0",
-   "brand": "Milwaukee",
-   "rank": 66,
-   "price": 484.84,
-   "url": "https://toolforce.ie/milwaukee-m18-fuel-framing-nailer-m18ffn-0/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/2771/118599/M18FFN_0C_resized__26059_1782066623_1280_1794465411__96394.1794960939.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "The Tool Shed",
-     "price": 649.0,
-     "url": "https://www.thetoolshed.ie/products/milwaukee-m18-fuel-framing-nailer-m18-ffn-0",
-     "title": "Milwaukee M18FFN-0 Fuel Framing Nailer",
-     "in_stock": true,
-     "gap": -164.16,
-     "change": null
-    }
-   ],
-   "cheapest": "The Tool Shed",
-   "cheapest_price": 649.0,
-   "gap_eur": -164.16,
-   "gap_pct": -33.9,
-   "undercut": false,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt XR 18/54V FlexVolt 6.0Ah Li-ion Battery DCB546-XJ",
-   "sku": "DCB546-XJ",
-   "brand": "DeWalt",
-   "rank": 10,
-   "price": 124.9,
-   "url": "https://toolforce.ie/dewalt-xr-18-54v-flexvolt-6-0ah-li-ion-battery-dcb546-xj/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51114/170966/DCB546_XJ__03840_1688129537_1280_1280_1794769884__42950.1795199820.jpg?c=1",
-   "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee M18 Fuel 4.5\" Rapid Stop Grinder M18FSAGV115XPDB-0X",
-   "sku": "M18 FSAGV115XPDB-0X",
+   "name": "Milwaukee M18 Fuel 115 mm Angle Grinder With Slide Switch M18FSAG115X-0",
+   "sku": "M18 FSAG115X-0",
    "brand": "Milwaukee",
-   "rank": 14,
-   "price": 183.95,
-   "url": "https://toolforce.ie/milwaukee-m18-fuel-4-5-rapid-stop-grinder-m18fsagv115xpdb-0x-1/",
+   "rank": 18,
+   "price": 144.63,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-115-mm-angle-grinder-with-slide-switch-m18fsag115x-0/",
    "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42803/142113/M18FSAGV115XPDB_0X__76324_1641558013_128_1794636108__28527.1795075215.jpg?c=1",
-   "competitors": [],
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46713/149031/m18_fsag115x__00353_1772715662_1280_1280_1794674589__77111.1795106156.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 190.59,
+     "url": "https://munsterauto.ie/m18fsag115x-0-angle-grinder-18v-115mm-bare-unit/",
+     "title": "M18FSAG115X-0 Angle Grinder 18V 115mm (Bare Unit)",
+     "in_stock": false,
+     "gap": -45.96,
+     "change": 0.0
+    }
+   ],
    "cheapest": null,
    "cheapest_price": null,
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2377,6 +2409,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2394,6 +2428,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2411,6 +2447,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2428,6 +2466,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2445,6 +2485,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2462,6 +2504,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2479,6 +2523,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2496,6 +2542,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2513,6 +2561,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2530,6 +2580,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2547,6 +2599,37 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Fixtec To Sds+ Replacement Chuck  Adapter 4932352299",
+   "sku": "4932352299",
+   "brand": "Milwaukee",
+   "rank": 80,
+   "price": 46.95,
+   "url": "https://toolforce.ie/milwaukee-fixtec-to-sds-replacement-chuck-adapter-4932352299/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42800/142104/4932352299__53678_1757587426_1280_1280_1794636069__06275.1795075203.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 33.15,
+     "url": "https://munsterauto.ie/4932352299-fixtec-sds-chuck-adaptor/",
+     "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
+     "in_stock": false,
+     "gap": 13.8,
+     "change": 0.0
+    }
+   ],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Munster Auto",
    "match_margin_pct": null
   },
   {
@@ -2564,6 +2647,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2581,6 +2666,66 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel Angle Grinder & Gen 4 Percussion Drill Pack M18FPP2H3-502X",
+   "sku": "M18FPP2H3-502X",
+   "brand": "Milwaukee",
+   "rank": 88,
+   "price": 599.95,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-angle-grinder-gen-4-percussion-drill-pack-m18fpp2h3-502x/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50124/163963/M18FPP2H3_502X__45330_1677258185_1280_12_1794740494__17413.1795169766.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 605.1,
+     "url": "https://munsterauto.ie/m18fpp2h3-502x-power-pack-2x5ah/",
+     "title": "M18FPP2H3-502X POWER PACK (2x5Ah)",
+     "in_stock": false,
+     "gap": -5.15,
+     "change": 0.0
+    }
+   ],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt Pro-X1 Jobsite True Wireless Earbuds with Charging Case",
+   "sku": "1902092DWE",
+   "brand": "DeWalt",
+   "rank": 92,
+   "price": 129.95,
+   "url": "https://toolforce.ie/dewalt-pro-x1-jobsite-true-wireless-earbuds-with-charging-case/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52127/246145/190_2092_dwe__22692_1705583267_1280_1280_1794801771__70457.1795513760.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Carey Tools",
+     "price": 171.7,
+     "url": "https://www.careytools.com/products/156684",
+     "title": "Jobsite Pro-X1 True Wireless Earbuds with Charging Case",
+     "in_stock": false,
+     "gap": -41.75,
+     "change": 0.0
+    }
+   ],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2598,6 +2743,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2615,6 +2762,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2632,6 +2781,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2649,6 +2800,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2666,6 +2819,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2683,6 +2838,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2700,6 +2857,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2717,6 +2876,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2734,6 +2895,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2751,6 +2914,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2768,6 +2933,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2785,6 +2952,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2802,6 +2971,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2819,6 +2990,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2836,6 +3009,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2853,6 +3028,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2870,6 +3047,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2887,6 +3066,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2904,6 +3085,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2921,6 +3104,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2938,6 +3123,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2955,6 +3142,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2972,6 +3161,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -2989,6 +3180,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -3006,6 +3199,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -3023,6 +3218,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -3040,6 +3237,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -3057,6 +3256,8 @@
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   }
  ]
