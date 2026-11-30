@@ -28,6 +28,16 @@ competitors:
     base_url: https://www.careytools.com
     prices_include_vat: true
 
+  - name: One Stop Motorshop
+    type: shopify_suggest
+    base_url: https://onestopmotorshop.ie
+    prices_include_vat: true
+
+  - name: The Tool Shed
+    type: shopify_suggest
+    base_url: https://www.thetoolshed.ie
+    prices_include_vat: true
+
 # Add more later, e.g.
 #  - name: Some Shopify store
 #    type: shopify_suggest
