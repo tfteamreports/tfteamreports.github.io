@@ -60,10 +60,24 @@ def money(text: str | None) -> float | None:
     return float(m.group(1).replace(",", "")) if m else None
 
 
+HEALTH: dict[str, list[int]] = {}  # host -> [requests, errors]
+
+
+def _host(url: str) -> str:
+    from urllib.parse import urlparse
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+
 def get(url: str, **kw):
     time.sleep(DELAY)
-    r = S.get(url, timeout=25, **kw)
-    r.raise_for_status()
+    h = HEALTH.setdefault(_host(url), [0, 0])
+    h[0] += 1
+    try:
+        r = S.get(url, timeout=25, **kw)
+        r.raise_for_status()
+    except Exception:
+        h[1] += 1
+        raise
     return r
 
 
@@ -503,8 +517,17 @@ def main():
             row["match_margin_pct"] = round((match_ex - p["cost_ex_vat"]) / match_ex * 100, 1)
         rows.append(row)
 
+    health = []
+    for c in comps:
+        req, err = HEALTH.get(_host(c.get("base_url", "")), [0, 0])
+        found_n = sum(1 for r in rows if any(x["competitor"] == c["name"] for x in r["competitors"]))
+        rate = err / req if req else 1
+        status = "down" if (req == 0 or rate >= 0.8) else ("partial" if rate >= 0.2 else "ok")
+        health.append({"name": c["name"], "requests": req, "errors": err, "found": found_n, "status": status})
+
     now = dt.datetime.now(dt.timezone.utc)
     out = {
+        "rival_health": health,
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "competitors": [c["name"] for c in comps],
         "summary": {
