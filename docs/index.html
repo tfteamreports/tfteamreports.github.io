@@ -139,7 +139,7 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 <script>
 (function(){var H="9bd46a8fcb84e66a9a068e4d672f3512bb62fd4d0ca9938909bfad61d6f2d785",g=document.getElementById("gate");
 async function sha(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
-if(localStorage.getItem("tfGate")===H){g.remove();return}
+if(/[?&]lock/.test(location.search))localStorage.removeItem("tfGate");if(localStorage.getItem("tfGate")===H){g.remove();return}
 document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("gatePw").value.trim())===H){localStorage.setItem("tfGate",H);g.remove()}else{var f=document.getElementById("gateForm");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");document.getElementById("gateErr").textContent="Wrong password, try again"}};})();
 </script>
 
