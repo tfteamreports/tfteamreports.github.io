@@ -1,0 +1,390 @@
+"""
+Toolforce competitor price undercut checker.
+
+1. Reads toolforce.ie's best sellers and live prices straight from the
+   public storefront (no API key needed). Optional: BigCommerce API keys
+   or a products.csv instead.
+2. Looks each product up on every competitor by part number / MPN / EAN.
+3. Writes docs/data/latest.json (read by the dashboard) and a dated
+   snapshot in docs/data/history/.
+
+No AI, no paid services. Runs on GitHub Actions for free.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+from urllib.parse import quote_plus, urljoin
+
+import requests
+import yaml
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "docs" / "data"
+HIST = DATA / "history"
+CFG = yaml.safe_load((ROOT / "config.yaml").read_text())
+
+UA = ("Mozilla/5.0 (compatible; ToolforcePriceCheck/1.0; "
+      "+https://toolforce.ie)")
+S = requests.Session()
+S.headers.update({"User-Agent": UA, "Accept-Language": "en-IE,en;q=0.9"})
+
+VAT = float(CFG.get("vat_rate", 0.23))
+DELAY = float(CFG.get("request_delay_seconds", 1.5))
+
+
+# ---------------------------------------------------------------- helpers
+def norm(code: str | None) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (code or "").upper())
+
+
+def tokens(text: str) -> set[str]:
+    """Split a title into normalised code-like tokens."""
+    parts = re.split(r"[\s,/()|]+", text or "")
+    out = {norm(p) for p in parts if p}
+    return {t for t in out if len(t) >= 4}
+
+
+def money(text: str | None) -> float | None:
+    if text is None:
+        return None
+    m = re.search(r"(\d[\d,]*\.?\d*)", str(text))
+    return float(m.group(1).replace(",", "")) if m else None
+
+
+def get(url: str, **kw):
+    time.sleep(DELAY)
+    r = S.get(url, timeout=25, **kw)
+    r.raise_for_status()
+    return r
+
+
+def inc_vat(price: float | None, includes: bool) -> float | None:
+    if price is None:
+        return None
+    return round(price if includes else price * (1 + VAT), 2)
+
+
+# ------------------------------------------------------- toolforce products
+def toolforce_products() -> list[dict]:
+    store = os.getenv("BC_STORE_HASH")
+    token = os.getenv("BC_ACCESS_TOKEN")
+    if store and token:
+        return bigcommerce_top_sellers(store, token)
+    src = CFG["toolforce"].get("source", "storefront")
+    if src == "storefront":
+        return storefront_top_sellers()
+    csv_path = ROOT / "products.csv"
+    if csv_path.exists():
+        print("Reading products.csv")
+        return csv_products(csv_path)
+    sys.exit("No product source: set toolforce.source to storefront in config.yaml")
+
+
+CODE_RE = re.compile(r"^(?=.*\d)[A-Z0-9][A-Z0-9.\-/]{4,}$", re.I)
+UNIT_RE = re.compile(r"^\d+(\.\d+)?(MM|CM|M|AH|V|W|KG|L|ML|PC|PCS|PK)$", re.I)
+
+
+def name_codes(name: str) -> list[str]:
+    """Part-number-looking words in a product title, e.g. M18FSAG-0, 4932471358."""
+    out = []
+    for w in re.split(r"[\s,()|]+", name or ""):
+        w = w.strip(".-")
+        if CODE_RE.match(w) and not UNIT_RE.match(w) and len(norm(w)) >= 5:
+            out.append(w)
+    return out
+
+
+def storefront_top_sellers() -> list[dict]:
+    """toolforce.ie search sorted by best selling; BigCommerce embeds the
+    product list (sku, name, url, live price inc VAT) as JSON in the page."""
+    n = int(CFG.get("top_sellers", 40))
+    base = CFG["toolforce"]["base_url"].rstrip("/")
+    query = CFG["toolforce"].get("storefront_query", "a")
+    out, page = [], 1
+    while len(out) < n and page <= 10:
+        url = (f"{base}/search.php?search_query={quote_plus(query)}"
+               f"&sort=bestselling&limit=100&section=product&page={page}")
+        html = get(url).text
+        m = re.search(r'var BODL = JSON\.parse\("((?:[^"\\]|\\.)*)"\)', html)
+        if not m:
+            sys.exit("Could not read toolforce.ie product list (page layout changed?)")
+        data = json.loads(json.loads('"' + m.group(1) + '"'))
+        items = (data.get("search") or {}).get("products") or data.get("products") or []
+        if not items:
+            break
+        for p in items:
+            price = ((p.get("price") or {}).get("with_tax") or {}).get("value")
+            if price is None:
+                continue
+            sku = (p.get("sku") or "").strip()
+            codes = list(dict.fromkeys([c for c in [sku, *name_codes(p["name"])] if c]))
+            out.append({
+                "name": p["name"].strip(),
+                "sku": sku,
+                "codes": codes,
+                "price": round(float(price), 2),
+                "cost_ex_vat": None,
+                "total_sold": None,
+                "url": p.get("url", "").split("?")[0],
+            })
+            if len(out) >= n:
+                break
+        page += 1
+    print(f"Read {len(out)} best sellers from toolforce.ie")
+    return out
+
+
+def bigcommerce_top_sellers(store: str, token: str) -> list[dict]:
+    n = int(CFG.get("top_sellers", 40))
+    url = f"https://api.bigcommerce.com/stores/{store}/v3/catalog/products"
+    params = {
+        "sort": "total_sold", "direction": "desc", "limit": n,
+        "is_visible": "true",
+        "include_fields": "name,sku,mpn,upc,gtin,price,sale_price,"
+                          "calculated_price,cost_price,custom_url,total_sold",
+    }
+    r = requests.get(url, params=params, timeout=30, headers={
+        "X-Auth-Token": token, "Accept": "application/json"})
+    r.raise_for_status()
+    incl = bool(CFG.get("toolforce_prices_include_vat", True))
+    base = CFG["toolforce"]["base_url"].rstrip("/")
+    out = []
+    for p in r.json()["data"]:
+        live = p.get("sale_price") or p.get("calculated_price") or p.get("price")
+        cost = p.get("cost_price") or None
+        out.append({
+            "name": p["name"],
+            "sku": p.get("sku") or "",
+            "codes": [c for c in {p.get("mpn"), p.get("sku"), p.get("upc"),
+                                  p.get("gtin")} if c],
+            "price": inc_vat(float(live), incl),
+            "cost_ex_vat": float(cost) if cost else None,
+            "total_sold": p.get("total_sold", 0),
+            "url": base + (p.get("custom_url") or {}).get("url", "/"),
+        })
+    return out
+
+
+def csv_products(path: Path) -> list[dict]:
+    """products.csv columns: name,sku,mpn,price_inc_vat,url[,cost_ex_vat]"""
+    out = []
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            out.append({
+                "name": row["name"],
+                "sku": row.get("sku", ""),
+                "codes": [c for c in {row.get("mpn"), row.get("sku")} if c],
+                "price": float(row["price_inc_vat"]),
+                "cost_ex_vat": float(row["cost_ex_vat"]) if row.get("cost_ex_vat") else None,
+                "total_sold": None,
+                "url": row.get("url", ""),
+            })
+    return out
+
+
+# ------------------------------------------------------ competitor lookups
+def matches(product: dict, title: str, extra: str = "") -> bool:
+    want = {norm(c) for c in product["codes"] if len(norm(c)) >= 4}
+    have = tokens(title) | tokens(extra)
+    return bool(want & have)
+
+
+def shopify_suggest(comp: dict, product: dict):
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        url = (f"{base}/search/suggest.json?q={quote_plus(code)}"
+               "&resources[type]=product&resources[limit]=10")
+        try:
+            items = get(url).json()["resources"]["results"]["products"]
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        for it in items:
+            if matches(product, it.get("title", ""), it.get("handle", "").replace("-", " ")):
+                return {
+                    "price": inc_vat(money(it.get("price")), comp["prices_include_vat"]),
+                    "url": urljoin(base, it.get("url", "").split("?")[0]),
+                    "title": it.get("title"),
+                    "in_stock": bool(it.get("available", True)),
+                }
+    return None
+
+
+def bigcommerce_search(comp: dict, product: dict):
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        url = f"{base}/search.php?search_query={quote_plus(code)}"
+        try:
+            soup = BeautifulSoup(get(url).text, "html.parser")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        cards = soup.select("article.card, li.product, .productGrid .product")
+        for card in cards[:15]:
+            t = card.select_one(".card-title a, h4 a, h3 a")
+            if not t:
+                continue
+            title = t.get_text(" ", strip=True)
+            text = card.get_text(" ", strip=True)
+            if not matches(product, title, text[:200]):
+                continue
+            m = re.search(r"€\s*([\d,]+\.\d{2})\s*\(Inc\.?\s*VAT\)", text, re.I)
+            if m:
+                price = float(m.group(1).replace(",", ""))
+            else:
+                p = card.select_one(".price--withTax, .price")
+                price = inc_vat(money(p.get_text() if p else None),
+                                comp["prices_include_vat"])
+            if price is None:
+                continue
+            return {
+                "price": price,
+                "url": t["href"].split("?")[0],
+                "title": title,
+                "in_stock": "out of stock" not in text.lower(),
+            }
+    return None
+
+
+_URL_MAP: dict[tuple[str, str], str] | None = None
+
+
+def url_map(comp: dict, product: dict):
+    """competitor_urls.csv columns: competitor,sku,url"""
+    global _URL_MAP
+    if _URL_MAP is None:
+        _URL_MAP = {}
+        p = ROOT / "competitor_urls.csv"
+        if p.exists():
+            with p.open(newline="", encoding="utf-8") as f:
+                for row in csv.DictReader(f):
+                    _URL_MAP[(row["competitor"].strip(), norm(row["sku"]))] = row["url"].strip()
+    url = None
+    for code in [product["sku"], *product["codes"]]:
+        url = _URL_MAP.get((comp["name"], norm(code)))
+        if url:
+            break
+    if not url:
+        return None
+    try:
+        price, title, stock = product_page_price(get(url).text)
+    except Exception as e:  # noqa: BLE001
+        print(f"  {comp['name']}: {e}")
+        return None
+    if price is None:
+        return None
+    return {"price": inc_vat(price, comp["prices_include_vat"]), "url": url,
+            "title": title, "in_stock": stock}
+
+
+def product_page_price(html: str):
+    """Read price from JSON-LD, then meta tags, then itemprop."""
+    soup = BeautifulSoup(html, "html.parser")
+    title = soup.title.get_text(strip=True) if soup.title else ""
+    for s in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(s.string or "")
+        except Exception:  # noqa: BLE001
+            continue
+        for node in (data if isinstance(data, list) else data.get("@graph", [data])):
+            if not isinstance(node, dict) or "Product" not in str(node.get("@type")):
+                continue
+            offers = node.get("offers") or {}
+            if isinstance(offers, list):
+                offers = offers[0] if offers else {}
+            price = offers.get("price") or offers.get("lowPrice")
+            if price:
+                avail = str(offers.get("availability", "InStock"))
+                return float(price), node.get("name", title), "OutOfStock" not in avail
+    for sel in ['meta[property="product:price:amount"]', 'meta[itemprop="price"]',
+                '[itemprop="price"]']:
+        el = soup.select_one(sel)
+        if el:
+            v = el.get("content") or el.get_text()
+            if money(v):
+                return money(v), title, True
+    return None, title, True
+
+
+ADAPTERS = {
+    "shopify_suggest": shopify_suggest,
+    "bigcommerce_search": bigcommerce_search,
+    "url_map": url_map,
+}
+
+
+# ------------------------------------------------------------------- main
+def main():
+    products = toolforce_products()
+    comps = CFG["competitors"]
+    min_gap = float(CFG.get("min_undercut_eur", 0.5))
+
+    prev = {}
+    latest = DATA / "latest.json"
+    if latest.exists():
+        try:
+            for row in json.loads(latest.read_text())["products"]:
+                prev[row["sku"]] = {c["competitor"]: c["price"] for c in row["competitors"]}
+        except Exception:  # noqa: BLE001
+            pass
+
+    rows = []
+    for i, p in enumerate(products, 1):
+        print(f"[{i}/{len(products)}] {p['name']}")
+        found = []
+        for comp in comps:
+            res = ADAPTERS[comp["type"]](comp, p)
+            if not res or not res.get("price"):
+                continue
+            before = prev.get(p["sku"], {}).get(comp["name"])
+            found.append({
+                "competitor": comp["name"], **res,
+                "gap": round(p["price"] - res["price"], 2),
+                "change": round(res["price"] - before, 2) if before else None,
+            })
+        cheapest = min(found, key=lambda c: c["price"]) if found else None
+        undercut = bool(cheapest and p["price"] - cheapest["price"] >= min_gap)
+        row = {
+            **{k: p[k] for k in ("name", "sku", "price", "url", "total_sold")},
+            "competitors": sorted(found, key=lambda c: c["price"]),
+            "cheapest": cheapest["competitor"] if cheapest else None,
+            "cheapest_price": cheapest["price"] if cheapest else None,
+            "gap_eur": round(p["price"] - cheapest["price"], 2) if cheapest else None,
+            "gap_pct": round((p["price"] - cheapest["price"]) / p["price"] * 100, 1) if cheapest else None,
+            "undercut": undercut,
+            "match_margin_pct": None,
+        }
+        if undercut and p.get("cost_ex_vat"):
+            match_ex = cheapest["price"] / (1 + VAT)
+            row["match_margin_pct"] = round((match_ex - p["cost_ex_vat"]) / match_ex * 100, 1)
+        rows.append(row)
+
+    now = dt.datetime.now(dt.timezone.utc)
+    out = {
+        "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "competitors": [c["name"] for c in comps],
+        "summary": {
+            "checked": len(rows),
+            "matched": sum(1 for r in rows if r["competitors"]),
+            "undercut": sum(1 for r in rows if r["undercut"]),
+            "biggest_gap_eur": max((r["gap_eur"] for r in rows if r["undercut"]), default=0),
+        },
+        "products": sorted(rows, key=lambda r: (not r["undercut"], -(r["gap_eur"] or -1e9))),
+    }
+    DATA.mkdir(parents=True, exist_ok=True)
+    HIST.mkdir(parents=True, exist_ok=True)
+    latest.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    (HIST / f"{now:%Y-%m-%d}.json").write_text(json.dumps(out, ensure_ascii=False))
+    print(f"Done: {out['summary']}")
+
+
+if __name__ == "__main__":
+    main()
