@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-30T16:46:50Z",
+ "updated_utc": "2026-11-30T17:14:30Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -20,6 +20,7 @@
    "price": 149.95,
    "url": "https://toolforce.ie/milwaukee-m18-5-5-ah-high-output-battery-pack-m18hb5-5/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4276/119899/M18HB5_5__70607_1769791223_1280_1280_1794472548__96151.1794966290.jpg?c=1",
    "competitors": [
     {
      "competitor": "The Tool Shed",
@@ -28,7 +29,7 @@
      "title": "Milwaukee M18HB5.5  High Output Battery - 5.5Ah",
      "in_stock": true,
      "gap": 35.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -55,7 +56,7 @@
      "title": "Milwaukee M18 HB5.5 5.5 AH RED LITHIUM-ION HIGH OUTPUT BATTERY",
      "in_stock": true,
      "gap": -8.55,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -71,6 +72,7 @@
    "price": 166.05,
    "url": "https://toolforce.ie/milwaukee-m18-fuel-4-5-rapid-stop-grinder-m18fsagv115xpdb-0/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4662/120854/M18FSAGV115XPDB__57200_1710835535_1280_1_1794477839__42031.1794971232.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -88,7 +90,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 Fuel Variable Speed Rapid Stop Grinder - 115mm\"",
      "in_stock": true,
      "gap": -18.9,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -104,6 +106,7 @@
    "price": 211.3,
    "url": "https://toolforce.ie/milwaukee-m18-fuel-tyre-inflator-body-only-m18bi-0/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48177/155382/milwaykee_m18bi__30939_1771329011_1280_1_1794703448__99580.1795134126.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -130,7 +133,7 @@
      "title": "Milwaukee M18BI-0 Inflator",
      "in_stock": true,
      "gap": -8.65,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -146,6 +149,7 @@
    "price": 244.35,
    "url": "https://toolforce.ie/milwaukee-m18-forge-6-0ah-battery-m18fb6/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52115/246012/Milwaukee_M18_Forge_6_0Ah_Battery_M18FB6_1794801488__13169.1795513434.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -172,7 +176,7 @@
      "title": "Milwaukee M18FB6 Forge Battery - 6.0Ah",
      "in_stock": true,
      "gap": -35.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -181,7 +185,7 @@
      "title": "Milwaukee M18 FB6 FORGE BATTERY 6.0 AH",
      "in_stock": true,
      "gap": -81.25,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -197,6 +201,7 @@
    "price": 95.64,
    "url": "https://toolforce.ie/milwaukee-m18-multi-directional-area-light-m18alis-0/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54047/253241/M18_ALIS__80663_1732033965_1280_1280_1794848005__40175.1795534693.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -221,6 +226,7 @@
    "price": 74.35,
    "url": "https://toolforce.ie/milwaukee-m12-5-0ah-high-output-battery-m12hb5/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52543/248124/Milwaukee_M12_5_0Ah_High_Output_Battery__1794814423__61627.1795519523.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -238,7 +244,7 @@
      "title": "Milwaukee M12 HIGH OUTPUT™ 5.0Ah Battery",
      "in_stock": true,
      "gap": -5.46,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -247,7 +253,7 @@
      "title": "Milwaukee M12HB5 High Output Battery - 5.0Ah",
      "in_stock": true,
      "gap": -10.65,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -263,6 +269,7 @@
    "price": 79.95,
    "url": "https://toolforce.ie/milwaukee-quik-lok-extension-attachment-m18foph-exa/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/27902/122072/m18foph_exa__28012_1772020403_1280_1280_1794484929__14643.1794976394.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -289,7 +296,7 @@
      "title": "Milwaukee M18FOPH-EXA Quik-Lok Extension Attachment",
      "in_stock": true,
      "gap": -15.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -305,6 +312,7 @@
    "price": 76.42,
    "url": "https://toolforce.ie/milwaukee-m18-redlithium-ion-battery-5-0ah-m18b5/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1878/117010/Milwaukee_M18_Redlithium_ion_Battery___5_1794456701__48660.1794953461.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -322,7 +330,7 @@
      "title": "Milwaukee M18B5 M18 Red Lithium-Ion Battery - 5.0Ah",
      "in_stock": true,
      "gap": -13.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -331,7 +339,7 @@
      "title": "Milwaukee M18™ 5.0Ah REDLITHIUM™ Battery",
      "in_stock": true,
      "gap": -13.57,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -356,6 +364,7 @@
    "price": 15.95,
    "url": "https://toolforce.ie/milwaukee-shockwave-impact-duty-socket-adaptor-set-4932479228/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43190/143895/4932479228__81249_1646134658_1280_1280_1794643792__83784.1795082855.jpg?c=1",
    "competitors": [
     {
      "competitor": "One Stop Motorshop",
@@ -364,7 +373,7 @@
      "title": "MILWAUKEE SHOCKWAVE? SOCKET ADAPTOR SET -3 PCS",
      "in_stock": true,
      "gap": 7.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -382,7 +391,7 @@
      "title": "Milwaukee 4932479228 Shockwave Impact Duty Socket Adaptor 3pc set",
      "in_stock": true,
      "gap": 1.01,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -398,6 +407,7 @@
    "price": 193.15,
    "url": "https://toolforce.ie/milwaukee-quik-lok-hedge-trimmer-attachment-m18foph-hta/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4393/120054/m18foph_hta__01623_1630313869_1280_1280_1794473874__36248.1794968406.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -415,7 +425,7 @@
      "title": "Milwaukee M18FOPH-HTA Quik-Lok Hedge Trimmer Attachment - 508mm",
      "in_stock": true,
      "gap": -25.85,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -440,6 +450,7 @@
    "price": 199.95,
    "url": "https://toolforce.ie/milwaukee-m18-8-0-ah-high-output-battery-m18hb8/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42184/139850/Milwaukee_M18_8_0_AH_High_Output_Battery_1794622516__28375.1795064856.jpg?c=1",
    "competitors": [
     {
      "competitor": "The Tool Shed",
@@ -448,7 +459,7 @@
      "title": "Milwaukee M18 HB8 High Output Battery - 8.0Ah",
      "in_stock": true,
      "gap": 4.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -473,6 +484,7 @@
    "price": 9.95,
    "url": "https://toolforce.ie/milwaukee-inkzall-jobsite-markers-black-4-pack-4932480551/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47206/151429/4932480551__56265_1716307902_1280_1280_1794685904__46386.1795116459.jpg?c=1",
    "competitors": [
     {
      "competitor": "One Stop Motorshop",
@@ -481,7 +493,7 @@
      "title": "MILWAUKEE INKZALL MARKER SET?4 PC",
      "in_stock": true,
      "gap": 3.41,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -506,6 +518,7 @@
    "price": 26.97,
    "url": "https://toolforce.ie/milwaukee-fastback-camo-folding-knife-4932492375/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52840/249265/4932492375__22983_1721118435_1280_1280_1794820680__24226.1795522728.jpg?c=1",
    "competitors": [
     {
      "competitor": "Munster Auto",
@@ -530,6 +543,7 @@
    "price": 18.63,
    "url": "https://toolforce.ie/milwaukee-fastback-folding-utility-knife-4932471358/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1889/117026/4932471358__Hero_5__41348_1769771048_128_1794456742__54520.1794953480.jpg?c=1",
    "competitors": [
     {
      "competitor": "Munster Auto",
@@ -547,7 +561,7 @@
      "title": "MILWAUKEE FLIP UTILITY KNIFE W BLADE STORAGE -1 PC",
      "in_stock": false,
      "gap": -7.32,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -563,6 +577,7 @@
    "price": 26.95,
    "url": "https://toolforce.ie/milwaukee-shockwave-impact-bit-38-piece-4932492009/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48884/158636/4932492009__41798_1665475925_1280_1280_1794717585__88369.1795147032.jpg?c=1",
    "competitors": [
     {
      "competitor": "One Stop Motorshop",
@@ -571,7 +586,7 @@
      "title": "Milwaukee SHOCKWAVE Impact Duty CD Set - 38 pc",
      "in_stock": true,
      "gap": -4.34,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -587,6 +602,7 @@
    "price": 106.44,
    "url": "https://toolforce.ie/milwaukee-m18-cordless-heat-gun-m18bhg-0/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/3043/118892/milwaukee_m18bh_heat_gun__92040_17910420_1794467165__29861.1794961277.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -613,7 +629,7 @@
      "title": "Milwaukee M18BHG-0 Heat Gun",
      "in_stock": true,
      "gap": -43.51,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -629,6 +645,7 @@
    "price": 559.95,
    "url": "https://toolforce.ie/milwaukee-m18-fuel-high-torque-impact-wrench-1-2-dr-kit-with-one-key/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4475/120216/milwaukee_m18onefhiwf12_one_key__62313_1_1794474292__96958.1794968608.jpg?c=1",
    "competitors": [
     {
      "competitor": "The Tool Shed",
@@ -637,7 +654,7 @@
      "title": "Milwaukee M18ONEFHIWF12-502X Fuel One-Key High Torque Impact Wrench Kit - 1/2\"",
      "in_stock": true,
      "gap": -5.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -671,6 +688,7 @@
    "price": 29.95,
    "url": "https://toolforce.ie/milwaukee-fastback-5-in-1-folding-knife-4932492454/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54106/253645/4932492454__Hero_1__69971_1758098736_128_1794850173__76488.1795535724.jpg?c=1",
    "competitors": [
     {
      "competitor": "One Stop Motorshop",
@@ -679,7 +697,7 @@
      "title": "MILWAUKEE 5 IN1 FOLDING KNIFE - 1 PC",
      "in_stock": true,
      "gap": -7.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -704,6 +722,7 @@
    "price": 170.15,
    "url": "https://toolforce.ie/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1676/116681/m18foph_csa_1__88894_1630315490_1280_128_1794454956__84708.1794953016.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -721,7 +740,7 @@
      "title": "Milwaukee M18FOPH-CSA QUIK-LOK Chainsaw Attachment - 254mm",
      "in_stock": true,
      "gap": -48.85,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -746,6 +765,7 @@
    "price": 69.25,
    "url": "https://toolforce.ie/milwaukee-m18-redlithium-ion-battery-4-0ah-m18b4/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46691/148857/Milwaukee_M18_Redlithium_ion_Battery___4_1794674364__12055.1795104137.jpg?c=1",
    "competitors": [
     {
      "competitor": "One Stop Motorshop",
@@ -754,7 +774,7 @@
      "title": "Milwaukee M18 B4 LI-ION 4.0 AH BATTERY",
      "in_stock": true,
      "gap": -32.85,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -770,6 +790,7 @@
    "price": 339.95,
    "url": "https://toolforce.ie/milwaukee-m18-fuel-high-torque-impact-wrench-1-2-one-key-m18onefhiwf12-0x/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/902/115515/milwaukee_high_torque_impact_wrench__267_1794448105__07197.1794947728.jpg?c=1",
    "competitors": [
     {
      "competitor": "THMP",
@@ -794,6 +815,7 @@
    "price": 144.63,
    "url": "https://toolforce.ie/milwaukee-m18-fuel-115-mm-angle-grinder-with-slide-switch-m18fsag115x-0/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46713/149031/m18_fsag115x__00353_1772715662_1280_1280_1794674589__77111.1795106156.jpg?c=1",
    "competitors": [
     {
      "competitor": "Munster Auto",
@@ -818,6 +840,7 @@
    "price": 689.95,
    "url": "https://toolforce.ie/milwaukee-m18-fuel-high-torque-impact-wrench-and-grinder-twin-pack-m18fpp2bd-502p/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/2135/117433/M18FPP2BD_502__65434_1765802154_1280_128_1794458646__13866.1794955829.jpg?c=1",
    "competitors": [
     {
      "competitor": "Munster Auto",
@@ -842,6 +865,7 @@
    "price": 1.59,
    "url": "https://toolforce.ie/abracs-proflex-extra-thin-cutting-disc-115mm-x-1mm-inox-pfet11510fi/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50251/164789/Abracs_Proflex_Extra_Thin_Cutting_Disc_1_1794744160__30404.1795172489.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -856,6 +880,7 @@
    "price": 124.9,
    "url": "https://toolforce.ie/dewalt-xr-18-54v-flexvolt-6-0ah-li-ion-battery-dcb546-xj/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51114/170966/DCB546_XJ__03840_1688129537_1280_1280_1794769884__42950.1795199820.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -870,6 +895,7 @@
    "price": 10.95,
    "url": "https://toolforce.ie/sealey-air-blow-gun-palm-type-with-safety-nozzle/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/135/242906/SA913_V4_1__94426_1629127510_1280_1280_1794006982__05637.1795504367.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -884,6 +910,7 @@
    "price": 183.95,
    "url": "https://toolforce.ie/milwaukee-m18-fuel-4-5-rapid-stop-grinder-m18fsagv115xpdb-0x-1/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42803/142113/M18FSAGV115XPDB_0X__76324_1641558013_128_1794636108__28527.1795075215.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -898,6 +925,7 @@
    "price": 8.95,
    "url": "https://toolforce.ie/swp-clear-ski-style-wide-vision-safety-goggles-anti-mist-anti-scratch-1508/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/27828/121662/1508__61776_1629817194_1280_1280_1794481965__67152.1794974048.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -912,6 +940,7 @@
    "price": 2.59,
    "url": "https://toolforce.ie/abracs-proflex-230mm-x-dpc-metal-cutting-disc-pf23030dm/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50244/164781/Abracs_Proflex_230mm_x_3mm_x_22mm_DPC_Me_1794744113__55572.1795172477.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -926,6 +955,7 @@
    "price": 17.95,
    "url": "https://toolforce.ie/milwaukee-thin-metal-cutting-discs-pro-4932478997/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/49164/160259/4932478997__55470_1668096456_1280_1280_1794723341__33252.1795154264.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -940,6 +970,7 @@
    "price": 1.79,
    "url": "https://toolforce.ie/abracs-phoenix-ii-extra-thin-cutting-disc-76mm-x-1-0mm-x-10mm-ph07510fi/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50478/165308/PH07510FI__48134_1754036199_1280_1280_1794746609__53950.1795174921.png?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -954,6 +985,7 @@
    "price": 54.95,
    "url": "https://toolforce.ie/wd-40-trade-pack-5ltr-with-applicator-bottle/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1140/115801/WD40_TRADE_PACK_5L__40677_1778174264_128_1794449798__85686.1795098274.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -968,6 +1000,7 @@
    "price": 14.95,
    "url": "https://toolforce.ie/draper-sds-chisel-set-3-piece-40405/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/33489/128373/40405_SDS_3__89810_1630357001_1280_1280_1794535908__84903.1795008515.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -982,6 +1015,7 @@
    "price": 54.95,
    "url": "https://toolforce.ie/milwaukee-m18-2-0-ah-battery-m18b2/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42037/139504/Milwaukee_M18_2_0_Ah_Battery_M18B2__6781_1794620648__02504.1795062572.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -996,6 +1030,7 @@
    "price": 1.99,
    "url": "https://toolforce.ie/abracs-proflex-extra-thin-cutting-disc-5-125mm-x-1-0mm-inox-pfet12510fi/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50252/164791/Abracs_Proflex_Extra_Thin_Cutting_Disc_1_1794744168__73431.1795172492.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -1010,6 +1045,7 @@
    "price": 37.95,
    "url": "https://toolforce.ie/ring-rtc1000-rapid-digital-tyre-inflator/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53891/252157/RTC1000_5__82150_1736954187_1280_1280_1794840818__22909.1795531717.png?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -1024,6 +1060,7 @@
    "price": 27.0,
    "url": "https://toolforce.ie/screwdriver-set-4pc-jis-ak4314/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40595/136447/AK4314_DFC0246104__20367_1631867089_1280_1794600840__08189.1795049218.png?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -1038,6 +1075,7 @@
    "price": 1.69,
    "url": "https://toolforce.ie/abracs-phoenix-ii-extra-thin-50mm-cutting-disc-x-1mm-x-10mm/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50477/165307/PH05010FI__39528_1681296419_1280_1280_1794746604__66295.1795174920.png?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -1052,6 +1090,7 @@
    "price": 6.95,
    "url": "https://toolforce.ie/abracs-115mm-extra-thin-cutting-discs-10-pack-tet11510fi/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53846/251887/TET11510FI__13742_1725351900_1280_1280_1794839015__72796.1795530955.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -1066,6 +1105,7 @@
    "price": 9.95,
    "url": "https://toolforce.ie/abracs-3pk-scratch-wire-brush-pack-abwbscratchpk/",
    "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50424/165245/ABWBSCRATCHPK__91102_1681373910_1280_128_1794746336__51480.1795174838.png?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
