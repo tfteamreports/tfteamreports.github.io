@@ -132,6 +132,21 @@ def name_codes(name: str) -> list[str]:
     return out
 
 
+def code_variants(codes: list[str]) -> list[str]:
+    """Other ways rivals write the same part: no spaces, no shop prefix
+    (DRA82583 -> 82583, SIP05733 -> 05733), no region suffix (DCB549-XJ -> DCB549)."""
+    out = []
+    for c in codes:
+        if not c:
+            continue
+        for v in (c, c.replace(" ", "")):
+            out.append(v)
+            v2 = re.sub(r"^(DRA|SIP)(?=\d{4,}$)", "", v, flags=re.I)
+            out.append(v2)
+            out.append(re.sub(r"-(XJ|GB|QW|GB1)$", "", v2, flags=re.I))
+    return list(dict.fromkeys(o for o in out if len(norm(o)) >= 4))
+
+
 def storefront_top_sellers() -> list[dict]:
     """toolforce.ie search sorted by best selling; BigCommerce embeds the
     product list (sku, name, url, live price inc VAT) as JSON in the page."""
@@ -165,7 +180,7 @@ def storefront_top_sellers() -> list[dict]:
                 skipped += 1
                 continue
             seen.add(sku)
-            codes = list(dict.fromkeys([c for c in [sku, *name_codes(p["name"])] if c]))
+            codes = code_variants([sku, *name_codes(p["name"])])
             img = ((p.get("image") or {}).get("data") or "").replace("{:size}", "160x160")
             out.append({
                 "name": p["name"].strip(),
@@ -248,7 +263,13 @@ def matches(product: dict, title: str, extra: str = "") -> bool:
     words = [norm(w) for w in (title + " " + extra).replace("-", " ").split() if norm(w)]
     have |= {a + b for a, b in zip(words, words[1:])}
     have |= {a + b + c for a, b, c in zip(words, words[1:], words[2:])}
-    return bool(want & have)
+    hit = want & have
+    if hit and all(h.isdigit() for h in hit) and product.get("brand"):
+        # a bare number like "70050" is too common on its own: need the brand too
+        brand = norm(product["brand"].split()[0])
+        if brand and brand not in have:
+            return False
+    return bool(hit)
 
 
 def shopify_suggest(comp: dict, product: dict):
