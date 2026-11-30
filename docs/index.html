@@ -4,137 +4,259 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Toolforce · Competitor Undercut Dashboard</title>
+<title>Toolforce · Price Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0f1115;--card:#181b22;--line:#262a33;--txt:#e8eaee;--mut:#8b93a3;
-        --red:#ff5d5d;--amber:#ffb547;--green:#3ecf8e;--accent:#f5c400}
+  :root{--red:#ff0000;--red-d:#d40000;--ink:#1a1a1a;--txt:#333;--mut:#757575;--line:#e5e5e5;--bg:#f5f5f5;--green:#148e44;--amber:#e08a00}
   *{box-sizing:border-box}
-  body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-  header{padding:20px 20px 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
-  h1{margin:0;font-size:20px}
-  h1 span{color:var(--accent)}
-  .upd{color:var(--mut);font-size:13px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:12px 20px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .kpi b{display:block;font-size:26px;margin-top:4px}
-  .kpi small{color:var(--mut)}
-  .kpi.bad b{color:var(--red)}
-  .bar{display:flex;flex-wrap:wrap;gap:10px;padding:8px 20px 4px;align-items:center}
-  input,select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
-  input[type=search]{flex:1;min-width:180px}
-  label{color:var(--mut);display:flex;gap:6px;align-items:center}
-  .wrap{padding:8px 20px 40px;overflow-x:auto}
-  table{width:100%;border-collapse:collapse;min-width:760px}
-  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;white-space:nowrap}
-  th.num,td.num{text-align:right}
-  tr.under td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+  body{margin:0;font:15px/1.5 "Karla",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt)}
+  h1,h2,.kpi b,th,.btn,.tab{font-family:"Montserrat",Arial,Helvetica,sans-serif}
   a{color:inherit}
-  .name a{text-decoration:none}
-  .name small{display:block;color:var(--mut)}
-  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
-  .pill.red{background:#ff5d5d22;color:var(--red)}
-  .pill.green{background:#3ecf8e22;color:var(--green)}
-  .pill.grey{background:#ffffff10;color:var(--mut)}
-  .cp{display:block;white-space:nowrap}
-  .cp.cheapest{font-weight:700}
-  .cp .oos{color:var(--mut);font-size:11px}
-  .dn{color:var(--red);font-size:11px}.up{color:var(--green);font-size:11px}
-  .empty{padding:40px;text-align:center;color:var(--mut)}
-  footer{color:var(--mut);font-size:12px;padding:0 20px 30px}
+  /* header */
+  .top{background:#000;color:#fff;border-bottom:4px solid var(--red)}
+  .top .in{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{height:30px;display:block}
+  .brand span{font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-left:1px solid #444;padding-left:14px;color:#ddd}
+  .upd{font-size:13px;color:#bbb;text-align:right}
+  .upd b{color:#fff;font-weight:700}
+  .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:6px;vertical-align:middle;box-shadow:0 0 0 0 #2ecc7199;animation:p 2s infinite}
+  .live.stale{background:var(--amber);animation:none}
+  @keyframes p{70%{box-shadow:0 0 0 8px #2ecc7100}100%{box-shadow:0 0 0 0 #2ecc7100}}
+  main{max-width:1200px;margin:0 auto;padding:20px}
+  /* kpis */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;position:relative;overflow:hidden}
+  .kpi small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .kpi b{display:block;font-size:30px;font-weight:800;color:var(--ink);margin-top:2px;line-height:1.2}
+  .kpi em{font-style:normal;font-size:13px;color:var(--mut)}
+  .kpi.hot{border-top:4px solid var(--red)} .kpi.hot b{color:var(--red)}
+  /* competitor strip */
+  h2{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin:26px 0 10px}
+  .comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .comp{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+  .comp:hover,.comp.on{border-color:var(--red)}
+  .comp .n{font-family:Montserrat,sans-serif;font-weight:700;color:var(--ink)}
+  .comp .s{font-size:13px;color:var(--mut);margin-top:2px}
+  .comp .s b{color:var(--red)}
+  .meter{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--red)}
+  /* controls */
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 12px}
+  .tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .tab{border:0;background:none;padding:10px 14px;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}
+  .tab.on{background:var(--red);color:#fff}
+  .tab .c{opacity:.8;font-weight:600;margin-left:4px}
+  input[type=search]{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+  input[type=search]:focus{outline:2px solid var(--red);border-color:transparent}
+  .btn{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:9px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--ink);color:#fff}
+  /* table */
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th{background:#fafafa;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+  th.sorted{color:var(--ink)} th.sorted::after{content:" ▾"} th.sorted.asc::after{content:" ▴"}
+  td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;white-space:nowrap}
+  tr.under td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+  .pname a{color:var(--ink);font-weight:700;text-decoration:none}
+  .pname a:hover{color:var(--red)}
+  .sku{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+  .ours{font-family:Montserrat,sans-serif;font-weight:700;color:var(--ink)}
+  .cp{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:2px 0}
+  .cp a{text-decoration:none;color:var(--txt)} .cp a:hover{text-decoration:underline}
+  .cp.best a,.cp.best .pr{font-weight:700;color:var(--red)}
+  .cp.cheaper .pr{color:var(--red)}
+  .oos{font-size:11px;color:var(--mut)}
+  .dn{font-size:11px;color:var(--red)} .up{font-size:11px;color:var(--green)}
+  .gap{display:inline-block;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;padding:4px 10px;border-radius:4px}
+  .gap.bad{background:var(--red);color:#fff}
+  .gap.ok{background:#e8f5ed;color:var(--green)}
+  .gap.na{background:var(--bg);color:var(--mut);font-weight:600}
+  .pct{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+  .match{font-size:13px;color:var(--ink)} .match small{display:block;color:var(--mut);font-size:11px}
+  .empty{padding:50px 20px;text-align:center;color:var(--mut)}
+  footer{color:var(--mut);font-size:12px;margin:18px 0 40px;line-height:1.6}
+  /* mobile: rows become cards */
+  @media (max-width:760px){
+    main{padding:14px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi{padding:12px 14px} .kpi b{font-size:24px}
+    .brand img{height:22px} .brand span{display:none}
+    .upd{font-size:12px}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{border-bottom:1px solid var(--line);padding:14px 14px 10px}
+    tr.under{box-shadow:inset 4px 0 0 var(--red)}
+    tr.under td:first-child{box-shadow:none}
+    td{border:0;padding:3px 0}
+    td.num{text-align:left}
+    td[data-l]::before{content:attr(data-l);display:inline-block;width:110px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+    td.comps{padding:8px 0}
+    .pct{display:inline;margin-left:8px}
+    .tabs{width:100%} .tab{flex:1;padding:10px 6px}
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Toolforce <span>Undercut</span> Dashboard</h1>
-  <div class="upd" id="upd">Loading…</div>
-</header>
+<div class="top"><div class="in">
+  <div class="brand">
+    <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce">
+    <span>Competitor Price Watch</span>
+  </div>
+  <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span></div>
+</div></div>
 
-<section class="kpis">
-  <div class="kpi"><small>Top sellers checked</small><b id="k-checked">–</b></div>
-  <div class="kpi"><small>Found at a competitor</small><b id="k-matched">–</b></div>
-  <div class="kpi bad"><small>Being undercut</small><b id="k-under">–</b></div>
-  <div class="kpi bad"><small>Biggest undercut</small><b id="k-gap">–</b></div>
-</section>
+<main>
+  <section class="kpis">
+    <div class="kpi"><small>Top sellers checked</small><b id="k-checked">–</b><em id="k-matched">&nbsp;</em></div>
+    <div class="kpi hot"><small>Being undercut</small><b id="k-under">–</b><em id="k-underpct">&nbsp;</em></div>
+    <div class="kpi hot"><small>Biggest gap</small><b id="k-gap">–</b><em id="k-gapname">&nbsp;</em></div>
+    <div class="kpi"><small>We're cheapest</small><b id="k-best">–</b><em>of matched products</em></div>
+  </section>
 
-<div class="bar">
-  <input type="search" id="q" placeholder="Search product or SKU">
-  <select id="comp"><option value="">All competitors</option></select>
-  <label><input type="checkbox" id="only"> Undercut only</label>
-</div>
+  <h2>Who's undercutting us</h2>
+  <section class="comps" id="comps"></section>
 
-<div class="wrap">
-  <table>
-    <thead><tr>
-      <th data-k="name">Product</th>
-      <th data-k="price" class="num">Toolforce</th>
-      <th>Competitors (inc VAT)</th>
-      <th data-k="gap_eur" class="num">Gap</th>
-      <th data-k="gap_pct" class="num">Gap %</th>
-      <th data-k="match_margin_pct" class="num mcol">Margin if matched</th>
-    </tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <div class="empty" id="empty" hidden>No products match.</div>
-</div>
-<footer>Prices compared inc. VAT. Gap = Toolforce price minus cheapest competitor. Red arrows show a competitor price drop since the last check.</footer>
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab on" data-v="under">Undercut<span class="c" id="c-under"></span></button>
+      <button class="tab" data-v="matched">All matched<span class="c" id="c-matched"></span></button>
+      <button class="tab" data-v="all">Everything<span class="c" id="c-all"></span></button>
+    </div>
+    <input type="search" id="q" placeholder="Search product or part number">
+    <button class="btn" id="csv">Download CSV</button>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th data-k="name">Product</th>
+        <th data-k="price" class="num">Our price</th>
+        <th>Competitor prices (inc VAT)</th>
+        <th data-k="gap_eur" class="num sorted">Gap</th>
+        <th class="num">To match</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>Nothing here. Nice.</div>
+  </div>
+
+  <footer>
+    All prices include VAT. Gap = our price minus the cheapest competitor. "To match" is the cheapest competitor price.
+    ▼ / ▲ shows a competitor's price change since the previous check. Checks run automatically every 3 hours.
+  </footer>
+</main>
 
 <script>
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
-let data, sortKey = "gap_eur", sortDir = -1;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1;
+
+function parseTime(s){
+  let t = new Date(s);
+  if (isNaN(t)) { const m = String(s).match(/(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+    if (m){ let h = +m[2]; if (m[4]){ if (/pm/i.test(m[4]) && h < 12) h += 12; if (/am/i.test(m[4]) && h == 12) h = 0; }
+      t = new Date(m[1] + "T" + String(h).padStart(2,"0") + ":" + m[3] + ":00Z"); } }
+  return t;
+}
+function ago(t){ const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return "just now"; if (m < 60) return m + " min ago";
+  const h = Math.round(m / 60); return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago"; }
 
 fetch("data/latest.json?" + Date.now()).then(r => r.json()).then(d => {
   data = d;
-  const t = new Date(d.updated_utc);
-  document.getElementById("upd").textContent = "Updated " + t.toLocaleString("en-IE",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Dublin"});
-  const s = d.summary;
-  document.getElementById("k-checked").textContent = s.checked;
-  document.getElementById("k-matched").textContent = s.matched;
-  document.getElementById("k-under").textContent = s.undercut;
-  document.getElementById("k-gap").textContent = eur(s.biggest_gap_eur);
-  const sel = document.getElementById("comp");
-  d.competitors.forEach(c => sel.add(new Option(c, c)));
+  const t = parseTime(d.updated_utc);
+  if (!isNaN(t)) {
+    document.getElementById("upd").innerHTML = "Updated <b>" + ago(t) + "</b> · " + t.toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
+    if (Date.now() - t > 7 * 3600e3) document.getElementById("dot").classList.add("stale");
+  } else document.getElementById("upd").textContent = "Updated " + d.updated_utc;
+
+  const P = d.products, matched = P.filter(p => p.competitors.length), under = P.filter(p => p.undercut);
+  const best = matched.filter(p => p.gap_eur != null && p.gap_eur <= 0).length;
+  const top = under.slice().sort((a,b) => b.gap_eur - a.gap_eur)[0];
+  document.getElementById("k-checked").textContent = P.length;
+  document.getElementById("k-matched").textContent = matched.length + " found at a competitor";
+  document.getElementById("k-under").textContent = under.length;
+  document.getElementById("k-underpct").textContent = matched.length ? Math.round(under.length / matched.length * 100) + "% of matched" : "";
+  document.getElementById("k-gap").textContent = top ? eur(top.gap_eur) : "€0";
+  document.getElementById("k-gapname").textContent = top ? top.sku + " vs " + top.cheapest : "";
+  document.getElementById("k-best").textContent = best;
+  document.getElementById("c-under").textContent = under.length;
+  document.getElementById("c-matched").textContent = matched.length;
+  document.getElementById("c-all").textContent = P.length;
+
+  const stats = d.competitors.map(name => {
+    const listed = P.filter(p => p.competitors.some(c => c.competitor === name));
+    const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && c.gap > 0.5));
+    return {name, listed: listed.length, cheaper: cheaper.length,
+      total: cheaper.reduce((s,p) => s + p.competitors.find(c => c.competitor === name).gap, 0)};
+  }).sort((a,b) => b.cheaper - a.cheaper);
+  document.getElementById("comps").innerHTML = stats.map(s => `
+    <div class="comp" data-c="${esc(s.name)}">
+      <div class="n">${esc(s.name)}</div>
+      <div class="s">${s.listed ? `Cheaper on <b>${s.cheaper}</b> of ${s.listed} shared products` : "No matches found yet"}${s.cheaper ? ` · avg ${eur(s.total / s.cheaper)} under` : ""}</div>
+      <div class="meter"><i style="width:${s.listed ? s.cheaper / s.listed * 100 : 0}%"></i></div>
+    </div>`).join("");
+  document.querySelectorAll(".comp").forEach(el => el.onclick = () => {
+    comp = comp === el.dataset.c ? "" : el.dataset.c;
+    document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
+    render();
+  });
   render();
-}).catch(() => document.getElementById("upd").textContent = "No data yet: run the workflow once.");
+}).catch(() => document.getElementById("upd").textContent = "No data yet");
+
+function rowsFor(){
+  const q = document.getElementById("q").value.toLowerCase();
+  let r = data.products.filter(p =>
+    (view === "all" || (view === "matched" ? p.competitors.length : p.undercut)) &&
+    (!q || (p.name + " " + p.sku).toLowerCase().includes(q)) &&
+    (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
+  return r.sort((a,b) => { const x = a[sortKey], y = b[sortKey];
+    if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
+}
 
 function render(){
-  const q = document.getElementById("q").value.toLowerCase();
-  const comp = document.getElementById("comp").value;
-  const only = document.getElementById("only").checked;
-  let rows = data.products.filter(p =>
-    (!q || (p.name + " " + p.sku).toLowerCase().includes(q)) &&
-    (!only || p.undercut) &&
-    (!comp || p.competitors.some(c => c.competitor === comp && c.gap > 0)));
-  rows.sort((a,b) => {
-    const x = a[sortKey], y = b[sortKey];
-    if (x == null) return 1; if (y == null) return -1;
-    return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir;
-  });
-  const hasMargin = data.products.some(p => p.match_margin_pct != null);
-  document.querySelector("th.mcol").hidden = !hasMargin;
+  const rows = rowsFor();
   document.getElementById("empty").hidden = rows.length > 0;
   document.getElementById("rows").innerHTML = rows.map(p => {
-    const comps = p.competitors.length ? p.competitors.map(c => {
+    const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map(c => {
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
-      return `<span class="cp ${c.competitor===p.cheapest?'cheapest':''}"><a href="${c.url}" target="_blank" rel="noopener">${c.competitor}</a> ${eur(c.price)}${ch}${c.in_stock?'':' <span class="oos">out of stock</span>'}</span>`;
-    }).join("") : '<span class="pill grey">Not found</span>';
-    const gap = p.gap_eur == null ? '<span class="pill grey">–</span>'
-      : p.undercut ? `<span class="pill red">-${eur(p.gap_eur)}</span>`
-      : `<span class="pill green">${p.gap_eur <= 0 ? "Cheapest" : "≈ level"}</span>`;
-    return `<tr class="${p.undercut?'under':''}">
-      <td class="name"><a href="${p.url}" target="_blank" rel="noopener">${p.name}</a><small>${p.sku}${p.total_sold!=null?' · '+p.total_sold+' sold':''}</small></td>
-      <td class="num">${eur(p.price)}</td>
-      <td>${comps}</td>
-      <td class="num">${gap}</td>
-      <td class="num">${p.undercut ? p.gap_pct + "%" : "–"}</td>
-      ${hasMargin ? `<td class="num">${p.match_margin_pct == null ? "–" : p.match_margin_pct + "%"}</td>` : ""}
+      const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 ? "cheaper" : "");
+      return `<div class="cp ${cls}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
+    }).join("") || '<span class="oos">Not found at competitors</span>';
+    const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
+      : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span>`
+      : `<span class="gap ok">${p.gap_eur <= 0 ? "Cheapest" : "Level"}</span>`;
+    const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
+    return `<tr class="${p.undercut ? "under" : ""}">
+      <td class="pname"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${esc(p.sku)}</span></td>
+      <td class="num" data-l="Our price"><span class="ours">${eur(p.price)}</span></td>
+      <td class="comps">${cs}</td>
+      <td class="num" data-l="Gap">${gap}</td>
+      <td class="num" data-l="To match">${match}</td>
     </tr>`;
   }).join("");
 }
-["q","comp","only"].forEach(id => document.getElementById(id).addEventListener("input", render));
-document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => {
-  const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; render();
-}));
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  view = b.dataset.v; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); });
+document.getElementById("q").addEventListener("input", render);
+document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+  const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1); sortKey = k;
+  document.querySelectorAll("th").forEach(x => x.classList.remove("sorted","asc"));
+  th.classList.add("sorted"); if (sortDir > 0) th.classList.add("asc"); render(); });
+document.getElementById("csv").onclick = () => {
+  const head = ["Product","SKU","Our price","Cheapest competitor","Their price","Gap EUR","Gap %","Our URL","Their URL"];
+  const lines = rowsFor().map(p => { const c = p.competitors.find(x => x.competitor === p.cheapest) || {};
+    return [p.name, p.sku, p.price, p.cheapest || "", p.cheapest_price ?? "", p.gap_eur ?? "", p.gap_pct ?? "", p.url, c.url || ""]
+      .map(v => '"' + String(v).replace(/"/g,'""') + '"').join(","); });
+  const blob = new Blob([[head.join(","), ...lines].join("\n")], {type:"text/csv"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "toolforce-undercuts.csv"; a.click(); };
 </script>
 </body>
 </html>
