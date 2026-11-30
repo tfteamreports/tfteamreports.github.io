@@ -2,7 +2,7 @@ name: Check competitor prices
 
 on:
   schedule:
-    - cron: "0 */3 * * *"   # every 3 hours (00:00, 03:00, 06:00 ... UTC)
+    - cron: "0 */3 * * *" # every 3 hours UTC
   workflow_dispatch:          # "Run workflow" button for an on-demand check
 
 permissions:
