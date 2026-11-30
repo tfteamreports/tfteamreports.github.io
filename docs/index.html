@@ -103,6 +103,10 @@
   .drop .nm{font-weight:700;font-size:13px;line-height:1.25;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .drop .pp{font-size:13px}.drop .pp s{color:var(--mut);margin-right:4px}
   .drop .tag{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--red);border-radius:3px;padding:2px 5px}
+  .h2s{font-family:Karla,sans-serif;font-weight:400;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0;margin-left:6px}
+  .drop.urg{border-left-color:var(--red)}
+  .drop .urk{font-size:11px;font-weight:700;color:#fff;background:#111;border-radius:3px;padding:1px 5px;margin-right:4px}
+  .drop .gp{color:var(--red);font-weight:700}
   .nodrops{color:var(--mut);font-size:14px;padding:4px 0 10px}
 
   .tright{display:flex;align-items:center;gap:16px}
@@ -203,6 +207,9 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     <div class="kpi hot"><small>Biggest gap</small><b id="k-gap">–</b><em id="k-gapname">&nbsp;</em></div>
     <div class="kpi"><small>We're cheapest</small><b id="k-best">–</b><em>of matched products</em></div>
   </section>
+
+  <h2>Urgent <span class="h2s">top sellers where rivals beat us most</span></h2>
+  <section class="drops" id="urgent"><div class="nodrops">Loading…</div></section>
 
   <h2>Price drops since last check</h2>
   <section class="drops" id="drops"><div class="nodrops">Loading…</div></section>
@@ -310,6 +317,19 @@ fetch("data/latest.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
     document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
     render();
   });
+  // Urgent: undercut top sellers scored by gap x sales rank x how many in-stock rivals are cheaper
+  const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
+    const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
+    const rankW = p.rank ? (101 - Math.min(p.rank, 100)) / 100 : 0.3;
+    return {p, rivals, score: p.gap_eur * rankW * (1 + 0.5 * (rivals - 1))};
+  }).sort((a,b) => b.score - a.score).slice(0, 8);
+  document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals}) =>
+    `<a class="drop urg" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
+      <div class="who">${p.rank ? `<span class="urk">#${p.rank} seller</span>` : ""}${rivals} rival${rivals === 1 ? "" : "s"} cheaper</div>
+      <div class="nm">${esc(p.name)}</div>
+      <div class="pp">Ours ${eur(p.price)} · <b>${eur(p.cheapest_price)}</b> ${esc(p.cheapest)}</div>
+      <div class="pp gp">${eur(p.gap_eur)} dearer</div></div></a>`).join("")
+    : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
   const drops = [];
   P.forEach(p => p.competitors.forEach(c => { if (c.change && c.change < 0) drops.push({p, c}); }));
   drops.sort((a,b) => a.c.change - b.c.change);
