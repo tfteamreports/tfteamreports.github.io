@@ -2,125 +2,125 @@
  "rival_health": [
   {
    "name": "Munster Auto",
-   "requests": 126,
+   "requests": 120,
    "errors": 0,
-   "found": 31,
+   "found": 32,
    "status": "ok"
   },
   {
    "name": "THMP",
-   "requests": 125,
+   "requests": 120,
    "errors": 0,
    "found": 25,
    "status": "ok"
   },
   {
    "name": "Carey Tools",
-   "requests": 144,
+   "requests": 138,
    "errors": 0,
    "found": 17,
    "status": "ok"
   },
   {
    "name": "One Stop Motorshop",
-   "requests": 127,
+   "requests": 122,
    "errors": 0,
-   "found": 22,
+   "found": 20,
    "status": "ok"
   },
   {
    "name": "The Tool Shed",
-   "requests": 125,
+   "requests": 120,
    "errors": 0,
-   "found": 35,
+   "found": 34,
    "status": "ok"
   },
   {
    "name": "Powertool",
-   "requests": 141,
+   "requests": 136,
    "errors": 0,
    "found": 19,
    "status": "ok"
   },
   {
    "name": "Toolfix",
-   "requests": 126,
+   "requests": 121,
    "errors": 0,
    "found": 30,
    "status": "ok"
   },
   {
    "name": "ToolGuy",
-   "requests": 139,
+   "requests": 134,
    "errors": 0,
    "found": 27,
    "status": "ok"
   },
   {
    "name": "McQuillan Tools",
-   "requests": 128,
+   "requests": 122,
    "errors": 0,
    "found": 1,
    "status": "ok"
   },
   {
    "name": "Triace",
-   "requests": 129,
+   "requests": 123,
    "errors": 0,
-   "found": 22,
+   "found": 21,
    "status": "ok"
   },
   {
    "name": "Joe McKenna",
-   "requests": 155,
+   "requests": 150,
    "errors": 0,
    "found": 2,
    "status": "ok"
   },
   {
    "name": "Caulfield Industrial",
-   "requests": 135,
+   "requests": 131,
    "errors": 0,
-   "found": 26,
+   "found": 25,
    "status": "ok"
   },
   {
    "name": "Toolequip",
-   "requests": 119,
+   "requests": 113,
    "errors": 0,
    "found": 21,
    "status": "ok"
   },
   {
    "name": "Tool Depot Ireland",
-   "requests": 127,
+   "requests": 121,
    "errors": 0,
    "found": 16,
    "status": "ok"
   },
   {
    "name": "Mallow Tools",
-   "requests": 120,
+   "requests": 115,
    "errors": 0,
-   "found": 40,
+   "found": 39,
    "status": "ok"
   },
   {
    "name": "Keans",
-   "requests": 126,
+   "requests": 120,
    "errors": 0,
    "found": 11,
    "status": "ok"
   },
   {
    "name": "Powertools Ireland",
-   "requests": 127,
+   "requests": 121,
    "errors": 0,
    "found": 9,
    "status": "ok"
   }
  ],
- "updated_utc": "2026-11-30T20:34:44Z",
+ "updated_utc": "2026-11-30T20:48:20Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -142,8 +142,8 @@
  ],
  "summary": {
   "checked": 100,
-  "matched": 86,
-  "undercut": 47,
+  "matched": 82,
+  "undercut": 45,
   "hold": 3,
   "biggest_gap_eur": 42.95
  },
@@ -165,7 +165,7 @@
      "title": "Milwaukee M18 FUEL ONE-KEY 1/2\" Impact Wrench in HD Box M18ONEFHIWF12-0X",
      "in_stock": true,
      "gap": 42.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -174,7 +174,7 @@
      "title": "Milwaukee M18ONEFHIWF12-0X 1/2'' Impact Wrench (Bare Unit)",
      "in_stock": true,
      "gap": 10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -223,44 +223,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee FREEFLEX Allround Stretch Work Trousers - Black",
-   "sku": "FREEFLEX",
-   "brand": "Milwaukee",
-   "rank": 168,
-   "price": 124.95,
-   "url": "https://toolforce.ie/milwaukee-freeflex-allround-stretch-work-trousers-black/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54374/255335/Milwaukee_Freeflext_work_trousers__99089_1794860002__08324.1795540498.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 83.01,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-freeflex-allround-work-trousers-black/p-r29884",
-     "title": "Freeflex Allround Work Trousers, Black",
-     "in_stock": null,
-     "gap": 41.94,
-     "change": null
-    },
-    {
-     "competitor": "One Stop Motorshop",
-     "price": 136.76,
-     "url": "https://onestopmotorshop.ie/products/milwaukee-freeflex-softshell-hooded-jacket-blk-x-l-4932498274",
-     "title": "Milwaukee Freeflex Softshell Hooded Jacket Blk X L",
-     "in_stock": true,
-     "gap": -11.81,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 83.01,
-   "gap_eur": 41.94,
-   "gap_pct": 33.6,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee M18 Fuel Angle Grinder & Gen 4 Percussion Drill Pack M18FPP2H3-502X",
    "sku": "M18FPP2H3-502X",
    "brand": "Milwaukee",
@@ -277,7 +239,7 @@
      "title": "Milwaukee M18FPP2H3-502X Fuel Drill & Grinder Kit (x2 5Ah)",
      "in_stock": true,
      "gap": 40.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -324,7 +286,7 @@
      "title": "M18HB5.5 4932464712 M18 5.5Ah High Output Li-Ion Battery",
      "in_stock": true,
      "gap": 22.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -360,7 +322,7 @@
      "title": "Milwaukee M18HB5.5 High Output 5.5Ah Li-ion Battery",
      "in_stock": true,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -369,7 +331,7 @@
      "title": "Milwaukee M18HB5.5 High Output 5.5AH Battery Pack",
      "in_stock": true,
      "gap": -0.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -379,6 +341,15 @@
      "in_stock": true,
      "gap": -3.8,
      "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 154.92,
+     "url": "https://munsterauto.ie/m18hb5-5-m18-5-5ah-redlithium/",
+     "title": "M18HB5.5 M18 5.5Ah REDLITHIUM-ION HIGH OUTPUT Battery",
+     "in_stock": true,
+     "gap": -4.97,
+     "change": null
     },
     {
      "competitor": "One Stop Motorshop",
@@ -396,7 +367,7 @@
      "title": "Milwaukee M18 5.5Ah Li-Ion Battery High Output | M18HB5.5",
      "in_stock": false,
      "gap": -10.04,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -434,7 +405,7 @@
      "title": "DeWalt DCR020 18V XR Compact Digital DAB Radio (Body Only)",
      "in_stock": true,
      "gap": 32.75,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -461,7 +432,7 @@
      "title": "DeWalt Xr Li-Ion Dab+/Fm Compact Radio DCR020",
      "in_stock": true,
      "gap": -16.25,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -479,7 +450,7 @@
      "title": "DCR020 18 Volt DAB(+)/FM Compact Radio Bare Unit",
      "in_stock": true,
      "gap": -45.44,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -488,7 +459,7 @@
      "title": "DeWALT DCR020-GB XR Digital Radio 240V &#038; 12-18V Batteries",
      "in_stock": true,
      "gap": -55.25,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -562,7 +533,7 @@
      "title": "Milwaukee M18FSAGF125XPDB-0X Flathead Angle Grinder 125mm",
      "in_stock": true,
      "gap": -60.8,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "ToolGuy",
@@ -600,7 +571,7 @@
      "title": "4933478750 L4 RLEPB-301 USB Rechargeable Hearing Assit Earplugs with Bluetooth",
      "in_stock": true,
      "gap": 1.23,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -674,7 +645,7 @@
      "title": "Dewalt DCB548 18V/54V XR FlexVolt 12Ah Li-ion Battery",
      "in_stock": true,
      "gap": 29.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -683,7 +654,7 @@
      "title": "Dewalt 18/54volt Flexvolt Battery 12amp DCB548-XJ",
      "in_stock": true,
      "gap": 10.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Joe McKenna",
@@ -692,7 +663,7 @@
      "title": "DCB548 BATTERY 12AH 54AV",
      "in_stock": true,
      "gap": 0.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -701,7 +672,7 @@
      "title": "DCB548-XJ 18 and 54 Volt Cordless XR Flexvolt Li-Ion Battery, 1 x 12Ah Batteries",
      "in_stock": true,
      "gap": 0.88,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -719,7 +690,7 @@
      "title": "DeWalt 54v DCB548 XR FlexVolt Slide Battery(12Ah/4Ah Li-ion)",
      "in_stock": true,
      "gap": -50.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -784,7 +755,7 @@
      "title": "Milwaukee M18BI-0 FUEL Tyre Inflator (Bare Unit)",
      "in_stock": true,
      "gap": 11.35,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -793,7 +764,7 @@
      "title": "M18BI-0 M18 Tyre inflator 4933478706 Bare Unit",
      "in_stock": true,
      "gap": 6.51,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -858,7 +829,7 @@
      "title": "Dewalt DCG405N 18V Brushless Li-Ion Grinder - Bare Unit",
      "in_stock": true,
      "gap": 13.91,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Keans",
@@ -867,7 +838,7 @@
      "title": "DeWalt 18V XR Angle Grinder B'Less Bare Unit DCG405N",
      "in_stock": true,
      "gap": 13.91,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -876,7 +847,7 @@
      "title": "DCG405N-XJ 18V XR 125mm Brushless Angle Grinder, Bare Unit",
      "in_stock": true,
      "gap": 1.34,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Joe McKenna",
@@ -885,7 +856,7 @@
      "title": "DCG405N BRUSHLESS GRINDER 18V 125MM",
      "in_stock": null,
      "gap": -6.09,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -894,7 +865,7 @@
      "title": "DeWalt DCG405N 18V Xr Brushless 125Mm Slide Angle Grinder Body Only",
      "in_stock": true,
      "gap": -6.09,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -912,7 +883,7 @@
      "title": "DeWalt DCG405NT 18v Cordless 125mm Brushless Angle Grinder Body Only",
      "in_stock": true,
      "gap": -12.09,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -930,7 +901,7 @@
      "title": "DeWALT DCG405N-XJ Brushless Angle Grinder 18V Body Only",
      "in_stock": true,
      "gap": -16.09,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -939,7 +910,7 @@
      "title": "DeWalt 18v DCG405N XR Brushless Grinder 125mm (Bare Unit)",
      "in_stock": true,
      "gap": -27.04,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -977,7 +948,7 @@
      "title": "M18ONEFHIWF12-502X Fuel High-Torque 1/2\" Impact Wrench with Friction, 2 x 5.0Ah Batteries",
      "in_stock": true,
      "gap": 23.06,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Keans",
@@ -986,7 +957,7 @@
      "title": "Milwaukee M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
      "in_stock": false,
      "gap": 10.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1022,7 +993,7 @@
      "title": "Milwaukee M18ONEFHIWF12-502X 1/2'' Impact Wrench (x2 5Ah)",
      "in_stock": true,
      "gap": -10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -1040,7 +1011,7 @@
      "title": "Milwaukee M18ONEFHIWF12-502X M18 One Key Fuel High-Torque 1/2&#8243; Impact Wrench With Friction Ring",
      "in_stock": true,
      "gap": -35.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1058,7 +1029,7 @@
      "title": "Milwaukee M18ONEFHIWF12-502X One Key 1/2&#8243; Impact Wrench 18V Kit",
      "in_stock": true,
      "gap": -39.05,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -1105,7 +1076,7 @@
      "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
      "in_stock": true,
      "gap": -44.44,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -1208,7 +1179,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 18v brushless 115mm Angle Grinder Body Only",
      "in_stock": true,
      "gap": 1.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1226,7 +1197,7 @@
      "title": "M18 FSAGV115XPDB-0 M18 Fuel 115mm Variable Speed + Braking Angle Grinder, Bare Unit",
      "in_stock": true,
      "gap": -16.61,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1244,7 +1215,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 115mm Angle Grinder (Bare)",
      "in_stock": true,
      "gap": -23.9,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1262,7 +1233,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 M18 FUEL 115mm Braking Angle Grinder Body Only",
      "in_stock": true,
      "gap": -28.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1300,7 +1271,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 18v brushless 115mm Angle Grinder Body Only",
      "in_stock": true,
      "gap": 18.95,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolequip",
@@ -1338,7 +1309,7 @@
      "title": "Milwaukee M18FB6 18V Forge 6.0 Ah Battery 4932492533",
      "in_stock": false,
      "gap": 4.35,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1374,7 +1345,7 @@
      "title": "Milwaukee M18FB6 6Ah 18v FORGE Li-Ion Battery",
      "in_stock": true,
      "gap": -35.6,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1439,7 +1410,7 @@
      "title": "Combination Spanner Set 6-22mm 16pc",
      "in_stock": true,
      "gap": -11.58,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -1477,7 +1448,7 @@
      "title": "Long-Arm Threaded Nut Riveter",
      "in_stock": true,
      "gap": -36.2,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -1524,7 +1495,7 @@
      "title": "Milwaukee M18AL-0 LED M18 Area Light (Bare Unit)",
      "in_stock": false,
      "gap": 9.6,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1569,7 +1540,7 @@
      "title": "Milwaukee 18V Area Light Bare Unit",
      "in_stock": true,
      "gap": -10.45,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1616,7 +1587,7 @@
      "title": "DCMBL562N-XJ 18V XR Brushless Blower, Bare Unit",
      "in_stock": true,
      "gap": 14.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1634,7 +1605,7 @@
      "title": "DeWalt 18v DCMBL562N XR Brushless Blower (Bare Unit)",
      "in_stock": true,
      "gap": -13.4,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -1643,7 +1614,7 @@
      "title": "Dewalt DCMBL562N-XJ 18V Garden Blower Body Only",
      "in_stock": true,
      "gap": -20.09,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -1681,7 +1652,7 @@
      "title": "S701G 1.4mm Set-up Spray Gun Professional Gravity Feed",
      "in_stock": true,
      "gap": -6.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -1690,7 +1661,7 @@
      "title": "Gold Series Gravity Feed Spray Gun 1.4mm Set-Up",
      "in_stock": true,
      "gap": -20.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -1802,7 +1773,7 @@
      "title": "M12HB5 12v 5ah High Output Red Litihum Battery",
      "in_stock": true,
      "gap": -15.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertools Ireland",
@@ -1811,7 +1782,7 @@
      "title": "M12HB5 12v 5ah High Output Red Litihum Battery",
      "in_stock": false,
      "gap": -15.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1829,7 +1800,7 @@
      "title": "Milwaukee M12HB5 12v 5ah High Output Red Litihum Battery",
      "in_stock": true,
      "gap": -25.6,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1867,51 +1838,13 @@
      "title": "Pry Bar Set 4pc",
      "in_stock": true,
      "gap": -4.52,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
    "cheapest_price": 18.39,
    "gap_eur": 13.56,
    "gap_pct": 42.4,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "VALVOLINE 10W40 Semi Synthetic Engine Oil 5L 914956",
-   "sku": "VE914956",
-   "brand": "Valvoline",
-   "rank": 45,
-   "price": 39.95,
-   "url": "https://toolforce.ie/valvoline-10w40-semi-synthetic-engine-oil-5l-914956/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1980/117133/908778__44836_1787640965_1280_1280_1794457011__92347.1794953610.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Mallow Tools",
-     "price": 26.95,
-     "url": "https://mallowtools.ie/products/granville-hypalube-10w40-semi-synthetic-5-litre",
-     "title": "Granville Hypalube 10w40 Semi Synthetic (5 Litre)",
-     "in_stock": true,
-     "gap": 13.0,
-     "change": null
-    },
-    {
-     "competitor": "One Stop Motorshop",
-     "price": 30.0,
-     "url": "https://onestopmotorshop.ie/products/mannol-10w-40-classic-5l",
-     "title": "Rowe 10W-40 Essential 5L Oil",
-     "in_stock": true,
-     "gap": 9.95,
-     "change": null
-    }
-   ],
-   "cheapest": "Mallow Tools",
-   "cheapest_price": 26.95,
-   "gap_eur": 13.0,
-   "gap_pct": 32.5,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1952,7 +1885,7 @@
      "title": "Milwaukee M18FOPH-EXA QUIK-LOK Extension Attachment (Bare)",
      "in_stock": false,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -2008,7 +1941,7 @@
      "title": "M18FOPH-HTA M18 Hedge Trimmer Attachment",
      "in_stock": true,
      "gap": 10.49,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -2035,7 +1968,7 @@
      "title": "Milwaukee M18FOPH-HTA M18 Hedge Trimmer Attachment (Bare)",
      "in_stock": true,
      "gap": -16.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2082,7 +2015,7 @@
      "title": "M18FOPH-LTA M18 FUEL Line Trimmer Attachment, Bare Unit",
      "in_stock": null,
      "gap": 10.04,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -2100,7 +2033,7 @@
      "title": "Milwaukee M18FOPH-LTA FUEL Line Trimmer Attachment (Bare)",
      "in_stock": false,
      "gap": -6.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -2147,7 +2080,7 @@
      "title": "Milwaukee M18B5 5.0Ah Red Lithium-Ion Battery Pack",
      "in_stock": true,
      "gap": 8.42,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -2165,7 +2098,7 @@
      "title": "Milwaukee M18B5 18volt Li-ion battery 5amp",
      "in_stock": true,
      "gap": -8.58,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertools Ireland",
@@ -2174,7 +2107,7 @@
      "title": "Milwaukee M18 B5 REDLITHIUM 5.0Ah Battery",
      "in_stock": true,
      "gap": -8.59,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2192,7 +2125,7 @@
      "title": "Milwaukee M18B5 5Ah Red Lithium-ion Battery",
      "in_stock": true,
      "gap": -13.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -2210,7 +2143,7 @@
      "title": "Milwaukee 5.0 Ah Battery M18B5",
      "in_stock": true,
      "gap": -13.58,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -2237,7 +2170,7 @@
      "title": "M18B5 18 Volt 5.0Ah Battery",
      "in_stock": false,
      "gap": -28.74,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -2284,7 +2217,7 @@
      "title": "Milwaukee Packout First Aid Kit 4932479638",
      "in_stock": true,
      "gap": -5.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -2340,7 +2273,7 @@
      "title": "DeWalt DCB547 54V 9.0Ah Li-Ion Battery",
      "in_stock": true,
      "gap": 9.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Keans",
@@ -2349,7 +2282,7 @@
      "title": "Dewalt DCB547 XR FlexVolt Slide Battery 54V 9.0Ah Li-ion",
      "in_stock": true,
      "gap": 0.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -2358,7 +2291,7 @@
      "title": "DCB547-XJ 18/54 Volt XR Flexvolt Convertible Battery Pack, 1 x 9.0Ah Batteries",
      "in_stock": true,
      "gap": -6.32,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -2367,7 +2300,7 @@
      "title": "DeWALT DCB547-XJ 9amp XR Li-ion Battery FlexVolt 18/54volt",
      "in_stock": true,
      "gap": -19.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -2376,7 +2309,7 @@
      "title": "DeWalt Battery 54V/18V DCB547 9Ah Li-Ion Xr Flexvolt Convertible Battery",
      "in_stock": true,
      "gap": -19.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -2385,7 +2318,7 @@
      "title": "DeWalt 54v DCB547 XR FlexVolt Slide Battery (9Ah/3Ah Li-ion)",
      "in_stock": false,
      "gap": -30.28,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2432,7 +2365,7 @@
      "title": "M18FOPH-CSA QUIK-LOK Chainsaw Attachment",
      "in_stock": null,
      "gap": 9.64,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2450,7 +2383,7 @@
      "title": "Milwaukee M18FOPH-CSA QUIK-LOK Chainsaw Attachment (Bare)",
      "in_stock": true,
      "gap": -9.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -2515,7 +2448,7 @@
      "title": "Milwaukee M18B4 4.0 Ah Battery",
      "in_stock": true,
      "gap": -0.75,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -2616,7 +2549,7 @@
      "title": "Milwaukee M12FRAIWF12-0 1/2\" Right Angle Impact Wrench(Bare)",
      "in_stock": true,
      "gap": -30.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -2663,7 +2596,7 @@
      "title": "Milwaukee M18FOPH-EA M18 Edger Attachment (Bare Unit)",
      "in_stock": true,
      "gap": -2.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2701,7 +2634,7 @@
      "title": "Milwaukee M18 3.0Ah Li-Ion Battery High Output M18HB3",
      "in_stock": true,
      "gap": 7.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -2710,7 +2643,7 @@
      "title": "Milwaukee M18HB3 M18 3.0Ah High Output Li Ion Battery",
      "in_stock": false,
      "gap": -12.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -2775,7 +2708,7 @@
      "title": "Milwaukee M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder w/ Paddle Switch (Bare Unit)",
      "in_stock": false,
      "gap": 7.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -2822,7 +2755,7 @@
      "title": "Superline PRO(R) Modular Shelf",
      "in_stock": true,
      "gap": 6.87,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -2851,7 +2784,7 @@
      "title": "Premier TRX-Star*/Hex/Spline Bit Set 3/8\" & 1/2\"Sq Drive 42pc",
      "in_stock": true,
      "gap": 6.16,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -2860,7 +2793,7 @@
      "title": "AK219 42 Piece 3/8\" and 1/2\" Drive Hex/Spline Bit Set",
      "in_stock": true,
      "gap": -1.06,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -2898,7 +2831,7 @@
      "title": "AK8297 Letter & Number Punch Set, 8mm 36 Piece Set",
      "in_stock": true,
      "gap": 5.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -2907,7 +2840,7 @@
      "title": "Letter &amp; Number Punch Set 8mm 36pc",
      "in_stock": true,
      "gap": -6.66,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -2945,7 +2878,7 @@
      "title": "Milwaukee M18HB8 8Ah High Output Li-ion Battery",
      "in_stock": false,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -2983,7 +2916,7 @@
      "title": "DeWalt DCB546 XR FLEXVOLT 18/54V 6AH",
      "in_stock": false,
      "gap": 14.9,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3001,7 +2934,7 @@
      "title": "DCB546 XR FlexVolt Slide Battery 54V 2.0Ah / 6.0Ah Li-ion",
      "in_stock": true,
      "gap": 4.9,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -3010,7 +2943,7 @@
      "title": "DCB546-XJ 18/54 Volt XR Flexvolt Battery Pack, 1 x 6.0Ah Batteries",
      "in_stock": true,
      "gap": -7.93,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -3019,7 +2952,7 @@
      "title": "DeWALT DCB546-XJ 18/54volt 6amp Li-ion battery FlexVolt",
      "in_stock": true,
      "gap": -14.1,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -3037,7 +2970,7 @@
      "title": "DeWalt DCB546 18V/54V Xr Flexvolt 6.0Ah/2.0Ah Li-Ion Battery Pack",
      "in_stock": true,
      "gap": -24.1,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -3055,7 +2988,7 @@
      "title": "DeWalt 54v DCB546 XR FlexVolt Slide Battery (6Ah/2Ah Li-ion)",
      "in_stock": false,
      "gap": -35.05,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -3084,7 +3017,7 @@
      "title": "DCMPH566N-XJ 18v Pole Hedge Trimmer Body Only",
      "in_stock": true,
      "gap": 3.31,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -3093,7 +3026,7 @@
      "title": "DEWALT DCMPH566N XR Pole Hedge Trimmer 18V Body Only",
      "in_stock": true,
      "gap": -20.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3120,7 +3053,7 @@
      "title": "DeWalt DCMPH566N XR Pole Hedge Trimmer 18V (Bare Unit)",
      "in_stock": true,
      "gap": -31.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -3138,7 +3071,7 @@
      "title": "Dewalt 18volt Pole Angled Hedge Trimmer Body Only DCMPH566N-XJ",
      "in_stock": true,
      "gap": -53.15,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -3261,7 +3194,7 @@
      "title": "DCB549-XJ 18V/54V 15.0Ah XR FLEXVOLT Battery",
      "in_stock": true,
      "gap": 2.16,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertools Ireland",
@@ -3270,7 +3203,7 @@
      "title": "DeWalt DCB549 XR 15.0Ah FlexVolt 18/54V Battery",
      "in_stock": false,
      "gap": -2.34,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -3288,7 +3221,7 @@
      "title": "Dewalt 54/18volt 15amp Battery Flexvolt DCB549-XJ",
      "in_stock": true,
      "gap": -31.34,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3306,7 +3239,7 @@
      "title": "DeWalt 54v DCB549 XR FlexVolt Slide Battery(15Ah/5Ah Li-ion)",
      "in_stock": false,
      "gap": -52.29,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -3344,7 +3277,7 @@
      "title": "Milwaukee 4932479488 8 Piece Contractor's Self Feed Bit Kit",
      "in_stock": true,
      "gap": -7.4,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -3353,7 +3286,7 @@
      "title": "Milwaukee 4932479488  8pce Wood Self Feed Drill Bit Set",
      "in_stock": true,
      "gap": -36.45,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -3382,7 +3315,7 @@
      "title": "Milwaukee M18B2 2Ah",
      "in_stock": false,
      "gap": 9.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -3391,7 +3324,7 @@
      "title": "Milwaukee M18B2  18volt Lion Battery 2amp",
      "in_stock": true,
      "gap": 0.01,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -3400,7 +3333,7 @@
      "title": "Milwaukee M18B2 2Ah Red Lithium-ion Battery",
      "in_stock": true,
      "gap": -5.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -3409,7 +3342,7 @@
      "title": "M18B2 18 Volt Red Lithium-Ion Battery Pack, 1 x 2.0Ah Batteries",
      "in_stock": true,
      "gap": -70.1,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolequip",
@@ -3438,7 +3371,7 @@
      "title": "Air Recirculating Sandblasting Kit",
      "in_stock": true,
      "gap": -0.79,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -3489,35 +3422,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee Impact Demolition Gloves",
-   "sku": "Impact Demolition Gloves",
-   "brand": "Milwaukee",
-   "rank": 87,
-   "price": 32.95,
-   "url": "https://toolforce.ie/milwaukee-impact-demolition-gloves/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4106/119755/Milwaukee_Impact_Demolition_Gloves_49324_1794472133__19610.1794966110.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "The Tool Shed",
-     "price": 35.99,
-     "url": "https://www.thetoolshed.ie/products/milwaukee-size-8-m-impact-demolition-gloves-4932471908",
-     "title": "Milwaukee Impact Demolition Gloves",
-     "in_stock": true,
-     "gap": -3.04,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "The Tool Shed",
-   "cheapest_price": 35.99,
-   "gap_eur": -3.04,
-   "gap_pct": -9.2,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee Shockwave Impact Bit 38 Piece 4932492009",
    "sku": "4932492009",
    "brand": "Milwaukee",
@@ -3543,7 +3447,7 @@
      "title": "milwaukee 4932492009 38pce Impact Screwdriver Bits set in case",
      "in_stock": true,
      "gap": -6.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -3561,7 +3465,7 @@
      "title": "Milwaukee 4932492009 SHOCKWAVE Impact Rated 38 Piece Bit Set",
      "in_stock": true,
      "gap": -7.98,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -3617,7 +3521,7 @@
      "title": "M18BHG-0 M18 18V Heat Gun, Bare Unit",
      "in_stock": true,
      "gap": -15.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -3626,7 +3530,7 @@
      "title": "Milwaukee M18BHG-0 18volt Cordless Heat Hot Air Gun Body only",
      "in_stock": true,
      "gap": -18.56,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -3671,7 +3575,7 @@
      "title": "Milwaukee M18BHG-0 Cordless Heat Gun (Bare Unit)",
      "in_stock": true,
      "gap": -83.51,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -3689,7 +3593,7 @@
      "title": "Milwaukee M18 Heat Gun (Body Only)",
      "in_stock": true,
      "gap": -118.56,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -3736,7 +3640,7 @@
      "title": "Milwaukee M18SLED-0 M18 LED Search Light (Bare Unit)",
      "in_stock": true,
      "gap": -12.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -3763,7 +3667,7 @@
      "title": "M18SLED-0 18V LED Search Light, Bare Unit",
      "in_stock": true,
      "gap": -15.41,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -3828,7 +3732,7 @@
      "title": "Locking Pocket Knife Twin-Blade",
      "in_stock": true,
      "gap": -6.48,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -3857,7 +3761,7 @@
      "title": "On-Gun Air Pressure Regulator/Gauge",
      "in_stock": true,
      "gap": -6.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -3924,7 +3828,7 @@
      "title": "Platinum Hex Socket Bit Set 3/8&#8243;Sq Drive 9pc",
      "in_stock": true,
      "gap": -7.17,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4000,7 +3904,7 @@
      "title": "JIS Screwdriver Set 4pc",
      "in_stock": true,
      "gap": -7.94,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4029,7 +3933,7 @@
      "title": "Draper 10pce 1/2dr Deep Impact Sockets M10-27 83096",
      "in_stock": true,
      "gap": -8.42,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolequip",
@@ -4058,7 +3962,7 @@
      "title": "Rubber Floor Squeegee with Aluminium Handle 24&#8243;(600mm)",
      "in_stock": true,
      "gap": -9.22,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4087,7 +3991,7 @@
      "title": "Draper Auto Shade Welding Mask shade 11 02517",
      "in_stock": true,
      "gap": -9.55,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolequip",
@@ -4116,7 +4020,7 @@
      "title": "Milwaukee M18FPP2BD-502P 1/2'' Wrench & Grinder Kit (x2 5Ah)",
      "in_stock": true,
      "gap": -9.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Keans",
@@ -4125,7 +4029,7 @@
      "title": "Milwaukee M18FPP2BD-502P 18V Wrench and Grinder Power Pack (2x5Ah)",
      "in_stock": false,
      "gap": -39.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4172,7 +4076,7 @@
      "title": "Pry Bar/Heel Bar Set 5pc",
      "in_stock": true,
      "gap": -13.33,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4219,7 +4123,7 @@
      "title": "M18FAC-0 18V Fuel Air Compressor, Bare Unit",
      "in_stock": true,
      "gap": -57.92,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -4246,7 +4150,7 @@
      "title": "Milwaukee M18FAC-0 18volt Cordless Air Compressor 7.6litre tank",
      "in_stock": true,
      "gap": -100.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -4255,7 +4159,7 @@
      "title": "Milwaukee M18FAC-0 M18 Air Compressor (Bare Unit)",
      "in_stock": true,
      "gap": -115.61,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -4273,7 +4177,7 @@
      "title": "Milwaukee M18 Fuel Air Compressor",
      "in_stock": true,
      "gap": -130.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -4311,7 +4215,7 @@
      "title": "Auto Retractable Ratchet Strap 50mm x 3m",
      "in_stock": true,
      "gap": -14.28,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4349,7 +4253,7 @@
      "title": "RoadStart(R) 12V Jump Starter &amp; Tyre Inflator 1200A",
      "in_stock": true,
      "gap": -53.19,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -4378,7 +4282,7 @@
      "title": "3-Way Fill Pistol Grip Grease Gun",
      "in_stock": true,
      "gap": -16.22,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4407,42 +4311,13 @@
      "title": "Impact Adaptor &amp; Extension Bar Set 1/2&#8243;Sq Drive 6pc",
      "in_stock": true,
      "gap": -17.65,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
    "cheapest_price": 79.09,
    "gap_eur": -17.65,
    "gap_pct": -28.7,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Sealey SDS Plus Drill Bit & Chisel Set 13pc WDCS",
-   "sku": "WDCS",
-   "brand": "Sealey",
-   "rank": 148,
-   "price": 42.99,
-   "url": "https://toolforce.ie/sealey-sds-plus-drill-bit-chisel-set-13pc-wdcs/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46667/148812/WDCS__02936_1651825394_1280_1280_1794674186__76706.1795104063.png?c=1",
-   "competitors": [
-    {
-     "competitor": "Triace",
-     "price": 60.82,
-     "url": "https://www.triace.ie/p/power-tools-accessories/sds-plus-drill-bit-chisel-set-13pc/",
-     "title": "SDS Plus Drill Bit &amp; Chisel Set 13pc",
-     "in_stock": true,
-     "gap": -17.83,
-     "change": null
-    }
-   ],
-   "cheapest": "Triace",
-   "cheapest_price": 60.82,
-   "gap_eur": -17.83,
-   "gap_pct": -41.5,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -4465,7 +4340,7 @@
      "title": "Air Operated Wax Injector Kit",
      "in_stock": true,
      "gap": -19.2,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4503,7 +4378,7 @@
      "title": "Milwaukee 18V M18 Li-Ion Fuel 9In Angle Grinder Bare Unit M18Flag230Xpdb-0",
      "in_stock": true,
      "gap": -40.05,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -4532,7 +4407,7 @@
      "title": "Siegen Heavy-Duty Angled Pry Bar Set with Hammer Cap 4pc",
      "in_stock": true,
      "gap": -20.85,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4561,7 +4436,7 @@
      "title": "Milwaukee M18FN16GA-0X M18 Fuel 16GA Angled Finish Nailer (Bare Unit)",
      "in_stock": false,
      "gap": 12.55,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -4606,7 +4481,7 @@
      "title": "Milwaukee M18FN16GA-0X M18 Fuel 16GA Angled Finish Nailer (Bare Unit)",
      "in_stock": false,
      "gap": -78.4,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -4615,7 +4490,7 @@
      "title": "MILWAUKEE M18FN16GA-0 18V 16G ANGLED FINISH NAILER BARE UNIT",
      "in_stock": true,
      "gap": -88.45,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4633,7 +4508,7 @@
      "title": "Milwaukee M18FN16GA-0 18volt 2nd Fix 16g Nail Gun angled Body only",
      "in_stock": true,
      "gap": -107.45,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -4671,7 +4546,7 @@
      "title": "Milwaukee M18FSAG115X-0 Angle Grinder 18V 115mm (Bare Unit)",
      "in_stock": true,
      "gap": -30.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -4680,7 +4555,7 @@
      "title": "Milwaukee M18FSAG115X-0 18v Angle Grinder Body Only top switch",
      "in_stock": true,
      "gap": -30.37,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4718,7 +4593,7 @@
      "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
      "in_stock": true,
      "gap": -33.37,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4861,7 +4736,7 @@
      "title": "SIP 05733 Weldmate 160A Mig/ Arc/ Tig Welder",
      "in_stock": true,
      "gap": -43.84,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -4890,7 +4765,7 @@
      "title": "Draper 24981 50L Direct Drive Air Compressor 2HP (7.3 CFM)",
      "in_stock": true,
      "gap": -52.2,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -4984,7 +4859,7 @@
      "title": "MILWAUKEE M18FFN-0C 18V M18 FUEL FIRST FIX ANGLED FRAMING NAILER BARE UNIT",
      "in_stock": true,
      "gap": -165.16,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -5024,6 +4899,25 @@
    "url": "https://toolforce.ie/ring-rtc1000-rapid-digital-tyre-inflator/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53891/252157/RTC1000_5__82150_1736954187_1280_1280_1794840818__22909.1795531717.png?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "VALVOLINE 10W40 Semi Synthetic Engine Oil 5L 914956",
+   "sku": "VE914956",
+   "brand": "Valvoline",
+   "rank": 45,
+   "price": 39.95,
+   "url": "https://toolforce.ie/valvoline-10w40-semi-synthetic-engine-oil-5l-914956/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1980/117133/908778__44836_1787640965_1280_1280_1794457011__92347.1794953610.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -5137,6 +5031,25 @@
    "undercut": false,
    "hold": true,
    "hold_by": "Munster Auto",
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Impact Demolition Gloves",
+   "sku": "Impact Demolition Gloves",
+   "brand": "Milwaukee",
+   "rank": 87,
+   "price": 32.95,
+   "url": "https://toolforce.ie/milwaukee-impact-demolition-gloves/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4106/119755/Milwaukee_Impact_Demolition_Gloves_49324_1794472133__19610.1794966110.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
@@ -5264,6 +5177,25 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey SDS Plus Drill Bit & Chisel Set 13pc WDCS",
+   "sku": "WDCS",
+   "brand": "Sealey",
+   "rank": 148,
+   "price": 42.99,
+   "url": "https://toolforce.ie/sealey-sds-plus-drill-bit-chisel-set-13pc-wdcs/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46667/148812/WDCS__02936_1651825394_1280_1280_1794674186__76706.1795104063.png?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee  Adjustable Pipe Wrench Cheater 4932500670",
    "sku": "4932500670",
    "brand": "Milwaukee",
@@ -5310,6 +5242,25 @@
    "url": "https://toolforce.ie/draper-draper-storm-force-174-gasless-150a-mig-welder-mw150a-sf/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/37388/132617/DRA70050_16A__30502_1739523965_1280_1280_1794570393__70730.1795029120.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee FREEFLEX Allround Stretch Work Trousers - Black",
+   "sku": "FREEFLEX",
+   "brand": "Milwaukee",
+   "rank": 168,
+   "price": 124.95,
+   "url": "https://toolforce.ie/milwaukee-freeflex-allround-stretch-work-trousers-black/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54374/255335/Milwaukee_Freeflext_work_trousers__99089_1794860002__08324.1795540498.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
