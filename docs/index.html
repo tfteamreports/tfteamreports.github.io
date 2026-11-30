@@ -109,7 +109,7 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 @keyframes gIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #gate .ghead{background:#000;padding:22px 24px 18px;text-align:center;border-bottom:4px solid #ff0000}
 #gate .ghead img{max-width:190px;width:70%;height:auto;display:block;margin:0 auto}
-#gate .gbody{padding:26px 24px 22px;text-align:center}
+#gate .gbody{padding:28px 24px 20px;text-align:center}
 #gate h2{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:20px;margin:0 0 4px;color:#111;letter-spacing:.3px}
 #gate h2 span{color:#ff0000}
 #gate p{margin:0 0 18px;color:#666;font-size:14px}
@@ -128,13 +128,11 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
 <div class="gbody">
 
-<p>Team access only. Enter the password to continue.</p>
-<div class="gfield"><input id="gatePw" type="password" placeholder="Password" autofocus>
+<div class="gfield"><input id="gatePw" type="password" placeholder="Enter password" autofocus>
 <button type="button" class="geye" onclick="var i=document.getElementById('gatePw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'">Show</button></div>
 <button class="gbtn" type="submit">ENTER</button>
 <div class="gerr" id="gateErr"></div>
 </div>
-<div class="gfoot">Toolforce.ie &middot; internal</div>
 </form></div>
 <script>
 (function(){var H="9bd46a8fcb84e66a9a068e4d672f3512bb62fd4d0ca9938909bfad61d6f2d785",g=document.getElementById("gate");
