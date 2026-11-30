@@ -339,6 +339,18 @@ def product_page_price(html: str):
     return None, title, True
 
 
+def _mz_price(block, default_inc: bool):
+    """Price from a Powertool/Toolfix price block: sale price first, then
+    the block text; the block's own Inc./Ex. VAT tag decides VAT."""
+    sale = block.select_one(".mz_salePrice")
+    price = money((sale or block).get_text(" ", strip=True))
+    if price is None:
+        return None
+    tag = block.select_one(".mz_taxTag")
+    inc = default_inc if not tag else "inc" in tag.get_text().lower()
+    return inc_vat(price, inc)
+
+
 def powertool_search(comp: dict, product: dict):
     """powertool.ie (custom platform). An exact code jumps straight to the
     product page; otherwise a results list. Prices shown ex VAT."""
@@ -358,7 +370,7 @@ def powertool_search(comp: dict, product: dict):
                 canon = soup.select_one('link[rel="canonical"]')
                 av = soup.select_one('meta[itemprop="availability"]')
                 stock = None if not av else "instock" in av.get("content", "").lower()
-                return {"price": inc_vat(money(det.get_text(" ", strip=True)), comp["prices_include_vat"]),
+                return {"price": _mz_price(det, comp["prices_include_vat"]),
                         "url": canon["href"] if canon else r.url, "title": title, "in_stock": stock}
             continue
         for h3 in soup.select(".mz_list_priInfo h3")[:15]:
@@ -369,11 +381,10 @@ def powertool_search(comp: dict, product: dict):
             if not matches(product, title):
                 continue
             h4 = h3.find_next("h4")
-            sale = h4.select_one(".mz_salePrice") if h4 else None
-            price = money((sale or h4).get_text(" ", strip=True)) if h4 else None
+            price = _mz_price(h4, comp["prices_include_vat"]) if h4 else None
             if price is None:
                 continue
-            return {"price": inc_vat(price, comp["prices_include_vat"]),
+            return {"price": price,
                     "url": urljoin(base, a["href"].split("?")[0]), "title": title, "in_stock": None}
     return None
 
