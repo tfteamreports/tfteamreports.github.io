@@ -1,15 +1,16 @@
 {
- "updated_utc": "2026-11-30T17:14:30Z",
+ "updated_utc": "2026-11-30T17:29:56Z",
  "competitors": [
   "Munster Auto",
   "THMP",
   "Carey Tools",
   "One Stop Motorshop",
-  "The Tool Shed"
+  "The Tool Shed",
+  "Powertool"
  ],
  "summary": {
   "checked": 40,
-  "matched": 23,
+  "matched": 24,
   "undercut": 13,
   "biggest_gap_eur": 35.0
  },
@@ -39,6 +40,15 @@
      "in_stock": true,
      "gap": 11.57,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 153.75,
+     "url": "https://www.powertool.ie/p/milwaukee-18v-55ah-red-lithium-ion-high-demand-battery---m18hb55---4932464712/4932464712",
+     "title": "18v 5.5Ah Red Lithium-Ion (High Demand) Battery - M18HB5.5 - 4932464712",
+     "in_stock": true,
+     "gap": -3.8,
+     "change": null
     },
     {
      "competitor": "Munster Auto",
@@ -91,6 +101,24 @@
      "in_stock": true,
      "gap": -18.9,
      "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 194.83,
+     "url": "https://www.careytools.com/products/148828",
+     "title": "M18 FSAGV115XPDB-0 FUEL™ Angle Grinder with Paddle Switch 18V Bare Unit",
+     "in_stock": true,
+     "gap": -28.78,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 207.87,
+     "url": "https://www.powertool.ie/p/m18-fuel--m18-fsagv115xpdb-0---115mm-paddle-switch-angle-grinder---4933478774/4933478774",
+     "title": "M18 FUEL – M18 FSAGV115XPDB-0 - 115mm Paddle Switch Angle Grinder - 4933478774",
+     "in_stock": true,
+     "gap": -41.82,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -134,6 +162,15 @@
      "in_stock": true,
      "gap": -8.65,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 244.77,
+     "url": "https://www.powertool.ie/p/milwaukee-m18bi-0---18v-inflator---4933478706/4933478706",
+     "title": "M18BI-0 - 18v Inflator - 4933478706",
+     "in_stock": true,
+     "gap": -33.47,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -186,6 +223,15 @@
      "in_stock": true,
      "gap": -81.25,
      "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 365.31,
+     "url": "https://www.careytools.com/products/159687",
+     "title": "M18 FB6 Forge™ Slide Battery Pack 18V 6.0Ah",
+     "in_stock": true,
+     "gap": -120.96,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -211,6 +257,24 @@
      "in_stock": true,
      "gap": 14.65,
      "change": 0.0
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 114.16,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-alis-0-m18-service-area-light-4933498148",
+     "title": "Milwaukee M18 ALIS-0 M18 SERVICE AREA LIGHT",
+     "in_stock": true,
+     "gap": -18.52,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 134.07,
+     "url": "https://www.powertool.ie/p/milwaukee-m18alis-0---m18-usb-multi-directional-area-light---1000l---bare-unit---4933498148/4933498148",
+     "title": "M18ALIS-0 - M18 USB Multi-Directional Area Light - 1000L - Bare Unit - 4933498148",
+     "in_stock": true,
+     "gap": -38.43,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -342,6 +406,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Carey Tools",
+     "price": 91.51,
+     "url": "https://www.careytools.com/products/135964",
+     "title": "M18 B5 REDLITHIUM-ION™ Slide Battery Pack 18V 5.0Ah Li-ion",
+     "in_stock": false,
+     "gap": -15.09,
+     "change": null
+    },
+    {
      "competitor": "Munster Auto",
      "price": 97.11,
      "url": "https://munsterauto.ie/m18b5-m18-5-0ah-redlithium-io-battery/",
@@ -349,6 +422,15 @@
      "in_stock": true,
      "gap": -20.69,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 116.85,
+     "url": "https://www.powertool.ie/p/milwaukee-18v-50ah-red-lithium-ion-battery---m18b5---4932430483/4932430483",
+     "title": "18v 5.0Ah Red Lithium-Ion Battery - M18B5 - 4932430483",
+     "in_stock": true,
+     "gap": -40.43,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -392,6 +474,15 @@
      "in_stock": true,
      "gap": 1.01,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 15.93,
+     "url": "https://www.powertool.ie/p/milwaukee--shockwave-3-piece-impact-duty-adaptor-set---4932479228/4932479228",
+     "title": "SHOCKWAVE 3 Piece Impact Duty Adaptor Set - 4932479228",
+     "in_stock": true,
+     "gap": 0.02,
+     "change": null
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -503,6 +594,15 @@
      "in_stock": true,
      "gap": 2.63,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 7.32,
+     "url": "https://www.powertool.ie/p/milwaukee-inkzall---marker-black---4pc---4932480551/4932480551",
+     "title": "INKZALL - Marker Black - 4pc - 4932480551",
+     "in_stock": true,
+     "gap": 2.63,
+     "change": null
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -528,6 +628,15 @@
      "in_stock": true,
      "gap": 2.43,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 29.46,
+     "url": "https://www.powertool.ie/p/milwaukee-fastback-camo-folding-knife---4932492375/4932492375",
+     "title": "FASTBACK Camo Folding Knife - 4932492375",
+     "in_stock": true,
+     "gap": -2.49,
+     "change": null
     }
    ],
    "cheapest": "Munster Auto",
@@ -553,6 +662,15 @@
      "in_stock": true,
      "gap": -3.45,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 24.54,
+     "url": "https://www.powertool.ie/p/milwaukee-fastback-flip-utility-knife-with-blade-storage---4932471358/4932471358",
+     "title": "FASTBACK Flip Utility Knife with Blade Storage - 4932471358",
+     "in_stock": true,
+     "gap": -5.91,
+     "change": null
     },
     {
      "competitor": "One Stop Motorshop",
@@ -623,6 +741,15 @@
      "change": 0.0
     },
     {
+     "competitor": "One Stop Motorshop",
+     "price": 132.79,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-bhg-0-hot-air-blower-bare-unit-4933459771",
+     "title": "Milwaukee M18 BHG-0 HOT AIR BLOWER (BARE UNIT)",
+     "in_stock": true,
+     "gap": -26.35,
+     "change": null
+    },
+    {
      "competitor": "The Tool Shed",
      "price": 149.95,
      "url": "https://www.thetoolshed.ie/products/copy-of-milwaukee-gift-hamper-set-measuring-safety-glasses-gloves-inkzall-pens",
@@ -630,6 +757,24 @@
      "in_stock": true,
      "gap": -43.51,
      "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 170.97,
+     "url": "https://www.powertool.ie/p/milwaukee-18v-heat-gun---body-only---m18bhg-0---4933459771/4933459771",
+     "title": "18v Heat Gun - Body Only - M18BHG-0 - 4933459771",
+     "in_stock": true,
+     "gap": -64.53,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 197.78,
+     "url": "https://www.careytools.com/products/135969",
+     "title": "M18 BHG-0 Cordless Heat Gun 18V Bare Unit",
+     "in_stock": true,
+     "gap": -91.34,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -683,6 +828,31 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee Thin Metal Cutting Discs 115mm PRO+ 4932478997",
+   "sku": "4932478997",
+   "price": 17.95,
+   "url": "https://toolforce.ie/milwaukee-thin-metal-cutting-discs-pro-4932478997/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/49164/160259/4932478997__55470_1668096456_1280_1280_1794723341__33252.1795154264.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertool",
+     "price": 23.31,
+     "url": "https://www.powertool.ie/p/milwaukee-thin-metal-115mm-cutting-discs-pro---10pc---4932478997/4932478997",
+     "title": "Thin Metal 115mm Cutting Discs PRO+ - 10pc - 4932478997",
+     "in_stock": true,
+     "gap": -5.36,
+     "change": null
+    }
+   ],
+   "cheapest": "Powertool",
+   "cheapest_price": 23.31,
+   "gap_eur": -5.36,
+   "gap_pct": -29.9,
+   "undercut": false,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee Fastback 5 in 1 Folding Knife 4932492454",
    "sku": "4932492454",
    "price": 29.95,
@@ -690,6 +860,15 @@
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54106/253645/4932492454__Hero_1__69971_1758098736_128_1794850173__76488.1795535724.jpg?c=1",
    "competitors": [
+    {
+     "competitor": "Powertool",
+     "price": 36.84,
+     "url": "https://www.powertool.ie/p/milwaukee-fastback-5-in-1-folding-knife---4932492454/4932492454",
+     "title": "FASTBACK 5 in 1 Folding Knife - 4932492454",
+     "in_stock": true,
+     "gap": -6.89,
+     "change": null
+    },
     {
      "competitor": "One Stop Motorshop",
      "price": 37.49,
@@ -709,10 +888,53 @@
      "change": 0.0
     }
    ],
-   "cheapest": "One Stop Motorshop",
-   "cheapest_price": 37.49,
-   "gap_eur": -7.54,
-   "gap_pct": -25.2,
+   "cheapest": "Powertool",
+   "cheapest_price": 36.84,
+   "gap_eur": -6.89,
+   "gap_pct": -23.0,
+   "undercut": false,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Redlithium-ion Battery - 4.0Ah M18B4",
+   "sku": "M18B4",
+   "price": 69.25,
+   "url": "https://toolforce.ie/milwaukee-m18-redlithium-ion-battery-4-0ah-m18b4/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46691/148857/Milwaukee_M18_Redlithium_ion_Battery___4_1794674364__12055.1795104137.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertool",
+     "price": 79.95,
+     "url": "https://www.powertool.ie/p/milwaukee-18v-40ah-red-lithium-ion-battery---m18b4---4932430063/4932430063",
+     "title": "18v 4.0Ah Red Lithium-Ion Battery - M18B4 - 4932430063",
+     "in_stock": true,
+     "gap": -10.7,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 92.99,
+     "url": "https://www.careytools.com/products/135963",
+     "title": "M18 B4 REDLITHIUM-ION™ Slide Battery Pack 18V 4.0Ah Li-ion",
+     "in_stock": false,
+     "gap": -23.74,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 102.1,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-b4-li-ion-4-0-ah-battery-4932430063",
+     "title": "Milwaukee M18 B4 LI-ION 4.0 AH BATTERY",
+     "in_stock": true,
+     "gap": -32.85,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Powertool",
+   "cheapest_price": 79.95,
+   "gap_eur": -10.7,
+   "gap_pct": -15.5,
    "undercut": false,
    "match_margin_pct": null
   },
@@ -760,31 +982,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee M18 Redlithium-ion Battery - 4.0Ah M18B4",
-   "sku": "M18B4",
-   "price": 69.25,
-   "url": "https://toolforce.ie/milwaukee-m18-redlithium-ion-battery-4-0ah-m18b4/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46691/148857/Milwaukee_M18_Redlithium_ion_Battery___4_1794674364__12055.1795104137.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "One Stop Motorshop",
-     "price": 102.1,
-     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-b4-li-ion-4-0-ah-battery-4932430063",
-     "title": "Milwaukee M18 B4 LI-ION 4.0 AH BATTERY",
-     "in_stock": true,
-     "gap": -32.85,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "One Stop Motorshop",
-   "cheapest_price": 102.1,
-   "gap_eur": -32.85,
-   "gap_pct": -47.4,
-   "undercut": false,
-   "match_margin_pct": null
-  },
-  {
    "name": "MILWAUKEE M18 FUEL HIGH TORQUE IMPACT WRENCH 1/2\" ONE-KEY M18ONEFHIWF12-0X",
    "sku": "M18ONEFHIWF12-0X",
    "price": 339.95,
@@ -800,6 +997,15 @@
      "in_stock": true,
      "gap": -40.04,
      "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 382.47,
+     "url": "https://munsterauto.ie/m18-onefhiwf12-0x-1-2-high-tor/",
+     "title": "M18 ONEFHIWF12-0X 1/2 HIGH TOR",
+     "in_stock": true,
+     "gap": -42.52,
+     "change": null
     }
    ],
    "cheapest": "THMP",
@@ -941,21 +1147,6 @@
    "url": "https://toolforce.ie/abracs-proflex-230mm-x-dpc-metal-cutting-disc-pf23030dm/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50244/164781/Abracs_Proflex_230mm_x_3mm_x_22mm_DPC_Me_1794744113__55572.1795172477.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee Thin Metal Cutting Discs 115mm PRO+ 4932478997",
-   "sku": "4932478997",
-   "price": 17.95,
-   "url": "https://toolforce.ie/milwaukee-thin-metal-cutting-discs-pro-4932478997/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/49164/160259/4932478997__55470_1668096456_1280_1280_1794723341__33252.1795154264.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
