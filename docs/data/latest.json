@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-11-30T20:48:20Z",
+ "updated_utc": "2026-11-30T21:00:38Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -349,7 +349,7 @@
      "title": "M18HB5.5 M18 5.5Ah REDLITHIUM-ION HIGH OUTPUT Battery",
      "in_stock": true,
      "gap": -4.97,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -753,7 +753,7 @@
      "price": 199.95,
      "url": "https://mallowtools.ie/products/milwaukee-m18-bi-0-fuel-tyre-inflator-bare-unit",
      "title": "Milwaukee M18BI-0 FUEL Tyre Inflator (Bare Unit)",
-     "in_stock": true,
+     "in_stock": false,
      "gap": 11.35,
      "change": 0.0
     },
