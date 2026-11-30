@@ -2,7 +2,7 @@ name: Check competitor prices
 
 on:
   schedule:
-    - cron: "0 */3 * * *" # every 3 hours UTC
+    - cron: "0 * * * *"   # every hour, on the hour (UTC)
   workflow_dispatch:          # "Run workflow" button for an on-demand check
 
 permissions:
@@ -30,4 +30,5 @@ jobs:
           git config user.email "price-bot@users.noreply.github.com"
           git add docs/data
           git diff --cached --quiet || git commit -m "Price check $(date -u +%F)"
+          git pull --rebase --autostash || true
           git push

@@ -98,6 +98,24 @@
   .drop .pp{font-size:13px}.drop .pp s{color:var(--mut);margin-right:4px}
   .drop .tag{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--red);border-radius:3px;padding:2px 5px}
   .nodrops{color:var(--mut);font-size:14px;padding:4px 0 10px}
+
+  .tright{display:flex;align-items:center;gap:16px}
+  .bell{position:relative;background:none;border:0;color:#fff;cursor:pointer;padding:6px;line-height:0}
+  .bell svg{width:22px;height:22px}
+  .bell .bc{position:absolute;top:0;right:-2px;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/17px Karla,sans-serif;text-align:center;padding:0 4px;border:2px solid #000}
+  .bell .bc[hidden]{display:none}
+  .npanel{position:fixed;top:64px;right:16px;width:340px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;background:#fff;color:#111;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35);z-index:50;border-top:4px solid var(--red)}
+  .npanel[hidden]{display:none}
+  .npanel .nh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-family:Montserrat,sans-serif;font-weight:700;font-size:14px}
+  .npanel .nh button{background:none;border:0;color:var(--mut);cursor:pointer;font:500 12px Karla,sans-serif}
+  .nitem{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:13px;line-height:1.3}
+  .nitem:last-child{border-bottom:0}
+  .nitem.unread{background:#fff5f5}
+  .nitem .thumb{width:40px;height:40px;flex-basis:40px}
+  .nitem .nt{font-weight:700}.nitem .ns{color:var(--mut);font-size:12px;margin-top:2px}
+  .nitem .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:5px;background:var(--red)}
+  .nitem .dot.g{background:#1a9e4b}
+  .nempty{padding:18px 14px;color:var(--mut);font-size:13px}
   @media (max-width:760px){.drop{flex-basis:78%}}
   @media (max-width:760px){
     main{padding:14px}
@@ -165,9 +183,13 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce">
     <span>Insights</span>
   </div>
-  <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span></div>
+  <div class="tright">
+    <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span></div>
+    <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
+  </div>
 </div></div>
 
+<div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
 <main>
   <section class="kpis">
     <div class="kpi"><small>Top sellers checked</small><b id="k-checked">–</b><em id="k-matched">&nbsp;</em></div>
@@ -208,7 +230,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 
   <footer>
     All prices include VAT. Gap = our price minus the cheapest competitor. "To match" is the cheapest competitor price.
-    ▼ / ▲ shows a competitor's price change since the previous check. Checks run automatically every 3 hours.
+    ▼ / ▲ shows a competitor's price change since the previous check. Checks run automatically every hour.
   </footer>
 </main>
 
@@ -290,8 +312,40 @@ fetch((location.hostname.endsWith("githack.com") ? "https://raw.githubuserconten
       <div class="pp"><s>${eur(c.price - c.change)}</s><b>${eur(c.price)}</b> · ours ${eur(p.price)}</div>
       ${hit ? '<span class="tag">Undercuts us</span>' : ""}</div></a>`; }).join("")
     : '<div class="nodrops">No competitor price drops since the last check.</div>';
+  buildNotes(d);
   render();
 }).catch(() => document.getElementById("upd").textContent = "No data yet");
+
+
+function buildNotes(d){
+  const KEY = "tfSeen", seen = JSON.parse(localStorage.getItem(KEY) || "null"), notes = [];
+  d.products.forEach(p => {
+    const old = seen && seen.p[p.sku];
+    if (p.undercut && (!seen || !old || !old.u)) {
+      if (seen) notes.push({p, kind: "under", t: `Now undercut by ${p.cheapest}`, s: `${eur(p.cheapest_price)} vs ours ${eur(p.price)} (−${eur(p.gap_eur)})`, url: p.url});
+    }
+    p.competitors.forEach(c => {
+      const was = seen ? old && old.c[c.competitor] : (c.change ? c.price - c.change : null);
+      if (was != null && c.price < was - 0.009)
+        notes.push({p, kind: "drop", t: `${c.competitor} dropped ${eur(was - c.price)}`, s: `${eur(was)} → ${eur(c.price)} · ours ${eur(p.price)}`, url: c.url});
+    });
+  });
+  notes.sort((a,b) => (a.kind === "under" ? 0 : 1) - (b.kind === "under" ? 0 : 1));
+  const snap = () => { const o = {t: d.updated_utc, p: {}};
+    d.products.forEach(p => o.p[p.sku] = {u: !!p.undercut, c: Object.fromEntries(p.competitors.map(c => [c.competitor, c.price]))});
+    localStorage.setItem(KEY, JSON.stringify(o)); };
+  const bc = document.getElementById("bc"), list = document.getElementById("nlist"), panel = document.getElementById("npanel");
+  const draw = unread => {
+    bc.textContent = notes.length > 99 ? "99+" : notes.length; bc.hidden = !unread || !notes.length;
+    list.innerHTML = notes.length ? notes.slice(0, 50).map(n => `<a class="nitem ${unread ? "unread" : ""}" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="dot ${n.kind === "drop" ? "g" : ""}"></span>${thumb(n.p)}<div><div class="nt">${esc(n.t)}</div><div>${esc(n.p.name)}</div><div class="ns">${esc(n.s)}</div></div></a>`).join("")
+      : '<div class="nempty">Nothing new since your last visit.</div>';
+  };
+  if (!seen) snap();
+  draw(true);
+  document.getElementById("bell").onclick = e => { e.stopPropagation(); panel.hidden = !panel.hidden; if (!panel.hidden) { snap(); bc.hidden = true; } };
+  document.getElementById("nclear").onclick = () => { snap(); notes.length = 0; draw(false); };
+  document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target)) panel.hidden = true; });
+}
 
 function rowsFor(){
   const q = document.getElementById("q").value.toLowerCase();
