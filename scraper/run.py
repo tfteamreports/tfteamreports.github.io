@@ -205,6 +205,7 @@ def matches(product: dict, title: str, extra: str = "") -> bool:
     # also join neighbouring words so "m18 b5" (e.g. from a URL handle) matches "M18B5"
     words = [norm(w) for w in (title + " " + extra).replace("-", " ").split() if norm(w)]
     have |= {a + b for a, b in zip(words, words[1:])}
+    have |= {a + b + c for a, b, c in zip(words, words[1:], words[2:])}
     return bool(want & have)
 
 
@@ -325,10 +326,82 @@ def product_page_price(html: str):
     return None, title, True
 
 
+def powertool_search(comp: dict, product: dict):
+    """powertool.ie (custom platform). An exact code jumps straight to the
+    product page; otherwise a results list. Prices shown ex VAT."""
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        try:
+            r = get(f"{base}/search/keywords/?keywords={quote_plus(code)}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        soup = BeautifulSoup(r.text, "html.parser")
+        det = soup.select_one("#mz_det_price")
+        if det:
+            t = soup.select_one("#mz_prodDetailTitle")
+            title = t.get_text(" ", strip=True) if t else ""
+            if matches(product, title):
+                canon = soup.select_one('link[rel="canonical"]')
+                return {"price": inc_vat(money(det.get_text(" ", strip=True)), comp["prices_include_vat"]),
+                        "url": canon["href"] if canon else r.url, "title": title, "in_stock": True}
+            continue
+        for h3 in soup.select(".mz_list_priInfo h3")[:15]:
+            a = h3.find("a")
+            if not a:
+                continue
+            title = a.get_text(" ", strip=True)
+            if not matches(product, title):
+                continue
+            h4 = h3.find_next("h4")
+            sale = h4.select_one(".mz_salePrice") if h4 else None
+            price = money((sale or h4).get_text(" ", strip=True)) if h4 else None
+            if price is None:
+                continue
+            return {"price": inc_vat(price, comp["prices_include_vat"]),
+                    "url": urljoin(base, a["href"].split("?")[0]), "title": title, "in_stock": True}
+    return None
+
+
+def carey_search(comp: dict, product: dict):
+    """careytools.com search box API returns product links + titles; the
+    price comes from the product page JSON-LD (inc VAT)."""
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        try:
+            html = get(f"{base}/application/api/careys_search_box.php?search={quote_plus(code)}").text
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        for a in soup.select('a[href*="/products/"]')[:10]:
+            t = a.select_one(".search_box_title")
+            title = t.get_text(" ", strip=True) if t else a.get_text(" ", strip=True)
+            if not matches(product, title):
+                continue
+            url = urljoin(base, a["href"])
+            try:
+                page = get(url).text
+            except Exception as e:  # noqa: BLE001
+                print(f"  {comp['name']}: {e}")
+                continue
+            # JSON-LD offers.price is the inc-VAT price (ex-VAT x 1.23, unrounded);
+            # the "€X (Inc. VAT)" text on the page is a promo banner, not this product.
+            m = re.search(r'"offers"\s*:\s*\{[^}]*?"price"\s*:\s*"?([\d.]+)', page)
+            if not m:
+                continue
+            stock = re.search(r'"availability"\s*:\s*"[^"]*/(\w+)"', page)
+            return {"price": round(float(m.group(1)), 2), "url": url, "title": title,
+                    "in_stock": not (stock and stock.group(1) == "OutOfStock")}
+    return None
+
+
 ADAPTERS = {
     "shopify_suggest": shopify_suggest,
     "bigcommerce_search": bigcommerce_search,
     "url_map": url_map,
+    "powertool_search": powertool_search,
+    "carey_search": carey_search,
 }
 
 
