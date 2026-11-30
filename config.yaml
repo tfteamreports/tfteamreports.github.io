@@ -63,3 +63,8 @@ competitors:
     type: powertool_search            # same shop platform as Powertool; reads each price's own Inc./Ex. VAT tag
     base_url: https://www.toolfix.ie
     prices_include_vat: true
+
+  - name: ToolGuy
+    type: powertool_search            # same shop platform as Powertool/Toolfix; sale price + Inc. VAT tag
+    base_url: https://www.toolguy.ie
+    prices_include_vat: true
