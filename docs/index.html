@@ -300,6 +300,14 @@
 #newbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:600 13px Karla,sans-serif;z-index:90;display:none;gap:10px;align-items:center}
 #newbar button{background:#ff0000;color:#fff;border:0;border-radius:4px;padding:6px 10px;font:700 12px Montserrat,sans-serif;cursor:pointer}
 @media print{.rfr,#newbar{display:none!important}}
+.trgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trc{background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:16px 18px}
+.trc h3{margin:0 0 4px;font:700 14px Montserrat,sans-serif;color:#111}
+.trbig{font:800 22px Montserrat,sans-serif;color:#111;margin-bottom:6px}.trbig small{font:600 12px Karla,sans-serif;color:#5c5c5c;margin-left:6px}
+.trc svg{width:100%;height:auto;display:block}.trleg{font:600 12px Karla,sans-serif;color:#5c5c5c;margin-top:6px}
+.trleg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
+@media(max-width:760px){.trgrid{grid-template-columns:1fr}}
+@media print{#trends{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -356,7 +364,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
 <nav class="snav"><div class="in">
-  <a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#rivals">Rivals</a><a href="#products">Products</a>
+  <a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#trends">Trends</a><a href="#rivals">Rivals</a><a href="#products">Products</a>
 </div></nav>
 <header class="hero"><div class="in"><div class="prdate" id="prdate"></div>
   <div><div class="eyebrow">Competitor price report</div><h1>Toolforce vs Irish rivals</h1>
@@ -389,6 +397,13 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     </div>
   </section>
 
+  <section class="sec" id="trends">
+    <div class="sech"><h2>Price movements over time</h2><p>Every hourly check, across all 100 top sellers. Builds up over the week</p></div>
+    <div class="trgrid">
+      <div class="trc"><h3>Items where a rival is cheaper</h3><div class="trbig" id="tr1n">–</div><div id="tr1"></div></div>
+      <div class="trc"><h3>Average price, Toolforce vs cheapest rival</h3><div class="trbig" id="tr2n">–</div><div id="tr2"></div></div>
+    </div>
+  </section>
   <section class="sec" id="rivals">
     <div class="sech"><h2>Who's undercutting us</h2><p>Tap a rival to filter the product list</p></div>
     <div class="rivwarn" id="rivwarn" hidden></div>
@@ -742,6 +757,36 @@ document.getElementById("csv").onclick = () => {
       bar("You have the newest prices."+(window.tfNext?" Next check ~"+window.tfNext:""),false)})
     .catch(function(){btn.classList.remove("spin");btn.innerHTML="&#x21bb; Refresh";bar("Couldn't reach the data, try again in a minute",false)})};
   setInterval(function(){latest().then(function(u){if(loaded&&u!==loaded)bar("New prices are in",true)}).catch(function(){})},5*60e3);
+})();
+</script>
+<script>
+(function(){
+  function draw(el,series,opt){
+    var W=560,H=200,L=44,R=12,T=12,B=26,all=[];series.forEach(function(se){se.pts.forEach(function(p){all.push(p)})});
+    if(all.length<2){el.innerHTML='<p class="trleg">Not enough checks yet.</p>';return}
+    var xs=all.map(function(p){return p[0]}),ys=all.map(function(p){return p[1]});
+    var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+    if(opt.zero)y0=0; var pad=(y1-y0)*.15||1; y1+=pad; if(!opt.zero)y0-=pad;
+    var X=function(v){return L+(W-L-R)*(x1>x0?(v-x0)/(x1-x0):.5)},Y=function(v){return T+(H-T-B)*(1-(v-y0)/(y1-y0))};
+    var g='';for(var k=0;k<=3;k++){var v=y0+(y1-y0)*k/3;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eee"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="#777">'+opt.fmt(v)+'</text>'}
+    var f=function(t){return new Date(t).toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"})};
+    g+='<text x="'+L+'" y="'+(H-6)+'" font-size="11" fill="#777">'+f(x0)+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" fill="#777">'+f(x1)+'</text>';
+    series.forEach(function(se){var d=se.pts.map(function(p,i){return(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join(' ');
+      if(se.fill)g+='<path d="'+d+' L'+X(se.pts[se.pts.length-1][0])+' '+Y(y0)+' L'+X(se.pts[0][0])+' '+Y(y0)+'Z" fill="'+se.fill+'"/>';
+      g+='<path d="'+d+'" fill="none" stroke="'+se.c+'" stroke-width="2.5"'+(se.dash?' stroke-dasharray="6 4"':'')+'/>';
+      var l=se.pts[se.pts.length-1];g+='<circle cx="'+X(l[0])+'" cy="'+Y(l[1])+'" r="3.5" fill="'+se.c+'"/>'});
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img">'+g+'</svg>'+(opt.leg||'');
+  }
+  fetch("data/trend.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(t){
+    var by={};Object.keys(t).forEach(function(sku){(t[sku]||[]).forEach(function(p){var ts=Date.parse(p[0]);if(isNaN(ts))return;ts=Math.round(ts/600e3)*600e3;
+      var b=by[ts]||(by[ts]={n:0,u:0,o:0,c:0,m:0});b.n++;if(p[1]!=null&&p[2]!=null){b.m++;b.o+=p[1];b.c+=p[2];if(p[2]<p[1]-0.005)b.u++}})});
+    var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b}).filter(function(k){return by[k].n>=20});
+    var u=ks.map(function(k){return[k,by[k].u]}),o=ks.map(function(k){return[k,by[k].o/Math.max(by[k].m,1)]}),c=ks.map(function(k){return[k,by[k].c/Math.max(by[k].m,1)]});
+    if(u.length){var a=u[0][1],z=u[u.length-1][1],d=z-a;document.getElementById("tr1n").innerHTML=z+'<small>'+(d===0?'no change':(d>0?'▲ '+d:'▼ '+(-d))+' since first check')+'</small>'}
+    if(o.length){var lo=o[o.length-1][1],lc=c[c.length-1][1];document.getElementById("tr2n").innerHTML='€'+lo.toFixed(2)+'<small>vs €'+lc.toFixed(2)+' cheapest rival, matched items</small>'}
+    draw(document.getElementById("tr1"),[{pts:u,c:"#ff0000",fill:"rgba(255,0,0,.08)"}],{zero:true,fmt:function(v){return Math.round(v)}});
+    draw(document.getElementById("tr2"),[{pts:o,c:"#111"},{pts:c,c:"#ff0000",dash:true}],{fmt:function(v){return"€"+Math.round(v)},leg:'<div class="trleg"><i style="background:#111"></i>Toolforce<i style="background:#ff0000"></i>Cheapest rival</div>'});
+  }).catch(function(){});
 })();
 </script>
 </body>
