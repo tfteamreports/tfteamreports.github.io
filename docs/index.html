@@ -482,7 +482,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     document.getElementById("upd").innerHTML = "Updated <b>" + ago(t) + "</b> · " + t.toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
     if (Date.now() - t > 3 * 3600e3) document.getElementById("dot").classList.add("stale");
   } else document.getElementById("upd").textContent = "Updated " + d.updated_utc;
-  if (!isNaN(t)) { const nx = new Date(t + 3600e3); window.tfNext = nx.toLocaleTimeString("en-IE",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}); document.getElementById("upd").innerHTML += " · next ~" + window.tfNext; }
+  document.getElementById("upd").innerHTML += " · checks hourly";
 
   const P = d.products, matched = P.filter(p => p.competitors.length), under = P.filter(p => p.undercut);
   const best = matched.filter(p => p.gap_eur != null && p.gap_eur <= 0).length;
@@ -754,7 +754,7 @@ document.getElementById("csv").onclick = () => {
   btn.onclick=function(){btn.classList.add("spin");btn.innerHTML="&#x21bb; Checking…";
     latest().then(function(u){ if(loaded&&u!==loaded){location.reload();return}
       btn.classList.remove("spin");btn.innerHTML="&#x21bb; Refresh";
-      bar("You have the newest prices."+(window.tfNext?" Next check ~"+window.tfNext:""),false)})
+      bar("You have the newest prices. New ones arrive hourly.",false)})
     .catch(function(){btn.classList.remove("spin");btn.innerHTML="&#x21bb; Refresh";bar("Couldn't reach the data, try again in a minute",false)})};
   setInterval(function(){latest().then(function(u){if(loaded&&u!==loaded)bar("New prices are in",true)}).catch(function(){})},5*60e3);
 })();
