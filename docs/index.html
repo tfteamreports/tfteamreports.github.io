@@ -181,7 +181,7 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
   if (m < 1) return "just now"; if (m < 60) return m + " min ago";
   const h = Math.round(m / 60); return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago"; }
 
-fetch((location.hostname.endsWith("githack.com") ? "https://raw.githubusercontent.com/RONAN205/Gut-hub-new-/main/docs/" : "") + "data/latest.json?" + Date.now()).then(r => r.json()).then(d => {
+fetch((location.hostname.endsWith("githack.com") ? "https://raw.githubusercontent.com/RONAN205/tf-reports/main/docs/" : "") + "data/latest.json?" + Date.now()).then(r => r.json()).then(d => {
   data = d;
   const t = parseTime(d.updated_utc);
   if (!isNaN(t)) {
