@@ -476,7 +476,7 @@ def main():
     print(f"Done: {out['summary']}")
 
 
-def update_trend(out: dict, keep: int = 56) -> None:
+def update_trend(out: dict, keep: int = 168) -> None:
     """docs/data/trend.json: per SKU, the last `keep` checks (about a week at
     3-hourly) of [time, our price, cheapest competitor price]."""
     path = DATA / "trend.json"
