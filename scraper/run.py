@@ -200,6 +200,9 @@ def matches(product: dict, title: str, extra: str = "") -> bool:
         return False  # a part/accessory for the product, not the product itself
     want = {norm(c) for c in product["codes"] if len(norm(c)) >= 4}
     have = tokens(title) | tokens(extra)
+    # also join neighbouring words so "m18 b5" (e.g. from a URL handle) matches "M18B5"
+    words = [norm(w) for w in (title + " " + extra).replace("-", " ").split() if norm(w)]
+    have |= {a + b for a, b in zip(words, words[1:])}
     return bool(want & have)
 
 
