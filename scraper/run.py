@@ -191,7 +191,13 @@ def csv_products(path: Path) -> list[dict]:
 
 
 # ------------------------------------------------------ competitor lookups
+ACCESSORY_WORDS = ("to fit", "replacement", "suitable for", "compatible with", "spare ")
+
+
 def matches(product: dict, title: str, extra: str = "") -> bool:
+    low = title.lower()
+    if any(w in low for w in ACCESSORY_WORDS) and not any(w in product["name"].lower() for w in ACCESSORY_WORDS):
+        return False  # a part/accessory for the product, not the product itself
     want = {norm(c) for c in product["codes"] if len(norm(c)) >= 4}
     have = tokens(title) | tokens(extra)
     return bool(want & have)
@@ -344,6 +350,8 @@ def main():
             res = ADAPTERS[comp["type"]](comp, p)
             if not res or not res.get("price"):
                 continue
+            if res["price"] < 0.4 * p["price"]:
+                continue  # far too cheap: almost certainly a different item
             before = prev.get(p["sku"], {}).get(comp["name"])
             found.append({
                 "competitor": comp["name"], **res,
