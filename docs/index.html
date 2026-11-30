@@ -295,6 +295,11 @@
     .bar{padding:8px}
     .ftlogo{align-items:flex-start}
   }
+.rfr{margin-left:10px;background:#ff0000;color:#fff;border:0;border-radius:4px;padding:4px 10px;font:600 12px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.rfr:hover{background:#d10000}.rfr.spin{opacity:.7;pointer-events:none}
+#newbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:600 13px Karla,sans-serif;z-index:90;display:none;gap:10px;align-items:center}
+#newbar button{background:#ff0000;color:#fff;border:0;border-radius:4px;padding:6px 10px;font:700 12px Montserrat,sans-serif;cursor:pointer}
+@media print{.rfr,#newbar{display:none!important}}
 </style>
 </head>
 <body>
@@ -344,7 +349,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     <span>Insights</span>
   </div>
   <div class="tright">
-    <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span></div>
+    <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span><button id="rfr" class="rfr" title="Get the newest prices">&#x21bb; Refresh</button></div>
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
   </div>
 </div></div>
@@ -462,6 +467,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     document.getElementById("upd").innerHTML = "Updated <b>" + ago(t) + "</b> · " + t.toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
     if (Date.now() - t > 3 * 3600e3) document.getElementById("dot").classList.add("stale");
   } else document.getElementById("upd").textContent = "Updated " + d.updated_utc;
+  if (!isNaN(t)) { const nx = new Date(t + 3600e3); window.tfNext = nx.toLocaleTimeString("en-IE",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}); document.getElementById("upd").innerHTML += " · next ~" + window.tfNext; }
 
   const P = d.products, matched = P.filter(p => p.competitors.length), under = P.filter(p => p.undercut);
   const best = matched.filter(p => p.gap_eur != null && p.gap_eur <= 0).length;
@@ -721,6 +727,22 @@ document.getElementById("csv").onclick = () => {
   const blob = new Blob([[head.join(","), ...lines].join("\n")], {type:"text/csv"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "toolforce-undercuts.csv"; a.click(); };
+</script>
+<script>
+(function(){
+  var loaded=null, btn=document.getElementById("rfr");
+  function latest(){return fetch("data/latest.json?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){return d.updated_utc})}
+  latest().then(function(u){loaded=u}).catch(function(){});
+  function bar(msg,act){var b=document.getElementById("newbar");if(!b){b=document.createElement("div");b.id="newbar";document.body.appendChild(b)}
+    b.innerHTML="<span>"+msg+"</span>"+(act?"<button>Show</button>":"");b.style.display="flex";
+    if(act)b.querySelector("button").onclick=function(){location.reload()}; else setTimeout(function(){b.style.display="none"},3500)}
+  btn.onclick=function(){btn.classList.add("spin");btn.innerHTML="&#x21bb; Checking…";
+    latest().then(function(u){ if(loaded&&u!==loaded){location.reload();return}
+      btn.classList.remove("spin");btn.innerHTML="&#x21bb; Refresh";
+      bar("You have the newest prices."+(window.tfNext?" Next check ~"+window.tfNext:""),false)})
+    .catch(function(){btn.classList.remove("spin");btn.innerHTML="&#x21bb; Refresh";bar("Couldn't reach the data, try again in a minute",false)})};
+  setInterval(function(){latest().then(function(u){if(loaded&&u!==loaded)bar("New prices are in",true)}).catch(function(){})},5*60e3);
+})();
 </script>
 </body>
 </html>
