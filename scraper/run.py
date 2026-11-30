@@ -144,7 +144,10 @@ def code_variants(codes: list[str]) -> list[str]:
             v2 = re.sub(r"^(DRA|SIP)(?=\d{4,}$)", "", v, flags=re.I)
             out.append(v2)
             out.append(re.sub(r"-(XJ|GB|QW|GB1)$", "", v2, flags=re.I))
-    return list(dict.fromkeys(o for o in out if len(norm(o)) >= 4))
+    # a usable code has a digit and isn't a spec like 10W40 (oil grade) - "FREEFLEX" or
+    # "10W40" would match any brand's product with that word
+    ok = lambda o: len(norm(o)) >= 4 and re.search(r"\d", o) and not re.fullmatch(r"\d{1,2}W-?\d{2}", o, re.I)
+    return list(dict.fromkeys(o for o in out if ok(o)))
 
 
 def storefront_top_sellers() -> list[dict]:
