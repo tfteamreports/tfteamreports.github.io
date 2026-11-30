@@ -533,7 +533,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   ["urgent","raise","only","ours","drops"].forEach(id => {
     document.getElementById("n-" + id).textContent = document.querySelectorAll("#" + id + " .drop").length; });
   document.getElementById("n-only").textContent = only.length;
-  document.getElementById("h-rivals").textContent = d.competitors.length + (SFX.items ? 1 : 0);
+  document.getElementById("h-rivals").textContent = d.competitors.length;
   document.getElementById("h-checks").textContent = Math.max(0, ...Object.values(trend).map(v => v.length));
   document.getElementById("hsub").textContent = `Top ${P.length} best sellers · ${matched.length} found at a rival · checked hourly`;
   buildNotes(d);
@@ -640,7 +640,7 @@ function openHistory(sku){
       ${chip("Toolforce now", eur(p.price))}
       ${chip("Cheapest rival", p.cheapest_price != null ? eur(p.cheapest_price) : "–", p.undercut ? "bad" : "")}
       ${chip("Gap", p.gap_eur != null ? (p.gap_eur > 0 ? "−" + eur(p.gap_eur) : "+" + eur(-p.gap_eur)) : "–", p.undercut ? "bad" : "good")}
-      ${chip("Lowest rival seen", riv.length ? eur(Math.min(...riv)) : "–")}
+      ${chip("Lowest seen", riv.length ? eur(Math.min(...riv)) : "–")}
       ${chip("Our changes", changes)}
       ${ranks.length > 1 ? chip("Rank", "#" + ranks[0] + " → #" + ranks[ranks.length - 1]) : ""}
     </div>
