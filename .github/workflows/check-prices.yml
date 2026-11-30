@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# one check at a time; a newer request waits instead of piling up
+concurrency:
+  group: price-check
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-latest

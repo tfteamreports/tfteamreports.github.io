@@ -1,0 +1,33 @@
+name: Hourly timer
+
+# GitHub's own schedule is unreliable on new repos. This timer waits an hour,
+# starts a price check, then restarts itself, so checks keep coming hourly.
+# To stop it: Actions > Hourly timer > cancel the running one.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 */6 * * *"   # revives the timer if it ever stops
+
+permissions:
+  actions: write
+
+concurrency:
+  group: hourly-timer
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - name: Wait an hour
+        run: sleep 3540
+      - name: Start a price check, then restart this timer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="https://api.github.com/repos/${{ github.repository }}/actions/workflows"
+          for wf in check-prices.yml hourly-timer.yml; do
+            curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$api/$wf/dispatches" -d '{"ref":"main"}' && echo "started $wf"
+          done
