@@ -355,7 +355,15 @@ def powertool_search(comp: dict, product: dict):
     """powertool.ie (custom platform). An exact code jumps straight to the
     product page; otherwise a results list. Prices shown ex VAT."""
     base = comp["base_url"].rstrip("/")
+    # The search finds nothing for a full code with a suffix ("M18FSAGV115XPDB-0")
+    # but finds it without one; the matcher still demands the exact code.
+    queries = []
     for code in product["codes"]:
+        c = code.replace(" ", "")
+        for q in (code, c, c.rsplit("-", 1)[0] if "-" in c else ""):
+            if len(q) >= 5 and q not in queries:
+                queries.append(q)
+    for code in queries:
         try:
             r = get(f"{base}/search/keywords/?keywords={quote_plus(code)}")
         except Exception as e:  # noqa: BLE001

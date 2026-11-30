@@ -85,6 +85,7 @@
   .pwrap{display:flex;gap:12px;align-items:flex-start}
   .rk{color:#ff0000;font-weight:700}
   .sfx{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#555;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+  .sfd{font-weight:400;color:#888;font-size:11px}
   .sfx:hover{color:#ff0000;border-color:#ff0000}
   .gap.hold{background:#fff4d6;color:#8a5a00}
   .thumb{width:56px;height:56px;flex:0 0 56px;border:1px solid var(--line);border-radius:6px;background:#fff;object-fit:contain;display:block}
@@ -242,7 +243,8 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 <script>
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let trend = {};
+let trend = {}, SFX = {};
+fetch("data/screwfix.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { SFX = j || {}; if (data) render(); }).catch(() => {});
 fetch("data/trend.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(t => { trend = t || {}; if (data) render(); }).catch(() => {});
 function spark(sku){
   const pts = (trend[sku] || []).filter(p => p[1] != null);
@@ -374,7 +376,9 @@ function render(){
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
       return `<div class="cp ${cls}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
     }).join("") || '<span class="oos">Not found at competitors</span>';
-    const sfx = `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Check Screwfix ↗</a>`;
+    const sf = SFX.items && SFX.items[p.sku];
+    const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">Screwfix</a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
+      : `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Check Screwfix ↗</a>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
       : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span>`
