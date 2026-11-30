@@ -24,7 +24,7 @@ competitors:
     prices_include_vat: true
 
   - name: Carey Tools
-    type: url_map                     # Carey's search runs in JavaScript, so give product URLs in competitor_urls.csv
+    type: carey_search                # Carey's search-box API, then the product page's Inc. VAT price
     base_url: https://www.careytools.com
     prices_include_vat: true
 
@@ -37,6 +37,11 @@ competitors:
     type: shopify_suggest
     base_url: https://www.thetoolshed.ie
     prices_include_vat: true
+
+  - name: Powertool
+    type: powertool_search            # powertool.ie shows prices ex VAT; 23% added
+    base_url: https://www.powertool.ie
+    prices_include_vat: false
 
 # Add more later, e.g.
 #  - name: Some Shopify store
