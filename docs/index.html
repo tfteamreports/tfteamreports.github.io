@@ -110,6 +110,8 @@
   .drop.rse{border-left-color:#1a9e4b}
   .drop .gu{color:#1a9e4b;font-weight:700}
   .drop.onl{border-left-color:#111}
+  .drop.ourc{border-left-color:#555}
+  .drop .rup{color:#1a9e4b;font-weight:700}.drop .rdn{color:var(--red);font-weight:700}
   .nodrops{color:var(--mut);font-size:14px;padding:4px 0 10px}
 
   .tright{display:flex;align-items:center;gap:16px}
@@ -220,6 +222,9 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
   <h2>Only at Toolforce <span class="h2s" id="onlyn">top sellers no rival stocks</span></h2>
   <section class="drops" id="only"><div class="nodrops">Loading…</div></section>
 
+  <h2>Did our price change work? <span class="h2s">Toolforce price changes this week and best-seller rank since</span></h2>
+  <section class="drops" id="ours"><div class="nodrops">Loading…</div></section>
+
   <h2>Price drops since last check</h2>
   <section class="drops" id="drops"><div class="nodrops">Loading…</div></section>
 
@@ -261,7 +266,7 @@ const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{m
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let trend = {}, SFX = {};
 const sfxP = fetch("data/screwfix.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { SFX = j || {}; }).catch(() => {});
-fetch("data/trend.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(t => { trend = t || {}; if (data) render(); }).catch(() => {});
+const trendP = fetch("data/trend.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(t => { trend = t || {}; }).catch(() => {});
 function spark(sku){
   const pts = (trend[sku] || []).filter(p => p[1] != null);
   if (pts.length < 2) return "";
@@ -285,7 +290,7 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
   if (m < 1) return "just now"; if (m < 60) return m + " min ago";
   const h = Math.round(m / 60); return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago"; }
 
-sfxP.then(() => fetch("data/latest.json", {cache: "no-cache"})).then(r => r.json()).then(d => {
+Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cache"})).then(r => r.json()).then(d => {
   data = d;
   const t = parseTime(d.updated_utc);
   if (!isNaN(t)) {
@@ -360,6 +365,23 @@ sfxP.then(() => fetch("data/latest.json", {cache: "no-cache"})).then(r => r.json
       <div class="nm">${esc(p.name)}</div>
       <div class="pp">Ours <b>${eur(p.price)}</b> · no rival found</div></div></a>`).join("")
     : '<div class="nodrops">Every top seller is stocked by at least one rival.</div>';
+  // Did our price change work: our last price change in the trend window, rank before vs now
+  const oc = [];
+  P.forEach(p => { const pts = trend[p.sku] || []; if (pts.length < 2) return;
+    let i = pts.length - 1; while (i > 0 && pts[i-1][1] === pts[pts.length-1][1]) i--;
+    if (i === 0) return;
+    const before = pts[i-1], now = pts[pts.length-1];
+    oc.push({p, from: before[1], to: now[1], rb: before[3], rn: p.rank, when: parseTime(pts[i][0])}); });
+  oc.sort((a,b) => b.when - a.when);
+  document.getElementById("ours").innerHTML = oc.length ? oc.slice(0, 12).map(({p, from, to, rb, rn, when}) => {
+    const mv = rb && rn ? rb - rn : null;
+    const rk = mv == null ? (rn ? `now #${rn} seller` : "") : mv > 0 ? `<span class="rup">▲ up ${mv} places</span> (#${rb} → #${rn})` : mv < 0 ? `<span class="rdn">▼ down ${-mv}</span> (#${rb} → #${rn})` : `no rank change (#${rn})`;
+    return `<a class="drop ourc" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
+      <div class="who">Changed ${isNaN(when) ? "" : ago(when)}</div>
+      <div class="nm">${esc(p.name)}</div>
+      <div class="pp"><s>${eur(from)}</s><b>${eur(to)}</b>${p.cheapest_price ? ` · rival ${eur(p.cheapest_price)}` : ""}</div>
+      <div class="pp">${rk}</div></div></a>`; }).join("")
+    : '<div class="nodrops">No Toolforce price changes this week yet. When you change a price, it shows here with how its sales rank moved.</div>';
   const drops = [];
   P.forEach(p => p.competitors.forEach(c => { if (c.change && c.change < 0) drops.push({p, c}); }));
   drops.sort((a,b) => a.c.change - b.c.change);

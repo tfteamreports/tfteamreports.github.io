@@ -526,7 +526,7 @@ def main():
 
 def update_trend(out: dict, keep: int = 168) -> None:
     """docs/data/trend.json: per SKU, the last `keep` checks (about a week at
-    3-hourly) of [time, our price, cheapest competitor price]."""
+    hourly) of [time, our price, cheapest competitor price, bestseller rank]."""
     path = DATA / "trend.json"
     try:
         trend = json.loads(path.read_text())
@@ -537,7 +537,7 @@ def update_trend(out: dict, keep: int = 168) -> None:
         pts = trend.setdefault(r["sku"], [])
         if pts and pts[-1][0] == t:
             continue
-        pts.append([t, r["price"], r["cheapest_price"]])
+        pts.append([t, r["price"], r["cheapest_price"], r.get("rank")])
         del pts[:-keep]
     live = {r["sku"] for r in out["products"]}
     trend = {k: v for k, v in trend.items() if k in live}
