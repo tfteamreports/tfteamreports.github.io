@@ -84,6 +84,8 @@
 
   .pwrap{display:flex;gap:12px;align-items:flex-start}
   .rk{color:#ff0000;font-weight:700}
+  .sfx{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#555;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+  .sfx:hover{color:#ff0000;border-color:#ff0000}
   .gap.hold{background:#fff4d6;color:#8a5a00}
   .thumb{width:56px;height:56px;flex:0 0 56px;border:1px solid var(--line);border-radius:6px;background:#fff;object-fit:contain;display:block}
   .pinfo{min-width:0}
@@ -372,6 +374,7 @@ function render(){
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
       return `<div class="cp ${cls}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
     }).join("") || '<span class="oos">Not found at competitors</span>';
+    const sfx = `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Check Screwfix ↗</a>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
       : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span>`
@@ -380,7 +383,7 @@ function render(){
     return `<tr class="${p.undercut ? "under" : ""}">
       <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span>${spark(p.sku)}</div></div></td>
       <td class="num" data-l="Our price"><span class="ours">${eur(p.price)}</span></td>
-      <td class="comps">${cs}</td>
+      <td class="comps">${cs}${sfx}</td>
       <td class="num" data-l="Gap">${gap}</td>
       <td class="num" data-l="To match">${match}</td>
     </tr>`;
