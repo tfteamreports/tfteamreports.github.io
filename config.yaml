@@ -3,12 +3,22 @@
 
 vat_rate: 0.23                       # Irish standard VAT
 toolforce_prices_include_vat: true   # only used with API keys or products.csv
-top_sellers: 40                      # how many toolforce best sellers to check
+top_sellers: 100                     # how many toolforce best sellers to check (after the filters below)
 min_undercut_eur: 0.50               # ignore gaps smaller than this
 request_delay_seconds: 1.5           # be polite to competitor sites
 
 toolforce:
   base_url: https://toolforce.ie
+  min_price_eur: 25      # skip cheap consumables (discs, bits, wipes) where a gap is pennies
+  brands:                # only brands other Irish shops also stock, so every row can be compared
+    - Milwaukee
+    - DeWalt
+    - Makita
+    - Sealey
+    - Draper
+    - SIP Industrial
+    - Autel
+    - Ring
   source: storefront     # reads best sellers + live prices from the public site, no API key needed
                          # (BigCommerce API keys, if ever added as secrets, take priority; or use: csv)
 

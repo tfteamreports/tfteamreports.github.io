@@ -83,6 +83,7 @@
   /* mobile: rows become cards */
 
   .pwrap{display:flex;gap:12px;align-items:flex-start}
+  .rk{color:#ff0000;font-weight:700}
   .thumb{width:56px;height:56px;flex:0 0 56px;border:1px solid var(--line);border-radius:6px;background:#fff;object-fit:contain;display:block}
   .pinfo{min-width:0}
   .spark{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--mut)}
@@ -373,7 +374,7 @@ function render(){
       : `<span class="gap ok">${p.gap_eur <= 0 ? "Cheapest" : "Level"}</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${esc(p.sku)}</span>${spark(p.sku)}</div></div></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span>${spark(p.sku)}</div></div></td>
       <td class="num" data-l="Our price"><span class="ours">${eur(p.price)}</span></td>
       <td class="comps">${cs}</td>
       <td class="num" data-l="Gap">${gap}</td>

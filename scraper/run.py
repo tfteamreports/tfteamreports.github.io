@@ -11,6 +11,7 @@ Toolforce competitor price undercut checker.
 No AI, no paid services. Runs on GitHub Actions for free.
 """
 from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor
 
 import csv
 import datetime as dt
@@ -108,7 +109,9 @@ def storefront_top_sellers() -> list[dict]:
     n = int(CFG.get("top_sellers", 40))
     base = CFG["toolforce"]["base_url"].rstrip("/")
     query = CFG["toolforce"].get("storefront_query", "a")
-    out, page = [], 1
+    brands = {b.lower() for b in CFG["toolforce"].get("brands", [])}
+    min_price = float(CFG["toolforce"].get("min_price_eur", 0))
+    out, seen, page, rank, skipped = [], set(), 1, 0, 0
     while len(out) < n and page <= 10:
         url = (f"{base}/search.php?search_query={quote_plus(query)}"
                f"&sort=bestselling&limit=100&section=product&page={page}")
@@ -121,14 +124,24 @@ def storefront_top_sellers() -> list[dict]:
         if not items:
             break
         for p in items:
+            rank += 1
             price = ((p.get("price") or {}).get("with_tax") or {}).get("value")
             if price is None:
                 continue
             sku = (p.get("sku") or "").strip()
+            brand = ((p.get("brand") or {}).get("name") or "").strip()
+            # Only products worth watching: a brand other shops also stock,
+            # a price where a gap matters, and one row per SKU.
+            if (brands and brand.lower() not in brands) or float(price) < min_price or not sku or sku in seen:
+                skipped += 1
+                continue
+            seen.add(sku)
             codes = list(dict.fromkeys([c for c in [sku, *name_codes(p["name"])] if c]))
             img = ((p.get("image") or {}).get("data") or "").replace("{:size}", "160x160")
             out.append({
                 "name": p["name"].strip(),
+                "brand": brand,
+                "rank": rank,
                 "image": img,
                 "sku": sku,
                 "codes": codes,
@@ -140,7 +153,7 @@ def storefront_top_sellers() -> list[dict]:
             if len(out) >= n:
                 break
         page += 1
-    print(f"Read {len(out)} best sellers from toolforce.ie")
+    print(f"Read {len(out)} best sellers from toolforce.ie (skipped {skipped} off-brand, cheap or duplicate)")
     return out
 
 
@@ -426,8 +439,15 @@ def main():
     for i, p in enumerate(products, 1):
         print(f"[{i}/{len(products)}] {p['name']}")
         found = []
-        for comp in comps:
-            res = ADAPTERS[comp["type"]](comp, p)
+        def look(comp):
+            try:
+                return comp, ADAPTERS[comp["type"]](comp, p)
+            except Exception as e:  # noqa: BLE001
+                print(f"  {comp['name']}: {e}")
+                return comp, None
+        with ThreadPoolExecutor(max_workers=len(comps)) as pool:
+            results = list(pool.map(look, comps))  # one request at a time per site, sites in parallel
+        for comp, res in results:
             if not res or not res.get("price"):
                 continue
             if res["price"] < 0.4 * p["price"]:
@@ -441,7 +461,7 @@ def main():
         cheapest = min(found, key=lambda c: c["price"]) if found else None
         undercut = bool(cheapest and p["price"] - cheapest["price"] >= min_gap)
         row = {
-            **{k: p[k] for k in ("name", "sku", "price", "url", "total_sold")},
+            **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold")},
             "image": p.get("image") or prev_img.get(p["sku"]),
             "competitors": sorted(found, key=lambda c: c["price"]),
             "cheapest": cheapest["competitor"] if cheapest else None,
