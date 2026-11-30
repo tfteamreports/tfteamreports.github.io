@@ -780,7 +780,7 @@ document.getElementById("csv").onclick = () => {
   fetch("data/trend.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(t){
     var by={};Object.keys(t).forEach(function(sku){(t[sku]||[]).forEach(function(p){var ts=Date.parse(p[0]);if(isNaN(ts))return;ts=Math.round(ts/600e3)*600e3;
       var b=by[ts]||(by[ts]={n:0,u:0,o:0,c:0,m:0});b.n++;if(p[1]!=null&&p[2]!=null){b.m++;b.o+=p[1];b.c+=p[2];if(p[2]<p[1]-0.005)b.u++}})});
-    var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b}).filter(function(k){return by[k].n>=20});
+    var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b}).filter(function(k){return by[k].n>=80});
     var u=ks.map(function(k){return[k,by[k].u]}),o=ks.map(function(k){return[k,by[k].o/Math.max(by[k].m,1)]}),c=ks.map(function(k){return[k,by[k].c/Math.max(by[k].m,1)]});
     if(u.length){var a=u[0][1],z=u[u.length-1][1],d=z-a;document.getElementById("tr1n").innerHTML=z+'<small>'+(d===0?'no change':(d>0?'▲ '+d:'▼ '+(-d))+' since first check')+'</small>'}
     if(o.length){var lo=o[o.length-1][1],lc=c[c.length-1][1];document.getElementById("tr2n").innerHTML='€'+lo.toFixed(2)+'<small>vs €'+lc.toFixed(2)+' cheapest rival, matched items</small>'}
