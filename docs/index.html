@@ -584,6 +584,13 @@ html.dark .wkp{background:#3a2e10;color:#f0c15a}
 .who .wl{font:600 12px Karla,sans-serif;color:#aaa;margin-right:10px;white-space:nowrap}
 @media (max-width:760px){.who .wl{display:none}.who .av{width:28px;height:28px;font-size:11px}}
 @media print{.who{display:none!important}}
+@media (max-width:760px){
+  .upx{display:none}#upd{white-space:nowrap}
+  #comps .crow{grid-template-columns:22px minmax(0,1.5fr) minmax(0,1fr) 62px;gap:8px}
+  #comps .cn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #comps .cn .wkp{display:none}
+  #comps .lbcol+.lbcol{margin-top:0;padding-top:0}
+}
 #ours .ogrp{display:block;grid-column:1/-1;cursor:default;padding:14px 16px}
 #ours .ogrp .og-h{margin-bottom:8px;line-height:1.5}
 #ours .og-b{background:none;border:1px solid #ccc;border-radius:6px;padding:5px 12px;font:600 13px Karla,sans-serif;cursor:pointer;color:inherit}
@@ -774,10 +781,10 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   data = d;
   const t = parseTime(d.updated_utc);
   if (!isNaN(t)) {
-    document.getElementById("upd").innerHTML = "Updated <b>" + ago(t) + "</b> · " + t.toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
+    document.getElementById("upd").innerHTML = "Updated <b>" + ago(t) + "</b><span class=\"upx\"> · " + t.toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}) + "</span>";
     if (Date.now() - t > 3 * 3600e3) document.getElementById("dot").classList.add("stale");
   } else document.getElementById("upd").textContent = "Updated " + d.updated_utc;
-  document.getElementById("upd").innerHTML += " · checks hourly";
+  document.getElementById("upd").innerHTML += "<span class=\"upx\"> · checks hourly</span>";
 
   const P = d.products, matched = P.filter(p => p.competitors.length), under = P.filter(p => p.undercut);
   const best = matched.filter(p => p.gap_eur != null && p.gap_eur <= 0).length;
