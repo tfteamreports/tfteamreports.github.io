@@ -362,6 +362,20 @@
     .top .snav a{padding:11px 12px}
     html{scroll-padding-top:120px}
   }
+
+  /* discreet hero (1 Dec) */
+  .hero .in{padding-top:14px;padding-bottom:14px;align-items:center}
+  .hero .eyebrow{display:none}
+  .hero h1{font-size:19px;font-weight:700;margin:0;display:inline;letter-spacing:0}
+  .hero .hsub{display:inline;font-size:13.5px;margin-left:12px;padding-left:12px;border-left:1px solid var(--line)}
+  .hside{gap:18px}
+  .hstat{border:0;padding:0;min-width:0;display:flex;align-items:baseline;gap:6px;text-align:left}
+  .hstat b{font-size:15px;display:inline}
+  .hstat span{font-size:11.5px;letter-spacing:.04em}
+  .hero .hprt{order:9;background:none;color:var(--ink);border:1px solid var(--line);padding:6px 12px;font-size:12px}
+  .hero .hprt:hover{border-color:var(--red);color:var(--red)}
+  @media (max-width:760px){.hero .hsub{display:block;margin:4px 0 0;padding:0;border:0}}
+  @media print{.hero .eyebrow{display:block}.hero h1{display:block;font-size:20px}.hero .hsub{display:block;margin:0;padding:0;border:0}}
   th{top:68px}
   @media (max-width:1100px){th{top:100px}}
   .top .snav .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -412,7 +426,7 @@ html.dark .thumb{background:#1a1d22}
 html.dark .drop{background:#1a1d22}
 html.dark .npanel{background:#1a1d22;color:#ececec}
 html.dark .nitem.unread{background:#2e1616}
-html.dark .hero{background:#1a1d22}
+html.dark .hero{background:#15171b}
 html.dark .kpi .kic{color:#ececec}
 html.dark .kpi.hot .kic{background:#3b1717}
 html.dark .ipanel{background:#1a1d22}
