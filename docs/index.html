@@ -756,6 +756,9 @@ html.dark .ipanel .itabs{background:none}html.dark .ipanel .since{background:non
 #insights .drops{counter-reset:ir}#insights .irow::before{counter-increment:ir;content:counter(ir);font:800 14px Montserrat,Arial,sans-serif;color:var(--mut);text-align:center}
 #insights .irow.ogrp::before{content:""}
 @media (max-width:640px){#insights .irow{grid-template-columns:22px 36px minmax(0,1fr) auto}}
+
+/* land filtered areas just under the sticky red nav (user 14:26 1 Dec) */
+section,#products,#insights,.ipanel .itabs{scroll-margin-top:64px}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -939,10 +942,10 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   document.getElementById("k-avgpct").textContent = ug.length ? `Toolforce ${avgPct.toFixed(1)}% dearer on those ${ug.length}` : "";
-  const goTab = v => { view = v; comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth"}); };
+  const goTab = v => { view = v; comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
   document.getElementById("kp-best").onclick = () => goTab("matched");
-  document.getElementById("kp-avg").onclick = () => { document.querySelector('.itab[data-p="urgent"]')?.click(); document.getElementById("insights").scrollIntoView({behavior: "smooth"}); };
+  document.getElementById("kp-avg").onclick = () => { document.querySelector('.itab[data-p="urgent"]')?.click(); document.querySelector(".ipanel .itabs").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("c-under").textContent = under.length;
   document.getElementById("c-matched").textContent = matched.length;
   document.getElementById("c-all").textContent = P.length;
@@ -1200,6 +1203,8 @@ function buildTop(P){
   const m = el.querySelector(".thmore"); if (m) m.onclick = e => { e.preventDefault();
     document.getElementById("kp-under").click(); };
 }
+function goArea(sel){ const el = document.querySelector(sel); if (!el) return; const t = el.getBoundingClientRect().top;
+  if (t < 70 || t > innerHeight * 0.45) el.scrollIntoView({behavior: "smooth", block: "start"}); }
 function clearSince(){ document.querySelectorAll(".svc").forEach(x => x.classList.remove("on")); document.querySelector('.itab[data-p="urgent"]').click(); }
 function openSince(k, when){
   const T = {nu: ["New undercuts", "A rival now beats Toolforce on these"], fx: ["No longer undercut", "Toolforce is cheapest or level again"],
@@ -1210,7 +1215,7 @@ function openSince(k, when){
   document.getElementById("sincel").innerHTML = rows;
   document.querySelectorAll(".svc").forEach(x => x.classList.toggle("on", x.dataset.k === k));
   document.querySelectorAll(".itab").forEach(x => x.classList.remove("on"));
-  document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === "since"));
+  document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === "since")); goArea(".ipanel .itabs");
   document.querySelectorAll("#sincel .svrow").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; openHistory(r.dataset.sku); });
 }
 function buildBrands(P){
@@ -1231,7 +1236,7 @@ function render(){
   const bs = document.getElementById("brandf");
   if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; const st = BSTAT[b]; bs.add(new Option(st ? `${b} · ${st.u} of ${st.m} undercut` : `${b} (${n})`, b)); });
     if (BSTAT[""]) bs.options[0].text = `All brands · ${BSTAT[""].u} of ${BSTAT[""].m} undercut`;
-    bs.onchange = () => { brandF = bs.value; render(); }; }
+    bs.onchange = () => { brandF = bs.value; render(); goArea("#products"); }; }
   const bsum = document.getElementById("bsum"), st = BSTAT[brandF];
   bsum.hidden = !st;
   if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} undercut (${Math.round(st.u / st.m * 100)}%)` +
@@ -1336,7 +1341,7 @@ function openRival(name){
     closeHistory(); comp = name;
     view = "matched"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "matched"));
     document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
-    render(); document.getElementById("products").scrollIntoView({behavior: "smooth"});
+    render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"});
   };
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
 }
@@ -1356,13 +1361,13 @@ document.getElementById("prt").onclick = printReport;
 document.getElementById("svx").onclick = clearSince;
 document.querySelectorAll(".itab").forEach(b => b.onclick = () => {
   document.querySelectorAll(".itab").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".svc").forEach(x => x.classList.remove("on"));
-  document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === b.dataset.p)); });
+  document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === b.dataset.p)); goArea(".ipanel .itabs"); });
 const navA = [...document.querySelectorAll(".snav a")];
 const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
 addEventListener("scroll", () => { let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
   navA.forEach((a, i) => a.classList.toggle("on", i === k)); }, {passive: true});
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
-  view = b.dataset.v; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); });
+  view = b.dataset.v; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
 let qt; document.getElementById("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(render, 150); });
 const opened = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - opened > 15 * 60e3) location.reload(); });
@@ -1492,7 +1497,7 @@ document.getElementById("csv").onclick = () => {
     const q = document.getElementById("q"); q.value = gq.value.trim();
     view = "all"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "all"));
     comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on"));
-    render(); document.getElementById("products").scrollIntoView({behavior: "smooth"});
+    render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"});
   }
   function mark(){ gres.querySelectorAll(".gitem").forEach((el, i) => el.classList.toggle("sel", i === sel)); }
   let t; gq.addEventListener("input", () => { clearTimeout(t); t = setTimeout(show, 120); });
