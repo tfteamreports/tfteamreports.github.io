@@ -697,7 +697,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
       </div>
-      <div class="ipane on" data-p="urgent"><p class="idesc">Top sellers where in-stock rivals beat Toolforce, ranked by gap, sales rank and how many rivals are cheaper. Click a row for its price history.</p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane on" data-p="urgent"><p class="idesc">Top sellers where an in-stock rival beats Toolforce, worst first (biggest euro gap). Click a row for its price history.</p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="raise"><p class="idesc">Toolforce is €5 or more below every in-stock rival. Margin that may be left on the table.</p><section class="drops" id="raise"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="only"><p class="idesc" id="onlyn">Top sellers no rival we check stocks.</p><section class="drops" id="only"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="ours"><p class="idesc">Toolforce price changes this week, and how each item's best-seller rank moved since.</p><section class="drops" id="ours"><div class="nodrops">Loading…</div></section></div>
@@ -856,12 +856,11 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const half = Math.ceil(rowsH.length / 2);
   document.getElementById("comps").innerHTML = `<div class="lbcol">${lbh}${rowsH.slice(0, half).join("")}</div><div class="lbcol">${lbh}${rowsH.slice(half).join("")}</div>`;
   document.querySelectorAll(".comp").forEach(el => el.onclick = () => openRival(el.dataset.c));
-  // Urgent: undercut top sellers scored by gap x sales rank x how many in-stock rivals are cheaper
+  // Urgent: in-stock undercuts, worst first (biggest euro gap), user's choice 1 Dec
   const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
     const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
-    const rankW = p.rank ? Math.sqrt(100 / (99 + p.rank)) : 0.5; // #1 = 1, #100 ~ 0.7, #300 ~ 0.5
-    return {p, rivals, score: p.gap_eur * rankW * (1 + 0.25 * (rivals - 1))};
-  }).sort((a,b) => b.score - a.score).slice(0, 10);
+    return {p, rivals, score: p.gap_eur};
+  }).sort((a,b) => b.score - a.score || b.rivals - a.rivals).slice(0, 10);
   // Room to raise: we're well under the cheapest in-stock rival
   const rse = P.map(p => { const cs = p.competitors.filter(c => c.in_stock !== false);
       if (!cs.length) return null; const lo = cs.reduce((a,b) => b.price < a.price ? b : a);
