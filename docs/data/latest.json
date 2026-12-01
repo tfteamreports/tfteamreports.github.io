@@ -87,7 +87,7 @@
   {
    "name": "Toolequip",
    "requests": 112,
-   "errors": 0,
+   "errors": 3,
    "found": 21,
    "status": "ok"
   },
@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T07:50:59Z",
+ "updated_utc": "2026-12-01T08:41:33Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -279,107 +279,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "DeWalt DCB547-XJ XR FlexVolt 9.0Ah Li-ion Battery",
-   "sku": "DCB547-XJ",
-   "brand": "DeWalt",
-   "rank": 37,
-   "price": 199.95,
-   "url": "https://toolforce.ie/dewalt-dcb547-xj-xr-flexvolt-9-0ah-li-ion-battery/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51117/170986/DCB547_XJ__74885_1688135886_1280_1280_1794769942__60937.1795199842.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 149.99,
-     "url": "https://www.toolfix.ie/p/dewalt-dcb547-xj-18_54-volt-xr-flexvolt-90ah-battery-pack/dcb547-xj",
-     "title": "DCB547-XJ 18/54 Volt XR FlexVolt 9.0Ah Battery Pack",
-     "in_stock": true,
-     "gap": 49.96,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertools Ireland",
-     "price": 150.0,
-     "url": "https://powertoolsireland.ie/products/dewalt-dcb547-xj-54v-9-0ah-li-ion-battery-dewalt-dcb547-xj-54v-9-0ah-li-ion",
-     "title": "DeWalt DCB547 54V 9.0Ah Li-Ion Battery",
-     "in_stock": true,
-     "gap": 49.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Keans",
-     "price": 159.0,
-     "url": "https://www.keanscm.ie/products/dcb547-xr-flexvolt-slide-battery-54v-3-0ah-li-ion",
-     "title": "Dewalt DCB547 XR FlexVolt Slide Battery 54V 9.0Ah Li-ion",
-     "in_stock": true,
-     "gap": 40.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolequip",
-     "price": 179.0,
-     "url": "https://toolequip.ie/shop/dewalt-dcb547-xj-xr-flexvolt-battery-54-18volt-9amp/",
-     "title": "DeWALT DCB547-XJ 9amp XR Li-ion Battery FlexVolt 18/54volt",
-     "in_stock": true,
-     "gap": 20.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Tool Depot Ireland",
-     "price": 179.0,
-     "url": "https://www.tooldepotireland.ie/product/dewalt-18v-54v-li-ion-xr-flexvolt-convertible-battery/",
-     "title": "DeWalt Battery 54V/18V DCB547 9Ah Li-Ion Xr Flexvolt Convertible Battery",
-     "in_stock": true,
-     "gap": 20.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 184.44,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb547-xj-18_54-volt-xr-flexvolt-convertible-battery-pack-1-x-90ah-batteries/g14436",
-     "title": "DCB547-XJ 18/54 Volt XR Flexvolt Convertible Battery Pack, 1 x 9.0Ah Batteries",
-     "in_stock": true,
-     "gap": 15.51,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 189.95,
-     "url": "https://mallowtools.ie/products/dewalt-54v-dcb547-xr-flexvolt-slide-battery-9ah-3ah-li-ion",
-     "title": "DeWalt 54v DCB547 XR FlexVolt Slide Battery (9Ah/3Ah Li-ion)",
-     "in_stock": false,
-     "gap": 10.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 200.99,
-     "url": "https://www.thetoolshed.ie/products/dewalt-dcb546-xr-flexvolt-battery-6ah-copy",
-     "title": "DeWalt DCB547 XR Flexvolt Battery - 9.0Ah",
-     "in_stock": true,
-     "gap": -1.04,
-     "change": 0.0
-    },
-    {
-     "competitor": "Carey Tools",
-     "price": 211.07,
-     "url": "https://www.careytools.com/products/123880",
-     "title": "DCB547 XR FLEXVOLT® Slide Battery 18/54V 9.0/3.0Ah Li-ion",
-     "in_stock": true,
-     "gap": -11.12,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 149.99,
-   "gap_eur": 49.96,
-   "gap_pct": 25.0,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee L4RLEPB USB Rechargeable Ear Buds With Bluetooth",
    "sku": "4933478750",
    "brand": "Milwaukee",
@@ -448,6 +347,107 @@
    "cheapest_price": 179.99,
    "gap_eur": 49.96,
    "gap_pct": 21.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt DCB547-XJ XR FlexVolt 9.0Ah Li-ion Battery",
+   "sku": "DCB547-XJ",
+   "brand": "DeWalt",
+   "rank": 37,
+   "price": 199.95,
+   "url": "https://toolforce.ie/dewalt-dcb547-xj-xr-flexvolt-9-0ah-li-ion-battery/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51117/170986/DCB547_XJ__74885_1688135886_1280_1280_1794769942__60937.1795199842.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertools Ireland",
+     "price": 150.0,
+     "url": "https://powertoolsireland.ie/products/dewalt-dcb547-xj-54v-9-0ah-li-ion-battery-dewalt-dcb547-xj-54v-9-0ah-li-ion",
+     "title": "DeWalt DCB547 54V 9.0Ah Li-Ion Battery",
+     "in_stock": true,
+     "gap": 49.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Keans",
+     "price": 159.0,
+     "url": "https://www.keanscm.ie/products/dcb547-xr-flexvolt-slide-battery-54v-3-0ah-li-ion",
+     "title": "Dewalt DCB547 XR FlexVolt Slide Battery 54V 9.0Ah Li-ion",
+     "in_stock": true,
+     "gap": 40.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 174.99,
+     "url": "https://www.toolfix.ie/p/dewalt-dcb547-xj-18_54-volt-xr-flexvolt-90ah-battery-pack/dcb547-xj",
+     "title": "DCB547-XJ 18/54 Volt XR FlexVolt 9.0Ah Battery Pack",
+     "in_stock": true,
+     "gap": 24.96,
+     "change": 25.0
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 179.0,
+     "url": "https://toolequip.ie/shop/dewalt-dcb547-xj-xr-flexvolt-battery-54-18volt-9amp/",
+     "title": "DeWALT DCB547-XJ 9amp XR Li-ion Battery FlexVolt 18/54volt",
+     "in_stock": true,
+     "gap": 20.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 179.0,
+     "url": "https://www.tooldepotireland.ie/product/dewalt-18v-54v-li-ion-xr-flexvolt-convertible-battery/",
+     "title": "DeWalt Battery 54V/18V DCB547 9Ah Li-Ion Xr Flexvolt Convertible Battery",
+     "in_stock": true,
+     "gap": 20.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 184.44,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb547-xj-18_54-volt-xr-flexvolt-convertible-battery-pack-1-x-90ah-batteries/g14436",
+     "title": "DCB547-XJ 18/54 Volt XR Flexvolt Convertible Battery Pack, 1 x 9.0Ah Batteries",
+     "in_stock": true,
+     "gap": 15.51,
+     "change": 0.0
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 189.95,
+     "url": "https://mallowtools.ie/products/dewalt-54v-dcb547-xr-flexvolt-slide-battery-9ah-3ah-li-ion",
+     "title": "DeWalt 54v DCB547 XR FlexVolt Slide Battery (9Ah/3Ah Li-ion)",
+     "in_stock": false,
+     "gap": 10.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 200.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcb546-xr-flexvolt-battery-6ah-copy",
+     "title": "DeWalt DCB547 XR Flexvolt Battery - 9.0Ah",
+     "in_stock": true,
+     "gap": -1.04,
+     "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 211.07,
+     "url": "https://www.careytools.com/products/123880",
+     "title": "DCB547 XR FLEXVOLT® Slide Battery 18/54V 9.0/3.0Ah Li-ion",
+     "in_stock": true,
+     "gap": -11.12,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Powertools Ireland",
+   "cheapest_price": 150.0,
+   "gap_eur": 49.95,
+   "gap_pct": 25.0,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -630,15 +630,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Toolfix",
-     "price": 114.99,
-     "url": "https://www.toolfix.ie/p/dewalt-dcr020-18v-dab_fm-compact-radio/dcr020",
-     "title": "DCR020 18V DAB(+)/FM Compact Radio",
-     "in_stock": true,
-     "gap": 40.17,
-     "change": 0.0
-    },
-    {
      "competitor": "The Tool Shed",
      "price": 158.99,
      "url": "https://www.thetoolshed.ie/products/dewalt-dcr020-xr-dab-fm-compact-radio",
@@ -655,6 +646,15 @@
      "in_stock": true,
      "gap": -3.84,
      "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 159.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dcr020-18v-dab_fm-compact-radio/dcr020",
+     "title": "DCR020 18V DAB(+)/FM Compact Radio",
+     "in_stock": true,
+     "gap": -4.79,
+     "change": 44.96
     },
     {
      "competitor": "Carey Tools",
@@ -688,134 +688,6 @@
    "cheapest_price": 109.47,
    "gap_eur": 45.69,
    "gap_pct": 29.4,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt 18v XR 125mm Brushless Angle Grinder (Body Only) DCG405N-XJ",
-   "sku": "DCG405N-XJ",
-   "brand": "DeWalt",
-   "rank": 76,
-   "price": 187.95,
-   "url": "https://toolforce.ie/dewalt-18v-xr-125mm-brushless-angle-grinder-body-only-dcg405n-xj/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50720/167734/Ecomm_Medium_DCG405N_1__04812_1710835483_1794756291__97380.1795184972.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Toolfix",
-     "price": 144.99,
-     "url": "https://www.toolfix.ie/p/dewalt-dcg405n-18v-xr-125mm-brushless-angle-grinder-bare-unit/dcg405n-xj",
-     "title": "DCG405N 18V XR 125mm Brushless Angle Grinder (Bare Unit)",
-     "in_stock": true,
-     "gap": 42.96,
-     "change": 0.0
-    },
-    {
-     "competitor": "McQuillan Tools",
-     "price": 159.0,
-     "url": "https://mcquillantools.ie/dewalt-dcg405n-18v-brushless-li-ion-grinder-bare-unit/",
-     "title": "Dewalt DCG405N 18V Brushless Li-Ion Grinder - Bare Unit",
-     "in_stock": true,
-     "gap": 28.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Keans",
-     "price": 159.0,
-     "url": "https://www.keanscm.ie/products/dewalt-18v-xr-angle-grinder-bless-bare-unit",
-     "title": "DeWalt 18V XR Angle Grinder B'Less Bare Unit DCG405N",
-     "in_stock": true,
-     "gap": 28.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Joe McKenna",
-     "price": 179.0,
-     "url": "https://www.joemckenna.ie/p/dewalt-dcg405n-brushless-grinder-18v-125mm/dcg405n",
-     "title": "DCG405N BRUSHLESS GRINDER 18V 125MM",
-     "in_stock": null,
-     "gap": 8.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Tool Depot Ireland",
-     "price": 179.0,
-     "url": "https://www.tooldepotireland.ie/product/dewalt-18v-xr-brushless-125mm-slide-angle-grinder-body-only-dcg405n/",
-     "title": "DeWalt DCG405N 18V Xr Brushless 125Mm Slide Angle Grinder Body Only",
-     "in_stock": true,
-     "gap": 8.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "Carey Tools",
-     "price": 181.55,
-     "url": "https://www.careytools.com/products/123938",
-     "title": "DCG405N XR Brushless Grinder 125mm 18V Bare Unit",
-     "in_stock": true,
-     "gap": 6.4,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertools Ireland",
-     "price": 185.0,
-     "url": "https://powertoolsireland.ie/products/copy-of-dewalt-dcg405n-18v-cordless-125mm-brushless-angle-grinder-body-only",
-     "title": "DeWalt DCG405NT 18v Cordless 125mm Brushless Angle Grinder Body Only",
-     "in_stock": true,
-     "gap": 2.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 185.99,
-     "url": "https://www.thetoolshed.ie/products/dewalt-dcg405n-18v-xr-brushless-angle-grinder-125mm",
-     "title": "DeWalt DCG405N 18V XR Brushless Angle Grinder - 125mm",
-     "in_stock": true,
-     "gap": 1.96,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolequip",
-     "price": 189.0,
-     "url": "https://toolequip.ie/shop/dewalt-dcg405n-xj-brushless-angle-grinder-125mm-18v-body-only/",
-     "title": "DeWALT DCG405N-XJ Brushless Angle Grinder 18V Body Only",
-     "in_stock": true,
-     "gap": -1.05,
-     "change": 0.0
-    },
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 190.64,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcg405n-xj-18v-xr-125mm-brushless-angle-grinder-bare-unit/g13932",
-     "title": "DCG405N-XJ 18V XR 125mm Brushless Angle Grinder, Bare Unit",
-     "in_stock": true,
-     "gap": -2.69,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 199.95,
-     "url": "https://mallowtools.ie/products/dewalt-18v-dcg405n-xr-brushless-grinder-125mm-bare-unit",
-     "title": "DeWalt 18v DCG405N XR Brushless Grinder 125mm (Bare Unit)",
-     "in_stock": true,
-     "gap": -12.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertool",
-     "price": 220.17,
-     "url": "https://www.powertool.ie/p/dewalt-dcg405n-xj-18v-125mm-brushless-angle-grinder-body-only/dcg405n-xj",
-     "title": "DCG405N-XJ 18v 125mm Brushless Angle Grinder (Body Only)",
-     "in_stock": true,
-     "gap": -32.22,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 144.99,
-   "gap_eur": 42.96,
-   "gap_pct": 22.9,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1193,15 +1065,6 @@
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51118/170988/DCB548_XJ__95757_1688137369_1280_1280_1794769950__69040.1795199845.jpg?c=1",
    "competitors": [
     {
-     "competitor": "Toolfix",
-     "price": 219.99,
-     "url": "https://www.toolfix.ie/p/dewalt-dcb548-xj-18_54-volt-xr-flexvolt-120ah-battery-pack/dcb548",
-     "title": "DCB548-XJ 18/54 Volt XR FlexVolt 12.0Ah Battery Pack",
-     "in_stock": true,
-     "gap": 29.96,
-     "change": 0.0
-    },
-    {
      "competitor": "Powertools Ireland",
      "price": 220.0,
      "url": "https://powertoolsireland.ie/products/dewalt-dcb548-18v-54v-xr-flexvolt-12ah-li-ion-battery",
@@ -1247,6 +1110,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Toolfix",
+     "price": 299.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dcb548-xj-18_54-volt-xr-flexvolt-120ah-battery-pack/dcb548",
+     "title": "DCB548-XJ 18/54 Volt XR FlexVolt 12.0Ah Battery Pack",
+     "in_stock": true,
+     "gap": -50.0,
+     "change": 79.96
+    },
+    {
      "competitor": "Mallow Tools",
      "price": 299.95,
      "url": "https://mallowtools.ie/products/dewalt-54v-dcb547-xr-flexvolt-slide-battery-12ah-4ah-li-ion",
@@ -1265,10 +1137,138 @@
      "change": 0.0
     }
    ],
-   "cheapest": "Toolfix",
-   "cheapest_price": 219.99,
-   "gap_eur": 29.96,
+   "cheapest": "Powertools Ireland",
+   "cheapest_price": 220.0,
+   "gap_eur": 29.95,
    "gap_pct": 12.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt 18v XR 125mm Brushless Angle Grinder (Body Only) DCG405N-XJ",
+   "sku": "DCG405N-XJ",
+   "brand": "DeWalt",
+   "rank": 76,
+   "price": 187.95,
+   "url": "https://toolforce.ie/dewalt-18v-xr-125mm-brushless-angle-grinder-body-only-dcg405n-xj/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50720/167734/Ecomm_Medium_DCG405N_1__04812_1710835483_1794756291__97380.1795184972.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "McQuillan Tools",
+     "price": 159.0,
+     "url": "https://mcquillantools.ie/dewalt-dcg405n-18v-brushless-li-ion-grinder-bare-unit/",
+     "title": "Dewalt DCG405N 18V Brushless Li-Ion Grinder - Bare Unit",
+     "in_stock": true,
+     "gap": 28.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Keans",
+     "price": 159.0,
+     "url": "https://www.keanscm.ie/products/dewalt-18v-xr-angle-grinder-bless-bare-unit",
+     "title": "DeWalt 18V XR Angle Grinder B'Less Bare Unit DCG405N",
+     "in_stock": true,
+     "gap": 28.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 164.99,
+     "url": "https://www.toolfix.ie/p/dewalt-dcg405n-18v-xr-125mm-brushless-angle-grinder-bare-unit/dcg405n-xj",
+     "title": "DCG405N 18V XR 125mm Brushless Angle Grinder (Bare Unit)",
+     "in_stock": true,
+     "gap": 22.96,
+     "change": 20.0
+    },
+    {
+     "competitor": "Joe McKenna",
+     "price": 179.0,
+     "url": "https://www.joemckenna.ie/p/dewalt-dcg405n-brushless-grinder-18v-125mm/dcg405n",
+     "title": "DCG405N BRUSHLESS GRINDER 18V 125MM",
+     "in_stock": null,
+     "gap": 8.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 179.0,
+     "url": "https://www.tooldepotireland.ie/product/dewalt-18v-xr-brushless-125mm-slide-angle-grinder-body-only-dcg405n/",
+     "title": "DeWalt DCG405N 18V Xr Brushless 125Mm Slide Angle Grinder Body Only",
+     "in_stock": true,
+     "gap": 8.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 181.55,
+     "url": "https://www.careytools.com/products/123938",
+     "title": "DCG405N XR Brushless Grinder 125mm 18V Bare Unit",
+     "in_stock": true,
+     "gap": 6.4,
+     "change": 0.0
+    },
+    {
+     "competitor": "Powertools Ireland",
+     "price": 185.0,
+     "url": "https://powertoolsireland.ie/products/copy-of-dewalt-dcg405n-18v-cordless-125mm-brushless-angle-grinder-body-only",
+     "title": "DeWalt DCG405NT 18v Cordless 125mm Brushless Angle Grinder Body Only",
+     "in_stock": true,
+     "gap": 2.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 185.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcg405n-18v-xr-brushless-angle-grinder-125mm",
+     "title": "DeWalt DCG405N 18V XR Brushless Angle Grinder - 125mm",
+     "in_stock": true,
+     "gap": 1.96,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 189.0,
+     "url": "https://toolequip.ie/shop/dewalt-dcg405n-xj-brushless-angle-grinder-125mm-18v-body-only/",
+     "title": "DeWALT DCG405N-XJ Brushless Angle Grinder 18V Body Only",
+     "in_stock": true,
+     "gap": -1.05,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 190.64,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcg405n-xj-18v-xr-125mm-brushless-angle-grinder-bare-unit/g13932",
+     "title": "DCG405N-XJ 18V XR 125mm Brushless Angle Grinder, Bare Unit",
+     "in_stock": true,
+     "gap": -2.69,
+     "change": 0.0
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 199.95,
+     "url": "https://mallowtools.ie/products/dewalt-18v-dcg405n-xr-brushless-grinder-125mm-bare-unit",
+     "title": "DeWalt 18v DCG405N XR Brushless Grinder 125mm (Bare Unit)",
+     "in_stock": true,
+     "gap": -12.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 220.17,
+     "url": "https://www.powertool.ie/p/dewalt-dcg405n-xj-18v-125mm-brushless-angle-grinder-body-only/dcg405n-xj",
+     "title": "DCG405N-XJ 18v 125mm Brushless Angle Grinder (Body Only)",
+     "in_stock": true,
+     "gap": -32.22,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "McQuillan Tools",
+   "cheapest_price": 159.0,
+   "gap_eur": 28.95,
+   "gap_pct": 15.4,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2780,7 +2780,7 @@
      "title": "M18BHG-0 M18 18V Heat Gun, Bare Unit",
      "in_stock": true,
      "gap": -46.1,
-     "change": 44.28
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -4367,7 +4367,7 @@
      "title": "Milwaukee 4932492003 Shockwave Impact Duty 35pc set",
      "in_stock": true,
      "gap": -10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -4376,7 +4376,7 @@
      "title": "Milwaukee Screw Bit ShW CD Set-35pc",
      "in_stock": true,
      "gap": -11.12,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -4385,7 +4385,7 @@
      "title": "4932492003 Milwaukee  Screw Bit ShW Cd Set-35pc",
      "in_stock": true,
      "gap": -12.83,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -4519,7 +4519,7 @@
      "title": "M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
      "in_stock": true,
      "gap": -15.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -4528,7 +4528,7 @@
      "title": "Milwaukee M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
      "in_stock": true,
      "gap": -15.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -4537,7 +4537,7 @@
      "title": "Milwaukee M18™ Tradesman Area Light M18TAL-0",
      "in_stock": true,
      "gap": -22.03,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -4546,7 +4546,7 @@
      "title": "Milwaukee M18TAL-0 Tradesman Area Light",
      "in_stock": true,
      "gap": -25.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4555,7 +4555,7 @@
      "title": "M18TAL-0 M18 Radius Compact Jobsite Light with Flood Mode (Bare Unit)",
      "in_stock": true,
      "gap": -31.55,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -4564,7 +4564,7 @@
      "title": "M18TAL-0 - Area Light - 4933464134",
      "in_stock": true,
      "gap": -38.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -4573,7 +4573,7 @@
      "title": "4933464134 Milwaukee M18TAL-0 TRUEVIEW Radius Area Light (BARE UNIT)",
      "in_stock": false,
      "gap": -140.5,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
