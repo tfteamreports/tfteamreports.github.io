@@ -132,6 +132,16 @@ competitors:
     base_url: https://powertoolsireland.ie
     prices_include_vat: false
 
+  - name: MicksGarage
+    type: micksgarage_search          # Dublin; site search API (liveservices.micksgarage.com getgroups), SellPrice is EUR inc VAT as on the page; strong on Draper/Ring (added 1 Dec 2026)
+    base_url: https://www.micksgarage.com
+    prices_include_vat: true
+
+  - name: Howden Tools
+    type: howden_search               # Co. Cavan; howdentools.com (.ie redirects), custom PHP shop, EUR default, inc VAT price + shop SKU on search cards (added 1 Dec 2026)
+    base_url: https://www.howdentools.com
+    prices_include_vat: true
+
 # Extra codes rivals use for the same Toolforce item
 aliases:
   DUN461W: [DUN461WZ]
