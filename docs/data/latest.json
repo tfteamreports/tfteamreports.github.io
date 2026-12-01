@@ -4,7 +4,7 @@
    "name": "Munster Auto",
    "requests": 121,
    "errors": 0,
-   "found": 31,
+   "found": 32,
    "status": "ok"
   },
   {
@@ -37,15 +37,15 @@
   },
   {
    "name": "Powertool",
-   "requests": 136,
-   "errors": 1,
+   "requests": 137,
+   "errors": 0,
    "found": 20,
    "status": "ok"
   },
   {
    "name": "Toolfix",
    "requests": 123,
-   "errors": 1,
+   "errors": 0,
    "found": 33,
    "status": "ok"
   },
@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T01:02:32Z",
+ "updated_utc": "2026-12-01T02:02:04Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -142,9 +142,9 @@
  ],
  "summary": {
   "checked": 100,
-  "matched": 86,
+  "matched": 87,
   "undercut": 44,
-  "hold": 4,
+  "hold": 5,
   "biggest_gap_eur": 48.11
  },
  "products": [
@@ -174,7 +174,7 @@
      "title": "DUN461WZ 18V LXT 460mm Pole Hedge Trimmer, Bare Unit",
      "in_stock": true,
      "gap": 45.11,
-     "change": 20.29
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -360,7 +360,7 @@
      "title": "M18HB5.5 4932464712 M18 5.5Ah High Output Li-Ion Battery",
      "in_stock": true,
      "gap": 8.5,
-     "change": 14.15
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -515,7 +515,7 @@
      "title": "DCR020 18 Volt DAB(+)/FM Compact Radio Bare Unit",
      "in_stock": true,
      "gap": -66.35,
-     "change": 20.91
+     "change": 0.0
     }
    ],
    "cheapest": "Powertool",
@@ -645,7 +645,7 @@
      "title": "4933478750 L4 RLEPB-301 USB Rechargeable Hearing Assit Earplugs with Bluetooth",
      "in_stock": true,
      "gap": -22.14,
-     "change": 23.37
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -737,7 +737,7 @@
      "title": "DCB548-XJ 18 and 54 Volt Cordless XR Flexvolt Li-Ion Battery, 1 x 12Ah Batteries",
      "in_stock": true,
      "gap": -26.8,
-     "change": 27.68
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -847,7 +847,7 @@
      "title": "M18BI-0 M18 Tyre inflator 4933478706 Bare Unit",
      "in_stock": true,
      "gap": -16.25,
-     "change": 22.76
+     "change": 0.0
     }
    ],
    "cheapest": "ToolGuy",
@@ -957,7 +957,7 @@
      "title": "DCG405N-XJ 18V XR 125mm Brushless Angle Grinder, Bare Unit",
      "in_stock": true,
      "gap": -17.73,
-     "change": 19.07
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -1179,7 +1179,7 @@
      "title": "M18 FSAGV115XPDB-0 M18 Fuel 115mm Variable Speed + Braking Angle Grinder, Bare Unit",
      "in_stock": true,
      "gap": -36.9,
-     "change": 20.29
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1542,7 +1542,7 @@
      "title": "S701G 1.4mm Set-up Spray Gun Professional Gravity Feed",
      "in_stock": true,
      "gap": -14.56,
-     "change": 7.6
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -1690,7 +1690,7 @@
      "title": "M12HB5 12v 5ah High Output Red Litihum Battery",
      "in_stock": true,
      "gap": -25.65,
-     "change": 10.0
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1939,7 +1939,7 @@
      "title": "M18B5 18 Volt 5.0Ah Battery",
      "in_stock": false,
      "gap": -40.43,
-     "change": 11.69
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -2078,7 +2078,7 @@
      "title": "DCB547-XJ 18/54 Volt XR Flexvolt Convertible Battery Pack, 1 x 9.0Ah Batteries",
      "in_stock": true,
      "gap": -24.77,
-     "change": 18.45
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -2367,7 +2367,7 @@
      "title": "M18FOPH-LTA M18 FUEL Line Trimmer Attachment, Bare Unit",
      "in_stock": null,
      "gap": -5.95,
-     "change": 15.99
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -2488,7 +2488,7 @@
      "title": "M18FOPH-HTA M18 Hedge Trimmer Attachment",
      "in_stock": true,
      "gap": -9.8,
-     "change": 20.29
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -2647,7 +2647,7 @@
      "title": "AK219 42 Piece 3/8\" and 1/2\" Drive Hex/Spline Bit Set",
      "in_stock": true,
      "gap": -4.86,
-     "change": 3.8
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -2815,7 +2815,7 @@
      "title": "DCB546-XJ 18/54 Volt XR Flexvolt Battery Pack, 1 x 6.0Ah Batteries",
      "in_stock": true,
      "gap": -22.69,
-     "change": 14.76
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -2956,7 +2956,7 @@
      "title": "AK8297 Letter & Number Punch Set, 8mm 36 Piece Set",
      "in_stock": true,
      "gap": 2.11,
-     "change": 3.69
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -3097,7 +3097,7 @@
      "title": "M18B2 18 Volt Red Lithium-Ion Battery Pack, 1 x 2.0Ah Batteries",
      "in_stock": true,
      "gap": -84.0,
-     "change": 13.9
+     "change": 0.0
     }
    ],
    "cheapest": "Toolequip",
@@ -3525,7 +3525,7 @@
      "title": "M18ONEFHIWF12-502X Fuel High-Torque 1/2\" Impact Wrench with Friction, 2 x 5.0Ah Batteries",
      "in_stock": true,
      "gap": -36.6,
-     "change": 59.66
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -3626,7 +3626,7 @@
      "title": "M18SLED-0 18V LED Search Light, Bare Unit",
      "in_stock": true,
      "gap": -30.17,
-     "change": 14.76
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -3883,7 +3883,7 @@
      "title": "M18FOPH-CSA QUIK-LOK Chainsaw Attachment",
      "in_stock": null,
      "gap": -8.2,
-     "change": 17.84
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -4420,7 +4420,7 @@
      "title": "DCMPH566N-XJ 18v Pole Hedge Trimmer Body Only",
      "in_stock": true,
      "gap": -27.32,
-     "change": 30.63
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -5165,14 +5165,24 @@
    "url": "https://toolforce.ie/milwaukee-fixtec-to-sds-replacement-chuck-adapter-4932352299/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42800/142104/4932352299__53678_1757587426_1280_1280_1794636069__06275.1795075203.jpg?c=1",
-   "competitors": [],
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 33.15,
+     "url": "https://munsterauto.ie/4932352299-fixtec-sds-chuck-adaptor/",
+     "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
+     "in_stock": false,
+     "gap": 13.8,
+     "change": null
+    }
+   ],
    "cheapest": null,
    "cheapest_price": null,
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
-   "hold": false,
-   "hold_by": null,
+   "hold": true,
+   "hold_by": "Munster Auto",
    "match_margin_pct": null
   },
   {
