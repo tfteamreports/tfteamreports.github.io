@@ -717,6 +717,16 @@ html.dark .tophl{background:#2a1517;border-color:#5a2a2e}html.dark .tophl.ok{bac
 .thl.g{background:#138a36}
 @media (max-width:900px){.tophl{flex-wrap:wrap}.thp{order:3}.tha{order:4;flex-direction:row}}
 html.dark .tophl .thumb{background:#fff}html.dark .thp small,html.dark .thp small a{color:#9aa0a8}
+
+#insights .irow .who{display:block;line-height:1.9}
+#insights .irow .ir-s{display:block;font-size:11px;color:var(--mut);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#insights .irow{grid-template-columns:40px minmax(0,1fr) 190px 110px;padding:12px 4px}
+#insights .ir-m{display:flex;flex-direction:column;gap:3px;text-align:right}
+.ir-pl{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;font-size:13px}.ir-pl .ir-l{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.ir-pl.them b{color:#d00000;font-size:14px}
+.itabs{scrollbar-width:none}.itabs::-webkit-scrollbar{display:none}
+@media (max-width:1400px){#insights .drops{grid-template-columns:1fr}}
+#insights .irow.rse .ir-pl.them b{color:#138a36}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -984,7 +994,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const irow = (p, cls, sub, mid, right) => `<div class="drop irow ${cls}" data-sku="${esc(p.sku)}" title="Open price history">${thumb(p)}
       <div class="ir-n"><div class="nm">${esc(p.name)}</div><div class="who">${p.rank ? `<span class="urk">#${p.rank}</span>` : ""}${sub}</div></div>
       <div class="ir-m">${mid}</div><div class="ir-r">${right}</div></div>`;
-  const vs = (a, b, n) => `<span class="ir-l">Toolforce</span> ${a} <span class="ir-arr">vs</span> <b>${b}</b> <span class="ir-l">${n}</span>`;
+  const vs = (a, b, n) => `<span class="ir-pl"><span class="ir-l">Toolforce</span>${a}</span><span class="ir-pl them"><span class="ir-l">${n}</span><b>${b}</b></span>`;
   document.querySelectorAll(".umode button").forEach(b => { b.classList.toggle("on", b.dataset.m === UMODE);
     b.onclick = () => { localStorage.setItem("tfumode", b.dataset.m); location.reload(); }; });
   document.getElementById("udesc").textContent = UMODE === "gap" ? "In-stock rivals beating Toolforce, biggest euro gap first." : "In-stock rivals beating Toolforce, newest undercut first.";
@@ -997,7 +1007,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const WHY = {rival: '<span class="uwhy r">Rival cut price</span>', ours: '<span class="uwhy o">Toolforce price went up</span>', new: '<span class="uwhy n">Newly tracked rival</span>'};
   UTAG = {}; urgAll.forEach(u => { UTAG[u.p.sku] = dur(u.since, u.open) + (u.why ? WHY[u.why] : ""); });
   document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals, since, open, why}) =>
-    irow(p, "urg", `${dur(since, open)}${WHY[why] || ""} ${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
+    irow(p, "urg", `${dur(since, open)}${WHY[why] || ""}<span class="ir-s">${esc(p.sku)} · ${rivals} rival${rivals === 1 ? "" : "s"} cheaper</span>`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
       `<span class="gap bad">−${eur(p.gap_eur)}</span>${bcEdit(p)}`)).join("")
     : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
