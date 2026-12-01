@@ -579,9 +579,9 @@ html.dark .kpi .kic{background:#2a2e35;color:#ececec}html.dark .kpi.hot .kic{bac
 html.dark .wkp{background:#3a2e10;color:#f0c15a}
 .who{display:flex;align-items:center}.who:empty{display:none}
 .who .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px Montserrat,sans-serif;color:#fff;border:2px solid #000;margin-left:-8px;cursor:default;position:relative}
-.who .av:first-child{margin-left:0}.who .av.me{box-shadow:0 0 0 2px #fff}
+.who .av:first-child,.who .wl+.av{margin-left:0}.who .av.me{box-shadow:0 0 0 2px #fff}
 .who .av:hover:after{content:attr(data-n);position:absolute;top:calc(100% + 8px);right:0;background:#222;color:#fff;font:600 12px Karla,sans-serif;padding:5px 9px;border-radius:6px;white-space:nowrap;z-index:60}
-.who .wl{font:600 12px Karla,sans-serif;color:#aaa;margin-right:8px;white-space:nowrap}
+.who .wl{font:600 12px Karla,sans-serif;color:#aaa;margin-right:10px;white-space:nowrap}
 @media (max-width:760px){.who .wl{display:none}.who .av{width:28px;height:28px;font-size:11px}}
 @media print{.who{display:none!important}}
 /* Toolforce-site header (1 Dec) */
