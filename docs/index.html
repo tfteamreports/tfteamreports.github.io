@@ -1222,22 +1222,26 @@ let started = false; const S = {};
 function start(){
   const name = localStorage.getItem("tfName"); if (!name || started) return; started = true;
   const sid = sessionStorage.getItem("tfSid") || (Math.random().toString(36).slice(2) + Date.now().toString(36)); sessionStorage.setItem("tfSid", sid);
-  const beat = a => { const body = JSON.stringify({n: name, s: sid, a}); try { if (a === "off" && navigator.sendBeacon) navigator.sendBeacon(TOPIC, body); else fetch(TOPIC, {method: "POST", body, keepalive: true}).catch(() => {}); } catch(e){} };
+  const SECS = [["overview","Overview"],["insights","Insights"],["rivals","Rivals"],["trends","Trends"],["products","Products"]];
+  const where = () => { let w = "Overview"; const y = innerHeight * 0.35; SECS.forEach(([id, l]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) w = l; }); return w; };
+  let lastW = where();
+  const beat = a => { const body = JSON.stringify({n: name, s: sid, a, w: lastW}); try { if (a === "off" && navigator.sendBeacon) navigator.sendBeacon(TOPIC, body); else fetch(TOPIC, {method: "POST", body, keepalive: true}).catch(() => {}); } catch(e){} };
   const draw = () => {
     const now = Date.now(), seen = new Map();
-    Object.entries(S).forEach(([k, v]) => { if (now - v.t > 150e3) { delete S[k]; return; } const key = v.n.toLowerCase(); const prev = seen.get(key); seen.set(key, {n: v.n, me: k === sid || (prev && prev.me)}); });
+    Object.entries(S).forEach(([k, v]) => { if (now - v.t > 150e3) { delete S[k]; return; } const key = v.n.toLowerCase(); const prev = seen.get(key); seen.set(key, {n: v.n, w: (k === sid ? lastW : v.w) || (prev && prev.w) || "", me: k === sid || (prev && prev.me)}); });
     const list = [...seen.values()].sort((a,b) => (b.me - a.me) || a.n.localeCompare(b.n));
     const shown = list.slice(0, 5), more = list.length - shown.length;
     document.getElementById("who").innerHTML = list.length ? `<span class="wl">${list.length} viewing</span>` +
-      shown.map(p => `<span class="av${p.me ? " me" : ""}" style="background:${col(p.n)}" data-n="${esc2(p.n)}${p.me ? " (you)" : ""}">${esc2(ini(p.n))}</span>`).join("") +
+      shown.map(p => `<span class="av${p.me ? " me" : ""}" style="background:${col(p.n)}" data-n="${esc2(p.n)}${p.me ? " (you)" : ""}${p.w ? " · " + esc2(p.w) : ""}">${esc2(ini(p.n))}</span>`).join("") +
       (more > 0 ? `<span class="av" style="background:#555" data-n="${esc2(list.slice(5).map(p => p.n).join(", "))}">+${more}</span>` : "") : "";
   };
   S[sid] = {n: name, t: Date.now()}; draw();
   const es = new EventSource(TOPIC + "/sse?since=3m");
   es.onmessage = e => { try { const m = JSON.parse(JSON.parse(e.data).message); if (!m || !m.s || !m.n) return;
-    if (m.a === "off") delete S[m.s]; else S[m.s] = {n: String(m.n).slice(0, 30), t: Date.now() - Math.max(0, Date.now() / 1000 - (JSON.parse(e.data).time || 0)) * 1000};
+    if (m.a === "off") delete S[m.s]; else S[m.s] = {n: String(m.n).slice(0, 30), w: SECS.some(x => x[1] === m.w) ? m.w : "", t: Date.now() - Math.max(0, Date.now() / 1000 - (JSON.parse(e.data).time || 0)) * 1000};
     draw(); } catch(_){} };
   beat("on"); setInterval(() => { S[sid] = {n: name, t: Date.now()}; beat("on"); }, 60e3); setInterval(draw, 20e3);
+  let wt; addEventListener("scroll", () => { clearTimeout(wt); wt = setTimeout(() => { const w = where(); if (w !== lastW) { lastW = w; draw(); beat("on"); } }, 2500); }, {passive: true});
   addEventListener("pagehide", () => beat("off"));
 }
 start(); addEventListener("tfname", start);
