@@ -705,6 +705,18 @@ html.dark .svc.on{background:#ececec;color:#111}html.dark .svc.on b{color:#111!i
 .tophl .bced{margin:0 0 0 auto}
 html.dark .tophl{background:#2a1517;border-color:#5a2a2e}html.dark .tophl.ok{background:#173a26;border-color:#235c3b}html.dark .thn,html.dark .thx a{color:#ececec}html.dark .ths{color:#9aa0a8}
 @media print{.tophl .bced{display:none}}
+
+.tophl{flex-wrap:nowrap;gap:14px}.tophl .thumb{width:52px;height:52px;flex:0 0 52px;border-radius:6px;background:#fff;object-fit:contain}
+.thb{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.thb .thl{align-self:flex-start}
+.thn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thp{display:flex;align-items:center;gap:16px;flex:0 0 auto}.thp>span{display:flex;flex-direction:column;font:800 16px Montserrat,Arial,sans-serif}
+.thp small{font:600 11px Karla,Arial,sans-serif;color:#777}.thp .them{color:#d00000}.thp small a{color:#777}
+.thp .gap{flex-direction:column;align-items:center;font-size:14px}.thp .gap em{font:600 10px Karla,Arial,sans-serif;font-style:normal;opacity:.85}
+.tha{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}.tha .bced{margin:0}
+.thmore{font:700 12px Montserrat,Arial,sans-serif;color:var(--red);text-decoration:none;white-space:nowrap}.thmore:hover{text-decoration:underline}
+.thl.g{background:#138a36}
+@media (max-width:900px){.tophl{flex-wrap:wrap}.thp{order:3}.tha{order:4;flex-direction:row}}
+html.dark .tophl .thumb{background:#fff}html.dark .thp small,html.dark .thp small a{color:#9aa0a8}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -953,6 +965,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const UMODE = localStorage.getItem("tfumode") || "new";
   urg.sort(UMODE === "gap" ? (a,b) => b.score - a.score || b.rivals - a.rivals
     : (a,b) => ((b.open || b.since == null ? -Infinity : b.since) - (a.open || a.since == null ? -Infinity : a.since)) || b.score - a.score);
+  const urgAll = urg.slice();
   urg.length = Math.min(urg.length, 10);
   // Room to raise: we're well under the cheapest in-stock rival
   const rse = P.map(p => { const cs = p.competitors.filter(c => c.in_stock !== false);
@@ -986,6 +999,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     const t = h < 24 ? `${Math.round(h)} hour${Math.round(h) === 1 ? "" : "s"}` : `${Math.floor(h / 24)} day${Math.floor(h / 24) === 1 ? "" : "s"}`;
     return `<span class="udur">Undercut for ${t}</span>`; };
   const WHY = {rival: '<span class="uwhy r">Rival cut price</span>', ours: '<span class="uwhy o">Toolforce price went up</span>', new: '<span class="uwhy n">Newly tracked rival</span>'};
+  UTAG = {}; urgAll.forEach(u => { UTAG[u.p.sku] = dur(u.since, u.open) + (u.why ? WHY[u.why] : ""); });
   document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals, since, open, why}) =>
     irow(p, "urg", `${dur(since, open)}${WHY[why] || ""} ${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
       `<span class="gap bad">−${eur(p.gap_eur)}</span>${bcEdit(p)}`)).join("")
@@ -1107,7 +1121,7 @@ const SV = (() => { const now = Date.now(); let v = {}; try { v = JSON.parse(loc
   if (!v.cur || now - v.cur > 30 * 60e3) { v.prev = v.cur || null; v.cur = now; } else v.cur = now;
   try { localStorage.setItem("tfVisit", JSON.stringify(v)); } catch(e) {}
   return v.prev; })();
-let SINCE = {};
+let SINCE = {}, UTAG = {};
 function buildSince(P){
   const el = document.getElementById("since"); if (!el) return;
   const base = SV || Date.now() - 24 * 3600e3, first = !SV;
@@ -1135,14 +1149,19 @@ function buildSince(P){
 // one-line headline: the single biggest in-stock undercut right now
 function buildTop(P){
   const el = document.getElementById("tophl"); if (!el) return;
-  const t = P.filter(p => p.undercut && p.gap_eur > 0.5).sort((a,b) => b.gap_eur - a.gap_eur)[0];
-  if (!t) { el.className = "tophl ok"; el.innerHTML = `<b>All clear.</b> Toolforce is cheapest or level on every matched top seller.`; return; }
+  const U = P.filter(p => p.undercut && p.gap_eur > 0.5).sort((a,b) => b.gap_eur - a.gap_eur), t = U[0];
+  if (!t) { el.className = "tophl ok"; el.innerHTML = `<span class="thl g">All clear</span><span class="thx">Toolforce is cheapest or level on every matched top seller.</span>`; return; }
   const c = (t.competitors || []).filter(x => x.in_stock !== false).sort((a,b) => a.price - b.price)[0] || {};
+  const rn = esc(t.cheapest || c.competitor || "Rival"), pct = t.gap_pct != null ? t.gap_pct : Math.round(t.gap_eur / t.cheapest_price * 100);
   el.className = "tophl";
-  el.innerHTML = `<span class="thl">Biggest problem now</span><a class="thn" href="#" data-sku="${esc(t.sku)}">${esc(t.name)}</a><span class="ths">${esc(t.sku)}${t.rank ? " · #" + t.rank + " seller" : ""}</span>
-    <span class="thx">is <b>${eur(t.gap_eur)}</b> dearer than ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t.cheapest || c.competitor || "a rival")} ↗</a>` : esc(t.cheapest || "a rival")}</span>
-    <span class="thm">Match at <b>${eur(t.cheapest_price)}</b></span>${bcEdit(t)}`;
+  el.innerHTML = `${thumb(t)}<div class="thb"><span class="thl">Biggest problem now</span>
+      <a class="thn" href="#" data-sku="${esc(t.sku)}">${esc(t.name)}</a>
+      <span class="ths">${esc(t.sku)}${t.rank ? " · #" + t.rank + " seller" : ""} ${UTAG[t.sku] || ""}</span></div>
+    <div class="thp"><span><small>Toolforce</small>${eur(t.price)}</span><span class="them"><small>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${rn} ↗</a>` : rn}</small>${eur(t.cheapest_price)}</span><span class="gap bad">−${eur(t.gap_eur)}<em>${pct}% dearer</em></span></div>
+    <div class="tha">${bcEdit(t)}${U.length > 1 ? `<a href="#" class="thmore">See all ${U.length} undercuts ›</a>` : ""}</div>`;
   el.querySelector(".thn").onclick = e => { e.preventDefault(); openHistory(t.sku); };
+  const m = el.querySelector(".thmore"); if (m) m.onclick = e => { e.preventDefault();
+    document.getElementById("kp-under").click(); };
 }
 function clearSince(){ document.querySelectorAll(".svc").forEach(x => x.classList.remove("on")); document.querySelector('.itab[data-p="urgent"]').click(); }
 function openSince(k, when){
