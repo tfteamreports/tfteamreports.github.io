@@ -679,6 +679,17 @@ html.dark .brandbk{background:#1a1d22;border-color:#2c3036}html.dark .bbr{border
 td .bced{display:block;margin:6px 0 0 auto;width:max-content}
 html.dark .bced{background:#1a1d22;color:#ececec;border-color:#2c3037}
 @media print{.bced{display:none!important}}
+
+.since{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px}
+.svh{font:700 13px Montserrat,Arial,sans-serif;margin-right:6px}.svh small{font:400 12px Karla,Arial,sans-serif;color:#777;margin-left:6px}
+.svc{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);background:#fafafa;border-radius:999px;padding:5px 12px;font:600 13px Karla,Arial,sans-serif;cursor:pointer;color:var(--ink)}
+.svc b{font:800 15px Montserrat,Arial,sans-serif}.svc:hover{border-color:var(--red)}
+.svc.bad b{color:#d00000}.svc.good b{color:#138a36}.svc.amb b{color:#b26a00}.svc.z{opacity:.45;cursor:default}
+.svnone{font-size:13px;color:#777}
+.svrow{grid-template-columns:44px minmax(0,1fr) 92px 92px 82px;cursor:pointer}.svrow .bced{grid-column:5;margin:0 0 0 auto}
+.gap.good{background:#e6f5ea;color:#138a36}
+html.dark .since{background:#1a1d22;border-color:#2c3037;border-left-color:var(--red)}html.dark .svc{background:#202329;color:#ececec;border-color:#2c3037}html.dark .svh small,html.dark .svnone{color:#9aa0a8}
+@media print{.since{display:none!important}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -729,6 +740,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
   </section>
   <section class="sec" id="insights">
     <div class="sech"><h2>Insights</h2><p>What needs a decision today, updated every check</p></div>
+    <div class="since" id="since"></div>
     <div class="ipanel">
       <div class="itabs" role="tablist">
         <button class="itab on" data-p="urgent">Urgent<span class="ic" id="n-urgent">0</span></button>
@@ -1021,6 +1033,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   document.getElementById("hsub").textContent = `Top ${P.length} best sellers · ${matched.length} found at a rival · checked hourly`;
   buildNotes(d);
   buildBrands(P);
+  buildSince(P);
   render();
 }).catch(() => document.getElementById("upd").textContent = "No data yet");
 
@@ -1071,6 +1084,44 @@ function rowsFor(){
 }
 
 let BSTAT = {};
+// "Since your last visit" strip (1 Dec): compares trend.json at the previous visit with the latest check
+const SV = (() => { const now = Date.now(); let v = {}; try { v = JSON.parse(localStorage.getItem("tfVisit") || "{}"); } catch(e) {}
+  if (!v.cur || now - v.cur > 30 * 60e3) { v.prev = v.cur || null; v.cur = now; } else v.cur = now;
+  try { localStorage.setItem("tfVisit", JSON.stringify(v)); } catch(e) {}
+  return v.prev; })();
+let SINCE = {};
+function buildSince(P){
+  const el = document.getElementById("since"); if (!el) return;
+  const base = SV || Date.now() - 24 * 3600e3, first = !SV;
+  const at = (pts, t) => { let b = null; for (const x of pts) { if (parseTime(x[0]) <= t) b = x; else break; } return b; };
+  const G = {nu: [], fx: [], rd: [], tf: []};
+  P.forEach(p => { const pts = trend[p.sku] || []; if (pts.length < 2) return;
+    const a = at(pts, base), b = pts[pts.length - 1]; if (!a || a === b) return;
+    const wasU = a[2] != null && a[2] < a[1] - 0.5, isU = b[2] != null && b[2] < b[1] - 0.5;
+    if (!wasU && isU && p.undercut) G.nu.push({p, a, b, d: b[1] - b[2]});
+    if (wasU && !isU) G.fx.push({p, a, b, d: a[1] - a[2]});
+    if (a[2] != null && b[2] != null && b[2] < a[2] - 0.5) G.rd.push({p, a, b, d: a[2] - b[2]});
+    if (Math.abs(b[1] - a[1]) >= 0.5) G.tf.push({p, a, b, d: Math.abs(b[1] - a[1])}); });
+  Object.values(G).forEach(l => l.sort((x, y) => y.d - x.d));
+  SINCE = G;
+  const when = first ? "in the last 24 hours" : "since your last visit · " + new Date(base).toLocaleString("en-IE", {weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Dublin"});
+  const chip = (k, n, lbl, c) => `<button type="button" class="svc ${n ? c : "z"}" data-k="${k}" ${n ? "" : "disabled"}><b>${n}</b>${lbl}</button>`;
+  const tot = G.nu.length + G.fx.length + G.rd.length + G.tf.length;
+  el.innerHTML = `<span class="svh">What's changed <small>${when}</small></span>` + (tot ?
+    chip("nu", G.nu.length, "new undercuts", "bad") + chip("fx", G.fx.length, "no longer undercut", "good") +
+    chip("rd", G.rd.length, "rival price drops", "amb") + chip("tf", G.tf.length, "Toolforce price changes", "k")
+    : `<span class="svnone">Nothing has changed. Next check due within the hour.</span>`);
+  el.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => openSince(b.dataset.k, when));
+}
+function openSince(k, when){
+  const T = {nu: ["New undercuts", "A rival now beats Toolforce on these"], fx: ["No longer undercut", "Toolforce is cheapest or level again"],
+    rd: ["Rival price drops", "The cheapest rival price fell"], tf: ["Toolforce price changes", "Toolforce's own price moved"]}[k];
+  const rows = SINCE[k].map(({p, a, b}) => { const tf = k === "tf", o = tf ? a[1] : a[2], n = tf ? b[1] : b[2];
+    return `<div class="rvrow svrow" data-sku="${esc(p.sku)}">${thumb(p)}<div class="rvn"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}${p.cheapest ? " · cheapest " + esc(p.cheapest) : ""}</small></div><span class="rvp"><small>${tf ? "Toolforce was" : "Cheapest was"}</small>${eur(o)}</span><span class="rvp"><small>Now</small>${eur(n)}</span><span class="gap ${k === "nu" ? "bad" : k === "fx" ? "good" : ""}">${k === "nu" ? "−" + eur(b[1] - b[2]) : k === "fx" ? "Fixed" : (n > o ? "+" : "−") + eur(Math.abs(n - o))}</span>${k === "nu" ? bcEdit(p) : ""}</div>`; }).join("");
+  document.getElementById("hbody").innerHTML = `<div class="hhead"><div><div class="eyebrow">${esc(when)}</div><h3>${T[0]}</h3></div></div><p class="rvnote">${T[1]}. Click a row for its price history.</p><div class="hlist rvlist">${rows}</div>`;
+  document.querySelectorAll(".svrow").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; openHistory(r.dataset.sku); });
+  document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
+}
 function buildBrands(P){
   const by = {}; P.forEach(p => { if (!p.brand) return; (by[p.brand] = by[p.brand] || []).push(p); });
   const rows = Object.entries(by).map(([b, ps]) => {
