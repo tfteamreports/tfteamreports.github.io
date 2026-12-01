@@ -812,6 +812,8 @@ html.dark .usortw select{background:#202329;color:#ececec;border-color:#3a3f47}
 html.dark .ltog{background:#202329;color:#ececec;border-color:#3a3f47}
 #products .lend{display:flex;gap:8px;justify-content:center;padding:14px}
 #products .lend .tab{border-radius:0;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer}
+#products .lend .tab.more{background:var(--red);color:#fff;border-color:var(--red)}
+#products .lend .tab[hidden]{display:none}
 #products .lend .tab:hover{background:#111;color:#fff;border-color:#111}
 html.dark #products .lend .tab{background:#202329;color:#ececec;border-color:#3a3f47}
 #products.lshut .card{display:none}
@@ -938,7 +940,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
       <tbody id="rows"></tbody>
     </table>
     <div class="empty" id="empty" hidden>Nothing here. Nice.</div>
-    <div class="lend"><button class="tab" type="button" id="lclose">Close list ▲</button><button class="tab" type="button" id="lnext">Go to Rivals ↓</button></div>
+    <div class="lend"><button class="tab more" type="button" id="lmore" hidden></button><button class="tab" type="button" id="lclose">Close list ▲</button><button class="tab" type="button" id="lnext">Go to Rivals ↓</button></div>
   </div>
   </section>
 
@@ -1315,6 +1317,7 @@ function buildBrands(P){
   BSTAT[""] = {b: "All brands", m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top: Object.entries(rc).sort((a, b) => b[1] - a[1])[0]};
 }
 
+let LIM = 20, LKEY = "";
 function render(){
   const bs = document.getElementById("brandf");
   if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; const st = BSTAT[b]; bs.add(new Option(st ? `${b} · ${st.u} of ${st.m} undercut` : `${b} (${n})`, b)); });
@@ -1332,7 +1335,9 @@ function render(){
   const rows = rowsFor();
   ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = VCOUNT[v] ?? ""; });
   document.getElementById("empty").hidden = rows.length > 0;
-  document.getElementById("rows").innerHTML = rows.map(p => {
+  const lk = [view, brandF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
+  const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
+  document.getElementById("rows").innerHTML = rows.slice(0, LIM).map(p => {
     const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map((c, i, all) => {
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
@@ -1679,6 +1684,9 @@ document.getElementById("lclose").onclick=()=>set(true,"#products");
 document.getElementById("lnext").onclick=()=>goArea("#comps");
 document.querySelectorAll("#products .bar .tab[data-v]").forEach(b=>b.addEventListener("click",()=>set(false)));
 if(localStorage.getItem("tflshut"))set(true);})();
+
+document.getElementById("lmore").onclick = () => { LIM += 20; render(); };
+addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 </script>
 </body>
 </html>
