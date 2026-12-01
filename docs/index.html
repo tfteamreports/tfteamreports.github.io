@@ -696,6 +696,15 @@ html.dark .since{background:#1a1d22;border-color:#2c3037;border-left-color:var(-
 #sincel .svrow{border-bottom:1px solid var(--line)}
 html.dark .svc.on{background:#ececec;color:#111}html.dark .svc.on b{color:#111!important}html.dark .svx{color:#ececec;border-color:#2c3037}
 @media print{.ipane[data-p="since"]{display:none!important}}
+
+.tophl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px;padding:12px 14px;background:#fff4f4;border:1px solid #ffc9c9;border-radius:8px;font-size:14px}
+.tophl.ok{background:#eef8f1;border-color:#bfe3ca}
+.thl{font:800 11px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--red);padding:3px 8px;border-radius:4px}
+.thn{font:700 14px Montserrat,Arial,sans-serif;color:var(--ink);text-decoration:none}.thn:hover{text-decoration:underline}
+.ths{font-size:12px;color:#777}.thx b{color:#d00000}.thx a{color:var(--ink)}
+.tophl .bced{margin:0 0 0 auto}
+html.dark .tophl{background:#2a1517;border-color:#5a2a2e}html.dark .tophl.ok{background:#173a26;border-color:#235c3b}html.dark .thn,html.dark .thx a{color:#ececec}html.dark .ths{color:#9aa0a8}
+@media print{.tophl .bced{display:none}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -746,6 +755,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
   </section>
   <section class="sec" id="insights">
     <div class="sech"><h2>Insights</h2><p>What needs a decision today, updated every check</p></div>
+    <div class="tophl" id="tophl"></div>
     <div class="since" id="since"></div>
     <div class="ipanel">
       <div class="itabs" role="tablist">
@@ -1041,6 +1051,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   buildNotes(d);
   buildBrands(P);
   buildSince(P);
+  buildTop(P);
   render();
 }).catch(() => document.getElementById("upd").textContent = "No data yet");
 
@@ -1120,6 +1131,18 @@ function buildSince(P){
     : `<span class="svnone">Nothing has changed. Next check due within the hour.</span>`);
   el.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => b.classList.contains("on") ? clearSince() : openSince(b.dataset.k, when));
   const cur = document.querySelector(".svc.on"); if (cur && !cur.disabled) openSince(cur.dataset.k, when);
+}
+// one-line headline: the single biggest in-stock undercut right now
+function buildTop(P){
+  const el = document.getElementById("tophl"); if (!el) return;
+  const t = P.filter(p => p.undercut && p.gap_eur > 0.5).sort((a,b) => b.gap_eur - a.gap_eur)[0];
+  if (!t) { el.className = "tophl ok"; el.innerHTML = `<b>All clear.</b> Toolforce is cheapest or level on every matched top seller.`; return; }
+  const c = (t.competitors || []).filter(x => x.in_stock !== false).sort((a,b) => a.price - b.price)[0] || {};
+  el.className = "tophl";
+  el.innerHTML = `<span class="thl">Biggest problem now</span><a class="thn" href="#" data-sku="${esc(t.sku)}">${esc(t.name)}</a><span class="ths">${esc(t.sku)}${t.rank ? " · #" + t.rank + " seller" : ""}</span>
+    <span class="thx">is <b>${eur(t.gap_eur)}</b> dearer than ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t.cheapest || c.competitor || "a rival")} ↗</a>` : esc(t.cheapest || "a rival")}</span>
+    <span class="thm">Match at <b>${eur(t.cheapest_price)}</b></span>${bcEdit(t)}`;
+  el.querySelector(".thn").onclick = e => { e.preventDefault(); openHistory(t.sku); };
 }
 function clearSince(){ document.querySelectorAll(".svc").forEach(x => x.classList.remove("on")); document.querySelector('.itab[data-p="urgent"]').click(); }
 function openSince(k, when){
