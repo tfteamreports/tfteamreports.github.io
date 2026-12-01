@@ -120,6 +120,13 @@
    "status": "ok"
   },
   {
+   "name": "DW Tool Shop",
+   "requests": 120,
+   "errors": 0,
+   "found": 7,
+   "status": "ok"
+  },
+  {
    "name": "Powertools Ireland",
    "requests": 120,
    "errors": 0,
@@ -127,7 +134,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T10:47:20Z",
+ "updated_utc": "2026-12-01T11:06:56Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -146,12 +153,13 @@
   "Mallow Tools",
   "Keans",
   "Tool Source",
+  "DW Tool Shop",
   "Powertools Ireland"
  ],
  "summary": {
   "checked": 100,
-  "matched": 86,
-  "undercut": 48,
+  "matched": 87,
+  "undercut": 50,
   "hold": 6,
   "biggest_gap_eur": 69.68
  },
@@ -201,6 +209,15 @@
      "in_stock": null,
      "gap": 49.46,
      "change": 0.0
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 221.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/makita-dun461wz-18v-lxt-pole-hedge-trimmer-body-only",
+     "title": "Makita DUN461WZ 18V LXT Pole Hedge Trimmer - Body Only",
+     "in_stock": true,
+     "gap": 47.68,
+     "change": null
     }
    ],
    "cheapest": "Toolfix",
@@ -247,7 +264,7 @@
      "title": "Milwaukee L4 RLEPB-301 Earbuds with Bluetooth (4933478750)",
      "in_stock": true,
      "gap": 9.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -330,7 +347,7 @@
      "title": "Dewalt DCB547-XJ 18/54 Volt XR Flexvolt 9.0Ah Battery Pack",
      "in_stock": false,
      "gap": 29.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -485,7 +502,7 @@
      "title": "Milwaukee M18BI-0 18V Cordless Inflator (Body Only)",
      "in_stock": false,
      "gap": 7.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -597,7 +614,7 @@
      "title": "Dewalt DCR020 18V XR Compact Jobsite Radio",
      "in_stock": true,
      "gap": 30.16,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1003,7 +1020,7 @@
      "title": "Milwaukee M18FB6 6.0Ah Forge Battery",
      "in_stock": true,
      "gap": -25.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1086,7 +1103,7 @@
      "title": "Milwaukee M18FSAGF125XPDB-0X 18V FUEL 125mm Flathead Braking Angle Grinder (Bare Unit)",
      "in_stock": false,
      "gap": -30.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1160,7 +1177,7 @@
      "title": "Dewalt DCB548-XJ 12Ah 18V/54V XR Flexvolt Li-Ion Battery Pack",
      "in_stock": true,
      "gap": -20.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1252,7 +1269,7 @@
      "title": "Dewalt DCG405N 18V XR Brushless 125mm Angle Grinder (Bare)",
      "in_stock": true,
      "gap": 22.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Joe McKenna",
@@ -1398,7 +1415,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 18V FUEL 115mm Paddle Switch Angle Grinder (Body Only)",
      "in_stock": true,
      "gap": 4.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1645,7 +1662,7 @@
      "title": "Milwaukee M18AL-0  TRUEVIEW LED Area Light",
      "in_stock": true,
      "gap": 9.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2082,7 +2099,7 @@
      "title": "Dewalt XR Flexvolt 6Ah Battery DCB546",
      "in_stock": false,
      "gap": 10.76,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -2192,7 +2209,7 @@
      "title": "Milwaukee M18B5 5.0Ah Battery Red Li-Ion",
      "in_stock": true,
      "gap": 2.22,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -2385,7 +2402,7 @@
      "title": "Milwaukee M18FN16GA-0X M18 FUEL 16G Angled Finish Nailer (Bare Unit)",
      "in_stock": true,
      "gap": -15.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -2471,6 +2488,15 @@
      "change": 0.0
     },
     {
+     "competitor": "DW Tool Shop",
+     "price": 29.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-ak206-prybar-set-4pc",
+     "title": "Sealey AK206 Prybar Set 4pc",
+     "in_stock": true,
+     "gap": 2.0,
+     "change": null
+    },
+    {
      "competitor": "Triace",
      "price": 36.47,
      "url": "https://www.triace.ie/p/hand-tools-tool-kits/prybar-set-4pc/",
@@ -2518,6 +2544,15 @@
      "change": 0.0
     },
     {
+     "competitor": "DW Tool Shop",
+     "price": 37.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-ak219-trx-star-hex-spline-bit-set-42pc-3-8-and-1-2-sq-drive",
+     "title": "Sealey AK219 42pc TRX-Star / Hex / Spline Bit Set",
+     "in_stock": true,
+     "gap": 2.0,
+     "change": null
+    },
+    {
      "competitor": "Caulfield Industrial",
      "price": 38.02,
      "url": "https://www.caulfieldindustrial.com/p/sealey-ak219-42-piece-3_8-and-1_2-drive-hex_spline-bit-set/p-e02837",
@@ -2531,6 +2566,44 @@
    "cheapest_price": 27.0,
    "gap_eur": 12.95,
    "gap_pct": 32.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Impact Socket Set 1/2 Inch Square Drive Deep AK5816M",
+   "sku": "AK5816M",
+   "brand": "Sealey",
+   "rank": 115,
+   "price": 95.95,
+   "url": "https://toolforce.ie/sealey-impact-socket-set-1-2-inch-square-drive-deep-ak5816m/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/384/114614/AK5816M__40002_1632131338_1280_1280_1794440175__60329.1794942910.png?c=1",
+   "competitors": [
+    {
+     "competitor": "DW Tool Shop",
+     "price": 84.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-ak5816m-impact-socket-set-16pc-1-2-sq-drive-deep-metric",
+     "title": "Sealey AK5816M Impact Socket Set 16pc 1/2\"Sq Drive Deep",
+     "in_stock": true,
+     "gap": 11.0,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 129.32,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/impact-socket-set-16pc-1-2sq-drive-deep-metric/",
+     "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
+     "in_stock": true,
+     "gap": -33.37,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "DW Tool Shop",
+   "cheapest_price": 84.95,
+   "gap_eur": 11.0,
+   "gap_pct": 11.5,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2710,7 +2783,7 @@
      "title": "Milwaukee 8 Piece Self feed Drill Bit Set (4932479488)",
      "in_stock": false,
      "gap": -5.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -3443,7 +3516,7 @@
      "title": "Milwaukee M18SLED-0 18V LED Search Light (Bare Unit)",
      "in_stock": true,
      "gap": -42.37,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -3481,7 +3554,7 @@
      "title": "Milwaukee 4932492375 FASTBACK Camo Folding Knife",
      "in_stock": true,
      "gap": 3.97,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -3591,6 +3664,44 @@
    "cheapest_price": 36.84,
    "gap_eur": 2.11,
    "gap_pct": 5.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Angled Pry Bar Set with Hammer Cap Heavy-Duty 4pc S01138",
+   "sku": "S01138",
+   "brand": "Sealey",
+   "rank": 81,
+   "price": 46.06,
+   "url": "https://toolforce.ie/sealey-angled-pry-bar-set-with-hammer-cap-heavy-duty-4pc-s01138/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46087/147431/S01138_Sealey_pry_bar_set__42590_1728903_1794664693__82471.1795098532.png?c=1",
+   "competitors": [
+    {
+     "competitor": "DW Tool Shop",
+     "price": 44.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-s01138-angled-pry-bar-set-with-hammer-cap-4-piece",
+     "title": "Sealey S01138 Angled Pry Bar Set with Hammer Cap 4 Piece",
+     "in_stock": true,
+     "gap": 1.11,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 66.91,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/angled-pry-bar-set-with-hammer-cap-heavy-duty-4pc/",
+     "title": "Siegen Heavy-Duty Angled Pry Bar Set with Hammer Cap 4pc",
+     "in_stock": true,
+     "gap": -20.85,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "DW Tool Shop",
+   "cheapest_price": 44.95,
+   "gap_eur": 1.11,
+   "gap_pct": 2.4,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -4293,6 +4404,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "Draper Trolley Pressure Pump Sprayer 15L 82583",
+   "sku": "DRA82583",
+   "brand": "Draper",
+   "rank": 78,
+   "price": 62.95,
+   "url": "https://toolforce.ie/draper-trolley-pressure-pump-sprayer-15l-82583/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/38800/134223/82583_EWS_12_EPDMii__71826_1630361145_12_1794583194__18467.1795038774.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "DW Tool Shop",
+     "price": 70.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/draper-82583-epdm-trolley-pump-sprayer-15l",
+     "title": "Draper 82583 EPDM Trolley Pump Sprayer (15L)",
+     "in_stock": true,
+     "gap": -8.0,
+     "change": null
+    }
+   ],
+   "cheapest": "DW Tool Shop",
+   "cheapest_price": 70.95,
+   "gap_eur": -8.0,
+   "gap_pct": -12.7,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Draper 83096 Deep Impact Socket Set 1/2\"Dr 10 Piece",
    "sku": "DRA83096",
    "brand": "Draper",
@@ -4872,29 +5012,65 @@
    "match_margin_pct": null
   },
   {
-   "name": "Sealey Angled Pry Bar Set with Hammer Cap Heavy-Duty 4pc S01138",
-   "sku": "S01138",
-   "brand": "Sealey",
-   "rank": 81,
-   "price": 46.06,
-   "url": "https://toolforce.ie/sealey-angled-pry-bar-set-with-hammer-cap-heavy-duty-4pc-s01138/",
+   "name": "Makita 18v Cordless Leaf Blower Vacuum DUB187Z",
+   "sku": "DUB187Z",
+   "brand": "Makita",
+   "rank": 156,
+   "price": 184.63,
+   "url": "https://toolforce.ie/makita-18v-cordless-leaf-blower-vacuum-dub187z/",
    "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46087/147431/S01138_Sealey_pry_bar_set__42590_1728903_1794664693__82471.1795098532.png?c=1",
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50721/243302/DUB187Z__28404_1685116041_1280_1280_1794756302__51814.1795505027.jpg?c=1",
    "competitors": [
     {
-     "competitor": "Triace",
-     "price": 66.91,
-     "url": "https://www.triace.ie/p/hand-tools-tool-kits/angled-pry-bar-set-with-hammer-cap-heavy-duty-4pc/",
-     "title": "Siegen Heavy-Duty Angled Pry Bar Set with Hammer Cap 4pc",
+     "competitor": "ToolGuy",
+     "price": 202.74,
+     "url": "https://www.toolguy.ie/p/dub187z-makita-18v-blower-lxt/dub187z",
+     "title": "DUB187Z Makita 18V BLOWER LXT",
+     "in_stock": false,
+     "gap": -18.11,
+     "change": 0.0
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 208.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/makita-dub187z-18v-lxt-cordless-brushless-blower-vacuum",
+     "title": "Makita DUB187Z 18v LXT Cordless Brushless Blower/Vacuum - Body Only",
      "in_stock": true,
-     "gap": -20.85,
+     "gap": -24.32,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 232.47,
+     "url": "https://www.powertool.ie/p/makita-dub187z-lxt---cordless-leaf-blower---vacuum-body-only---dub187z/dub187z",
+     "title": "DUB187Z LXT - Cordless Leaf Blower - Vacuum Body Only - DUB187Z",
+     "in_stock": true,
+     "gap": -47.84,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 259.95,
+     "url": "https://www.toolfix.ie/p/makita-dub187z-18v-lxt-brushless-blower-_-vacuum-bare-unit/dub187z",
+     "title": "DUB187Z 18V LXT Brushless Blower / Vacuum (Bare unit)",
+     "in_stock": true,
+     "gap": -75.32,
+     "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 312.73,
+     "url": "https://www.careytools.com/products/152351",
+     "title": "DUB187Z LXT BL Blower Vacuum 18V Bare Unit",
+     "in_stock": true,
+     "gap": -128.1,
      "change": 0.0
     }
    ],
-   "cheapest": "Triace",
-   "cheapest_price": 66.91,
-   "gap_eur": -20.85,
-   "gap_pct": -45.3,
+   "cheapest": "DW Tool Shop",
+   "cheapest_price": 208.95,
+   "gap_eur": -24.32,
+   "gap_pct": -13.2,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -5031,35 +5207,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Sealey Impact Socket Set 1/2 Inch Square Drive Deep AK5816M",
-   "sku": "AK5816M",
-   "brand": "Sealey",
-   "rank": 115,
-   "price": 95.95,
-   "url": "https://toolforce.ie/sealey-impact-socket-set-1-2-inch-square-drive-deep-ak5816m/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/384/114614/AK5816M__40002_1632131338_1280_1280_1794440175__60329.1794942910.png?c=1",
-   "competitors": [
-    {
-     "competitor": "Triace",
-     "price": 129.32,
-     "url": "https://www.triace.ie/p/hand-tools-tool-kits/impact-socket-set-16pc-1-2sq-drive-deep-metric/",
-     "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
-     "in_stock": true,
-     "gap": -33.37,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Triace",
-   "cheapest_price": 129.32,
-   "gap_eur": -33.37,
-   "gap_pct": -34.8,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee M18 Stand Light  Cordless Tower Light Kit  M18SAL2-502B",
    "sku": "M18SAL2-502B",
    "brand": "Milwaukee",
@@ -5089,62 +5236,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Makita 18v Cordless Leaf Blower Vacuum DUB187Z",
-   "sku": "DUB187Z",
-   "brand": "Makita",
-   "rank": 156,
-   "price": 184.63,
-   "url": "https://toolforce.ie/makita-18v-cordless-leaf-blower-vacuum-dub187z/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50721/243302/DUB187Z__28404_1685116041_1280_1280_1794756302__51814.1795505027.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "ToolGuy",
-     "price": 202.74,
-     "url": "https://www.toolguy.ie/p/dub187z-makita-18v-blower-lxt/dub187z",
-     "title": "DUB187Z Makita 18V BLOWER LXT",
-     "in_stock": false,
-     "gap": -18.11,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertool",
-     "price": 232.47,
-     "url": "https://www.powertool.ie/p/makita-dub187z-lxt---cordless-leaf-blower---vacuum-body-only---dub187z/dub187z",
-     "title": "DUB187Z LXT - Cordless Leaf Blower - Vacuum Body Only - DUB187Z",
-     "in_stock": true,
-     "gap": -47.84,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 259.95,
-     "url": "https://www.toolfix.ie/p/makita-dub187z-18v-lxt-brushless-blower-_-vacuum-bare-unit/dub187z",
-     "title": "DUB187Z 18V LXT Brushless Blower / Vacuum (Bare unit)",
-     "in_stock": true,
-     "gap": -75.32,
-     "change": 0.0
-    },
-    {
-     "competitor": "Carey Tools",
-     "price": 312.73,
-     "url": "https://www.careytools.com/products/152351",
-     "title": "DUB187Z LXT BL Blower Vacuum 18V Bare Unit",
-     "in_stock": true,
-     "gap": -128.1,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Powertool",
-   "cheapest_price": 232.47,
-   "gap_eur": -47.84,
-   "gap_pct": -25.9,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee M18 Fuel Framing Nailer M18FFN-0",
    "sku": "M18FFN-0",
    "brand": "Milwaukee",
@@ -5161,7 +5252,7 @@
      "title": "Milwaukee M18FFN-0 18V FUEL Cordless Framing Nailer (Bare Unit)",
      "in_stock": false,
      "gap": 26.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -5257,25 +5348,6 @@
    "url": "https://toolforce.ie/milwaukee-replacement-grease-tube-barrel-assembly-400g-4931435853/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51346/172901/Milwaukee_Grease_Tube_Barrell_Assembly40_1794776219__76957.1795207636.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Draper Trolley Pressure Pump Sprayer 15L 82583",
-   "sku": "DRA82583",
-   "brand": "Draper",
-   "rank": 78,
-   "price": 62.95,
-   "url": "https://toolforce.ie/draper-trolley-pressure-pump-sprayer-15l-82583/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/38800/134223/82583_EWS_12_EPDMii__71826_1630361145_12_1794583194__18467.1795038774.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
