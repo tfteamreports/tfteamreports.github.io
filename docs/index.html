@@ -254,6 +254,21 @@
   .hrow em{font-style:normal;font-size:11px;color:var(--mut)}
   .hrow.cheaper b{color:var(--red)}
   .hnone{color:var(--mut);font-size:14px;padding:10px 0}
+  .rvrow{display:grid;grid-template-columns:44px minmax(0,1fr) 92px 120px 82px;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
+  .rvrow:last-child{border-bottom:0}
+  .rvrow .thumb,.rvrow img{width:44px;height:44px}
+  .rvn{min-width:0}.rvn a{color:var(--ink);text-decoration:none;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rvn a:hover{color:var(--red)}
+  .rvn small{color:var(--mut);font-size:11px}
+  .rvp{text-align:right;font-weight:700;color:var(--ink);text-decoration:none}.rvp small{display:block;font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rvp.them{color:var(--red)}.rvp.them:hover small{color:var(--red)}
+  .rvrow .gap{justify-self:end}
+  .rvlist{max-height:52vh;overflow:auto}
+  .cfil{display:inline-flex;align-items:center;gap:6px;background:#ffecec;color:var(--red);font:700 12px Montserrat,Arial,sans-serif;padding:6px 6px 6px 12px;border-radius:99px;white-space:nowrap}
+  .cfil button{border:0;background:var(--red);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
+  html.dark .cfil{background:#3b1717;color:#ff6b6b}
+  .rvnote{font-size:13px;color:var(--mut);margin:-6px 0 12px}
+  button.hopen{border:0;cursor:pointer}
+  @media (max-width:640px){.rvrow{grid-template-columns:36px minmax(0,1fr) 78px;}.rvrow .rvp:not(.them){display:none}.rvrow .gap{grid-column:2/4}}
   .hopen{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font:700 13px Montserrat,Arial,sans-serif;padding:10px 16px;border-radius:6px}
   .hopen:hover{background:var(--red-d)}
   @media (max-width:760px){.hmodal{padding:0;align-items:flex-end}.hcard{border-radius:14px 14px 0 0;max-height:92vh;padding:18px 16px}.hchart{height:180px}.hspan{margin-left:0}}
@@ -464,6 +479,7 @@ html.dark .rivwarn{background:#33290f;border:1px solid #6b5520;color:#f2c25e}
 html.dark .hbtn{color:#d4d4d4}
 html.dark .hcard{background:#1a1d22}
 html.dark .hx{color:#8e949c}
+html.dark .hchip{background:#202329}
 html.dark .hchip.bad{background:#3b1717}
 html.dark .hchip.good{background:#13301f}
 html.dark .hchip.good b{color:#4fd383}
@@ -573,7 +589,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     </div>
   </section>
   <section class="sec" id="rivals">
-    <div class="sech"><h2>Who's undercutting Toolforce</h2><p>Tap a rival to filter the product list</p></div>
+    <div class="sech"><h2>Who's undercutting Toolforce</h2><p>Click a rival to see where they beat Toolforce</p></div>
     <div class="rivwarn" id="rivwarn" hidden></div>
     <section class="comps" id="comps"></section>
   </section>
@@ -587,6 +603,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
       <button class="tab" data-v="matched">All matched<span class="c" id="c-matched"></span></button>
       <button class="tab" data-v="all">Everything<span class="c" id="c-all"></span></button>
     </div>
+    <span class="cfil" id="cfil" hidden></span>
     <input type="search" id="q" placeholder="Search product or part number">
     <button class="btn" id="csv">Download CSV</button>
     <button class="btn red" id="prt">Print / PDF report</button>
@@ -686,7 +703,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const rowsH = stats.map((s, i) => {
     const h = HL[s.name], st = h ? h.status : "ok", pct = s.listed ? s.cheaper / s.listed * 100 : 0;
     const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
-    return `<div class="comp crow" data-c="${esc(s.name)}" title="Show only products ${esc(s.name)} sells">
+    return `<div class="comp crow" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
       <span class="cn"><i class="sd ${st}" title="${tip}"></i>${esc(s.name)}${st !== "ok" ? hpill(s.name) : ""}</span>
       <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b></span>
@@ -695,11 +712,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     </div>`; });
   const half = Math.ceil(rowsH.length / 2);
   document.getElementById("comps").innerHTML = `<div class="lbcol">${lbh}${rowsH.slice(0, half).join("")}</div><div class="lbcol">${lbh}${rowsH.slice(half).join("")}</div>`;
-  document.querySelectorAll(".comp").forEach(el => el.onclick = () => {
-    comp = comp === el.dataset.c ? "" : el.dataset.c;
-    document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
-    render();
-  });
+  document.querySelectorAll(".comp").forEach(el => el.onclick = () => openRival(el.dataset.c));
   // Urgent: undercut top sellers scored by gap x sales rank x how many in-stock rivals are cheaper
   const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
     const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
@@ -816,6 +829,9 @@ function rowsFor(){
 }
 
 function render(){
+  const cf = document.getElementById("cfil");
+  cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
+  if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
   document.getElementById("empty").hidden = rows.length > 0;
   document.getElementById("rows").innerHTML = rows.map(p => {
@@ -881,6 +897,37 @@ function openHistory(sku){
     ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span><span class="hspan">${pts.length} checks since ${fmtT(parseTime(pts[0][0]))}</span></div>${bigChart(pts)}` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}
     <h4>Rival prices now</h4><div class="hlist">${cs}</div>
     <a class="hopen" href="${esc(p.url)}" target="_blank" rel="noopener">Open on toolforce.ie ↗</a>`;
+  document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
+}
+function openRival(name){
+  const P = data.products, h = (data.rival_health || []).find(x => x.name === name);
+  const rows = P.map(p => ({p, c: p.competitors.find(c => c.competitor === name)})).filter(x => x.c);
+  const cheaper = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock !== false).sort((a,b) => b.c.gap - a.c.gap);
+  const oos = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock === false).length;
+  const ours = rows.length - cheaper.length - oos;
+  const tot = cheaper.reduce((s,x) => s + x.c.gap, 0);
+  const chip = (k, v, c="") => `<div class="hchip ${c}"><small>${k}</small><b>${v}</b></div>`;
+  const st = h ? (h.status === "ok" ? "checked OK" : h.status === "partial" ? "partly checked" : "didn't respond") : "not checked";
+  const list = cheaper.map(({p, c}) => `<div class="rvrow">${thumb(p)}<div class="rvn"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</small></div><span class="rvp"><small>Toolforce</small>${eur(p.price)}</span><a class="rvp them" href="${esc(c.url)}" target="_blank" rel="noopener"><small>${esc(name)} ↗</small>${eur(c.price)}</a><span class="gap bad">−${eur(c.gap)}</span></div>`).join("")
+    || `<div class="hnone">${esc(name)} isn't cheaper than Toolforce on anything right now.</div>`;
+  document.getElementById("hbody").innerHTML = `
+    <div class="hhead"><div><div class="eyebrow">Rival · site ${st.toLowerCase()} on last check</div><h3>${esc(name)}</h3></div></div>
+    <div class="hchips">
+      ${chip("Products shared", rows.length)}
+      ${chip("Cheaper than Toolforce", cheaper.length, cheaper.length ? "bad" : "good")}
+      ${chip("Toolforce cheaper or level", ours, "good")}
+      ${chip("Avg undercut", cheaper.length ? eur(tot / cheaper.length) : "–")}
+      ${chip("Biggest gap", cheaper.length ? eur(cheaper[0].c.gap) : "–", cheaper.length ? "bad" : "")}
+    </div>
+    ${oos ? `<p class="rvnote">${oos} more ${oos === 1 ? "is" : "are"} cheaper there but out of stock, so not counted.</p>` : ""}
+    <h4>Where ${esc(name)} is cheaper</h4><div class="hlist rvlist">${list}</div>
+    <button class="hopen" id="rvtable">Show all ${rows.length} shared products in the table ›</button>`;
+  document.getElementById("rvtable").onclick = () => {
+    closeHistory(); comp = name;
+    view = "matched"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "matched"));
+    document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
+    render(); document.getElementById("products").scrollIntoView({behavior: "smooth"});
+  };
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
 }
 function closeHistory(){ document.getElementById("hmodal").hidden = true; document.body.style.overflow = ""; }
