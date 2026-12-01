@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("tftheme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
   :root{--w:1680px;--red:#ff0000;--red-d:#d40000;--ink:#1a1a1a;--txt:#333;--mut:#5c5c5c;--line:#e5e5e5;--bg:#f5f5f5;--green:#148e44;--amber:#e08a00}
   *{box-sizing:border-box}
@@ -361,6 +362,8 @@
     .top .snav a{padding:11px 12px}
     html{scroll-padding-top:120px}
   }
+  th{top:68px}
+  @media (max-width:1100px){th{top:100px}}
   .top .snav .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   @media (max-width:760px){.upd{padding:4px 4px 4px 10px;font-size:11px;line-height:1.3}.top .in{padding:8px 12px 0}.top .snav a{padding:10px 10px;font-size:11px}.brand img{height:26px}}
   @media print{.top .snav{display:none!important}.upd{background:none;border:0}}
@@ -391,6 +394,82 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 #gate .gfoot{font-size:12px;color:#999;padding:0 24px 18px;text-align:center}
 #gate .shake{animation:gShake .35s}
 @keyframes gShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media screen{
+html.dark .kpi{background:#1a1d22}
+html.dark .cplist .cp{border-bottom:1px dashed #2c3037}
+html.dark .comp{background:#1a1d22}
+html.dark .tabs{background:#1a1d22}
+html.dark input[type=search]{background:#1a1d22}
+html.dark .btn{background:#1a1d22}
+html.dark .btn:hover{background:#30343c}
+html.dark .card{background:#1a1d22}
+html.dark th{background:#202329}
+html.dark .gap.ok{background:#13301f}
+html.dark .sfx{color:#a9afb7}
+html.dark .sfd{color:#8e949c}
+html.dark .gap.hold{background:#3a2e10;color:#f2c25e}
+html.dark .thumb{background:#1a1d22}
+html.dark .drop{background:#1a1d22}
+html.dark .npanel{background:#1a1d22;color:#ececec}
+html.dark .nitem.unread{background:#2e1616}
+html.dark .hero{background:#1a1d22}
+html.dark .kpi .kic{color:#ececec}
+html.dark .kpi.hot .kic{background:#3b1717}
+html.dark .ipanel{background:#1a1d22}
+html.dark .itabs{background:#202329}
+html.dark .itab.on{background:#1a1d22}
+html.dark .meter{background:#2a2e35}
+html.dark .bar{background:#1a1d22}
+html.dark .bar input[type=search]{background:#16181c;border-color:#2c3037}
+html.dark tbody tr.under{background:#241717}
+html.dark .ftband{color:#80868e}
+html.dark .ftband .ft{color:#80868e}
+html.dark .ftlogo span{color:#a0a6ae}
+html.dark .hp.ok{background:#13301f;color:#4fd383}
+html.dark .hp.partial{background:#3a2e10;color:#f2c25e}
+html.dark .hp.down{background:#3b1717;color:#ff6b6b}
+html.dark .rivwarn{background:#33290f;border:1px solid #6b5520;color:#f2c25e}
+html.dark .hbtn{color:#d4d4d4}
+html.dark .hcard{background:#1a1d22}
+html.dark .hx{color:#8e949c}
+html.dark .hchip.bad{background:#3b1717}
+html.dark .hchip.good{background:#13301f}
+html.dark .hchip.good b{color:#4fd383}
+html.dark .hrow:hover{background:#202329}
+html.dark .trc{background:#1a1d22}
+html.dark .trc h3{color:#ececec}
+html.dark .trbig{color:#ececec}
+html.dark .trbig small{color:#a9afb7}
+html.dark .trleg{color:#a9afb7}
+html.dark .gs .gbox{background:#1a1d22}
+html.dark .gres{background:#1a1d22}
+html.dark .gitem:hover,html.dark .gitem.sel{background:#2e1616}
+html.dark .gitem img,html.dark .gitem .ph{background:#1a1d22}
+html.dark .gtag.hold{color:#f2c25e}
+html.dark .gtag.na{background:#2a2e35;color:#a9afb7}
+html.dark .gall{background:#202329}
+html.dark #gate .gcard{background:#1a1d22}
+html.dark #gate h2{color:#ececec}
+html.dark #gate p{color:#a0a6ae}
+html.dark #gate input{border:2px solid #2c3037}
+html.dark #gate .geye{color:#8e949c}
+html.dark #gate .gfoot{color:#80868e}
+
+}
+
+/* dark mode (1 Dec) */
+html.dark{--ink:#f0f0f0;--txt:#d4d7dc;--mut:#9aa0a8;--line:#2c3037;--bg:#0f1114;--sh:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);color-scheme:dark}
+html.dark body{background:var(--bg);color:var(--txt)}
+html.dark .thumb,html.dark .gitem img,html.dark .gitem .ph,html.dark .pwrap img{background:#fff}
+html.dark svg [stroke="#111"]{stroke:#e8e8e8}html.dark svg [fill="#111"]{fill:#e8e8e8}
+html.dark svg [stroke="#eee"]{stroke:#2c3037}html.dark svg [fill="#777"]{fill:#9aa0a8}
+html.dark [style*="background:#111"]{background:#e8e8e8!important}
+html.dark .gbox{background:#1a1d22;border-color:#3a3f47}html.dark .gbox input{color:var(--ink);background:transparent}
+html.dark a{color:inherit}
+html.dark .kpi .kic{background:#2a2e35;color:#ececec}html.dark .kpi.hot .kic{background:#3b1717;color:var(--red)}
+.thm{background:none;border:1px solid #333;border-radius:999px;color:#fff;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;padding:0}
+.thm:hover{border-color:#ff0000}.thm svg{width:17px;height:17px}.thm .sun{display:none}html.dark .thm .sun{display:block}html.dark .thm .moon{display:none}
+@media print{.thm{display:none!important}html.dark{--ink:#1a1a1a;--txt:#333;--mut:#5c5c5c;--line:#e5e5e5;--bg:#fff}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -417,6 +496,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
   <nav class="snav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#trends">Trends</a><a href="#rivals">Rivals</a><a href="#products">Products</a></div></nav>
   <div class="tright">
     <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span><button id="rfr" class="rfr" title="Get the newest prices">&#x21bb; Refresh</button></div>
+    <button class="thm" id="thm" title="Dark / light mode" aria-label="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
   </div>
 </div></div>
@@ -904,6 +984,8 @@ document.getElementById("csv").onclick = () => {
   document.addEventListener("click", e => { if (!gs.contains(e.target)) gres.hidden = true; });
   document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); gq.focus(); } });
 })();
+
+document.getElementById("thm").onclick = () => { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("tftheme", d ? "dark" : "light"); } catch(e) {} };
 </script>
 </body>
 </html>
