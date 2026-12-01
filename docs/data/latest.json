@@ -38,21 +38,21 @@
   {
    "name": "Powertool",
    "requests": 134,
-   "errors": 1,
+   "errors": 0,
    "found": 21,
    "status": "ok"
   },
   {
    "name": "Toolfix",
    "requests": 122,
-   "errors": 1,
+   "errors": 0,
    "found": 33,
    "status": "ok"
   },
   {
    "name": "ToolGuy",
    "requests": 132,
-   "errors": 1,
+   "errors": 0,
    "found": 30,
    "status": "ok"
   },
@@ -73,7 +73,7 @@
   {
    "name": "Joe McKenna",
    "requests": 151,
-   "errors": 1,
+   "errors": 0,
    "found": 3,
    "status": "ok"
   },
@@ -141,7 +141,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T11:35:54Z",
+ "updated_utc": "2026-12-01T11:47:58Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -254,7 +254,7 @@
      "title": "M18SAL2-502B - Milwaukee M18 LED Stand Light (2 x 5ah Batt)",
      "in_stock": true,
      "gap": 61.1,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -557,7 +557,7 @@
      "title": "M18 BI-0 - Milwaukee M18 Inflator",
      "in_stock": true,
      "gap": 5.19,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -678,7 +678,7 @@
      "title": "DCR020 - DeWalt Digital Radio 10.8 - 18V",
      "in_stock": false,
      "gap": 25.16,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -844,7 +844,7 @@
      "title": "M18 FPP2H3-502X - Milwaukee M18 FUEL promo power pack",
      "in_stock": false,
      "gap": 10.78,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -963,7 +963,7 @@
      "title": "M18 HB5.5 - Milwaukee M18 HIGH OUTPUT 5.5 Ah battery",
      "in_stock": false,
      "gap": -5.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1111,7 +1111,7 @@
      "title": "M18 FB6 - Milwaukee M18 FORGE 6.0 Ah battery",
      "in_stock": false,
      "gap": -27.75,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1450,7 +1450,7 @@
      "title": "DCG405N - Dewalt Brushless 125mm Grinder (Body Only)",
      "in_stock": false,
      "gap": -43.91,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Keans",
@@ -1616,7 +1616,7 @@
      "title": "M18 FAC-0 - Milwaukee M18 FUEL air compressor",
      "in_stock": true,
      "gap": -34.3,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1854,7 +1854,7 @@
      "title": "Milwaukee QUIK-LOK hedge trimmer attachment - M18 FOPH-HTA",
      "in_stock": false,
      "gap": 18.62,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -2040,7 +2040,7 @@
      "title": "Milwaukee QUIK-LOK edger attachment - M18 FOPH-EA",
      "in_stock": false,
      "gap": 1.89,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2096,7 +2096,7 @@
      "title": "M12 HB5 - Milwaukee M12 5.0 Ah HIGH OUTPUT battery pack",
      "in_stock": true,
      "gap": -4.08,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2271,7 +2271,7 @@
      "title": "DCB546 - DeWalt 18/54V Flexvolt Battery 6/2ah",
      "in_stock": false,
      "gap": -11.84,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -2780,7 +2780,7 @@
      "title": "Milwaukee QUIK-LOK extension attachment - M18 FOPH-EXA",
      "in_stock": true,
      "gap": 1.84,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2854,7 +2854,7 @@
      "title": "Milwaukee Packout First Aid Kit BS 8599 - 4932479638",
      "in_stock": false,
      "gap": 14.06,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -3298,7 +3298,7 @@
      "title": "Milwaukee QUIK-LOK grass trimmer attachment - M18 FOPH-LTA",
      "in_stock": true,
      "gap": 0.2,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -3354,7 +3354,7 @@
      "title": "M18 HB3 - Milwaukee M18 HIGH OUTPUT 3.0 Ah battery",
      "in_stock": false,
      "gap": 4.92,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -3484,7 +3484,7 @@
      "title": "Milwaukee QUIK-LOK chainsaw attachment - M18 FOPH-CSA",
      "in_stock": false,
      "gap": -18.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -3661,7 +3661,7 @@
      "title": "Milwaukee M18 TRUEVIEW LED Spot Light - M18 SLED-0",
      "in_stock": true,
      "gap": -5.12,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4764,7 +4764,7 @@
      "title": "Milwaukee M18 FPP2BD-502P",
      "in_stock": false,
      "gap": 3.86,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
