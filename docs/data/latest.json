@@ -2,146 +2,146 @@
  "rival_health": [
   {
    "name": "Munster Auto",
-   "requests": 119,
+   "requests": 251,
    "errors": 0,
-   "found": 32,
+   "found": 59,
    "status": "ok"
   },
   {
    "name": "THMP",
-   "requests": 119,
+   "requests": 252,
    "errors": 0,
-   "found": 25,
+   "found": 50,
    "status": "ok"
   },
   {
    "name": "Carey Tools",
-   "requests": 138,
+   "requests": 283,
    "errors": 0,
-   "found": 18,
+   "found": 27,
    "status": "ok"
   },
   {
    "name": "One Stop Motorshop",
-   "requests": 121,
+   "requests": 255,
    "errors": 0,
-   "found": 21,
+   "found": 31,
    "status": "ok"
   },
   {
    "name": "The Tool Shed",
-   "requests": 119,
+   "requests": 253,
    "errors": 0,
-   "found": 35,
+   "found": 50,
    "status": "ok"
   },
   {
    "name": "Powertool",
-   "requests": 134,
-   "errors": 0,
-   "found": 21,
-   "status": "ok"
-  },
-  {
-   "name": "Toolfix",
-   "requests": 122,
+   "requests": 279,
    "errors": 0,
    "found": 33,
    "status": "ok"
   },
   {
-   "name": "ToolGuy",
-   "requests": 132,
+   "name": "Toolfix",
+   "requests": 257,
    "errors": 0,
-   "found": 30,
+   "found": 60,
+   "status": "ok"
+  },
+  {
+   "name": "ToolGuy",
+   "requests": 278,
+   "errors": 0,
+   "found": 43,
    "status": "ok"
   },
   {
    "name": "McQuillan Tools",
-   "requests": 122,
+   "requests": 258,
    "errors": 0,
-   "found": 0,
+   "found": 2,
    "status": "ok"
   },
   {
    "name": "Triace",
-   "requests": 123,
+   "requests": 258,
    "errors": 0,
-   "found": 21,
+   "found": 58,
    "status": "ok"
   },
   {
    "name": "Joe McKenna",
-   "requests": 151,
+   "requests": 308,
    "errors": 0,
    "found": 3,
    "status": "ok"
   },
   {
    "name": "Caulfield Industrial",
-   "requests": 130,
+   "requests": 273,
    "errors": 0,
-   "found": 26,
+   "found": 46,
    "status": "ok"
   },
   {
    "name": "Toolequip",
-   "requests": 112,
+   "requests": 246,
    "errors": 0,
-   "found": 21,
+   "found": 28,
    "status": "ok"
   },
   {
    "name": "Tool Depot Ireland",
-   "requests": 120,
+   "requests": 257,
    "errors": 0,
-   "found": 16,
+   "found": 22,
    "status": "ok"
   },
   {
    "name": "Mallow Tools",
-   "requests": 116,
+   "requests": 247,
    "errors": 0,
-   "found": 39,
+   "found": 66,
    "status": "ok"
   },
   {
    "name": "Keans",
-   "requests": 119,
+   "requests": 256,
    "errors": 0,
-   "found": 11,
+   "found": 13,
    "status": "ok"
   },
   {
    "name": "Tool Source",
-   "requests": 116,
+   "requests": 251,
    "errors": 0,
-   "found": 17,
+   "found": 27,
    "status": "ok"
   },
   {
    "name": "DW Tool Shop",
-   "requests": 120,
+   "requests": 255,
    "errors": 0,
-   "found": 7,
+   "found": 14,
    "status": "ok"
   },
   {
    "name": "MDS Tools",
-   "requests": 121,
-   "errors": 0,
-   "found": 19,
+   "requests": 257,
+   "errors": 5,
+   "found": 35,
    "status": "ok"
   },
   {
    "name": "Powertools Ireland",
-   "requests": 120,
+   "requests": 256,
    "errors": 0,
-   "found": 9,
+   "found": 13,
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T11:47:58Z",
+ "updated_utc": "2026-12-01T12:31:37Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -165,13 +165,42 @@
   "Powertools Ireland"
  ],
  "summary": {
-  "checked": 100,
-  "matched": 87,
-  "undercut": 51,
-  "hold": 7,
-  "biggest_gap_eur": 69.68
+  "checked": 200,
+  "matched": 165,
+  "undercut": 100,
+  "hold": 10,
+  "biggest_gap_eur": 129.95
  },
  "products": [
+  {
+   "name": "Autel Maxicheck MX900C Diagnostics Tablet",
+   "sku": "MX900C",
+   "brand": "Autel",
+   "rank": 203,
+   "price": 859.95,
+   "url": "https://toolforce.ie/autel-maxicheck-mx900c-diagnostics-tablet/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51425/175259/mx900_1200x1200_001__20520_1691071897_12_1794778390__46196.1795217379.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 730.0,
+     "url": "https://onestopmotorshop.ie/products/autel-mx900",
+     "title": "Autel MaxiCHECK MX900C Diagnostic System",
+     "in_stock": true,
+     "gap": 129.95,
+     "change": null
+    }
+   ],
+   "cheapest": "One Stop Motorshop",
+   "cheapest_price": 730.0,
+   "gap_eur": 129.95,
+   "gap_pct": 15.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
   {
    "name": "Makita DUN461W 18v LXT 46cm Pole Hedge Trimmer (Body Only)",
    "sku": "DUN461W",
@@ -270,6 +299,266 @@
    "cheapest_price": 485.85,
    "gap_eur": 61.1,
    "gap_pct": 11.2,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Automotive Jump Starter Booster Pack M18JS2000-0",
+   "sku": "4933498026",
+   "brand": "Milwaukee",
+   "rank": 324,
+   "price": 399.97,
+   "url": "https://toolforce.ie/milwaukee-m18-automotive-jump-starter-booster-pack-m18js2000-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/55007/258700/M18_JS2000_0__81569_1759477138_1280_1280_1794884334__50039.1795551679.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "ToolGuy",
+     "price": 340.87,
+     "url": "https://www.toolguy.ie/p/4933498026-milwaukee-m18js2000-0-jump-starter/4933498026",
+     "title": "4933498026 Milwaukee M18JS2000-0 Jump Starter",
+     "in_stock": true,
+     "gap": 59.1,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 343.17,
+     "url": "https://thmp.ie/products/milwaukee-m18-automotive-jump-starter-booster-pack-m18js2000-0-pre-order",
+     "title": "Milwaukee M18 Automotive Jump Starter Booster Pack M18JS2000-0",
+     "in_stock": true,
+     "gap": 56.8,
+     "change": null
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 350.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18js2000-0-m18-fuel-jump-starter-2000a-bare-unit",
+     "title": "Milwaukee M18JS2000-0 M18 FUEL Jump Starter 2000A (Bare Unit)",
+     "in_stock": false,
+     "gap": 49.97,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 359.78,
+     "url": "https://www.mdstools.ie/product/milwaukee-m18-js2000-0-hot-shot-jump-starter-2000a---body-only",
+     "title": "Milwaukee M18 JS2000-0 HOT-SHOT Jump Starter 2000A - Body Only",
+     "in_stock": true,
+     "gap": 40.19,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 400.0,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18js2000-0-m18-fuel-jump-starter-2000a-bare-unit/4933498026",
+     "title": "M18JS2000-0 M18 FUEL Jump Starter 2000A (Bare Unit)",
+     "in_stock": true,
+     "gap": -0.03,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 419.95,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18js2000-0-m18-fuel-jump-starter-2000a-bare-unit-/h15819",
+     "title": "M18JS2000-0 M18 FUEL Jump Starter 2000A, Bare Unit",
+     "in_stock": true,
+     "gap": -19.98,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 419.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18js2000-0-fuel-jump-starter-2000a-bare-unit",
+     "title": "Milwaukee M18JS2000-0 FUEL Jump Starter 2000A (Bare Unit)",
+     "in_stock": true,
+     "gap": -19.98,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 429.27,
+     "url": "https://www.powertool.ie/p/milwaukee-m18js2000-0---m18--fuel-jump-starter---2000a---bare-unit---4933498026/4933498026",
+     "title": "M18JS2000-0 - M18  FUEL Jump Starter - 2000A - Bare Unit - 4933498026",
+     "in_stock": true,
+     "gap": -29.3,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 475.0,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-js2000-0-jump-starter-4933498026",
+     "title": "Milwaukee M18JS2000-0 M18 FUEL Jump Starter 2000A (Bare Unit)",
+     "in_stock": true,
+     "gap": -75.03,
+     "change": null
+    }
+   ],
+   "cheapest": "ToolGuy",
+   "cheapest_price": 340.87,
+   "gap_eur": 59.1,
+   "gap_pct": 14.8,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel One-Key 1/2\" Dr High Torque Impact Wrench M18ONEFHIWF12-503X",
+   "sku": "M18ONEFHIWF12-503X",
+   "brand": "Milwaukee",
+   "rank": 303,
+   "price": 639.95,
+   "url": "https://toolforce.ie/milwaukee-impact-wrench-m18-fuel-high-torque-1-2-m18onefhiwf12-553p/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/3913/119574/M18ONEFHIWF12_503X_resized__46085_176519_1794470755__20409.1794965889.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "ToolGuy",
+     "price": 584.36,
+     "url": "https://www.toolguy.ie/p/m18onefhiwf12-503x-impact-wrench-with-3-x-50ah-batteries/4933464770",
+     "title": "M18ONEFHIWF12-503X Impact Wrench with 3 x 5.0ah Batteries",
+     "in_stock": true,
+     "gap": 55.59,
+     "change": null
+    }
+   ],
+   "cheapest": "ToolGuy",
+   "cheapest_price": 584.36,
+   "gap_eur": 55.59,
+   "gap_pct": 8.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18FOPH-CA Quik-Lok Cultivator Attachment",
+   "sku": "M18FOPH-CA",
+   "brand": "Milwaukee",
+   "rank": 304,
+   "price": 316.57,
+   "url": "https://toolforce.ie/milwaukee-m18foph-ca-quik-lok-cultivator-attachment/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52425/247459/M18FOPH_CA__91692_1710163018_1280_1280_1794810812__63349.1795517698.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "MDS Tools",
+     "price": 263.22,
+     "url": "https://www.mdstools.ie/product/m18-foph-ca-quik-loktrade-cultivator-attachment",
+     "title": "Milwaukee QUIK-LOK cultivator attachment - M18 FOPH-CA",
+     "in_stock": true,
+     "gap": 53.35,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 306.27,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-ca-quik-lok-18v-cultivator-attachment/h14747",
+     "title": "M18FOPH-CA QUIK-LOK 18V Cultivator Attachment",
+     "in_stock": true,
+     "gap": 10.3,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 329.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-ca-quik-lok-18v-cultivator-attachment/4932492667",
+     "title": "M18FOPH-CA QUIK-LOK 18V Cultivator Attachment",
+     "in_stock": true,
+     "gap": -13.38,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 367.71,
+     "url": "https://munsterauto.ie/m18foph-ca-quik-lok-18v-cultivator-attachment/",
+     "title": "M18FOPH-CA QUIK-LOK 18V Cultivator Attachment",
+     "in_stock": true,
+     "gap": -51.14,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 437.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-loktm-cultivator-attachment-m18foph-ca",
+     "title": "Milwaukee QUIK-LOK™ Cultivator Attachment M18FOPH-CA",
+     "in_stock": true,
+     "gap": -121.42,
+     "change": null
+    }
+   ],
+   "cheapest": "MDS Tools",
+   "cheapest_price": 263.22,
+   "gap_eur": 53.35,
+   "gap_pct": 16.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Impact Socket Set 34pc 1/2\"Sq Drive Metric AK5634M",
+   "sku": "AK5634M",
+   "brand": "Sealey",
+   "rank": 228,
+   "price": 156.95,
+   "url": "https://toolforce.ie/sealey-impact-socket-set-34pc-1-2sq-drive-metric-ak5634m/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42049/139512/AK5634M__68615_1634639896_1280_1280_1794620668__14064.1795062591.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 104.99,
+     "url": "https://thmp.ie/products/sealey-ak5634m-premier-impact-socket-set-1-2-sq-drive-34pc",
+     "title": "Sealey AK5634M Premier Impact Socket Set 1/2\"Sq Drive 34pc",
+     "in_stock": true,
+     "gap": 51.96,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 115.56,
+     "url": "https://munsterauto.ie/premier-impact-socket-set-1-2sq-drive-34pc/",
+     "title": "Premier Impact Socket Set 1/2\"Sq Drive 34pc",
+     "in_stock": true,
+     "gap": 41.39,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 129.95,
+     "url": "https://www.thetoolshed.ie/products/sealey-premier-ak5634m-impact-socket-34pc-set-1-2",
+     "title": "Sealey Premier AK5634M Impact Socket 34pc Set - 1/2\"",
+     "in_stock": true,
+     "gap": 27.0,
+     "change": null
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 150.0,
+     "url": "https://www.toolsource.ie/products/sealey-lock-on%E2%84%A2-standard-deep-impact-socket-set-1-2sq-drive-34pc-copy",
+     "title": "Sealey Impact Socket Set 1/2\"Sq Drive 34pc Model No. AK5634M",
+     "in_stock": true,
+     "gap": 6.95,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 220.65,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/impact-socket-set-34pc-1-2sq-drive-metric/",
+     "title": "Impact Socket Set 1/2&#8243;Sq Drive 34pc",
+     "in_stock": true,
+     "gap": -63.7,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 104.99,
+   "gap_eur": 51.96,
+   "gap_pct": 33.1,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -463,6 +752,136 @@
    "cheapest_price": 150.0,
    "gap_eur": 49.95,
    "gap_pct": 25.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M12FDGA2 Fuel Gen 2  Angled Die Grinder (Body only)",
+   "sku": "M12FDGA2-0",
+   "brand": "Milwaukee",
+   "rank": 279,
+   "price": 259.51,
+   "url": "https://toolforce.ie/milwaukee-m12fdga2-fuel-gen-2-angled-die-grinder-body-only/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54929/258307/M12FDGA2__28239_1756979163_1280_1280_1794881353__00152.1795550606.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 209.99,
+     "url": "https://www.toolfix.ie/p/milwaukee-m12fdga2-0-m12-variable-speed-angled-die-grinder-bare-unit/4933498979",
+     "title": "M12FDGA2-0 M12 Variable Speed Angled Die Grinder (Bare Unit)",
+     "in_stock": true,
+     "gap": 49.52,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 229.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m12fdga2-0-m12-variable-speed-angled-die-grinder-bare-unit",
+     "title": "Milwaukee M12FDGA2-0 M12 Variable Speed Angled Die Grinder (Bare Unit)",
+     "in_stock": true,
+     "gap": 29.56,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 265.14,
+     "url": "https://www.toolguy.ie/p/4933498979-milwaukee-m12fdga2-0-angled-die-grinder-g2/4933498979",
+     "title": "4933498979 Milwaukee M12FDGA2-0 Angled Die Grinder G2",
+     "in_stock": true,
+     "gap": -5.63,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 269.37,
+     "url": "https://www.powertool.ie/p/milwaukee-m12fdga2-0---m12f-angled-die-grinder-variable-speed---4933498979/4933498979",
+     "title": "M12FDGA2-0 - M12F Angled Die Grinder Variable Speed - 4933498979",
+     "in_stock": true,
+     "gap": -9.86,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 209.99,
+   "gap_eur": 49.52,
+   "gap_pct": 19.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18FOPH-SHTA Quik-Lok Short Hedge Trimmer Attachment",
+   "sku": "M18FOPH-SHTA",
+   "brand": "Milwaukee",
+   "rank": 263,
+   "price": 227.15,
+   "url": "https://toolforce.ie/milwaukee-m18foph-shta-quik-lok-short-hedge-trimmer-attachment/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52426/247463/M18FOPH_SHTA__79082_1710164565_1280_1280_1794810821__93562.1795517707.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 178.35,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-shta-quik-lok-18v-short-hedge-trimmer-attachment/h14746",
+     "title": "M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
+     "in_stock": true,
+     "gap": 48.8,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 211.5,
+     "url": "https://munsterauto.ie/m18foph-shta-quik-lok-18v-short-hedge-trimmer-attachment/",
+     "title": "M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
+     "in_stock": true,
+     "gap": 15.65,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 225.89,
+     "url": "https://www.mdstools.ie/product/m18-foph-shta-quik-loktrade-short-hedge-trimmer-attachment",
+     "title": "Milwaukee QUIK-LOK short hedge trimmer attachment - M18 FOPH-SHTA",
+     "in_stock": false,
+     "gap": 1.26,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 232.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-loktm-short-hedge-trimmer-attachment-m18foph-shta",
+     "title": "Milwaukee QUIK-LOK™ Short Hedge Trimmer Attachment M18FOPH-SHTA",
+     "in_stock": true,
+     "gap": -5.84,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 249.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-shta-quik-lok-18v-short-hedge-trimmer-attachment/4932492666",
+     "title": "M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
+     "in_stock": true,
+     "gap": -22.8,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 249.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18foph-shta-quik-lok-18v-short-hedge-trimmer-attachment",
+     "title": "Milwaukee M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
+     "in_stock": true,
+     "gap": -22.8,
+     "change": null
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 178.35,
+   "gap_eur": 48.8,
+   "gap_pct": 21.5,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -866,6 +1285,347 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee M12 Fuel RIGHT ANGLE IMPACT WRENCH 3/8\" M12FRAIWF38-0",
+   "sku": "M12FRAIWF38-0",
+   "brand": "Milwaukee",
+   "rank": 204,
+   "price": 229.95,
+   "url": "https://toolforce.ie/milwaukee-right-angle-impact-wrench-3-8-m12fraiw38-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4352/119969/m12fraiwf38_0_milwaukee_right_angle_impa_1794472743__96962.1794966382.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 189.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m12fraiwf38-0-3_8-right-angle-impact-wrench-bare-unit/4933471700",
+     "title": "M12FRAIWF38-0 3/8\" Right Angle Impact Wrench (Bare Unit)",
+     "in_stock": true,
+     "gap": 40.0,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 194.33,
+     "url": "https://www.toolguy.ie/p/4933471700-milwaukee-m12fraiwf38-0-3_8-right-angle-impact-wrench-bare-unit/4933471700",
+     "title": "4933471700 Milwaukee M12FRAIWF38-0 3/8 RIGHT ANGLE IMPACT WRENCH (BARE UNIT)",
+     "in_stock": true,
+     "gap": 35.62,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 199.95,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m12-fuel-right-angle-impact-wrench-3-8-m12fraiwf38-0",
+     "title": "Milwaukee M12FRAIWF38-0 Fuel Right Angle Impact Wrench - 3/8\"",
+     "in_stock": true,
+     "gap": 30.0,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 207.87,
+     "url": "https://www.mdstools.ie/product/m12-fraiwf38-0-m12-fueltrade-prime-right-angle-impact-wrench-with-friction-ring",
+     "title": "M12FRAIWF380 - Milwaukee M12 FUEL ⅜″ right angle impact wrench with friction ring",
+     "in_stock": true,
+     "gap": 22.08,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 214.04,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m12-fraiwf38-0-3-8-right-angle-impact-wrench-bare-unit-4933471700",
+     "title": "Milwaukee M12 FRAIWF38-0 3/8 RIGHT ANGLE IMPACT WRENCH (BARE UNIT)",
+     "in_stock": true,
+     "gap": 15.91,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 216.42,
+     "url": "https://munsterauto.ie/m12fraiwf38-0-m12-fuel-right-a/",
+     "title": "M12FRAIWF38-0 M12 FUEL Right Angle Impact Wrench - 3/8\" (Bare unit - no batteries or charger)",
+     "in_stock": true,
+     "gap": 13.53,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 219.95,
+     "url": "https://mallowtools.ie/products/milwuakee-m12fraiwf38-0-3-8-right-angle-impact-wrenchbare",
+     "title": "Milwuakee M12FRAIWF38-0 3/8\" Right Angle Impact Wrench(Bare)",
+     "in_stock": true,
+     "gap": 10.0,
+     "change": null
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 240.0,
+     "url": "https://www.tooldepotireland.ie/product/milwaukee-m12-fuel-3-8-right-a/",
+     "title": "Milwaukee M12 Fuel 3/8 Right Angle Impact Wrench",
+     "in_stock": true,
+     "gap": -10.05,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 244.77,
+     "url": "https://www.powertool.ie/p/milwaukee-12v-fuel-3_8-drive-right-angle-impact-wrench---body-only---m12fraiwf38-0---4933471700/4933471700",
+     "title": "12v Fuel 3/8\" Drive Right Angle Impact Wrench - Body Only - M12FRAIWF38-0 - 4933471700",
+     "in_stock": true,
+     "gap": -14.82,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 189.95,
+   "gap_eur": 40.0,
+   "gap_pct": 17.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Quik-Lok Bristle Brush Attachment M18FOPH-BBA",
+   "sku": "M18FOPH-BBA",
+   "brand": "Milwaukee",
+   "rank": 209,
+   "price": 349.95,
+   "url": "https://toolforce.ie/milwaukee-quik-lok-bristle-brush-attachment-m18foph-bba/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50155/164469/M18_FOPH_BBA__80615_1678108414_1280_1280_1794742245__73298.1795172115.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "MDS Tools",
+     "price": 309.96,
+     "url": "https://www.mdstools.ie/product/m18-foph-bba-quik-loktrade-bristle-brush-attachment",
+     "title": "Milwaukee QUIK-LOK bristle brush attachment - M18 FOPH-BBA",
+     "in_stock": true,
+     "gap": 39.99,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 313.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-lok-bristle-brush-attachment-m18foph-bba",
+     "title": "Milwaukee QUIK-LOK bristle brush attachment M18FOPH-BBA",
+     "in_stock": true,
+     "gap": 35.96,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 319.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-bba-m18-bristle-brush-attachment-bare-unit/4932479985",
+     "title": "M18FOPH-BBA M18 Bristle Brush Attachment (Bare Unit)",
+     "in_stock": true,
+     "gap": 30.0,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 325.95,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-bba-m18-bristle-brush-attachment-bare-unit-/h14376",
+     "title": "M18FOPH-BBA M18 Bristle Brush Attachment, Bare Unit",
+     "in_stock": true,
+     "gap": 24.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 343.11,
+     "url": "https://munsterauto.ie/m18foph-bba-m18-fuel-outdoor/",
+     "title": "M18FOPH-BBA M18 FUEL Outdoor Power Head Bristle Brush Attachment (Bare unit - no batteries or charger)",
+     "in_stock": true,
+     "gap": 6.84,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 349.95,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-quik-lok-bristle-brush-attachment-m18-foph-bba",
+     "title": "Milwaukee M18FOPH-BBA Quik-Lok Bristle Brush Attachment",
+     "in_stock": true,
+     "gap": 0.0,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 349.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18foph-bba-m18-bristle-brush-attachment-bare",
+     "title": "Milwaukee M18FOPH-BBA M18 Bristle Brush Attachment (Bare)",
+     "in_stock": false,
+     "gap": 0.0,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 384.74,
+     "url": "https://www.toolguy.ie/p/4932479985-milwaukee-m18foph-bba-bristle1-pc-brush-attachment/4932479985",
+     "title": "4932479985 Milwaukee M18FOPH-BBA BRISTLE1 Pc Brush Attachment",
+     "in_stock": true,
+     "gap": -34.79,
+     "change": null
+    }
+   ],
+   "cheapest": "MDS Tools",
+   "cheapest_price": 309.96,
+   "gap_eur": 39.99,
+   "gap_pct": 11.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel 1\"Dr D Handle Impact Wrench M18ONEFHIWF1D-121C",
+   "sku": "M18ONEFHIWF1D-121C",
+   "brand": "Milwaukee",
+   "rank": 180,
+   "price": 1131.55,
+   "url": "https://toolforce.ie/milwaukee-1dr-d-handle-impact-wrench-m18onefhiwf1d-121c/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43453/144612/M18ONEFHIWF1D_121C_resized__27906_176519_1794648519__22198.1795085575.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 1091.99,
+     "url": "https://thmp.ie/products/milwaukee-m18-fuel-one-key-1-high-torque-d-handle-impact-wrench-with-friction-ring-and-extended-anvil-m18onefhiwf1d-121c",
+     "title": "Milwaukee M18 FUEL ONE-KEY 1 high torque D-handle impact wrench with friction ring and extended anvil M18ONEFHIWF1D -121C",
+     "in_stock": true,
+     "gap": 39.56,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 1099.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m18-fuel-1dr-d-handle-impact-wrench-m18onefhiwf1d-121c",
+     "title": "Milwaukee M18ONEFHIWF1D-121C Fuel D Handle Impact Wrench Kit - 1\"",
+     "in_stock": true,
+     "gap": 32.55,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 1199.25,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-4933499252-m18onefhiwf1d-121c-m18-high-torque-1-impact-wrench-1-x120ah-forge-battery/h15179",
+     "title": "4933499252 M18ONEFHIWF1D-121C M18 High Torque 1\" Impact Wrench, 1 x12.0Ah Forge Battery",
+     "in_stock": true,
+     "gap": -67.7,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 1249.99,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18onefhiwf1d-121c-18v-fuel-d-handle-1-impact-wrench-1x120ah-forge-battery/4933499252",
+     "title": "M18ONEFHIWF1D-121C 18V FUEL D-Handle 1\" Impact Wrench (1x12.0Ah Forge Battery)",
+     "in_stock": null,
+     "gap": -118.44,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 1266.84,
+     "url": "https://munsterauto.ie/m18onefhiwf1d-121c-18v-fuel-d-handle-1-impact-wrench-1x12-0ah-forge-battery/",
+     "title": "M18ONEFHIWF1D-121C 18V FUEL D-Handle 1\" Impact Wrench (1x12.0Ah Forge Battery)",
+     "in_stock": true,
+     "gap": -135.29,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 1299.95,
+     "url": "https://mallowtools.ie/products/milwaukee-1-drive-d-handle-impact-wrench1x12ah",
+     "title": "Milwaukee M18ONEFHIWF1D-121C 18V FUEL D-Handle 1\" Impact Wrench (1x12.0Ah Forge)",
+     "in_stock": true,
+     "gap": -168.4,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 1303.32,
+     "url": "https://www.toolguy.ie/p/4933499252-milwaukee-m18onefhiwf1d-121c-i-mpact-wrench/4933499252",
+     "title": "4933499252 Milwaukee M18ONEFHIWF1D-121C I MPACT WRENCH",
+     "in_stock": true,
+     "gap": -171.77,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 1311.18,
+     "url": "https://www.mdstools.ie/product/milwaukee-m18-1-d-handle-impact-wrench-1-x-12ah-battery",
+     "title": "M18 ONEFHIWF1D-121C - Milwaukee M18 FUEL ONE-KEY 1″ high torque D-handle impact wrench with friction ring and extended anvil",
+     "in_stock": true,
+     "gap": -179.63,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 1091.99,
+   "gap_eur": 39.56,
+   "gap_pct": 3.5,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey AK5818M Deep Impact Socket Set 16pc 1/2\"Sq Drive Metric",
+   "sku": "AK5818M",
+   "brand": "Sealey",
+   "rank": 143,
+   "price": 122.94,
+   "url": "https://toolforce.ie/sealey-ak5818m-deep-impact-socket-set-16pc-1-2sq-drive-metric/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47308/151853/61635__53884_1660833265_1280_1280_1794687642__24018.1795118816.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 84.99,
+     "url": "https://thmp.ie/products/sealey-ak5818m-premier-deep-impact-socket-set-1-2-sq-drive-16pc",
+     "title": "Sealey AK5818M Premier Deep Impact Socket Set 1/2\"Sq Drive 16pc",
+     "in_stock": true,
+     "gap": 37.95,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 99.95,
+     "url": "https://www.thetoolshed.ie/products/sealey-premier-ak5818m-deep-impact-socket-16pc-set-1-2",
+     "title": "Sealey Premier AK5818M Deep Impact Socket 16pc Set - 1/2\"",
+     "in_stock": true,
+     "gap": 22.99,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 103.26,
+     "url": "https://munsterauto.ie/premier-deep-impact-socket-set-1-2sq-drive-16pc/",
+     "title": "Premier Deep Impact Socket Set 1/2\"Sq Drive 16pc",
+     "in_stock": true,
+     "gap": 19.68,
+     "change": 0.0
+    },
+    {
+     "competitor": "Triace",
+     "price": 167.38,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-deep-impact-socket-set-1-2sq-drive-16pc/",
+     "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
+     "in_stock": true,
+     "gap": -44.44,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 84.99,
+   "gap_eur": 37.95,
+   "gap_pct": 30.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 5.5 Ah High Output Battery Pack M18HB5.5",
    "sku": "M18HB5.5",
    "brand": "Milwaukee",
@@ -1023,6 +1783,98 @@
    "match_margin_pct": null
   },
   {
+   "name": "DeWalt 12v - 18v XR Battery Charger DCB1104-GB",
+   "sku": "DCB1104-GB",
+   "brand": "DeWalt",
+   "rank": 286,
+   "price": 64.95,
+   "url": "https://toolforce.ie/dewalt-12v-18v-xr-battery-charger-dcb1104-gb/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51113/170965/DCB1104__62648_1688128509_1280_1280_1794769880__99709.1795199819.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Keans",
+     "price": 30.0,
+     "url": "https://www.keanscm.ie/products/dewalt-12v-18v-xr-powerstack-fast-charger-dcb1104",
+     "title": "DEWALT 12V & 18V XR Powerstack Fast Charger DCB1104",
+     "in_stock": true,
+     "gap": 34.95,
+     "change": null
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 30.0,
+     "url": "https://www.toolsource.ie/products/dewalt-dcb1104-12v-18v-xr-multi-voltage-4a-charger",
+     "title": "Dewalt DCB1104 12V/18V XR Multi-Voltage 4A Charger",
+     "in_stock": true,
+     "gap": 34.95,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 39.99,
+     "url": "https://www.toolfix.ie/p/dewalt-dcb1104-gb-12v-18v-xr-battery-charger/dcb1104-gb",
+     "title": "DCB1104-GB 12v-18v XR Battery Charger",
+     "in_stock": true,
+     "gap": 24.96,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 54.61,
+     "url": "https://www.careytools.com/products/153423",
+     "title": "DCB1104 Multi-Voltage Charger 12-18V Li-ion",
+     "in_stock": true,
+     "gap": 10.34,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 64.94,
+     "url": "https://mallowtools.ie/products/dewalt-dcb1104-gb-12v-18v-xr-battery-charger",
+     "title": "DeWalt DCB1104-GB 12v-18v XR Battery Charger",
+     "in_stock": false,
+     "gap": 0.01,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 67.65,
+     "url": "https://www.mdstools.ie/product/dcb1104---dewalt-18v-charger",
+     "title": "DCB1104 - DeWalt 18V Charger",
+     "in_stock": false,
+     "gap": -2.7,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 86.1,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb1104-gb-12v---18v-xr-battery-charger/p-h14123",
+     "title": "DCB1104-GB 12V - 18V XR Battery Charger",
+     "in_stock": true,
+     "gap": -21.15,
+     "change": null
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 275.0,
+     "url": "https://toolequip.ie/shop/dewalt-dcbp518h2-xj-2x18volt-powerstack-5amp-batteries-charger-dcb1104-gb/",
+     "title": "Dewalt DCBP518H2-XJ 2x18volt Powerstack 5amp batteries &amp; Charger DCB1104-GB",
+     "in_stock": true,
+     "gap": -210.05,
+     "change": null
+    }
+   ],
+   "cheapest": "Keans",
+   "cheapest_price": 30.0,
+   "gap_eur": 34.95,
+   "gap_pct": 53.8,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Forge 6.0Ah Battery M18FB6",
    "sku": "M18FB6",
    "brand": "Milwaukee",
@@ -1142,6 +1994,145 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Long-Arm Threaded Nut Riveter AK3985",
+   "sku": "AK3985",
+   "brand": "Sealey",
+   "rank": 171,
+   "price": 115.95,
+   "url": "https://toolforce.ie/sealey-long-arm-threaded-nut-riveter-ak3985/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/45205/144996/AK3985_4__15418_1650884709_1280_1280_1794650484__60975.1795087971.png?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 82.99,
+     "url": "https://thmp.ie/products/sealey-ak3985-long-arm-threaded-nut-riveter",
+     "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter",
+     "in_stock": true,
+     "gap": 32.96,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 99.25,
+     "url": "https://www.mdstools.ie/product/sealey-ak3985-long-arm-threaded-nut-riveter-m3m12",
+     "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter M3–M12",
+     "in_stock": false,
+     "gap": 16.7,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 99.95,
+     "url": "https://www.thetoolshed.ie/products/sealey-ak3985-long-arm-threaded-nut-riveter",
+     "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter",
+     "in_stock": true,
+     "gap": 16.0,
+     "change": null
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 108.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-ak3985-long-arm-threaded-nut-riveter",
+     "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter",
+     "in_stock": true,
+     "gap": 7.0,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 152.15,
+     "url": "https://www.triace.ie/p/automotive-servicing/long-arm-threaded-nut-riveter/",
+     "title": "Long-Arm Threaded Nut Riveter",
+     "in_stock": true,
+     "gap": -36.2,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 82.99,
+   "gap_eur": 32.96,
+   "gap_pct": 28.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Quik-Lok Brush Cutter Attachment M18FOPH-BCA",
+   "sku": "M18FOPH-BCA",
+   "brand": "Milwaukee",
+   "rank": 183,
+   "price": 179.95,
+   "url": "https://toolforce.ie/milwaukee-quik-lok-brush-cutter-attachment-m18foph-bca/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50156/164474/M18_FOPH_BCA__26776_1678109818_1280_1280_1794742258__39409.1795172121.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "MDS Tools",
+     "price": 147.6,
+     "url": "https://www.mdstools.ie/product/m18-foph-bca-quik-loktrade-brush-cutter-attachment",
+     "title": "Milwaukee QUIK-LOK brush cutter attachment - M18 FOPH-BCA",
+     "in_stock": true,
+     "gap": 32.35,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 150.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-lok-brush-cutter-attachment-m18foph-bca",
+     "title": "Milwaukee QUIK-LOK brush cutter attachment M18FOPH-BCA",
+     "in_stock": true,
+     "gap": 28.96,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 169.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-bca-m18-brush-cutter-attachment-bare-unit/4932479986",
+     "title": "M18FOPH-BCA M18 Brush Cutter Attachment (Bare Unit)",
+     "in_stock": true,
+     "gap": 10.0,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 169.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18foph-bca-m18-brush-cutter-attachment-bare",
+     "title": "Milwaukee M18FOPH-BCA M18 Brush Cutter Attachment (Bare)",
+     "in_stock": true,
+     "gap": 10.0,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 179.95,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-quik-lok-brush-cutter-attachment-m18-foph-bca",
+     "title": "Milwaukee M18FOPH-BCA Quik-Lok Brush Cutter Attachment",
+     "in_stock": true,
+     "gap": 0.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 197.97,
+     "url": "https://munsterauto.ie/m18foph-bca-m18-brush-cutter-attachment-bare-unit/",
+     "title": "M18FOPH-BCA M18 Brush Cutter Attachment (Bare Unit)",
+     "in_stock": true,
+     "gap": -18.02,
+     "change": null
+    }
+   ],
+   "cheapest": "MDS Tools",
+   "cheapest_price": 147.6,
+   "gap_eur": 32.35,
+   "gap_pct": 18.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Fuel 125mm Flathead  Angle Grinder M18FSAGF125XPDB-0X",
    "sku": "M18FSAGF125XPDB-0X",
    "brand": "Milwaukee",
@@ -1219,6 +2210,89 @@
    "cheapest_price": 227.99,
    "gap_eur": 31.96,
    "gap_pct": 12.3,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M12 3.7L Chemical Sprayer Body Only M12BHCS3L-0",
+   "sku": "M12BHCS3L-0",
+   "brand": "Milwaukee",
+   "rank": 196,
+   "price": 219.95,
+   "url": "https://toolforce.ie/milwaukee-m12-3-7l-chemical-sprayer-body-only-m12bhcs3l-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50123/163958/M12BCHCS3L_0__80486_1677061726_1280_1280_1794740481__06878.1795169761.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 189.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m12-bhcs3l-0-3-7l-chemical-sprayer-bare-unit",
+     "title": "Milwaukee M12BHCS3L-0 3.7L Chemical Sprayer (Bare Unit)",
+     "in_stock": true,
+     "gap": 30.0,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 199.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m12bhcs3l-0-37l-chemical-sprayer-bare-unit/4933480781",
+     "title": "M12BHCS3L-0 3.7L Chemical sprayer (Bare Unit)",
+     "in_stock": true,
+     "gap": 20.0,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 217.1,
+     "url": "https://www.mdstools.ie/product/milwaukee-m12-37ltr-chemical-sprayer-body-only",
+     "title": "M12 BHCS3L-0 - Milwaukee M12 handheld chemical sprayer 3.7 l",
+     "in_stock": true,
+     "gap": 2.85,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 220.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m12-3-7-l-chemical-sprayer-body-only-m12-bhcs3-l-0",
+     "title": "Milwaukee M12BHCS3L-0 Chemical Sprayer Kit - 3.7L",
+     "in_stock": true,
+     "gap": -0.05,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 227.55,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m12bhcs3l-0--12v-handheld--chemical-sprayer-37-litre-bare-unit/h14193",
+     "title": "M12BHCS3L-0  12V Handheld  Chemical Sprayer, 3.7 Litre, Bare Unit",
+     "in_stock": true,
+     "gap": -7.6,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 230.13,
+     "url": "https://www.toolguy.ie/p/4933480781-milwaukee-m12bhcs3l-0-chemical-sprayer-37l/4933480781",
+     "title": "4933480781 Milwaukee M12BHCS3L-0 Chemical Sprayer 3.7L",
+     "in_stock": true,
+     "gap": -10.18,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 233.64,
+     "url": "https://munsterauto.ie/m12bhcs3l-0-3-7l-chemical-sprayer-bare-unit/",
+     "title": "M12BHCS3L-0 3.7L Chemical sprayer (Bare Unit)",
+     "in_stock": true,
+     "gap": -13.69,
+     "change": null
+    }
+   ],
+   "cheapest": "Mallow Tools",
+   "cheapest_price": 189.95,
+   "gap_eur": 30.0,
+   "gap_pct": 13.6,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1320,6 +2394,82 @@
    "cheapest_price": 220.0,
    "gap_eur": 29.95,
    "gap_pct": 12.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Hammer-Thru Screwdriver Set Hi-Vis Green 9pc AK4941HV",
+   "sku": "AK4941HV",
+   "brand": "Sealey",
+   "rank": 311,
+   "price": 69.95,
+   "url": "https://toolforce.ie/sealey-hammer-thru-screwdriver-set-hi-vis-green-9pc-ak4941hv/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47297/151818/61597__83391_1660833262_1280_1280_1794687548__04885.1795118773.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 40.53,
+     "url": "https://munsterauto.ie/premier-hammer-thru-screwdriver-set-9pc-hi-vis-green/",
+     "title": "Premier Hammer-Thru Screwdriver Set 9pc - Hi-Vis Green",
+     "in_stock": true,
+     "gap": 29.42,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 79.09,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-hammer-thru-screwdriver-set-9pc-hi-vis-green/",
+     "title": "Hammer-Thru Screwdriver Set 9pc &#8211; Hi-Vis Green",
+     "in_stock": true,
+     "gap": -9.14,
+     "change": null
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 40.53,
+   "gap_eur": 29.42,
+   "gap_pct": 42.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 25pc Combination Spanner Set AK63258",
+   "sku": "AK63258",
+   "brand": "Sealey",
+   "rank": 225,
+   "price": 158.95,
+   "url": "https://toolforce.ie/combination-spanner-set-25pc-metric-ak63258/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40750/136804/AK63258_DFC0196288__56700_1631896092_128_1794603095__53282.1795051556.png?c=1",
+   "competitors": [
+    {
+     "competitor": "The Tool Shed",
+     "price": 129.95,
+     "url": "https://www.thetoolshed.ie/products/sealey-premier-ak63258-combination-spanner-25pc-set",
+     "title": "Sealey Premier AK63258 Combination Spanner 25pc Set",
+     "in_stock": true,
+     "gap": 29.0,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 220.65,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/combination-spanner-set-25pc-metric-3/",
+     "title": "Combination Spanner Set 25pc",
+     "in_stock": true,
+     "gap": -61.7,
+     "change": null
+    }
+   ],
+   "cheapest": "The Tool Shed",
+   "cheapest_price": 129.95,
+   "gap_eur": 29.0,
+   "gap_pct": 18.2,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1463,6 +2613,44 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey 74 Piece Spline Set AK21974",
+   "sku": "AK21974",
+   "brand": "Sealey",
+   "rank": 334,
+   "price": 86.95,
+   "url": "https://toolforce.ie/sealey-74-piece-spline-set-ak21974/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/974/115586/AK21974__23998_1632475707_1280_1280_1794448279__33040.1794947814.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 58.98,
+     "url": "https://munsterauto.ie/premier-trx-star-security-trx-star-hex-ribe-spline-bit-set-3-8-1-2sq-drive-74pc/",
+     "title": "Premier TRX-Star/Security TRX-Star/Hex/Ribe/Spline Bit Set 3/8\" & 1/2\"Sq Drive 74pc",
+     "in_stock": true,
+     "gap": 27.97,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 106.49,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/trx-star-sec-trx-star-hex-ribe-spline-bit-set-74pc-1-23-8/",
+     "title": "TRX-Star*/Security TRX-Star*/Hex/Ribe/Spline Bit Set 3/8&#8243; &amp; 1/2&#8243;Sq Drive 74pc",
+     "in_stock": true,
+     "gap": -19.54,
+     "change": null
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 58.98,
+   "gap_eur": 27.97,
+   "gap_pct": 32.2,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Fuel 4.5\" Rapid Stop Grinder M18FSAGV115XPDB-0",
    "sku": "M18 FSAGV115XPDB-0",
    "brand": "Milwaukee",
@@ -1576,6 +2764,35 @@
    "cheapest_price": 146.37,
    "gap_eur": 27.96,
    "gap_pct": 16.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP 50L Direct-Drive Air Compressor 06459 PRO",
+   "sku": "SIP06459",
+   "brand": "SIP Industrial",
+   "rank": 177,
+   "price": 236.55,
+   "url": "https://toolforce.ie/sip-50l-direct-drive-air-compressor-06459-pro/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42808/142145/3364_extra_large__26964_1704549409_1280__1794636180__41351.1795075251.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 209.95,
+     "url": "https://mallowtools.ie/products/sip-50-litre-airmate-rc2-50-2hp-air-compressor-8cfm",
+     "title": "SIP 06459 50 Litre Airmate RC2/50 2HP Air Compressor (8 CFM)",
+     "in_stock": true,
+     "gap": 26.6,
+     "change": null
+    }
+   ],
+   "cheapest": "Mallow Tools",
+   "cheapest_price": 209.95,
+   "gap_eur": 26.6,
+   "gap_pct": 11.2,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1820,6 +3037,183 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey HSS Cobalt Split Point Fully Ground Drill Bit Set 19pc Metri AK4701",
+   "sku": "AK4701",
+   "brand": "Sealey",
+   "rank": 267,
+   "price": 65.95,
+   "url": "https://toolforce.ie/hss-cobalt-split-point-fully-ground-drill-bit-set-19pc-metri-ak4701/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40892/137122/AK4701__37604_1662129412_1280_1280_1794606186__27341.1795052022.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 40.53,
+     "url": "https://munsterauto.ie/hss-cobalt-fully-ground-drill-bit-set-19pc/",
+     "title": "HSS Cobalt Fully Ground Drill Bit Set 19pc",
+     "in_stock": true,
+     "gap": 25.42,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 47.99,
+     "url": "https://thmp.ie/products/sealey-ak4701-hss-cobalt-fully-ground-drill-bit-set-19pc",
+     "title": "Sealey AK4701 HSS Cobalt Fully Ground Drill Bit Set 19pc",
+     "in_stock": true,
+     "gap": 17.96,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 97.35,
+     "url": "https://www.triace.ie/p/power-tools-accessories/hss-cobalt-split-point-drill-bit-set-19pc-metric/",
+     "title": "HSS Cobalt Fully Ground Drill Bit Set 19pc",
+     "in_stock": true,
+     "gap": -31.4,
+     "change": null
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 40.53,
+   "gap_eur": 25.42,
+   "gap_pct": 38.5,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 56pc TRX/HEX/Spline Key Set AK21956",
+   "sku": "AK21956",
+   "brand": "Sealey",
+   "rank": 307,
+   "price": 62.95,
+   "url": "https://toolforce.ie/sealey-56pc-trx-hex-spline-key-set/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/857/115434/AK21956_1__21943_1629712876_1280_1280_1794447927__99943.1794945815.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 37.99,
+     "url": "https://thmp.ie/products/sealey-ak21956-premier-security-trx-star-hex-ribe-spline-bit-set-3-8-1-2-sq-drive-56pc",
+     "title": "Sealey AK21956 Premier Security TRX-Star*/Hex/Ribe/Spline Bit Set 3/8\" & 1/2\"Sq Drive 56pc",
+     "in_stock": true,
+     "gap": 24.96,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 74.53,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/sec-trx-star-hex-ribe-spline-bit-set-56pc-3-8-1-2sq-dr/",
+     "title": "Security TRX-Star*/Hex/Ribe/Spline Bit Set 3/8&#8243; &amp; 1/2&#8243;Sq Drive 56pc",
+     "in_stock": true,
+     "gap": -11.58,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 37.99,
+   "gap_eur": 24.96,
+   "gap_pct": 39.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt DWST1-81079 TSTAK® DAB Jobsite Radio And Charger",
+   "sku": "DWST1-81079",
+   "brand": "DeWalt",
+   "rank": 261,
+   "price": 289.95,
+   "url": "https://toolforce.ie/dewalt-dwst1-81079-tstak-dab-jobsite-radio-and-charger/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51989/245306/DWST1_81079__89661_1695732908_1280_1280_1794796417__02056.1795511472.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Tool Source",
+     "price": 265.0,
+     "url": "https://www.toolsource.ie/products/dewalt-dwst1-81079-tstak-dab-jobsite-radio-and-charger",
+     "title": "Dewalt DWST1-81079 TStak DAB Jobsite Radio and Charger",
+     "in_stock": true,
+     "gap": 24.95,
+     "change": null
+    },
+    {
+     "competitor": "Powertools Ireland",
+     "price": 280.0,
+     "url": "https://powertoolsireland.ie/products/dewalt-dwst1-81079-18v-bluetooth-dab-tstak-jobsite-radio",
+     "title": "DeWalt DWST1-81079-GB 18v Bluetooth DAB TSTAK Jobsite Radio",
+     "in_stock": false,
+     "gap": 9.95,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 299.95,
+     "url": "https://mallowtools.ie/products/dewalt-dwst1-81079-tstak-radio-240v-li-ion-bare-unit",
+     "title": "DeWalt DWST1-81079 TSTAK™ Radio 240V & Li-ion Bare Unit",
+     "in_stock": false,
+     "gap": -10.0,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 302.58,
+     "url": "https://www.careytools.com/products/123727",
+     "title": "DWST1-81079 TSTAK™ Radio 240V & Li-ion Bare Unit",
+     "in_stock": true,
+     "gap": -12.63,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 306.27,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dwst1-81079-tstak-dab-jobsite-radio-and-charger/e20507",
+     "title": "DWST1-81079 TStak DAB Jobsite Radio and Charger",
+     "in_stock": true,
+     "gap": -16.32,
+     "change": null
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 309.0,
+     "url": "https://toolequip.ie/shop/dewalt-dwst1-81079-gb-tstak-jobsite-radio/",
+     "title": "DeWALT DWST1-81079-GB 240V T-Stack Radio (works Li-ion batteries)",
+     "in_stock": true,
+     "gap": -19.05,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 318.57,
+     "url": "https://www.powertool.ie/p/dewalt-tstak---dwst1-81079---jobsite-radio---body-only/dwst1-81079",
+     "title": "TSTAK - DWST1-81079 - Jobsite Radio - Body Only",
+     "in_stock": true,
+     "gap": -28.62,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 359.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dwst1-81079-tstak-dab-jobsite-radio-and-charger/dwst1-81079",
+     "title": "DWST1-81079 TStak DAB Jobsite Radio and Charger",
+     "in_stock": true,
+     "gap": -70.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Tool Source",
+   "cheapest_price": 265.0,
+   "gap_eur": 24.95,
+   "gap_pct": 8.6,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "MILWAUKEE QUIK-LOK HEDGE TRIMMER ATTACHMENT M18FOPH-HTA",
    "sku": "M18FOPH-HTA",
    "brand": "Milwaukee",
@@ -1897,53 +3291,6 @@
    "cheapest_price": 185.99,
    "gap_eur": 23.96,
    "gap_pct": 11.4,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Sealey AK5818M Deep Impact Socket Set 16pc 1/2\"Sq Drive Metric",
-   "sku": "AK5818M",
-   "brand": "Sealey",
-   "rank": 143,
-   "price": 122.94,
-   "url": "https://toolforce.ie/sealey-ak5818m-deep-impact-socket-set-16pc-1-2sq-drive-metric/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47308/151853/61635__53884_1660833265_1280_1280_1794687642__24018.1795118816.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "The Tool Shed",
-     "price": 99.95,
-     "url": "https://www.thetoolshed.ie/products/sealey-premier-ak5818m-deep-impact-socket-16pc-set-1-2",
-     "title": "Sealey Premier AK5818M Deep Impact Socket 16pc Set - 1/2\"",
-     "in_stock": true,
-     "gap": 22.99,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 103.26,
-     "url": "https://munsterauto.ie/premier-deep-impact-socket-set-1-2sq-drive-16pc/",
-     "title": "Premier Deep Impact Socket Set 1/2\"Sq Drive 16pc",
-     "in_stock": true,
-     "gap": 19.68,
-     "change": 0.0
-    },
-    {
-     "competitor": "Triace",
-     "price": 167.38,
-     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-deep-impact-socket-set-1-2sq-drive-16pc/",
-     "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
-     "in_stock": true,
-     "gap": -44.44,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "The Tool Shed",
-   "cheapest_price": 99.95,
-   "gap_eur": 22.99,
-   "gap_pct": 18.7,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2062,6 +3409,118 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee M18SPEJSG2-0 Jobsite Bluetooth Speaker",
+   "sku": "M18SPEJSG2-0",
+   "brand": "Milwaukee",
+   "rank": 305,
+   "price": 219.95,
+   "url": "https://toolforce.ie/milwaukee-m18spejsg2-0-jobsite-bluetooth-speaker/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53988/252810/M18SPEJSG2_0_1__07420_1729779015_1280_12_1794844699__08101.1795533511.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 199.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18spejsg2-0-m18-gen-2-jobsite-speaker-bare-unit/4933493530",
+     "title": "M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker (Bare Unit)",
+     "in_stock": true,
+     "gap": 20.0,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 199.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18spejsg2-0-m18-gen-2-jobsite-speaker-bare-unit",
+     "title": "Milwaukee M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker (Bare Unit)",
+     "in_stock": false,
+     "gap": 20.0,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 207.99,
+     "url": "https://www.mdstools.ie/product/milwaukee-m18-jobsite-speaker---m18spejsg2-0",
+     "title": "Milwaukee M18 Jobsite Speaker - M18SPEJSG2-0",
+     "in_stock": true,
+     "gap": 11.96,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 215.25,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-4933493530-m18spejsg2-0-m18-gen-2-jobsite-speaker-bare-unit/h15343",
+     "title": "4933493530 M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker, Bare Unit",
+     "in_stock": true,
+     "gap": 4.7,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 219.99,
+     "url": "https://thmp.ie/products/milwaukee-m18-jobsite-speaker-m18spejsg2-0",
+     "title": "Milwaukee M18 jobsite speaker M18SPEJSG2-0",
+     "in_stock": true,
+     "gap": -0.04,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 227.49,
+     "url": "https://munsterauto.ie/m18spejsg2-0-m18-gen-2-jobsite-speaker-bare-unit/",
+     "title": "M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker (Bare Unit)",
+     "in_stock": true,
+     "gap": -7.54,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 199.95,
+   "gap_eur": 20.0,
+   "gap_pct": 9.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Thread Checker Nut & Bolt Checker Imperial/Metric AK70NBC",
+   "sku": "AK70NBC",
+   "brand": "Sealey",
+   "rank": 242,
+   "price": 44.95,
+   "url": "https://toolforce.ie/sealey-thread-checker-nut-bolt-checker-imperial-metric-ak70nbc/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48538/157376/AK70NBC_DFC1008714__84808_1661760036_128_1794711088__76102.1795141952.png?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 24.99,
+     "url": "https://thmp.ie/products/sealey-ak70nbc-metric-imperial-nut-bolt-thread-checker-26pc",
+     "title": "Sealey AK70NBC Metric/Imperial  Nut & Bolt Thread Checker 26pc",
+     "in_stock": true,
+     "gap": 19.96,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 48.65,
+     "url": "https://www.triace.ie/p/workshop-tools-equipment/metric-imperial-thread-checker-nut-bolt-checker-26pc/",
+     "title": "Metric/Imperial Nut &amp; Bolt Thread Checker 26pc",
+     "in_stock": true,
+     "gap": -3.7,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 24.99,
+   "gap_eur": 19.96,
+   "gap_pct": 44.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M12 5.0Ah High Output Battery M12HB5",
    "sku": "M12HB5",
    "brand": "Milwaukee",
@@ -2154,6 +3613,125 @@
    "match_margin_pct": null
   },
   {
+   "name": "Makita DGA452Z 18v LXT Cordless 115mm Angle Grinder (Body only)",
+   "sku": "DGA452Z",
+   "brand": "Makita",
+   "rank": 216,
+   "price": 107.66,
+   "url": "https://toolforce.ie/makita-dga452z-18v-lxt-cordless-115mm-angle-grinder-body-only/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41384/138133/MAKDGA452Z_2__77582_1631632386_1280_1280_1794612449__43176.1795057208.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertools Ireland",
+     "price": 80.0,
+     "url": "https://powertoolsireland.ie/products/makita-dga452z-18v-115mm-lxt-angle-grinder-bare-unit",
+     "title": "Makita DGA452Z 18v 115mm LXT Angle Grinder Bare Unit",
+     "in_stock": false,
+     "gap": 27.66,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 89.54,
+     "url": "https://www.toolguy.ie/p/dga452z-makita-angle-grinder-115mm-slide-switch/dga452z",
+     "title": "DGA452Z Makita Angle Grinder 115mm Slide Switch",
+     "in_stock": true,
+     "gap": 18.12,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 92.99,
+     "url": "https://www.careytools.com/products/134774",
+     "title": "DGA452Z LXT Angle Grinder 115mm 18V Bare Unit",
+     "in_stock": true,
+     "gap": 14.67,
+     "change": null
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 99.0,
+     "url": "https://toolequip.ie/shop/makita-dga452z-18volt-115mm-angle-grinder-body-only/",
+     "title": "Makita DGA452Z Angle Grinder 18V 115mm Body only",
+     "in_stock": true,
+     "gap": 8.66,
+     "change": null
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 105.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/makita-dga452z-18v-angle-grinder-115mm-lxt-body-only",
+     "title": "Makita DGA452Z 18v Angle Grinder 115mm LXT, Body Only",
+     "in_stock": true,
+     "gap": 1.71,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 121.77,
+     "url": "https://www.powertool.ie/p/makita-dga452z---lxt----18v-angle-grinder/dga452z",
+     "title": "DGA452Z - LXT  - 18v Angle Grinder",
+     "in_stock": true,
+     "gap": -14.11,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 129.95,
+     "url": "https://www.toolfix.ie/p/makita-dga452z-18v-angle-grinder-bare-unit/dga452z",
+     "title": "DGA452Z 18V Angle Grinder (Bare Unit)",
+     "in_stock": true,
+     "gap": -22.29,
+     "change": null
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 130.0,
+     "url": "https://www.toolsource.ie/products/copy-of-makita-18v-angle-grinder-115mm-bl-lxt-dga463z",
+     "title": "Makita DGA452Z 18V LXT Cordless Angle Grinder Body Only",
+     "in_stock": true,
+     "gap": -22.34,
+     "change": null
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 140.0,
+     "url": "https://www.tooldepotireland.ie/product/makita-dga452z-18v-angle-grinder-115mm-lxt-body-only/",
+     "title": "MAKITA DGA452Z 18V 115MM LXT ANGLE GRINDER BARE UNIT",
+     "in_stock": true,
+     "gap": -32.34,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 159.95,
+     "url": "https://mallowtools.ie/products/makita-dga452z-lxt-115mm-angle-grinder-18v-bare-unit",
+     "title": "Makita DGA452Z LXT 115mm Angle Grinder 18V (Bare Unit)",
+     "in_stock": true,
+     "gap": -52.29,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 167.9,
+     "url": "https://www.caulfieldindustrial.com/p/makita-dga452z-115mm-lxt-18-volt-cordless-angle-grinder-body-only/e13946",
+     "title": "DGA452Z 115mm LXT 18 Volt Cordless Angle Grinder Body Only",
+     "in_stock": true,
+     "gap": -60.24,
+     "change": null
+    }
+   ],
+   "cheapest": "ToolGuy",
+   "cheapest_price": 89.54,
+   "gap_eur": 18.12,
+   "gap_pct": 16.8,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Combination Spanner Set 16pc Metric AK63255",
    "sku": "AK63255",
    "brand": "Sealey",
@@ -2186,6 +3764,165 @@
    "cheapest_price": 44.95,
    "gap_eur": 18.0,
    "gap_pct": 28.6,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Impact Socket Set 1/2 Inch Square Drive Deep AK5816M",
+   "sku": "AK5816M",
+   "brand": "Sealey",
+   "rank": 115,
+   "price": 95.95,
+   "url": "https://toolforce.ie/sealey-impact-socket-set-1-2-inch-square-drive-deep-ak5816m/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/384/114614/AK5816M__40002_1632131338_1280_1280_1794440175__60329.1794942910.png?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 77.99,
+     "url": "https://thmp.ie/products/sealey-ak5816m-premier-deep-impact-socket-set-1-2-sq-drive-16pc",
+     "title": "Sealey AK5816M Premier Deep Impact Socket Set 1/2\"Sq Drive 16pc",
+     "in_stock": true,
+     "gap": 17.96,
+     "change": null
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 84.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-ak5816m-impact-socket-set-16pc-1-2-sq-drive-deep-metric",
+     "title": "Sealey AK5816M Impact Socket Set 16pc 1/2\"Sq Drive Deep",
+     "in_stock": true,
+     "gap": 11.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "Triace",
+     "price": 129.32,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/impact-socket-set-16pc-1-2sq-drive-deep-metric/",
+     "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
+     "in_stock": true,
+     "gap": -33.37,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 77.99,
+   "gap_eur": 17.96,
+   "gap_pct": 18.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M12 Under Carriage Light M12UCL-0",
+   "sku": "M12UCL-0",
+   "brand": "Milwaukee",
+   "rank": 302,
+   "price": 219.95,
+   "url": "https://toolforce.ie/milwaukee-m12-under-carriage-light-m12ucl-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41494/138481/milwaukee_m12ucl_under_light__51698_1631_1794614232__00506.1795059438.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "MDS Tools",
+     "price": 202.09,
+     "url": "https://www.mdstools.ie/product/milwaukee-m12-under-carriage-light-body-only-1200-lumens",
+     "title": "M12 UCL-0 - Milwaukee M12 undercarriage light",
+     "in_stock": true,
+     "gap": 17.86,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 203.99,
+     "url": "https://thmp.ie/products/milwaukee-m12-undercarriage-light-m12ucl-0",
+     "title": "Milwaukee M12 undercarriage light M12UCL-0",
+     "in_stock": true,
+     "gap": 15.96,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 219.95,
+     "url": "https://www.thetoolshed.ie/products/copy-of-milwaukee-usb-trueview-folding-flood-light-l4-ffl-201",
+     "title": "Milwaukee M12UCL-0 Under Carriage Light",
+     "in_stock": true,
+     "gap": 0.0,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 219.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m12ucl-0-12v-under-carraige-light-bare-unit/4933478868",
+     "title": "M12UCL-0 12V Under Carraige Light (Bare Unit)",
+     "in_stock": true,
+     "gap": 0.0,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 219.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m12ucl-0-12v-under-carraige-light-bare-unit",
+     "title": "Milwaukee M12UCL-0 12V Under Carraige Light (Bare Unit)",
+     "in_stock": true,
+     "gap": 0.0,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 220.17,
+     "url": "https://www.powertool.ie/p/milwaukee-m12ucl-0-m12---undercarriage-light---4933478868/4933478868",
+     "title": "M12UCL-0 M12 - Undercarriage Light - 4933478868",
+     "in_stock": true,
+     "gap": -0.22,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 239.79,
+     "url": "https://munsterauto.ie/m12ucl-0-m12-under-carriage-li/",
+     "title": "M12UCL-0 M12 Under Carriage Light",
+     "in_stock": true,
+     "gap": -19.84,
+     "change": null
+    }
+   ],
+   "cheapest": "MDS Tools",
+   "cheapest_price": 202.09,
+   "gap_eur": 17.86,
+   "gap_pct": 8.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Breaker Bar 750mm 1/2\"Sq Drive AK7302",
+   "sku": "AK7302",
+   "brand": "Sealey",
+   "rank": 310,
+   "price": 35.95,
+   "url": "https://toolforce.ie/sealey-breaker-bar-750mm-1-2sq-drive-ak7302/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/3443/119163/AK7302_V2_1_1__88952_1629712885_1280_128_1794468817__45943.1794963444.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 18.2,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/knuckle-1-2sq-drive-for-ak730-ak7302_ak730-rk/",
+     "title": "Knuckle for AK730 &amp; AK7302 1/2&#8243;Sq Drive",
+     "in_stock": true,
+     "gap": 17.75,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 18.2,
+   "gap_eur": 17.75,
+   "gap_pct": 49.4,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2457,6 +4194,246 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Digital Multimeter 8-Function with Thermocouple MM20",
+   "sku": "MM20",
+   "brand": "Sealey",
+   "rank": 254,
+   "price": 32.53,
+   "url": "https://toolforce.ie/sealey-digital-multimeter-8-function-with-thermocouple-mm20/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40366/136006/sealey_mm20_multi_meter_8_function_teste_1794598098__67663.1795046771.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 16.95,
+     "url": "https://www.toolfix.ie/p/kreator-krtgr6541-8-function-sprinkler/krtgr6541",
+     "title": "KRTGR6541 8 Function Sprinkler",
+     "in_stock": null,
+     "gap": 15.58,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 23.31,
+     "url": "https://munsterauto.ie/8-function-digital-multimeter-with-thermocouple/",
+     "title": "8-Function Digital Multimeter with Thermocouple",
+     "in_stock": true,
+     "gap": 9.22,
+     "change": null
+    },
+    {
+     "competitor": "Keans",
+     "price": 23.99,
+     "url": "https://www.keanscm.ie/products/756l-micro-led-extra-dense-lights-8-function-outdoor-silver-warm-white-l-1200cm",
+     "title": "756L Micro LED extra dense lights  8 function warm white",
+     "in_stock": true,
+     "gap": 8.54,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 24.5,
+     "url": "https://onestopmotorshop.ie/products/sealey-digital-multimeter-mm20",
+     "title": "Sealey 8-Function Digital Multimeter with Thermocouple MM20",
+     "in_stock": true,
+     "gap": 8.03,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 27.99,
+     "url": "https://thmp.ie/products/sealey-mm20hv-8-function-digital-multimeter-with-thermocouple-hi-vis-green",
+     "title": "Sealey MM20HV 8-Function Digital Multimeter with Thermocouple - Hi-Vis Green",
+     "in_stock": true,
+     "gap": 4.54,
+     "change": null
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 28.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-mm20hv-8-function-hi-vis-digital-multimeter-with-thermocouple",
+     "title": "Sealey MM20HV 8-Function Hi-Vis Digital Multimeter with Thermocouple",
+     "in_stock": true,
+     "gap": 3.58,
+     "change": null
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 38.0,
+     "url": "https://www.toolsource.ie/products/sealey-mm20hv-8-function-digital-multimeter-thermocouple-hi-vis-green",
+     "title": "Sealey MM20HV 8-Function Digital Multimeter with Thermocouple - Hi-Vis Green",
+     "in_stock": true,
+     "gap": -5.47,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 42.56,
+     "url": "https://www.triace.ie/p/automotive-servicing/digital-multimeter-8-function-with-thermocouple/",
+     "title": "8-Function Digital Multimeter with Thermocouple",
+     "in_stock": true,
+     "gap": -10.03,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 16.95,
+   "gap_eur": 15.58,
+   "gap_pct": 47.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Siegan Welding Helmet Auto Darkening - Shade 9-13 S01001",
+   "sku": "S01001",
+   "brand": "Sealey",
+   "rank": 258,
+   "price": 53.95,
+   "url": "https://toolforce.ie/siegan-welding-helmet-auto-darkening-shade-9-13-s01001/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40370/136012/S01001__48566_1676306899_1280_1280_1794598134__88595.1795046779.png?c=1",
+   "competitors": [
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 38.5,
+     "url": "https://onestopmotorshop.ie/products/sealey-siegen-auto-darkening-welding-helmet-shade-9-13",
+     "title": "Sealey Siegen Auto Darkening Welding Helmet Shade 9-13 S01001",
+     "in_stock": true,
+     "gap": 15.45,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 39.3,
+     "url": "https://munsterauto.ie/siegen-auto-darkening-welding-helmet-shade-9-13/",
+     "title": "Siegen Auto Darkening Welding Helmet Shade 9-13",
+     "in_stock": true,
+     "gap": 14.65,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 43.05,
+     "url": "https://www.caulfieldindustrial.com/p/sealey-s01001-siegen-auto-darkening-welding-helmet-shade-9-13/g16159",
+     "title": "S01001 Siegen Auto Darkening Welding Helmet Shade 9-13",
+     "in_stock": true,
+     "gap": 10.9,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 68.44,
+     "url": "https://www.triace.ie/p/workshop-tools-equipment/welding-helmet-auto-darkening-shade-9-13/",
+     "title": "Siegen Auto Darkening Welding Helmet Shade 9-13",
+     "in_stock": true,
+     "gap": -14.49,
+     "change": null
+    }
+   ],
+   "cheapest": "One Stop Motorshop",
+   "cheapest_price": 38.5,
+   "gap_eur": 15.45,
+   "gap_pct": 28.6,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18RADDAB+G2 Bluetooth DAB+ Jobsite Radio",
+   "sku": "M18RADDAB+G2-0",
+   "brand": "Milwaukee",
+   "rank": 239,
+   "price": 289.95,
+   "url": "https://toolforce.ie/milwaukee-m18raddab-g2-bluetooth-dab-jobsite-radio/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52429/247484/M18RADDAB__88542_1710320989_1280_1280_1794810877__30132.1795517750.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 274.99,
+     "url": "https://thmp.ie/products/milwaukee-m18tm-jobsite-radio-dab-m18raddabg2-0",
+     "title": "Milwaukee M18™ Jobsite Radio DAB+ M18RADDAB+G2-0",
+     "in_stock": true,
+     "gap": 14.96,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 283.39,
+     "url": "https://www.careytools.com/products/159691",
+     "title": "M18 RADDAB+G2-0 Jobsite Radio Dab+ 240V & Li-ion Bare Unit",
+     "in_stock": true,
+     "gap": 6.56,
+     "change": null
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 285.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18raddab-g2-0-cordless-digital-jobsite-radio-gen-2",
+     "title": "Milwaukee M18RADDAB+G2-0 Cordless Digital Jobsite Radio Gen 2 (Bare Unit)",
+     "in_stock": true,
+     "gap": 4.95,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 293.97,
+     "url": "https://www.powertool.ie/p/milwaukee-m18raddabg2-0---jobsite-radio---dab---4933492345/4933492345",
+     "title": "M18RADDAB+G2-0 - Jobsite Radio - Dab+ - 4933492345",
+     "in_stock": true,
+     "gap": -4.02,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 294.52,
+     "url": "https://www.toolguy.ie/p/4933492345-milwaukee-m18raddabg2-0-dab-jobsite-radio-gen-2-bare-unit/4933492345",
+     "title": "4933492345 Milwaukee M18RADDAB+G2-0 DAB+ JOBSITE RADIO GEN 2 (BARE UNIT)",
+     "in_stock": true,
+     "gap": -4.57,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 307.5,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18raddabg2-0-m18-jobsite-radio-dab/h14763",
+     "title": "M18RADDAB+G2-0 M18 JOBSITE RADIO DAB+",
+     "in_stock": true,
+     "gap": -17.55,
+     "change": null
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 309.0,
+     "url": "https://toolequip.ie/shop/milwaukee-m18raddabg2-0-240volt-18volt-radio-digital-bluetooth-with-usb-charger/",
+     "title": "Milwaukee M18RADDAB+G2-0 240volt &#038; 18volt Radio Digital Bluetooth with USB Charger",
+     "in_stock": true,
+     "gap": -19.05,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 319.48,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m18-raddab-g2-0-dab-jobsite-radio-gen-2-bare-unit-4933492345",
+     "title": "MILWAUKEE M18 RADDAB+G2-0 DAB+ JOBSITE RADIO GEN 2 (BARE UNIT)",
+     "in_stock": true,
+     "gap": -29.53,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 274.99,
+   "gap_eur": 14.96,
+   "gap_pct": 5.2,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Spray Gun Professional Gravity Feed S701G",
    "sku": "S701G",
    "brand": "Sealey",
@@ -2661,6 +4638,82 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Tool Chest 3 Drawer Portable with Ball Bearing Slides - Red/Grey AP9243BB",
+   "sku": "AP9243BB",
+   "brand": "Sealey",
+   "rank": 314,
+   "price": 167.95,
+   "url": "https://toolforce.ie/sealey-tool-chest-3-drawer-portable-with-ball-bearing-slides-red-grey-ap9243bb/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41529/138648/AP9243BB__42555_1632322872_1280_1280_1794615577__95642.1795059640.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 154.98,
+     "url": "https://www.caulfieldindustrial.com/p/sealey-ap9243bb-3-drawer-red_grey-portable-tool-chest/e20055",
+     "title": "AP9243BB 3-Drawer Red/Grey Portable Tool Chest",
+     "in_stock": true,
+     "gap": 12.97,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 182.59,
+     "url": "https://www.triace.ie/p/storage-workstations/tool-chest-3-drawer-portable-with-ball-bearing-runners-red-grey/",
+     "title": "American PRO(R) Tool Chest 3 Drawer &#8211; Red/Grey",
+     "in_stock": true,
+     "gap": -14.64,
+     "change": null
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 154.98,
+   "gap_eur": 12.97,
+   "gap_pct": 7.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Hex Socket Bit Set 9pc 3/8\"Sq Drive - Platinum AK6250",
+   "sku": "AK6250",
+   "brand": "Sealey",
+   "rank": 152,
+   "price": 39.95,
+   "url": "https://toolforce.ie/sealey-hex-socket-bit-set-9pc-3-8sq-drive-platinum-ak6250/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47313/151868/61649__96239_1660833263_1280_1280_1794687684__69721.1795118834.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 26.99,
+     "url": "https://thmp.ie/products/sealey-ak6250-premier-platinum-hex-socket-bit-set-3-8-sq-drive-9pc",
+     "title": "Sealey AK6250 Premier Platinum Hex Socket Bit Set 3/8\"Sq Drive 9pc",
+     "in_stock": true,
+     "gap": 12.96,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 47.12,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-platinum-hex-socket-bit-set-3-8sq-drive-9pc/",
+     "title": "Platinum Hex Socket Bit Set 3/8&#8243;Sq Drive 9pc",
+     "in_stock": true,
+     "gap": -7.17,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 26.99,
+   "gap_eur": 12.96,
+   "gap_pct": 32.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey 42 Piece TRX/Hex/Spline Key Set AK219",
    "sku": "AK219",
    "brand": "Sealey",
@@ -2717,38 +4770,130 @@
    "match_margin_pct": null
   },
   {
-   "name": "Sealey Impact Socket Set 1/2 Inch Square Drive Deep AK5816M",
-   "sku": "AK5816M",
+   "name": "Sealey 8pc Offset Double End Ring Spanner Set AK63257",
+   "sku": "AK63257",
    "brand": "Sealey",
-   "rank": 115,
-   "price": 95.95,
-   "url": "https://toolforce.ie/sealey-impact-socket-set-1-2-inch-square-drive-deep-ak5816m/",
+   "rank": 291,
+   "price": 42.99,
+   "url": "https://toolforce.ie/offset-double-end-ring-spanner-set-8pc-sealey/",
    "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/384/114614/AK5816M__40002_1632131338_1280_1280_1794440175__60329.1794942910.png?c=1",
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1616/116586/AK63257_in_case_8pc_1__07617_1631891465__1794453790__84686.1794951001.png?c=1",
    "competitors": [
     {
-     "competitor": "DW Tool Shop",
-     "price": 84.95,
-     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-ak5816m-impact-socket-set-16pc-1-2-sq-drive-deep-metric",
-     "title": "Sealey AK5816M Impact Socket Set 16pc 1/2\"Sq Drive Deep",
+     "competitor": "THMP",
+     "price": 30.99,
+     "url": "https://thmp.ie/products/sealey-ak63257-premier-offset-double-end-ring-spanner-set-8pc",
+     "title": "Sealey AK63257 Premier Offset Double End Ring Spanner Set 8pc",
      "in_stock": true,
-     "gap": 11.0,
-     "change": 0.0
+     "gap": 12.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 34.38,
+     "url": "https://munsterauto.ie/premier-offset-double-end-ring-spanner-set-8pc/",
+     "title": "Premier Offset Double End Ring Spanner Set 8pc",
+     "in_stock": true,
+     "gap": 8.61,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 38.73,
+     "url": "https://www.caulfieldindustrial.com/p/sealey-metric-double-end-ring-spanner-set-6-22mm-ak63257-/h03470",
+     "title": "Metric Double End Ring Spanner Set 6-22mm AK63257",
+     "in_stock": true,
+     "gap": 4.26,
+     "change": null
     },
     {
      "competitor": "Triace",
-     "price": 129.32,
-     "url": "https://www.triace.ie/p/hand-tools-tool-kits/impact-socket-set-16pc-1-2sq-drive-deep-metric/",
-     "title": "Deep Impact Socket Set 1/2&#8243;Sq Drive 16pc",
+     "price": 60.82,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/offset-double-end-ring-spanner-set-8pc-metric/",
+     "title": "Offset Double End Ring Spanner Set 8pc",
      "in_stock": true,
-     "gap": -33.37,
-     "change": 0.0
+     "gap": -17.83,
+     "change": null
     }
    ],
-   "cheapest": "DW Tool Shop",
-   "cheapest_price": 84.95,
-   "gap_eur": 11.0,
-   "gap_pct": 11.5,
+   "cheapest": "THMP",
+   "cheapest_price": 30.99,
+   "gap_eur": 12.0,
+   "gap_pct": 27.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Brushless Angle Grinder 115mm with Paddle Switch M18BLSAG115XPD-0",
+   "sku": "M18BLSAG115XPD-0",
+   "brand": "Milwaukee",
+   "rank": 175,
+   "price": 156.95,
+   "url": "https://toolforce.ie/milwaukee-m18-brushless-angle-grinder-115mm-with-paddle-switch-m18blsag115xpd-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52204/246435/M18BLSAG115XPD_0__82387_1707215426_1280__1794803545__72206.1795514488.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Tool Source",
+     "price": 145.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18blsag115xpd-0-18v-115mm-brushless-angle-grinder",
+     "title": "Milwaukee M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder with Paddle Switch (Bare Unit)",
+     "in_stock": true,
+     "gap": 11.95,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 149.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18blsag115xpd-0-18v-115mm-brushless-angle-grinder-with-paddle-switch-bare-unit/4933492647",
+     "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
+     "in_stock": true,
+     "gap": 7.0,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 149.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18blsag115xpd-0-18v-115mm-brushless-angle-grinder-w-paddle-switch-bare-unit",
+     "title": "Milwaukee M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder w/ Paddle Switch (Bare Unit)",
+     "in_stock": false,
+     "gap": 7.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 158.61,
+     "url": "https://munsterauto.ie/m18blsag115xpd-0-18v-115mm-brushless-angle-grinder-with-paddle-switch-bare-unit/",
+     "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
+     "in_stock": true,
+     "gap": -1.66,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 166.05,
+     "url": "https://www.mdstools.ie/product/milwaukee-m18-115mm-brushless-angle-grinder-body-only",
+     "title": "M18 BLSAG115XPD-0 - (Body Only) Milwaukee M18 Brushless 115 mm angle grinder with paddle switch",
+     "in_stock": true,
+     "gap": -9.1,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 168.99,
+     "url": "https://thmp.ie/products/milwaukee-m18-brushless-115mm-angle-grinder-with-paddle-switch-m18blsag115xpd-0",
+     "title": "Milwaukee M18 Brushless 115mm angle grinder with paddle switch M18BLSAG115XPD-0",
+     "in_stock": true,
+     "gap": -12.04,
+     "change": null
+    }
+   ],
+   "cheapest": "Tool Source",
+   "cheapest_price": 145.0,
+   "gap_eur": 11.95,
+   "gap_pct": 7.6,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2838,6 +4983,183 @@
    "match_margin_pct": null
   },
   {
+   "name": "DeWalt Self-Levelling Cross Line Green Laser Level with Carry Case DW088CG-XJ",
+   "sku": "DW088CG-XJ",
+   "brand": "DeWalt",
+   "rank": 190,
+   "price": 209.95,
+   "url": "https://toolforce.ie/dewalt-self-levelling-cross-line-green-laser-level-with-carry-case-dw088cg-xj/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51091/170562/DW088CG_1_DeWalt_Laser_Level__05238_1688_1794768495__00843.1795197523.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertools Ireland",
+     "price": 185.0,
+     "url": "https://powertoolsireland.ie/products/dewalt-dw088cg-green-beam-cross-line-laser-with-carry-case",
+     "title": "DeWalt DW088CG Green Beam Cross Line Laser with Carry Case",
+     "in_stock": false,
+     "gap": 24.95,
+     "change": null
+    },
+    {
+     "competitor": "McQuillan Tools",
+     "price": 199.0,
+     "url": "https://mcquillantools.ie/dewalt-dw088cg-cross-line-green-laser/",
+     "title": "Dewalt DW088CG Cross Line Green Laser",
+     "in_stock": true,
+     "gap": 10.95,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 209.09,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dw088cg-green-cross-line-laser/g13927",
+     "title": "DW088CG Green Cross Line Laser",
+     "in_stock": true,
+     "gap": 0.86,
+     "change": null
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 219.0,
+     "url": "https://www.tooldepotireland.ie/product/dewalt-cross-line-green-laser/",
+     "title": "DEWALT DW088CG Self Levelling Cross Green Line Laser Level",
+     "in_stock": true,
+     "gap": -9.05,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 229.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dw088cg-self-levelling-cross-green-line-laser-level/dw088cg",
+     "title": "DW088CG Self Levelling Cross Green Line Laser Level",
+     "in_stock": true,
+     "gap": -20.0,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 232.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dw088cg-cross-line-green-laser",
+     "title": "DeWalt DW088CG Cross Line Green Laser",
+     "in_stock": true,
+     "gap": -23.04,
+     "change": null
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 239.0,
+     "url": "https://toolequip.ie/shop/dewalt-dw088cg-xj-green-crossline-laser-line-level/",
+     "title": "DeWALT DW088CG-XJ Self Levelling Green Crossline Laser Level",
+     "in_stock": true,
+     "gap": -29.05,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 244.77,
+     "url": "https://www.careytools.com/products/148040",
+     "title": "DeWalt DW088CG Cross Line Green Laser",
+     "in_stock": true,
+     "gap": -34.82,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 259.95,
+     "url": "https://mallowtools.ie/products/dewalt-dw088cg-cross-line-green-laser",
+     "title": "DeWalt DW088CG Cross Line Green Laser",
+     "in_stock": true,
+     "gap": -50.0,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 273.37,
+     "url": "https://www.mdstools.ie/product/dewalt-cross-line-green-laser-level-50mtr---dw088cg",
+     "title": "Dewalt Cross Line Green Laser Level 50mtr - DW088CG",
+     "in_stock": false,
+     "gap": -63.42,
+     "change": null
+    }
+   ],
+   "cheapest": "McQuillan Tools",
+   "cheapest_price": 199.0,
+   "gap_eur": 10.95,
+   "gap_pct": 5.2,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP WELDMATE® 120A MIG/ARC/TIG Welder 05731",
+   "sku": "SIP05731",
+   "brand": "SIP Industrial",
+   "rank": 176,
+   "price": 280.44,
+   "url": "https://toolforce.ie/sip-weldmate-120a-mig-arc-tig-welder-05731/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53594/251078/SIP05731_resized__35910_1765814070_1280__1794834562__63381.1795528743.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 269.95,
+     "url": "https://mallowtools.ie/products/sip-05731-weldmate-120a-mig-arc-tig-welder",
+     "title": "SIP 05731 Weldmate 120A Mig/ Arc/ Tig Welder",
+     "in_stock": true,
+     "gap": 10.49,
+     "change": null
+    }
+   ],
+   "cheapest": "Mallow Tools",
+   "cheapest_price": 269.95,
+   "gap_eur": 10.49,
+   "gap_pct": 3.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Cantilever Toolbox 4 Tray 530mm AP521",
+   "sku": "AP521",
+   "brand": "Sealey",
+   "rank": 226,
+   "price": 72.95,
+   "url": "https://toolforce.ie/sealey-cantilever-toolbox-4-tray-530mm/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1356/116177/AP521__11973_1665221825_1280_1280_1794451703__53322.1794950484.png?c=1",
+   "competitors": [
+    {
+     "competitor": "DW Tool Shop",
+     "price": 62.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-ap521-cantilever-toolbox-4-tray-530mm",
+     "title": "Sealey AP521 Cantilever Toolbox 4 Tray 530mm",
+     "in_stock": true,
+     "gap": 10.0,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 76.81,
+     "url": "https://www.triace.ie/p/storage-workstations/cantilever-toolbox-4-tray-530mm/",
+     "title": "Cantilever Toolbox with 4 Trays 530mm",
+     "in_stock": true,
+     "gap": -3.86,
+     "change": null
+    }
+   ],
+   "cheapest": "DW Tool Shop",
+   "cheapest_price": 62.95,
+   "gap_eur": 10.0,
+   "gap_pct": 13.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee Packout First Aid Kit BS8599 4932479638",
    "sku": "4932479638",
    "brand": "Milwaukee",
@@ -2912,6 +5234,44 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey TRX-Star Socket Bit Set 9pc 3/8\"Sq Drive - Platinum AK6251",
+   "sku": "AK6251",
+   "brand": "Sealey",
+   "rank": 249,
+   "price": 36.95,
+   "url": "https://toolforce.ie/sealey-trx-star-socket-bit-set-9pc-3-8sq-drive-platinum-ak6251/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47314/151872/AK6251_DFC1132231__37944_1658310931_1280_1794687693__53906.1795118838.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 26.99,
+     "url": "https://thmp.ie/products/sealey-ak6251-premier-platinum-trx-star-socket-bit-set-3-8-sq-drive-9pc",
+     "title": "Sealey AK6251 Premier Platinum TRX-Star* Socket Bit Set 3/8\"Sq Drive 9pc",
+     "in_stock": true,
+     "gap": 9.96,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 48.65,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-platinum-trx-star-socket-bit-set-3-8sq-drive-9pc/",
+     "title": "Platinum TRX-Star* Socket Bit Set 3/8&#8243;Sq Drive 9pc",
+     "in_stock": true,
+     "gap": -11.7,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 26.99,
+   "gap_eur": 9.96,
+   "gap_pct": 27.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee Hex Shank Forstner Self-Feed Bit Contractors 8 Piece Kit 4932479488",
    "sku": "4932479488",
    "brand": "Milwaukee",
@@ -2962,6 +5322,62 @@
    "cheapest_price": 120.48,
    "gap_eur": 9.47,
    "gap_pct": 7.3,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 4pc Circlip Pliers Set AK8440",
+   "sku": "AK8440",
+   "brand": "Sealey",
+   "rank": 253,
+   "price": 40.95,
+   "url": "https://toolforce.ie/sealey-circlip-pliers-set-4pc/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/3763/119434/AK8440_1__37254_1629712885_1280_1280_1794470434__09141.1794963815.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 31.92,
+     "url": "https://munsterauto.ie/circlip-pliers-set-4pc/",
+     "title": "Circlip Pliers Set 4pc",
+     "in_stock": true,
+     "gap": 9.03,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 32.99,
+     "url": "https://thmp.ie/products/sealey-ak8440-circlip-pliers-set-4pc",
+     "title": "Sealey AK8440 Circlip Pliers Set 4pc",
+     "in_stock": true,
+     "gap": 7.96,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 34.95,
+     "url": "https://www.thetoolshed.ie/products/sealey-circlip-pliers-4pc-set",
+     "title": "Sealey AK8440 Circlip Pliers 4pc Set",
+     "in_stock": true,
+     "gap": 6.0,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 48.65,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/circlip-pliers-set-4pc/",
+     "title": "Circlip Pliers Set 4pc",
+     "in_stock": true,
+     "gap": -7.7,
+     "change": null
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 31.92,
+   "gap_eur": 9.03,
+   "gap_pct": 22.1,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3244,6 +5660,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Flux Cored MIG Wire 0.9kg Ø0.9mm A5.20 Class E71T-GS TG100/1",
+   "sku": "TG100/1",
+   "brand": "Sealey",
+   "rank": 293,
+   "price": 38.95,
+   "url": "https://toolforce.ie/sealey-flux-cored-mig-wire-0-9kg-o0-9mm-a5-20-class-e71t-gs/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1568/116516/TG100_1__99655_1629447709_1280_1280_1794453602__58668.1794950918.png?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 29.99,
+     "url": "https://thmp.ie/products/sealey-tg100-1-gasless-flux-cored-mig-wire-0-9mm-0-9kg-a5-20-class-e71t-gs",
+     "title": "Sealey TG100/1 Gasless Flux Cored MIG Wire 0.9mm 0.9kg - A5.20 Class E71T-GS",
+     "in_stock": true,
+     "gap": 8.96,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 29.99,
+   "gap_eur": 8.96,
+   "gap_pct": 23.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Air Needle Scaler - Pistol Type SA501",
    "sku": "SA501",
    "brand": "Sealey",
@@ -3403,6 +5848,136 @@
    "match_margin_pct": null
   },
   {
+   "name": "Makita BL1860B 18V LXT 6.0Ah Li-Ion Battery",
+   "sku": "BL1860B",
+   "brand": "Makita",
+   "rank": 229,
+   "price": 97.67,
+   "url": "https://toolforce.ie/makita-bl1860b-18v-lxt-6-0ah-li-ion-battery/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46983/150413/BL1860B__92763_1781193290_1280_1280_1794681848__16429.1795111613.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertools Ireland",
+     "price": 90.0,
+     "url": "https://powertoolsireland.ie/products/makita-bl1860b-18v-6-0ah-li-ion-battery",
+     "title": "Makita BL1860B 18V 6.0Ah Li-ion Battery",
+     "in_stock": true,
+     "gap": 7.67,
+     "change": null
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 96.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/makita-bl1860b-18v-6-0ah-li-ion-battery",
+     "title": "Makita BL1860B 18v 6.0Ah Li-Ion Battery",
+     "in_stock": true,
+     "gap": 0.72,
+     "change": null
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 105.0,
+     "url": "https://www.toolsource.ie/products/makita-bl1860b-18v-6-0ah-li-ion-battery",
+     "title": "Makita Battery BL1860B 18V 6.0Ah Li-ion",
+     "in_stock": true,
+     "gap": -7.33,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 114.99,
+     "url": "https://www.toolfix.ie/p/makita-bl1860b-18v-6ah-lxt-li-ion-genuine-makstar-battery-pack/bl1860b",
+     "title": "BL1860B 18V 6Ah LXT Li-ion Genuine Makstar Battery Pack",
+     "in_stock": true,
+     "gap": -17.32,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 159.95,
+     "url": "https://mallowtools.ie/products/makita-18v-bl1860b-6ah-li-ion-battery",
+     "title": "Makita 18v BL1860B 6Ah Li ion Battery",
+     "in_stock": false,
+     "gap": -62.28,
+     "change": null
+    }
+   ],
+   "cheapest": "Powertools Ireland",
+   "cheapest_price": 90.0,
+   "gap_eur": 7.67,
+   "gap_pct": 7.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Hot Air Heat Gun HS105",
+   "sku": "HS105",
+   "brand": "Sealey",
+   "rank": 283,
+   "price": 41.76,
+   "url": "https://toolforce.ie/sealey-hot-air-gun-1600w-2-speed/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1276/116057/HS105_heat_gun__80662_1630411746_1280_12_1794451385__96569.1794950317.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Tool Source",
+     "price": 30.0,
+     "url": "https://www.toolsource.ie/products/sealey-1600w-hot-air-gun-375-c-500-c-hs105",
+     "title": "Sealey 1600W Hot Air Gun 375°C/500°C HS105",
+     "in_stock": false,
+     "gap": 11.76,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 34.38,
+     "url": "https://munsterauto.ie/1600w-heat-gun-375-c-500-c/",
+     "title": "1600W Heat Gun 375°C/500°C",
+     "in_stock": true,
+     "gap": 7.38,
+     "change": null
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 37.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/sealey-hs105-1600w-hot-air-gun-375-degree-500-degree",
+     "title": "Sealey HS105 1600W Hot Air Gun 375?C/500?C",
+     "in_stock": true,
+     "gap": 3.81,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 53.21,
+     "url": "https://www.triace.ie/p/power-tools-accessories/hot-air-gun-1600w-2-speed-370c-500c/",
+     "title": "1600W Heat Gun 375 degC/500 degC",
+     "in_stock": true,
+     "gap": -11.45,
+     "change": null
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 379.0,
+     "url": "https://www.tooldepotireland.ie/product/scheppach-hs105-2000w-10-250mm-bench-table-saw-legstand-blade-240v/",
+     "title": "Scheppach HS105 2000W 10&#8221; 250mm Bench Table Saw Legstand &#038; Blade 240v",
+     "in_stock": false,
+     "gap": -337.24,
+     "change": null
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 34.38,
+   "gap_eur": 7.38,
+   "gap_pct": 17.7,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Modular Shelf 645mm APMS70",
    "sku": "APMS70",
    "brand": "Sealey",
@@ -3426,6 +6001,62 @@
    "cheapest_price": 44.08,
    "gap_eur": 6.87,
    "gap_pct": 13.5,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "MILWAUKEE 11 PIECE SHOCKWAVE RIGHT ANGLE ATTACHMENT 4932471274",
+   "sku": "4932471274",
+   "brand": "Milwaukee",
+   "rank": 236,
+   "price": 34.95,
+   "url": "https://toolforce.ie/milwaukee-11-piece-shockwave-right-angle-attachment-4932471274/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4400/120062/4932471274_1__17058_1661875027_1280_1280_1794473895__83570.1794968416.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 28.23,
+     "url": "https://munsterauto.ie/4932471274-shockwave-right-angle-attachment/",
+     "title": "4932471274 Shockwave Right Angle Attachment",
+     "in_stock": true,
+     "gap": 6.72,
+     "change": null
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 30.0,
+     "url": "https://www.tooldepotireland.ie/product/milwaukee-shockwave-right-angle-drill-attachment-11pc-set/",
+     "title": "Milwaukee Shockwave Right Angle Drill Attachment 11pc Set",
+     "in_stock": true,
+     "gap": 4.95,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 51.75,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-shockwave-cd-right-angle-attachment-11pcs-4932471274",
+     "title": "Milwaukee SHOCKWAVE CD Right Angle Attachment 11pcs",
+     "in_stock": true,
+     "gap": -16.8,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 51.98,
+     "url": "https://www.toolguy.ie/p/4932471274-milwaukee-shockwave-cd-right-angle-attachment-11pcs/4932471274",
+     "title": "4932471274 Milwaukee Shockwave Cd Right Angle Attachment 11pcs",
+     "in_stock": true,
+     "gap": -17.03,
+     "change": null
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 28.23,
+   "gap_eur": 6.72,
+   "gap_pct": 19.2,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3556,6 +6187,35 @@
    "cheapest_price": 49.95,
    "gap_eur": 5.0,
    "gap_pct": 9.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Makita 240V 1300 Watt Angle Grinder 115mm GA4550",
+   "sku": "GA4550/2",
+   "brand": "Makita",
+   "rank": 278,
+   "price": 124.95,
+   "url": "https://toolforce.ie/makita-240v-1300-watt-angle-grinder-115mm-ga4550/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47042/150787/GA4550__89303_1656317262_1280_1280_1794683513__28800.1795113850.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 119.95,
+     "url": "https://www.toolfix.ie/p/makita-ga4550-angle-grinder/ga4550",
+     "title": "GA4550 Angle grinder",
+     "in_stock": true,
+     "gap": 5.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 119.95,
+   "gap_eur": 5.0,
+   "gap_pct": 4.0,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3784,6 +6444,156 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee M18 C18RAD Compact Right Angle Drill (Body Only)",
+   "sku": "C18RAD-0",
+   "brand": "Milwaukee",
+   "rank": 238,
+   "price": 134.55,
+   "url": "https://toolforce.ie/milwaukee-m18-c18rad-compact-right-angle-drill-body-only/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54095/253559/C18RAD_0__42965_1738322194_1280_1280_1794849892__38764.1795535482.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Carey Tools",
+     "price": 131.36,
+     "url": "https://www.careytools.com/products/135890",
+     "title": "C18 RAD-0 Right Angle Drill Driver 18V Bare Unit",
+     "in_stock": true,
+     "gap": 3.19,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 138.99,
+     "url": "https://thmp.ie/products/m18-compact-right-angle-drill-c18rad-0",
+     "title": "M18 compact right angle drill C18RAD-0",
+     "in_stock": true,
+     "gap": -4.44,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 139.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-c18rad-0-18v-angle-drill-driver-bare-unit/4933427189",
+     "title": "C18RAD-0 18V Angle Drill Driver (Bare Unit)",
+     "in_stock": true,
+     "gap": -5.4,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 150.0,
+     "url": "https://munsterauto.ie/c18rad-0-m18-right-angle-dril/",
+     "title": "C18RAD-0 M18 Right Angle Drill Driver (Bare unit - no batteries or charger)",
+     "in_stock": false,
+     "gap": -15.45,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 150.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m18-compact-right-angle-drill-c18rad-0",
+     "title": "Milwaukee M18 C18RAD-0 Compact Right Angle Drill",
+     "in_stock": true,
+     "gap": -15.45,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 178.35,
+     "url": "https://www.powertool.ie/p/milwaukee-18v-right-angle-drill---body-only---c18rad-0---4933427189/4933427189",
+     "title": "18v Right Angle Drill - Body Only - C18RAD-0 - 4933427189",
+     "in_stock": true,
+     "gap": -43.8,
+     "change": null
+    }
+   ],
+   "cheapest": "Carey Tools",
+   "cheapest_price": 131.36,
+   "gap_eur": 3.19,
+   "gap_pct": 2.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP Meteor 2300F Electronic Headshield Welding Helmet 02886",
+   "sku": "SIP02886",
+   "brand": "SIP Industrial",
+   "rank": 299,
+   "price": 82.95,
+   "url": "https://toolforce.ie/sip-meteor-2300f-electronic-headshield-welding-helmet-02886/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42926/142642/02886__80055_1671796663_1280_1280_1794638223__30085.1795077691.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 79.95,
+     "url": "https://mallowtools.ie/products/sip-metoer-2300f-flame-design-auto-darkening-mask",
+     "title": "SIP Metoer 2300F Auto Darkening Mask (Flame Design)",
+     "in_stock": true,
+     "gap": 3.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Mallow Tools",
+   "cheapest_price": 79.95,
+   "gap_eur": 3.0,
+   "gap_pct": 3.6,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Tap & Die Set 32pc Split Dies - Metric AK3015",
+   "sku": "AK3015",
+   "brand": "Sealey",
+   "rank": 220,
+   "price": 61.44,
+   "url": "https://toolforce.ie/sealey-tap-die-set-32pc-split-dies-metric-ak3015/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/45192/144962/AK3015__94885_1651139125_1280_1280_1794650352__73058.1795087930.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 58.98,
+     "url": "https://munsterauto.ie/metric-tap-die-set-split-dies-32pc/",
+     "title": "Metric Tap & Die Set Split Dies 32pc",
+     "in_stock": true,
+     "gap": 2.46,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 59.95,
+     "url": "https://www.thetoolshed.ie/products/sealey-ak3015-tap-die-set-split-dies-32pc-set",
+     "title": "Sealey AK3015 Tap & Die Set Split Dies 32pc Set",
+     "in_stock": true,
+     "gap": 1.49,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 89.74,
+     "url": "https://www.triace.ie/p/workshop-tools-equipment/tap-die-set-32pc-split-dies-metric/",
+     "title": "Metric Tap &amp; Die Set Split Dies 32pc",
+     "in_stock": true,
+     "gap": -28.3,
+     "change": null
+    }
+   ],
+   "cheapest": "Munster Auto",
+   "cheapest_price": 58.98,
+   "gap_eur": 2.46,
+   "gap_pct": 4.0,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee Rubber sleeve for New High Torque Impact Wrench 4932493560",
    "sku": "4932493560",
    "brand": "Milwaukee",
@@ -3869,6 +6679,118 @@
    "match_margin_pct": null
   },
   {
+   "name": "SEALEY Mobile Tool and Parts Trolley AP200",
+   "sku": "AP200",
+   "brand": "Sealey",
+   "rank": 327,
+   "price": 214.95,
+   "url": "https://toolforce.ie/sealey-mobile-tool-and-parts-trolley-ap200/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/3052/118900/AP200_TOOL_TROLLEY__22535_1631567676_128_1794467191__15765.1794961287.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 213.04,
+     "url": "https://www.triace.ie/p/storage-workstations/mobile-work-station-adjustable-height/",
+     "title": "Adjustable-Height Mobile Workstation 50kg Capacity",
+     "in_stock": true,
+     "gap": 1.91,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 899.95,
+     "url": "https://www.toolfix.ie/p/stihl-fsa-90-grass-trimmer-kit-ap200-battery-and-charger/st-4863-200-002-k",
+     "title": "FSA 90 Grass Trimmer Kit (AP200 Battery & Charger)",
+     "in_stock": null,
+     "gap": -685.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 213.04,
+   "gap_eur": 1.91,
+   "gap_pct": 0.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M12 TrueView Lantern Light M12LL-0",
+   "sku": "M12LL-0",
+   "brand": "Milwaukee",
+   "rank": 323,
+   "price": 85.52,
+   "url": "https://toolforce.ie/milwaukee-m12-trueview-lantern-light-m12ll-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41894/139158/milwaukee_m12ll_light__06353_1632847204__1794617772__07177.1795062141.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 83.99,
+     "url": "https://thmp.ie/products/milwaukee-m12-led-lantern-light-m12ll-0",
+     "title": "Milwaukee M12 LED lantern light M12LL-0",
+     "in_stock": true,
+     "gap": 1.53,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 89.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m12ll-0-lantern-light-bare-unit/4932430562",
+     "title": "M12LL-0 Lantern Light (Bare Unit)",
+     "in_stock": true,
+     "gap": -4.43,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 89.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m12ll-0-lantern-light-bare-unit",
+     "title": "Milwaukee M12LL-0 Lantern Light (Bare Unit)",
+     "in_stock": false,
+     "gap": -4.43,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 92.25,
+     "url": "https://www.powertool.ie/p/milwaukee-360-lantern_flood-light---body-only---m12ll-0-12v---4932430562/4932430562",
+     "title": "360° LANTERN/Flood Light - Body Only - M12LL-0 12V - 4932430562",
+     "in_stock": true,
+     "gap": -6.73,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 92.98,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-m12-ll-0-m12-360-degree-illumination-lantern-bare-unit-no-batteries-or-charger-4932430562",
+     "title": "Milwaukee M12 LL-0 M12 360 Degree Illumination Lantern (Bare unit - no batteries or charger)",
+     "in_stock": true,
+     "gap": -7.46,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 97.11,
+     "url": "https://munsterauto.ie/m12ll-0-lantern-light-bare-unit/",
+     "title": "M12LL-0 Lantern Light (Bare Unit)",
+     "in_stock": true,
+     "gap": -11.59,
+     "change": null
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 83.99,
+   "gap_eur": 1.53,
+   "gap_pct": 1.8,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Angled Pry Bar Set with Hammer Cap Heavy-Duty 4pc S01138",
    "sku": "S01138",
    "brand": "Sealey",
@@ -3901,6 +6823,53 @@
    "cheapest_price": 44.95,
    "gap_eur": 1.11,
    "gap_pct": 2.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Metric Framing Square 4932472126",
+   "sku": "4932472126",
+   "brand": "Milwaukee",
+   "rank": 197,
+   "price": 43.95,
+   "url": "https://toolforce.ie/milwaukee-metric-framing-square-4932472126/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43279/144167/4932472126__75796_1647880150_1280_1280_1794645436__95800.1795083191.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "The Tool Shed",
+     "price": 42.99,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-metric-framing-square-4932472126",
+     "title": "Milwaukee 4932472126 Metric Framing Square",
+     "in_stock": true,
+     "gap": 0.96,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 59.25,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-framing-square-metric-1-pc-4932472126",
+     "title": "MILWAUKEE FRAMING SQUARE METRIC -1 PC",
+     "in_stock": true,
+     "gap": -15.3,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 61.78,
+     "url": "https://www.toolguy.ie/p/4932472126-milwaukee-framing-square-metric--1pc/4932472126",
+     "title": "4932472126 Milwaukee FRAMING SQUARE METRIC -1PC",
+     "in_stock": true,
+     "gap": -17.83,
+     "change": null
+    }
+   ],
+   "cheapest": "The Tool Shed",
+   "cheapest_price": 42.99,
+   "gap_eur": 0.96,
+   "gap_pct": 2.2,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -4113,6 +7082,64 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Automatic Gearbox Oil Filler Set - Mercedes 9G-Tronic VS589",
+   "sku": "VS589",
+   "brand": "Sealey",
+   "rank": 309,
+   "price": 30.95,
+   "url": "https://toolforce.ie/sealey-automatic-gearbox-oil-filler-set-mercedes-9g-tronic-vs589/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51868/244868/VS589__15156_1694676199_1280_1280_1794793838__37394.1795510117.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 31.91,
+     "url": "https://www.triace.ie/p/automotive-servicing/mercedes-9g-tronic-automatic-gearbox-oil-filler-set/",
+     "title": "Automatic Gearbox Oil Filler Set for Mercedes 9G-Tronic",
+     "in_stock": true,
+     "gap": -0.96,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 31.91,
+   "gap_eur": -0.96,
+   "gap_pct": -3.1,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee 9pc Allen Key Set 4932478621",
+   "sku": "4932478621",
+   "brand": "Milwaukee",
+   "rank": 195,
+   "price": 28.95,
+   "url": "https://toolforce.ie/milwaukee-9pc-allen-key-set-4932478621/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43150/143792/Milwaukee_9pcAllen_Key_Set_4932478621c___1794643520__37970.1795082733.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 29.95,
+     "url": "https://mallowtools.ie/products/milwaukee-4932478621-ball-end-hex-key-set-9pc-1-5mm-10mm",
+     "title": "Milwaukee 4932478621 Ball End Hex Key Set 9pc 1.5mm - 10mm",
+     "in_stock": true,
+     "gap": -1.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Mallow Tools",
+   "cheapest_price": 29.95,
+   "gap_eur": -1.0,
+   "gap_pct": -3.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee Blower Nozzle Attachment Kit 4932498514",
    "sku": "4932498514",
    "brand": "Milwaukee",
@@ -4145,6 +7172,140 @@
    "cheapest_price": 31.2,
    "gap_eur": -1.53,
    "gap_pct": -5.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee 150/250mm Adjustable Wrench Twin Pack 48227400",
+   "sku": "48227400",
+   "brand": "Milwaukee",
+   "rank": 320,
+   "price": 53.95,
+   "url": "https://toolforce.ie/milwaukee-150-250mm-adjustable-wrench-twin-pack-48227400/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43145/143763/48227400B__73095_1645723691_1280_1280_1794643453__52266.1795082701.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 55.57,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-adjustable-wrench-set-2-pcs-48227400",
+     "title": "MILWAUKEE ADJUSTABLE WRENCH SET -2 PCS",
+     "in_stock": true,
+     "gap": -1.62,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 62.67,
+     "url": "https://munsterauto.ie/48227400-150-250mm-adjustable-wrench-twin-pack/",
+     "title": "48227400 150/250mm Adjustable Wrench Twin Pack",
+     "in_stock": true,
+     "gap": -8.72,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 77.39,
+     "url": "https://www.toolguy.ie/p/48227400-milwaukee-adjustable-wrench-set--2pcs/48227400",
+     "title": "48227400 Milwaukee ADJUSTABLE WRENCH SET -2PCS",
+     "in_stock": false,
+     "gap": -23.44,
+     "change": null
+    }
+   ],
+   "cheapest": "One Stop Motorshop",
+   "cheapest_price": 55.57,
+   "gap_eur": -1.62,
+   "gap_pct": -3.0,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Impact Universal Joint 1/2\"Sq Drive AK5500",
+   "sku": "AK5500",
+   "brand": "Sealey",
+   "rank": 273,
+   "price": 29.95,
+   "url": "https://toolforce.ie/sealey-impact-universal-joint-1-2sq-drive/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/180/242330/AK5500__19603_1629893207_1280_1280_1794007071__45750.1795501778.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 31.91,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/impact-universal-joint-1-2sq-drive/",
+     "title": "Impact Universal Joint 1/2&#8243;Sq Drive",
+     "in_stock": true,
+     "gap": -1.96,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 31.91,
+   "gap_eur": -1.96,
+   "gap_pct": -6.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Toolbox 2 Drawer with Ball Bearing Slides AP2602BB",
+   "sku": "AP2602BB",
+   "brand": "Sealey",
+   "rank": 182,
+   "price": 75.95,
+   "url": "https://toolforce.ie/sealey-toolbox-2-drawer-with-ball-bearing-slides-ap2602bb/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42301/140204/AP2602BB_pic_1__52472_1684584581_1280_12_1794624419__71159.1795067118.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 79.09,
+     "url": "https://www.triace.ie/p/storage-workstations/toolbox-2-drawer-with-ball-bearing-slides/",
+     "title": "American PRO(R) Toolbox 2 Drawer",
+     "in_stock": true,
+     "gap": -3.14,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 79.09,
+   "gap_eur": -3.14,
+   "gap_pct": -4.1,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP Retractable Air Hose Reel 12 Meter 07972",
+   "sku": "SIP07972",
+   "brand": "SIP Industrial",
+   "rank": 276,
+   "price": 95.72,
+   "url": "https://toolforce.ie/sip-retractable-hose-reel-12-meter-07972/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/2247/117634/07972_511_extra_large__54987_1700305165__1794460082__12902.1794956071.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "McQuillan Tools",
+     "price": 99.0,
+     "url": "https://mcquillantools.ie/sip-07972-super-major-hose-reel-12-metre/",
+     "title": "SIP 07972 Super Major Hose Reel - 12 Metre",
+     "in_stock": true,
+     "gap": -3.28,
+     "change": null
+    }
+   ],
+   "cheapest": "McQuillan Tools",
+   "cheapest_price": 99.0,
+   "gap_eur": -3.28,
+   "gap_pct": -3.4,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -4286,6 +7447,44 @@
    "cheapest_price": 31.29,
    "gap_eur": -4.34,
    "gap_pct": -16.1,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper Ratchet-Action Electrical Terminal Crimping Tool 220mm 35574",
+   "sku": "DRA35574",
+   "brand": "Draper",
+   "rank": 288,
+   "price": 34.95,
+   "url": "https://toolforce.ie/draper-ratchet-action-terminal-crimping-tool-220mm-35574/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4646/120746/Ratchet_Action_Terminal_Crimping_Tool_22_1794477559__09084.1794971095.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolequip",
+     "price": 39.95,
+     "url": "https://toolequip.ie/shop/draper-35574-ratchet-crimping-pliers-redyellow-blue-crimps/",
+     "title": "Draper 35574  Ratchet Crimping Pliers (Red,Yellow, Blue Crimps)",
+     "in_stock": true,
+     "gap": -5.0,
+     "change": null
+    },
+    {
+     "competitor": "DW Tool Shop",
+     "price": 43.95,
+     "url": "https://www.dwtoolshop.com/en-ie/products/draper-35574-ratchet-action-terminal-crimping-tool",
+     "title": "Draper 35574 Ratchet Action Terminal Crimping Tool",
+     "in_stock": true,
+     "gap": -9.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolequip",
+   "cheapest_price": 39.95,
+   "gap_eur": -5.0,
+   "gap_pct": -14.3,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -4460,6 +7659,64 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Industrial High Velocity Floor Fan 20\" 230V HVF20",
+   "sku": "HVF20",
+   "brand": "Sealey",
+   "rank": 274,
+   "price": 152.95,
+   "url": "https://toolforce.ie/sealey-industrial-high-velocity-floor-fan-20-230v-hvf20/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/45765/146714/HVF20_1__89098_1649545293_1280_1280_1794660401__46790.1795095729.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 159.76,
+     "url": "https://www.triace.ie/p/lighting-power-heating/industrial-high-velocity-floor-fan-20-230v/",
+     "title": "20&#8243; Industrial High Velocity Floor Fan 230V",
+     "in_stock": true,
+     "gap": -6.81,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 159.76,
+   "gap_eur": -6.81,
+   "gap_pct": -4.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Underbody Coating Spray Set Air Operated Deluxe Model SG16",
+   "sku": "SG16",
+   "brand": "Sealey",
+   "rank": 315,
+   "price": 56.95,
+   "url": "https://toolforce.ie/sealey-underbody-coating-spray-set-air-operated-deluxe-model-sg16/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46297/147964/SG16__76403_1651735881_1280_1280_1794668338__60478.1795101068.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 63.87,
+     "url": "https://www.triace.ie/p/automotive-servicing/underbody-coating-spray-set-air-operated-deluxe-model/",
+     "title": "Deluxe Air Operated Underbody Coating/Wax Injector Gun",
+     "in_stock": true,
+     "gap": -6.92,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 63.87,
+   "gap_eur": -6.92,
+   "gap_pct": -12.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee 12 Pc Tri-Lobe VDE Screwdriver Set  4932479095",
    "sku": "4932479095",
    "brand": "Milwaukee",
@@ -4498,29 +7755,29 @@
    "match_margin_pct": null
   },
   {
-   "name": "Sealey Hex Socket Bit Set 9pc 3/8\"Sq Drive - Platinum AK6250",
-   "sku": "AK6250",
+   "name": "Sealey 13pc 1/2\"Sq Drive Low Profile Impact Socket Set AK5613LP",
+   "sku": "AK5613LP",
    "brand": "Sealey",
-   "rank": 152,
-   "price": 39.95,
-   "url": "https://toolforce.ie/sealey-hex-socket-bit-set-9pc-3-8sq-drive-platinum-ak6250/",
+   "rank": 184,
+   "price": 57.95,
+   "url": "https://toolforce.ie/sealey-13pc-1-2sq-drive-low-profile-impact-socket-set-ak5613lp/",
    "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47313/151868/61649__96239_1660833263_1280_1280_1794687684__69721.1795118834.jpg?c=1",
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46709/148918/AK5613LP__50464_1651316212_1280_1280_1794674544__62332.1795104219.jpg?c=1",
    "competitors": [
     {
      "competitor": "Triace",
-     "price": 47.12,
-     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-platinum-hex-socket-bit-set-3-8sq-drive-9pc/",
-     "title": "Platinum Hex Socket Bit Set 3/8&#8243;Sq Drive 9pc",
+     "price": 65.39,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/impact-socket-set-13pc-1-2sq-drive-low-profile-metric/",
+     "title": "Low Profile Impact Socket Set 1/2&#8243;Sq Drive 13pc",
      "in_stock": true,
-     "gap": -7.17,
-     "change": 0.0
+     "gap": -7.44,
+     "change": null
     }
    ],
    "cheapest": "Triace",
-   "cheapest_price": 47.12,
-   "gap_eur": -7.17,
-   "gap_pct": -17.9,
+   "cheapest_price": 65.39,
+   "gap_eur": -7.44,
+   "gap_pct": -12.8,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -4748,6 +8005,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey AK7307HV 1/2\" Breaker Bar  750mm - Hi-Vis Green",
+   "sku": "AK7307HV",
+   "brand": "Sealey",
+   "rank": 247,
+   "price": 50.95,
+   "url": "https://toolforce.ie/sealey-ak7307hv-1-2-breaker-bar-750mm-hi-vis-green/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/47338/151917/AK7307HV__23230_1727167930_1280_1280_1794687830__71054.1795118895.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 60.82,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-breaker-bar-1-2sq-drive-750mm-hi-vis-green/",
+     "title": "Breaker Bar 1/2&#8243;Sq Drive 750mm &#8211; Hi-Vis Green",
+     "in_stock": true,
+     "gap": -9.87,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 60.82,
+   "gap_eur": -9.87,
+   "gap_pct": -19.4,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Fuel High Torque Impact Wrench and Grinder Twin Pack M18FPP2BD-502P",
    "sku": "M18FPP2BD-502P",
    "brand": "Milwaukee",
@@ -4898,6 +8184,129 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee M18 Twin Pack High Torque Wrench & Grinder M18 BLPP2E-502B",
+   "sku": "M18 BLPP2E-502B",
+   "brand": "Milwaukee",
+   "rank": 205,
+   "price": 489.95,
+   "url": "https://toolforce.ie/milwaukee-m18-twin-pack-high-torque-wrench-grinder-m18-blpp2e-502b/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54867/257820/M18_BLPP2E_502B__95411_1754129516_1280_1_1794879113__90464.1795549240.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 499.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18blpp2e-502b-brushless-wrench-and-grinder-power-pack/4933498206",
+     "title": "M18BLPP2E-502B Brushless Wrench & Grinder Power Pack",
+     "in_stock": true,
+     "gap": -10.0,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 529.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18blpp2e-502b-brushless-wrench-grinder-power-pack",
+     "title": "Milwaukee M18BLPP2E-502B Brushless Wrench & Grinder Power Pack",
+     "in_stock": false,
+     "gap": -40.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 543.6,
+     "url": "https://munsterauto.ie/m18blpp2e-502b-brushless-wrench-grinder-power-pack/",
+     "title": "M18BLPP2E-502B Brushless Wrench & Grinder Power Pack",
+     "in_stock": true,
+     "gap": -53.65,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 549.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m18blpp2e-502b-brushless-promo-power-pack",
+     "title": "Milwaukee M18BLPP2E-502B brushless promo power pack",
+     "in_stock": true,
+     "gap": -59.05,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 596.55,
+     "url": "https://www.mdstools.ie/product/m18blpp2e-502b---milwaukee-m18-brushless-12-wrench-grinder-pack-2-x-5ah",
+     "title": "M18BLPP2E-502B - Milwaukee M18 Brushless 1/2\" Wrench & Grinder Pack (2 x 5ah)",
+     "in_stock": false,
+     "gap": -106.6,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 499.95,
+   "gap_eur": -10.0,
+   "gap_pct": -2.0,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 15pc Non-Spill Automotive Coolant Filling Set VS0045",
+   "sku": "VS0045",
+   "brand": "Sealey",
+   "rank": 264,
+   "price": 32.53,
+   "url": "https://toolforce.ie/sealey-15pc-non-spill-automotive-coolant-filling-set-vs0045/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51927/245091/VS0045__26219_1695119663_1280_1280_1794795597__70638.1795510798.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 42.56,
+     "url": "https://www.triace.ie/p/automotive-servicing/non-spill-automotive-coolant-filling-set-15pc/",
+     "title": "Non-Spill Automotive Coolant Filling Set 15pc",
+     "in_stock": true,
+     "gap": -10.03,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 42.56,
+   "gap_eur": -10.03,
+   "gap_pct": -30.8,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 3pc 3/8\"Sq Drive Wobble/Rigid Extension Bar Set Black Series AK7691",
+   "sku": "AK7691",
+   "brand": "Sealey",
+   "rank": 266,
+   "price": 26.38,
+   "url": "https://toolforce.ie/sealey-3pc-3-8sq-drive-wobble-rigid-extension-bar-set-black-series-ak7691/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46778/149278/ak7691__49727_1653136439_1280_1280_1794676284__47621.1795106575.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 39.52,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/wobble-rigid-extension-bar-set-3pc-3-8sq-drive-black-series/",
+     "title": "Wobble/Rigid Extension Bar Set 3/8&#8243;Sq Drive 3pc",
+     "in_stock": true,
+     "gap": -13.14,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 39.52,
+   "gap_eur": -13.14,
+   "gap_pct": -49.8,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Prybar/Heelbar Set 5pc AK20641",
    "sku": "AK20641",
    "brand": "Sealey",
@@ -4921,6 +8330,176 @@
    "cheapest_price": 50.17,
    "gap_eur": -13.33,
    "gap_pct": -36.2,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 3pc 1/2\"Sq Drive Wobble/Rigid Extension Bar Set Black Series AK7692",
+   "sku": "AK7692",
+   "brand": "Sealey",
+   "rank": 271,
+   "price": 33.76,
+   "url": "https://toolforce.ie/sealey-3pc-1-2sq-drive-wobble-rigid-extension-bar-set-black-series-ak7692/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46779/149281/ak7691__49727_1653136439_1280_1280__0754_1794676301__25087.1795106579.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 47.12,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/wobble-rigid-extension-bar-set-3pc-1-2sq-drive-black-series/",
+     "title": "Wobble/Rigid Extension Bar Set 1/2&#8243;Sq Drive 3pc",
+     "in_stock": true,
+     "gap": -13.36,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 47.12,
+   "gap_eur": -13.36,
+   "gap_pct": -39.6,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Letter & Number Punch Set 36pc 10mm AK8298",
+   "sku": "AK8298",
+   "brand": "Sealey",
+   "rank": 284,
+   "price": 60.95,
+   "url": "https://toolforce.ie/sealey-letter-number-punch-set-36pc-10mm-ak8298/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/45347/145313/AK8298__86866_1651662072_1280_1280_1794652606__70630.1795088384.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 74.53,
+     "url": "https://www.triace.ie/p/workshop-tools-equipment/letter-number-punch-set-36pc-10mm/",
+     "title": "Letter &amp; Number Punch Set 10mm 36pc",
+     "in_stock": true,
+     "gap": -13.58,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 74.53,
+   "gap_eur": -13.58,
+   "gap_pct": -22.3,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt 18v XR Cordless Jobsite Cooling Fan DCE512N-XJ",
+   "sku": "DCE512N-XJ",
+   "brand": "DeWalt",
+   "rank": 251,
+   "price": 129.95,
+   "url": "https://toolforce.ie/dewalt-18v-xr-cordless-jobsite-cooling-fan-dce512n-xj/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52638/248497/DCE512N_XJ__03788_1714477934_1280_1280_1794816337__64377.1795520502.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Carey Tools",
+     "price": 131.57,
+     "url": "https://www.careytools.com/products/148182",
+     "title": "DCE512N XR Brushless Fan 18V Bare Unit",
+     "in_stock": false,
+     "gap": -1.62,
+     "change": null
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 140.0,
+     "url": "https://www.tooldepotireland.ie/product/dewalt-dce512n-18v-xr-fan-bare-unit/",
+     "title": "DEWALT DCE512N 18V XR Fan (Bare Unit)",
+     "in_stock": false,
+     "gap": -10.05,
+     "change": null
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 143.91,
+     "url": "https://toolequip.ie/shop/dewalt-dce512n-xj-cordless-fan-suits-18-and-54volt-batteries/",
+     "title": "DeWALT DCE512N-XJ Cordless Fan suits 18V and 54volt batterie",
+     "in_stock": true,
+     "gap": -13.96,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 146.37,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dce512n-xj-18v-xr-fan-bare-unit/h13385",
+     "title": "DCE512N-XJ 18v XR Fan, Bare Unit",
+     "in_stock": true,
+     "gap": -16.42,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 149.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dce512n-18v-xr-fan-bare-unit/dce512n",
+     "title": "DCE512N 18V XR Fan (Bare Unit)",
+     "in_stock": false,
+     "gap": -20.0,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 149.95,
+     "url": "https://mallowtools.ie/products/dewalt-18v-dce512n-xr-fan-bare-unit",
+     "title": "DeWalt 18v DCE512N XR Fan (Bare Unit)",
+     "in_stock": true,
+     "gap": -20.0,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 158.67,
+     "url": "https://www.powertool.ie/p/dewalt-dce512n-xj---18v-xr---cordless-fan-body-only/dce512n-xj",
+     "title": "DCE512N-XJ - 18v XR - Cordless Fan Body Only",
+     "in_stock": true,
+     "gap": -28.72,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolequip",
+   "cheapest_price": 143.91,
+   "gap_eur": -13.96,
+   "gap_pct": -10.7,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey TRX-Star Socket Bit Set 10pc 3/8\"Sq Drive Black Series AK6207B",
+   "sku": "AK6207B",
+   "brand": "Sealey",
+   "rank": 275,
+   "price": 38.68,
+   "url": "https://toolforce.ie/sealey-trx-star-socket-bit-set-10pc-3-8sq-drive-black-series-ak6207b/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/45282/145156/AK6207B__14851_1651824068_1280_1280_1794651085__36851.1795088189.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 53.21,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/trx-star-socket-bit-set-10pc-3-8sq-drive-black-series/",
+     "title": "TRX-Star* Socket Bit Set 3/8&#8243;Sq Drive 10pc",
+     "in_stock": true,
+     "gap": -14.53,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 53.21,
+   "gap_eur": -14.53,
+   "gap_pct": -37.6,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -5077,6 +8656,64 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Circlip Pliers Set 4pc 180mm AK8454",
+   "sku": "AK8454",
+   "brand": "Sealey",
+   "rank": 292,
+   "price": 74.95,
+   "url": "https://toolforce.ie/sealey-circlip-pliers-set-4pc-180mm-ak8454/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/45353/145333/AK8454_1__75731_1649537675_1280_1280_1794652672__98904.1795088409.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 91.27,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/circlip-pliers-set-4pc-180mm/",
+     "title": "Circlip Pliers Set 180mm 4pc",
+     "in_stock": true,
+     "gap": -16.32,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 91.27,
+   "gap_eur": -16.32,
+   "gap_pct": -21.8,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 5W SMD LED Rechargeable Spray Gun Light SGL01",
+   "sku": "SGL01",
+   "brand": "Sealey",
+   "rank": 186,
+   "price": 64.95,
+   "url": "https://toolforce.ie/sealey-5w-smd-led-rechargeable-spray-gun-light-sgl01/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50134/164097/SGL01__35439_1677592141_1280_1280_1794740833__62860.1795169900.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 82.14,
+     "url": "https://www.triace.ie/p/automotive-servicing/smd-led-rechargeable-spray-gun-light-5w/",
+     "title": "SMD LED Rechargeable Spray Gun Light 5W",
+     "in_stock": true,
+     "gap": -17.19,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 82.14,
+   "gap_eur": -17.19,
+   "gap_pct": -26.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Impact Adaptor Extension 1/2\"Sq Drive AK5514",
    "sku": "AK5514",
    "brand": "Sealey",
@@ -5100,6 +8737,71 @@
    "cheapest_price": 79.09,
    "gap_eur": -17.65,
    "gap_pct": -28.7,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt 18v XR Brushless Cordless 125MM Dual Action Polisher Body Only DCM848N-XJ",
+   "sku": "DCM848N-XJ",
+   "brand": "DeWalt",
+   "rank": 215,
+   "price": 252.16,
+   "url": "https://toolforce.ie/dewalt-18v-xr-brushless-cordless-125mm-dual-action-polisher-body-only-dcm848n-xj/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50769/168197/DCM848N_XJ__04631_1685609755_1280_1280_1794757976__11318.1795187296.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Carey Tools",
+     "price": 270.56,
+     "url": "https://www.careytools.com/products/124013",
+     "title": "DCM848N XR Brushless Polisher 125mm 18V Bare Unit",
+     "in_stock": true,
+     "gap": -18.4,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 276.75,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcm848n-xj-18-volt-brushless-dual-action-polisher-body-only/g14840",
+     "title": "DCM848N-XJ 18 Volt Brushless Dual Action Polisher Body Only",
+     "in_stock": true,
+     "gap": -24.59,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 279.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dcm848n-125mm-18v-brushless-dual-action-polisher-bare-unit/dcm848n",
+     "title": "DCM848N 125mm 18V Brushless Dual Action Polisher (Bare Unit)",
+     "in_stock": true,
+     "gap": -27.79,
+     "change": null
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 279.95,
+     "url": "https://mallowtools.ie/products/dewalt-18v-dcm848n-brushless-polisher-125mm-bare-unit",
+     "title": "DeWalt 18v DCM848N Brushless Polisher 125mm (Bare Unit)",
+     "in_stock": false,
+     "gap": -27.79,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 318.57,
+     "url": "https://www.powertool.ie/p/dewalt-dcm848n---18v---brushless-dual-action-polisher---body-only---125mm/dcm848n",
+     "title": "DCM848N - 18v - Brushless Dual Action Polisher - Body Only - 125mm",
+     "in_stock": true,
+     "gap": -66.41,
+     "change": null
+    }
+   ],
+   "cheapest": "Carey Tools",
+   "cheapest_price": 270.56,
+   "gap_eur": -18.4,
+   "gap_pct": -7.3,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -5182,6 +8884,53 @@
    "match_margin_pct": null
   },
   {
+   "name": "DeWalt DCG405FN-XJ 18v XR Brushless Cordless 125mm Flathead Angle Grinder",
+   "sku": "DCG405FN-XJ",
+   "brand": "DeWalt",
+   "rank": 245,
+   "price": 229.95,
+   "url": "https://toolforce.ie/dewalt-dcg405fn-xj-18v-xr-brushless-cordless-125mm-flathead-angle-grinder/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51105/170915/DCG405FN_XJ__06609_1688113153_1280_1280_1794768805__89648.1795199763.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Carey Tools",
+     "price": 213.12,
+     "url": "https://www.careytools.com/products/123939",
+     "title": "DCG405FN XR Brushless Flat Head Grinder 125mm 18V Bare Unit",
+     "in_stock": false,
+     "gap": 16.83,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 249.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dcg405fn-18v-xr-brushless-flathead-angle-grinder-bare-unit/dcg405fn",
+     "title": "DCG405FN 18V XR Brushless Flathead Angle Grinder (Bare Unit)",
+     "in_stock": true,
+     "gap": -20.0,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 252.15,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcg405fn-xj-125mm-18-volt-xr-brushless-angle-grinder-body-only/g13933",
+     "title": "DCG405FN-XJ 125mm 18 Volt XR Brushless Angle Grinder Body Only",
+     "in_stock": true,
+     "gap": -22.2,
+     "change": null
+    }
+   ],
+   "cheapest": "Toolfix",
+   "cheapest_price": 249.95,
+   "gap_eur": -20.0,
+   "gap_pct": -8.7,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Carey Tools",
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Fuel Angle Grinder 9\" with Rapid Stop M18FLAG230XPDB-0",
    "sku": "M18FLAG230XPDB-0",
    "brand": "Milwaukee",
@@ -5214,6 +8963,109 @@
    "cheapest_price": 430.0,
    "gap_eur": -20.05,
    "gap_pct": -4.9,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 9 Drawer Topchest with Ball-Bearing Slides - Black/Grey AP2509B",
+   "sku": "AP2509B",
+   "brand": "Sealey",
+   "rank": 218,
+   "price": 205.95,
+   "url": "https://toolforce.ie/sealey-9-drawer-topchest-with-ball-bearing-slides-black-grey-ap2509b/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50937/169395/AP2509B_Sealey_American_Pro_Tool_storage_1794763849__27151.1795192461.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 228.26,
+     "url": "https://www.triace.ie/p/storage-workstations/topchest-9-drawer-with-ball-bearing-runners-black-grey/",
+     "title": "American PRO(R) Topchest 9 Drawer &#8211; Black/Grey",
+     "in_stock": true,
+     "gap": -22.31,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 228.26,
+   "gap_eur": -22.31,
+   "gap_pct": -10.8,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel Jigsaw Top Handle  M18FJS-502X",
+   "sku": "M18FJS-502X",
+   "brand": "Milwaukee",
+   "rank": 290,
+   "price": 449.95,
+   "url": "https://toolforce.ie/milwaukee-18v-fuel-cordless-jigsaw-top-handle-m18fjs-502x/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4529/120387/m18fjs_502x_toolforce__73902_1629729947__1794475643__69217.1794968826.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 473.55,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18fjs-502x-18-volt-fuel-brushless-top-handle-jigsaw-2-x-50ah-batteries/g14761",
+     "title": "M18FJS-502X 18 Volt Fuel Brushless Top Handle Jigsaw, 2 x 5.0Ah Batteries",
+     "in_stock": true,
+     "gap": -23.6,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 477.28,
+     "url": "https://www.toolguy.ie/p/4933464728-milwaukee-m18fjs-502x-top-handle-jigsaw-2-x-50ah-batteries-charger-in-hd-box/4933464728",
+     "title": "4933464728 Milwaukee M18FJS-502X TOP HANDLE JIGSAW (2 X 5.0AH BATTERIES CHARGER IN HD BOX)",
+     "in_stock": true,
+     "gap": -27.33,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 490.77,
+     "url": "https://www.powertool.ie/p/milwaukee-18v-fuel-top-handle-jigsaw---m18fjs-502x---4933464728/4933464728",
+     "title": "18v FUEL Top Handle Jigsaw - M18FJS-502X - 4933464728",
+     "in_stock": true,
+     "gap": -40.82,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 499.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18fjs-502x-m18-fuel-top-handle-jigsaw-2x5ah/4933464727",
+     "title": "M18FJS-502X M18 FUEL Top Handle Jigsaw (2x5Ah)",
+     "in_stock": false,
+     "gap": -50.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 505.47,
+     "url": "https://munsterauto.ie/m18fjs-502x-m18-fuel-top-handle-jigsaw-2x5ah/",
+     "title": "M18FJS-502X M18 FUEL Top Handle Jigsaw (2x5Ah)",
+     "in_stock": false,
+     "gap": -55.52,
+     "change": null
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 517.77,
+     "url": "https://www.mdstools.ie/product/m18-fuel-top-handle-jigsaw",
+     "title": "M18 FJS-502X - Milwaukee M18 FUEL TOP HANDLE JIGSAW",
+     "in_stock": false,
+     "gap": -67.82,
+     "change": null
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 473.55,
+   "gap_eur": -23.6,
+   "gap_pct": -5.2,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -5359,6 +9211,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey 5 Drawer Rollcab with Ball-Bearing Slides - Black/Grey AP2505B",
+   "sku": "AP2505B",
+   "brand": "Sealey",
+   "rank": 185,
+   "price": 336.95,
+   "url": "https://toolforce.ie/sealey-5-drawer-rollcab-with-ball-bearing-slides-black-grey-ap2505b/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50879/168923/AP2505B_Sealey_rollcab__65863_1686584129_1794761815__30784.1795190050.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 365.25,
+     "url": "https://www.triace.ie/p/storage-workstations/rollcab-5-drawer-with-ball-bearing-slides-black-grey/",
+     "title": "American PRO(R) Rollcab 5 Drawer &#8211; Black/Grey",
+     "in_stock": true,
+     "gap": -28.3,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 365.25,
+   "gap_eur": -28.3,
+   "gap_pct": -8.4,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 Fuel 115 mm Angle Grinder With Slide Switch M18FSAG115X-0",
    "sku": "M18 FSAG115X-0",
    "brand": "Milwaukee",
@@ -5409,6 +9290,102 @@
    "cheapest_price": 174.96,
    "gap_eur": -30.33,
    "gap_pct": -21.0,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper 50 Litre Air Compressor 1.5KW/2HP 230V 24981",
+   "sku": "DRA24981",
+   "brand": "Draper",
+   "rank": 174,
+   "price": 214.95,
+   "url": "https://toolforce.ie/draper-50-litre-air-compressor-1-5kw-2hp-230v-24981/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4632/120703/24981_1__06772_1759510626_1280_1280_1794477443__93209.1794971042.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 249.95,
+     "url": "https://mallowtools.ie/products/draper-24981-50l-direct-drive-air-compressor-2hp-7-3-cfm",
+     "title": "Draper 24981 50L Direct Drive Air Compressor 2HP (7.3 CFM)",
+     "in_stock": true,
+     "gap": -35.0,
+     "change": null
+    }
+   ],
+   "cheapest": "Mallow Tools",
+   "cheapest_price": 249.95,
+   "gap_eur": -35.0,
+   "gap_pct": -16.3,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Rollcab 7 Drawer with Ball-Bearing Slides - Red/Grey AP22507BB",
+   "sku": "AP22507BB",
+   "brand": "Sealey",
+   "rank": 188,
+   "price": 370.95,
+   "url": "https://toolforce.ie/sealey-rollcab-7-drawer-with-ball-bearing-slides-red-grey-ap22507bb/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50871/168879/AP22507BB_Sealey_roll_cabinet__77447_168_1794761626__90149.1795189987.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 410.92,
+     "url": "https://www.triace.ie/p/storage-workstations/rollcab-7-drawer-with-ball-bearing-runners-red-grey/",
+     "title": "American PRO(R) Rollcab 7 Drawer &#8211; Red/Grey",
+     "in_stock": true,
+     "gap": -39.97,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 510.14,
+     "url": "https://www.caulfieldindustrial.com/p/sealey-ap22507bb-7-drawer-red_grey-rollcab-cabinet/k20016",
+     "title": "AP22507BB 7-Drawer Red/Grey Rollcab Cabinet",
+     "in_stock": true,
+     "gap": -139.19,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 410.92,
+   "gap_eur": -39.97,
+   "gap_pct": -10.8,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey 34pc 1/2\"Sq Drive Impact Socket Set AK5635M",
+   "sku": "AK5635M",
+   "brand": "Sealey",
+   "rank": 282,
+   "price": 199.81,
+   "url": "https://toolforce.ie/sealey-34pc-1-2sq-drive-impact-socket-set-ak5635m/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52263/246666/AK5635M__34047_1708001948_1280_1280_1794805196__20911.1795515219.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 281.53,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/premier-impact-socket-set-1-2sq-drive-34pc/",
+     "title": "Impact Socket Set 1/2&#8243;Sq Drive 34pc",
+     "in_stock": true,
+     "gap": -81.72,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 281.53,
+   "gap_eur": -81.72,
+   "gap_pct": -40.9,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -5785,6 +9762,491 @@
    "url": "https://toolforce.ie/milwaukee-freeflex-allround-stretch-work-trousers-black/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54374/255335/Milwaukee_Freeflext_work_trousers__99089_1794860002__08324.1795540498.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP Retractable Auto Rewind Air Hose Reel 15M 07974",
+   "sku": "SIP07974",
+   "brand": "SIP Industrial",
+   "rank": 189,
+   "price": 143.95,
+   "url": "https://toolforce.ie/sip-retractable-hose-reel-15-meter-07974/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41280/137942/15_meter__35612_1633946524_1280_1280_1794611858__98610.1795056930.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper 160 Amp MIG & Arc Inverter Multi-Welder 70047",
+   "sku": "DRA70047",
+   "brand": "Draper",
+   "rank": 194,
+   "price": 345.29,
+   "url": "https://toolforce.ie/draper-gas-gasless-mig-inverter-multi-welder-dti-160a-mw160a/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/37385/132613/DRA70047_16A__25207_1739523516_1280_1280_1794570381__89021.1795029114.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP Meteor 2185 Electronic Welding Headshield Helmet 02883",
+   "sku": "SIP02883",
+   "brand": "SIP Industrial",
+   "rank": 199,
+   "price": 55.95,
+   "url": "https://toolforce.ie/sip-meteor-2185-electronic-welding-headshield-helmet-02883/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/523/114830/02883_main__39858_1671796873_1280_1280_1794442970__17561.1794943193.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 54.94,
+     "url": "https://mallowtools.ie/products/sip-meteor-2185-electronic-welding-headshield",
+     "title": "SIP 02883 Meteor 2185 Electronic Auto Darkening Welding Headshield",
+     "in_stock": false,
+     "gap": 1.01,
+     "change": null
+    }
+   ],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Mallow Tools",
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee 3/4\" Shockwave Impact Duty Universal Joint Socket 4932480407",
+   "sku": "4932480407",
+   "brand": "Milwaukee",
+   "rank": 207,
+   "price": 32.95,
+   "url": "https://toolforce.ie/milwaukee-3-4-shockwave-impact-duty-universal-joint-socket-4932480407/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48894/158663/4932480407__50972_1665484073_1280_1280_1794717663__52127.1795147066.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel SDS+ Rotary Hammer Drill M18CHD-0",
+   "sku": "M18CHD-0",
+   "brand": "Milwaukee",
+   "rank": 208,
+   "price": 279.95,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-sds-rotary-hammer-drill-m18chd-0/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42802/142108/milwaukee_m18chd_sds_drill_toolforce__54_1794636087__89898.1795075209.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Valvoline HT-12 Green Ready To Use  Antifreeze Coolant 5L 908833",
+   "sku": "VE908833",
+   "brand": "Valvoline",
+   "rank": 214,
+   "price": 49.95,
+   "url": "https://toolforce.ie/valvoline-ht-12-green-ready-to-use-antifreeze-coolant-5l-908833/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52789/249184/908833__94708_1774882606_1280_1280_1794820306__32767.1795522426.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Starlock Multi Tool Blade Set 5 Piece 48906115",
+   "sku": "48906115",
+   "brand": "Milwaukee",
+   "rank": 217,
+   "price": 64.95,
+   "url": "https://toolforce.ie/milwaukee-starlock-multi-tool-blade-set-5-piece-48906115/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43097/143459/48906115__47660_1659520636_1280_1280_1794641921__49030.1795080524.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Air Hammer Kit with Chisels Medium Stroke SA12/S",
+   "sku": "SA12/S",
+   "brand": "Sealey",
+   "rank": 219,
+   "price": 56.95,
+   "url": "https://toolforce.ie/air-hammer-kit-with-chisels-medium-stroke-sa12-s/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40972/137314/SA12_S__16890_1632479497_1280_1280_1794606842__38359.1795054198.png?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP Major Air Hose Reel 20mtr 07970",
+   "sku": "SIP07970",
+   "brand": "SIP Industrial",
+   "rank": 221,
+   "price": 68.95,
+   "url": "https://toolforce.ie/sip-major-air-hose-reel-20mtr-07970/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/49311/160807/SIP07970_resized__98036_1765793943_1280__1794725257__90527.1795156740.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee CLL-C Alkaline Green Cross Line Laser",
+   "sku": "CLL-C",
+   "brand": "Milwaukee",
+   "rank": 230,
+   "price": 216.97,
+   "url": "https://toolforce.ie/milwaukee-cll-c-alkaline-green-cross-line-laser/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54190/254110/CLL_C__15379_1741858260_1280_1280_1794852540__65170.1795537100.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Makita 90 Piece Impact Driver Bit Set E-03109",
+   "sku": "E03109",
+   "brand": "Makita",
+   "rank": 235,
+   "price": 42.95,
+   "url": "https://toolforce.ie/makita-90-piece-impact-driver-bit-set-e-03109/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52040/245707/E_03109__06607_1698744406_1280_1280_1794799374__46167.1795512541.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee 3/4\" to 1/2\" Shockwave Impact Duty Adaptor 4932480405",
+   "sku": "4932480405",
+   "brand": "Milwaukee",
+   "rank": 237,
+   "price": 25.95,
+   "url": "https://toolforce.ie/milwaukee-3-4-to-1-2-shockwave-impact-duty-adaptor-4932480405/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48892/158660/4932480405__18819_1665482482_1280_1280_1794717655__05737.1795147062.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Hydraulic Type Cable Oiler MS0381",
+   "sku": "MS0381",
+   "brand": "Sealey",
+   "rank": 248,
+   "price": 32.95,
+   "url": "https://toolforce.ie/sealey-hydraulic-type-cable-oiler-ms0381/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/49947/162797/MS0381_1__81978_1674047028_1280_1280_1794736517__67898.1795164883.png?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel 3/4\" Impact Wrench & Angle Grinder Twin Pack M18FPP2J3-502P",
+   "sku": "M18FPP2J3-502P",
+   "brand": "Milwaukee",
+   "rank": 252,
+   "price": 699.0,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-3-4-impact-wrench-angle-grinder-twin-pack-m18fpp2j3-502p/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48770/158050/M18FPP2J3_502P__74311_1663254411_1280_12_1794714421__94133.1795144536.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper Soft Grip Screwdriver set  44 Piece 81294",
+   "sku": "DRA81294",
+   "brand": "Draper",
+   "rank": 262,
+   "price": 39.95,
+   "url": "https://toolforce.ie/draper-soft-grip-screwdriver-hex-key-and-bit-set-44-piece-865-44/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/38538/133902/81294_1__75930_1630582893_1280_1280_1794580038__69329.1795036461.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Autel TPMS MX-Sensor 433MHz Rubber Stem MX433RUBBER",
+   "sku": "MX433RUBBER",
+   "brand": "Autel",
+   "rank": 270,
+   "price": 49.0,
+   "url": "https://toolforce.ie/autel-tpms-mx-sensor-433mhz-rubber-stem-mx433rubber/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42761/141959/13025615890o__10727_1638261547_1280_1280_1794634778__19583.1795075044.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 8.0Ah Forge Batteries & Fast Charger Kit M18 FORGENRG-802",
+   "sku": "M18 FORGENRG-802",
+   "brand": "Milwaukee",
+   "rank": 280,
+   "price": 589.95,
+   "url": "https://toolforce.ie/milwaukee-m18-8-0ah-forge-batteries-fast-charger-kit-m18-forgenrg-802/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54089/253488/M18_FORGENRG_802_resized__18933_17664064_1794848732__80930.1795535335.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper Angle Grinder 240v 115mm 750W 56480",
+   "sku": "DRA56480",
+   "brand": "Draper",
+   "rank": 287,
+   "price": 49.95,
+   "url": "https://toolforce.ie/draper-angle-grinder-115mm-750w-ag750-115d/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/35649/130777/56480_AG750_115D__88687_1635784612_1280__1794555793__20324.1795020903.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Magnetic Glove Dispenser APGD",
+   "sku": "APGD",
+   "brand": "Sealey",
+   "rank": 294,
+   "price": 35.95,
+   "url": "https://toolforce.ie/magnetic-glove-dispenser-apgd/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40710/136717/APGD__50151_1633083642_1280_1280_1794602745__09770.1795051432.png?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sip 3 Tier Welding Trolley 05714",
+   "sku": "SIP05714",
+   "brand": "SIP Industrial",
+   "rank": 297,
+   "price": 92.25,
+   "url": "https://toolforce.ie/sip-3-tier-welding-trolley-05714/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41257/137909/Sip_3_tier_welding_trolley_05714_toolfor_1794610840__59484.1795056889.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP WELDMATE AUTOPLUS 180A MIG/ARC/TIG Synergic Welder with Cart 05739CART",
+   "sku": "SIP05739CART",
+   "brand": "SIP Industrial",
+   "rank": 317,
+   "price": 626.07,
+   "url": "https://toolforce.ie/sip-weldmate-autoplus-180a-mig-arc-tig-synergic-welder-with-cart-05739cart/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53605/251103/SIP05739CART_resized__16075_1766395478_1_1794834672__94626.1795528800.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper Air Hose Reel 70838",
+   "sku": "DRA70838",
+   "brand": "Draper",
+   "rank": 319,
+   "price": 59.95,
+   "url": "https://toolforce.ie/draper-air-hose-reel-ah20m/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/37505/132784/70838_1__65016_1630360130_1280_1280_1794570957__19851.1795031152.jpg?c=1",
+   "competitors": [],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Easy Load Grass Strimmer Head Gen II 4932480180",
+   "sku": "4932480180",
+   "brand": "Milwaukee",
+   "rank": 322,
+   "price": 49.95,
+   "url": "https://toolforce.ie/milwaukee-easy-load-grass-strimmer-head-gen-ii-4932480180/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43178/143873/4932480180__45941_1744707659_1280_1280_1794643726__02609.1795082829.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 39.95,
+     "url": "https://mallowtools.ie/products/milwaukee-4932480180-easy-load-trimmer-head-for-m18bllt-and-m18foph-lta",
+     "title": "Milwaukee 4932480180 Easy Load Trimmer Head for M18BLLT and M18FOPH-LTA",
+     "in_stock": false,
+     "gap": 10.0,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 52.83,
+     "url": "https://munsterauto.ie/4932480180-easy-load-trimmer-head-for-m18bllt-and-m18foph-lta/",
+     "title": "4932480180 Easy Load Trimmer Head for M18BLLT and M18FOPH-LTA",
+     "in_stock": false,
+     "gap": -2.88,
+     "change": null
+    }
+   ],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Mallow Tools",
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP METEOR 2300 Electronic Headshield Welding Helmet 02884",
+   "sku": "SIP02884",
+   "brand": "SIP Industrial",
+   "rank": 329,
+   "price": 75.95,
+   "url": "https://toolforce.ie/sip-50th-anniversary-edition-headshield-welding-helmet/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1495/116395/sip_02884_welding_mask_toolforce__47907__1794453248__25789.1794950742.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
