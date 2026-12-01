@@ -584,6 +584,15 @@ html.dark .wkp{background:#3a2e10;color:#f0c15a}
 .who .wl{font:600 12px Karla,sans-serif;color:#aaa;margin-right:10px;white-space:nowrap}
 @media (max-width:760px){.who .wl{display:none}.who .av{width:28px;height:28px;font-size:11px}}
 @media print{.who{display:none!important}}
+.who .wl{cursor:pointer}.who .wl:hover{color:#fff}
+.wpop{position:fixed;z-index:120;background:#fff;color:#111;border:1px solid #ddd;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;min-width:250px;max-height:60vh;overflow:auto;font:14px Karla,sans-serif}
+.wpop b{font:700 13px Montserrat,sans-serif;display:block;margin-bottom:8px}
+.wpop .wrow{display:flex;align-items:center;gap:10px;padding:5px 0}
+.wpop .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px Montserrat,sans-serif;flex:none}
+.wpop .wn{flex:1;font-weight:600}.wpop .wt{color:#666;font-size:13px;white-space:nowrap}.wpop .won{font-style:normal;color:#2e7d32;font-weight:700}
+.wpop .wmut{color:#888;font-size:12px;margin-top:6px}
+html.dark .wpop{background:#1b1b1b;color:#eee;border-color:#333}html.dark .wpop .wt{color:#aaa}
+@media print{.wpop{display:none!important}}
 /* Toolforce-site header (1 Dec) */
 .top{position:static!important;border-bottom:0!important}
 .top .in{min-height:150px!important;padding:0 32px!important;gap:48px!important;flex-wrap:nowrap!important;max-width:var(--w)}
@@ -1231,7 +1240,7 @@ function start(){
     Object.entries(S).forEach(([k, v]) => { if (now - v.t > 150e3) { delete S[k]; return; } const key = v.n.toLowerCase(); const prev = seen.get(key); seen.set(key, {n: v.n, w: (k === sid ? lastW : v.w) || (prev && prev.w) || "", me: k === sid || (prev && prev.me)}); });
     const list = [...seen.values()].sort((a,b) => (b.me - a.me) || a.n.localeCompare(b.n));
     const shown = list.slice(0, 5), more = list.length - shown.length;
-    document.getElementById("who").innerHTML = list.length ? `<span class="wl">${list.length} viewing</span>` +
+    document.getElementById("who").innerHTML = list.length ? `<span class="wl" title="Who looked today">${list.length} viewing ▾</span>` +
       shown.map(p => `<span class="av${p.me ? " me" : ""}" style="background:${col(p.n)}" data-n="${esc2(p.n)}${p.me ? " (you)" : ""}${p.w ? " · " + esc2(p.w) : ""}">${esc2(ini(p.n))}</span>`).join("") +
       (more > 0 ? `<span class="av" style="background:#555" data-n="${esc2(list.slice(5).map(p => p.n).join(", "))}">+${more}</span>` : "") : "";
   };
@@ -1241,6 +1250,24 @@ function start(){
     if (m.a === "off") delete S[m.s]; else S[m.s] = {n: String(m.n).slice(0, 30), w: SECS.some(x => x[1] === m.w) ? m.w : "", t: Date.now() - Math.max(0, Date.now() / 1000 - (JSON.parse(e.data).time || 0)) * 1000};
     draw(); } catch(_){} };
   beat("on"); setInterval(() => { S[sid] = {n: name, t: Date.now()}; beat("on"); }, 60e3); setInterval(draw, 20e3);
+  /* who looked today: poll the topic's cache since midnight */
+  const pop = document.createElement("div"); pop.className = "wpop"; pop.hidden = true; document.body.appendChild(pop);
+  const hm = t => new Date(t * 1000).toLocaleTimeString("en-IE", {hour: "2-digit", minute: "2-digit"});
+  async function today(btn){
+    const r = btn.getBoundingClientRect(); pop.style.top = (r.bottom + 10) + "px"; pop.style.right = Math.max(8, innerWidth - r.right - 40) + "px";
+    pop.innerHTML = '<b>Looked today</b><div class="wmut">Loading…</div>'; pop.hidden = false;
+    const mid = new Date(); mid.setHours(0, 0, 0, 0);
+    try {
+      const txt = await (await fetch(TOPIC + "/json?poll=1&since=" + Math.floor(mid / 1000))).text();
+      const P = new Map();
+      txt.split("\n").forEach(l => { try { const e = JSON.parse(l); if (e.event !== "message") return; const m = JSON.parse(e.message); if (!m.n || m.s === "x") return;
+        const n = String(m.n).slice(0, 30), k = n.toLowerCase(), o = P.get(k) || {n, a: e.time, b: e.time}; o.a = Math.min(o.a, e.time); o.b = Math.max(o.b, e.time); P.set(k, o); } catch(_){} });
+      const now = Date.now() / 1000, rows = [...P.values()].sort((a, b) => b.b - a.b);
+      pop.innerHTML = '<b>Looked today</b>' + (rows.length ? rows.map(o => `<div class="wrow"><span class="av" style="background:${col(o.n)}">${esc2(ini(o.n))}</span><span class="wn">${esc2(o.n)}</span><span class="wt">${now - o.b < 150 ? '<i class="won">now</i>' : hm(o.a) + "–" + hm(o.b)}</span></div>`).join("") : '<div class="wmut">Nobody yet</div>') + '<div class="wmut">Times are first and last seen.</div>';
+    } catch(e) { pop.innerHTML = '<b>Looked today</b><div class="wmut">Could not load right now.</div>'; }
+  }
+  document.getElementById("who").addEventListener("click", e => { const b = e.target.closest(".wl"); if (!b) return; e.stopPropagation(); pop.hidden ? today(b) : (pop.hidden = true); });
+  document.addEventListener("click", e => { if (!pop.contains(e.target)) pop.hidden = true; });
   let wt; addEventListener("scroll", () => { clearTimeout(wt); wt = setTimeout(() => { const w = where(); if (w !== lastW) { lastW = w; draw(); beat("on"); } }, 2500); }, {passive: true});
   addEventListener("pagehide", () => beat("off"));
 }
