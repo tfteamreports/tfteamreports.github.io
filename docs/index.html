@@ -1225,7 +1225,7 @@ function buildSince(P){
   // one row of five (user 14:44 1 Dec): New today + Rival price drops sit in the main button row after "Undercut now"
   const row = document.querySelector(".ipanel .itabs"), raise = row.querySelector('[data-p="raise"]');
   row.querySelectorAll(".svc").forEach(x => x.remove());
-  el.innerHTML = chip("nu", G.nu.length, "New today", "bad") + chip("rd", G.rd.length, "Rival price drops", "amb");
+  el.innerHTML = chip("rd", G.rd.length, "Rival price drops", "amb"); // "New today" removed (user 14:49 1 Dec: confusing next to Undercut now; Newest first sort covers it)
   [...el.children].forEach(b => { b.title = "Changes in the last 24 hours"; row.insertBefore(b, raise); });
   el.hidden = true;
   row.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => b.classList.contains("on") ? clearSince() : openSince(b.dataset.k, when));
