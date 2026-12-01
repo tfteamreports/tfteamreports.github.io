@@ -806,6 +806,13 @@ html.dark .usortw select{background:#202329;color:#ececec;border-color:#3a3f47}
 #products .bar .tab{border-radius:0!important;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;margin:0}
 #products .bar .tab:hover{background:#111;color:#fff;border-color:#111}
 #products .bar .tab.on{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+#products .bar .tab.ltog{margin-left:auto}
+#products .lend{display:flex;gap:8px;justify-content:center;padding:14px}
+#products .lend .tab{border-radius:0;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer}
+#products .lend .tab:hover{background:#111;color:#fff;border-color:#111}
+html.dark #products .lend .tab{background:#202329;color:#ececec;border-color:#3a3f47}
+#products.lshut .card{display:none}
+@media print{#products .lend,#ltog{display:none!important}#products.lshut .card{display:block!important}}
 #products .bar .tab .c{border-radius:0!important;margin-left:6px;padding:0 6px;font:800 11px/18px Montserrat,Arial,sans-serif;background:#333;color:#fff}
 #products .bar .tab[data-v="under"] .c{background:var(--red)}
 #products .bar .tab.on .c{background:#fff!important;color:var(--red)!important}
@@ -908,6 +915,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
       <button class="tab" data-v="raise">Room to raise<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
       <span class="tabsrt"></span>
+      <button class="tab ltog" id="ltog" type="button">Hide list ▲</button>
     </div>
     <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
     <span class="cfil" id="cfil" hidden></span>
@@ -928,6 +936,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
       <tbody id="rows"></tbody>
     </table>
     <div class="empty" id="empty" hidden>Nothing here. Nice.</div>
+    <div class="lend"><button class="tab" type="button" id="lclose">Close list ▲</button><button class="tab" type="button" id="lnext">Go to Rivals ↓</button></div>
   </div>
   </section>
 
@@ -999,7 +1008,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   document.getElementById("k-avgpct").textContent = ug.length ? `Toolforce ${avgPct.toFixed(1)}% dearer on those ${ug.length}` : "";
-  const goTab = v => { view = v; comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
+  const goTab = v => { const PP=document.getElementById("products"); if(PP.classList.contains("lshut")) document.getElementById("ltog").click(); view = v; comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
   document.getElementById("kp-best").onclick = () => goTab("all");
   document.getElementById("kp-avg").onclick = () => goTab("under");
@@ -1662,6 +1671,14 @@ function start(){
 }
 start(); addEventListener("tfname", start);
 })();
+
+(function(){const P=document.getElementById("products"),T=document.getElementById("ltog");
+function set(shut,go){P.classList.toggle("lshut",shut);T.textContent=shut?"Show list ▼":"Hide list ▲";try{localStorage.setItem("tflshut",shut?"1":"")}catch(e){}if(go)goArea(go)}
+T.onclick=()=>set(!P.classList.contains("lshut"),P.classList.contains("lshut")?null:"#products");
+document.getElementById("lclose").onclick=()=>set(true,"#products");
+document.getElementById("lnext").onclick=()=>goArea("#comps");
+document.querySelectorAll("#products .bar .tab[data-v]").forEach(b=>b.addEventListener("click",()=>set(false)));
+if(localStorage.getItem("tflshut"))set(true);})();
 </script>
 </body>
 </html>
