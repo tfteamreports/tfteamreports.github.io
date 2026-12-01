@@ -122,6 +122,11 @@ competitors:
     base_url: https://www.dwtoolshop.com/en-ie
     prices_include_vat: true
 
+  - name: MDS Tools
+    type: mds_search                  # Maurice Doody Sales, Limerick; custom site, inc VAT price shown (added 1 Dec 2026)
+    base_url: https://www.mdstools.ie
+    prices_include_vat: true
+
   - name: Powertools Ireland
     type: shopify_suggest             # suggest.json gives ex VAT prices here; 23% added
     base_url: https://powertoolsireland.ie
