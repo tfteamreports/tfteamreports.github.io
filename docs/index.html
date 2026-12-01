@@ -690,6 +690,12 @@ html.dark .bced{background:#1a1d22;color:#ececec;border-color:#2c3037}
 .gap.good{background:#e6f5ea;color:#138a36}
 html.dark .since{background:#1a1d22;border-color:#2c3037;border-left-color:var(--red)}html.dark .svc{background:#202329;color:#ececec;border-color:#2c3037}html.dark .svh small,html.dark .svnone{color:#9aa0a8}
 @media print{.since{display:none!important}}
+
+.svc.on{background:var(--ink);color:#fff;border-color:var(--ink)}.svc.on b{color:#fff!important}
+.svx{float:right;border:1px solid var(--line);background:none;border-radius:4px;padding:2px 8px;font:700 11px Montserrat,Arial,sans-serif;cursor:pointer;color:var(--ink)}
+#sincel .svrow{border-bottom:1px solid var(--line)}
+html.dark .svc.on{background:#ececec;color:#111}html.dark .svc.on b{color:#111!important}html.dark .svx{color:#ececec;border-color:#2c3037}
+@media print{.ipane[data-p="since"]{display:none!important}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -750,6 +756,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
       </div>
+      <div class="ipane" data-p="since"><p class="idesc"><span id="sdesc"></span> Click a row for its price history.<button type="button" class="svx" id="svx">× Clear</button></p><section class="drops" id="sincel"></section></div>
       <div class="ipane on" data-p="urgent"><p class="idesc"><span id="udesc">Top sellers where an in-stock rival beats Toolforce.</span> Click a row for its price history.<span class="umode"><button type="button" data-m="new">Newest first</button><button type="button" data-m="gap">Biggest gap</button></span></p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="watch"><p class="idesc">A rival is cheaper than Toolforce but out of stock, biggest gap first. The bell tells you when one comes back in stock.</p><section class="drops" id="watch"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="raise"><p class="idesc">Toolforce is €5 or more below every in-stock rival, biggest headroom first. Margin that may be left on the table.</p><section class="drops" id="raise"><div class="nodrops">Loading…</div></section></div>
@@ -1111,16 +1118,21 @@ function buildSince(P){
     chip("nu", G.nu.length, "new undercuts", "bad") + chip("fx", G.fx.length, "no longer undercut", "good") +
     chip("rd", G.rd.length, "rival price drops", "amb") + chip("tf", G.tf.length, "Toolforce price changes", "k")
     : `<span class="svnone">Nothing has changed. Next check due within the hour.</span>`);
-  el.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => openSince(b.dataset.k, when));
+  el.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => b.classList.contains("on") ? clearSince() : openSince(b.dataset.k, when));
+  const cur = document.querySelector(".svc.on"); if (cur && !cur.disabled) openSince(cur.dataset.k, when);
 }
+function clearSince(){ document.querySelectorAll(".svc").forEach(x => x.classList.remove("on")); document.querySelector('.itab[data-p="urgent"]').click(); }
 function openSince(k, when){
   const T = {nu: ["New undercuts", "A rival now beats Toolforce on these"], fx: ["No longer undercut", "Toolforce is cheapest or level again"],
     rd: ["Rival price drops", "The cheapest rival price fell"], tf: ["Toolforce price changes", "Toolforce's own price moved"]}[k];
   const rows = SINCE[k].map(({p, a, b}) => { const tf = k === "tf", o = tf ? a[1] : a[2], n = tf ? b[1] : b[2];
     return `<div class="rvrow svrow" data-sku="${esc(p.sku)}">${thumb(p)}<div class="rvn"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}${p.cheapest ? " · cheapest " + esc(p.cheapest) : ""}</small></div><span class="rvp"><small>${tf ? "Toolforce was" : "Cheapest was"}</small>${eur(o)}</span><span class="rvp"><small>Now</small>${eur(n)}</span><span class="gap ${k === "nu" ? "bad" : k === "fx" ? "good" : ""}">${k === "nu" ? "−" + eur(b[1] - b[2]) : k === "fx" ? "Fixed" : (n > o ? "+" : "−") + eur(Math.abs(n - o))}</span>${k === "nu" ? bcEdit(p) : ""}</div>`; }).join("");
-  document.getElementById("hbody").innerHTML = `<div class="hhead"><div><div class="eyebrow">${esc(when)}</div><h3>${T[0]}</h3></div></div><p class="rvnote">${T[1]}. Click a row for its price history.</p><div class="hlist rvlist">${rows}</div>`;
-  document.querySelectorAll(".svrow").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; openHistory(r.dataset.sku); });
-  document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
+  document.getElementById("sdesc").textContent = T[0] + " " + when + ". " + T[1] + ".";
+  document.getElementById("sincel").innerHTML = rows;
+  document.querySelectorAll(".svc").forEach(x => x.classList.toggle("on", x.dataset.k === k));
+  document.querySelectorAll(".itab").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === "since"));
+  document.querySelectorAll("#sincel .svrow").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; openHistory(r.dataset.sku); });
 }
 function buildBrands(P){
   const by = {}; P.forEach(p => { if (!p.brand) return; (by[p.brand] = by[p.brand] || []).push(p); });
@@ -1262,8 +1274,9 @@ function printReport(){
   setTimeout(() => { window.print(); view = prev; render(); }, 150);
 }
 document.getElementById("prt").onclick = printReport;
+document.getElementById("svx").onclick = clearSince;
 document.querySelectorAll(".itab").forEach(b => b.onclick = () => {
-  document.querySelectorAll(".itab").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".itab").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".svc").forEach(x => x.classList.remove("on"));
   document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === b.dataset.p)); });
 const navA = [...document.querySelectorAll(".snav a")];
 const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
