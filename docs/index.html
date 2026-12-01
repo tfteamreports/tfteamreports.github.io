@@ -1184,5 +1184,12 @@ document.getElementById("csv").onclick = () => {
 
 document.getElementById("thm").onclick = () => { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("tftheme", d ? "dark" : "light"); } catch(e) {} };
 </script>
+<script>
+/* always open at the top (1 Dec) */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+window.scrollTo(0, 0); addEventListener("load", () => window.scrollTo(0, 0));
+document.querySelectorAll(".snav a[href^='#']").forEach(a => a.addEventListener("click", e => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; e.preventDefault(); t.scrollIntoView({behavior: "smooth"}); }));
+</script>
 </body>
 </html>
