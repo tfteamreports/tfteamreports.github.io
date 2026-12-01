@@ -762,6 +762,18 @@ section,#products,#insights,.ipanel .itabs{scroll-margin-top:64px}
 
 #urgent{transition:opacity .16s ease}
 html{scroll-behavior:smooth}
+
+/* filter buttons in toolforce.ie style: square, uppercase, red when chosen (user 14:35 1 Dec) */
+.ipanel .itab,.ipanel .since .svc{border-radius:0!important;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;align-items:center;transition:background .15s,color .15s,border-color .15s}
+.ipanel .since .svc b{font:800 14px Montserrat,Arial,sans-serif}
+.ipanel .itab:hover,.ipanel .since .svc:not(.z):hover{border-color:#111;background:#111;color:#fff}
+.ipanel .since .svc:not(.z):hover b{color:#fff}
+.ipanel .itab.on,.ipanel .since .svc.on{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.ipanel .itab .ic{border-radius:0;font:800 11px/18px Montserrat,Arial,sans-serif;padding:0 6px;min-width:20px}
+.ipanel .itab.on .ic{background:#fff!important;color:var(--red)!important}
+.ipanel .itab:hover .ic{box-shadow:0 0 0 1px #fff}
+html.dark .ipanel .itab,html.dark .ipanel .since .svc{background:#202329;color:#ececec;border-color:#3a3f47}
+html.dark .ipanel .itab:hover,html.dark .ipanel .since .svc:not(.z):hover{background:#ececec;color:#111;border-color:#ececec}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
