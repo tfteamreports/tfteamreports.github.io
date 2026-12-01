@@ -261,6 +261,8 @@ def matches(product: dict, title: str, extra: str = "") -> bool:
     if any(w in low for w in ACCESSORY_WORDS) and not any(w in product["name"].lower() for w in ACCESSORY_WORDS):
         return False  # a part/accessory for the product, not the product itself
     want = {norm(c) for c in product["codes"] if len(norm(c)) >= 4}
+    # drop spec values picked up from names ("18/54V", "5.0Ah", "125mm"): not model codes
+    want = {w for w in want if not re.fullmatch(r"\d+(V|AH|MM|W|NM|L|KG)", w)}
     have = tokens(title) | tokens(extra)
     # also join neighbouring words so "m18 b5" (e.g. from a URL handle) matches "M18B5"
     words = [norm(w) for w in (title + " " + extra).replace("-", " ").split() if norm(w)]
@@ -519,7 +521,35 @@ def woo_store(comp: dict, product: dict):
     return None
 
 
+def mds_search(comp: dict, product: dict):
+    """mdstools.ie (Maurice Doody Sales) search page /search/CODE/1: .pb_box
+    blocks with .pb_title link and .pb_inc_vat price; 'OUT OF STOCK' button."""
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        try:
+            html = get(f"{base}/search/{quote_plus(code)}/1").text
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        for box in soup.select(".pb_box")[:12]:
+            a = box.select_one(".pb_title a")
+            if not a:
+                continue
+            title = a.get_text(" ", strip=True)
+            if not matches(product, title, a.get("href", "").replace("-", " ")):
+                continue
+            inc = box.select_one(".pb_inc_vat")
+            price = money(inc.get_text(" ", strip=True)) if inc else None
+            if not price:
+                continue
+            return {"price": price, "url": urljoin(base, a["href"]), "title": title,
+                    "in_stock": "OUT OF STOCK" not in box.get_text(" ", strip=True).upper()}
+    return None
+
+
 ADAPTERS = {
+    "mds_search": mds_search,
     "woo_store": woo_store,
     "shopify_suggest": shopify_suggest,
     "bigcommerce_search": bigcommerce_search,
