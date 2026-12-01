@@ -584,6 +584,12 @@ html.dark .wkp{background:#3a2e10;color:#f0c15a}
 .who .wl{font:600 12px Karla,sans-serif;color:#aaa;margin-right:10px;white-space:nowrap}
 @media (max-width:760px){.who .wl{display:none}.who .av{width:28px;height:28px;font-size:11px}}
 @media print{.who{display:none!important}}
+.who .av[data-k]:not(.me){cursor:pointer}.who .av.fol{box-shadow:0 0 0 2px #ff0000;z-index:2}
+.fbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:110;background:#111;color:#fff;border-radius:999px;padding:7px 8px 7px 8px;display:flex;align-items:center;gap:10px;font:14px Karla,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
+.fbar[hidden]{display:none}
+.fbar .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11px Montserrat,sans-serif;color:#fff}
+.fbar button{background:#ff0000;color:#fff;border:0;border-radius:999px;padding:5px 12px;font:700 12px Karla,sans-serif;cursor:pointer}
+@media print{.fbar{display:none!important}}
 @media (max-width:760px){
   .upx{display:none}#upd{white-space:nowrap}
   #comps .crow{grid-template-columns:22px minmax(0,1.5fr) minmax(0,1fr) 62px;gap:8px}
@@ -1272,14 +1278,25 @@ function start(){
     const list = [...seen.values()].sort((a,b) => (b.me - a.me) || a.n.localeCompare(b.n));
     const shown = list.slice(0, 5), more = list.length - shown.length;
     document.getElementById("who").innerHTML = list.length ? `<span class="wl" title="Who looked today">${list.length} viewing ▾</span>` +
-      shown.map(p => `<span class="av${p.me ? " me" : ""}" style="background:${col(p.n)}" data-n="${esc2(p.n)}${p.me ? " (you)" : ""}${p.w ? " · " + esc2(p.w) : ""}">${esc2(ini(p.n))}</span>`).join("") +
+      shown.map(p => `<span class="av${p.me ? " me" : ""}${!p.me && fol === p.n.toLowerCase() ? " fol" : ""}" data-k="${esc2(p.n.toLowerCase())}" style="background:${col(p.n)}" data-n="${esc2(p.n)}${p.me ? " (you)" : ""}${p.w ? " · " + esc2(p.w) : ""}">${esc2(ini(p.n))}</span>`).join("") +
       (more > 0 ? `<span class="av" style="background:#555" data-n="${esc2(list.slice(5).map(p => p.n).join(", "))}">+${more}</span>` : "") : "";
   };
+  /* follow: click someone's initial to jump to where they are and keep following them */
+  let fol = null; const fbar = document.createElement("div"); fbar.className = "fbar"; fbar.hidden = true; document.body.appendChild(fbar);
+  const theirW = k => { let best = null; Object.entries(S).forEach(([id, v]) => { if (id !== sid && v.n.toLowerCase() === k && v.w && (!best || v.t > best.t)) best = v; }); return best && best.w; };
+  const goTo = w => { const sec = SECS.find(x => x[1] === w); const el = sec && document.getElementById(sec[0]); if (el) { following = true; el.scrollIntoView({behavior: "smooth"}); setTimeout(() => following = false, 1200); } };
+  let following = false;
+  const stopFol = () => { fol = null; fbar.hidden = true; draw(); };
+  const showBar = () => { const v = Object.values(S).find(v => v.n.toLowerCase() === fol); const w = theirW(fol); fbar.innerHTML = `<span class="av" style="background:${col(v ? v.n : "?")}">${esc2(ini(v ? v.n : "?"))}</span> Following <b>${esc2(v ? v.n : "")}</b>${w ? " · " + esc2(w) : ""} <button type="button">Stop</button>`; fbar.hidden = false; fbar.querySelector("button").onclick = stopFol; };
+  document.getElementById("who").addEventListener("click", e => { const a = e.target.closest(".av[data-k]"); if (!a || a.classList.contains("me")) return; e.stopPropagation();
+    const k = a.dataset.k; if (fol === k) return stopFol(); fol = k; const w = theirW(k); if (w) goTo(w); showBar(); draw(); });
+  addEventListener("wheel", () => { if (fol && !following) stopFol(); }, {passive: true});
+  addEventListener("touchmove", () => { if (fol && !following) stopFol(); }, {passive: true});
   S[sid] = {n: name, t: Date.now()}; draw();
   const es = new EventSource(TOPIC + "/sse?since=3m");
   es.onmessage = e => { try { const m = JSON.parse(JSON.parse(e.data).message); if (!m || !m.s || !m.n) return;
     if (m.a === "off") delete S[m.s]; else S[m.s] = {n: String(m.n).slice(0, 30), w: SECS.some(x => x[1] === m.w) ? m.w : "", t: Date.now() - Math.max(0, Date.now() / 1000 - (JSON.parse(e.data).time || 0)) * 1000};
-    draw(); } catch(_){} };
+    draw(); if (fol) { if (![...Object.values(S)].some(v => v.n.toLowerCase() === fol)) stopFol(); else if (m.n && String(m.n).toLowerCase() === fol) { if (m.w) goTo(m.w); showBar(); } } } catch(_){} };
   beat("on"); setInterval(() => { S[sid] = {n: name, t: Date.now()}; beat("on"); }, 60e3); setInterval(draw, 20e3);
   /* who looked today: poll the topic's cache since midnight */
   const pop = document.createElement("div"); pop.className = "wpop"; pop.hidden = true; document.body.appendChild(pop);
