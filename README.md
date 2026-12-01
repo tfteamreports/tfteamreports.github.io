@@ -4,8 +4,14 @@ Daily check of toolforce.ie's best sellers against Munster Auto, THMP and Carey 
 Flags every product a competitor sells cheaper, by how much, and your margin if you match.
 No server, no AI, no monthly cost.
 
-How it runs: GitHub Actions runs `scraper/run.py` every morning, saves the results to
-`docs/data/latest.json`, and Cloudflare Pages serves `docs/` as the dashboard.
+How it runs: GitHub Actions runs `scraper/run.py` every hour, saves the results to
+`docs/data/latest.json`, and GitHub Pages serves `docs/` as the dashboard.
+
+Data privacy: price data is only ever committed encrypted (`docs/data/*.json.enc`,
+AES-256-GCM, key from the `DATA_PASS` repo secret via PBKDF2). The workflow runs
+`python scraper/crypt.py decrypt-all` before the scraper and `encrypt-all` after it;
+plaintext `*.json` files are gitignored. The dashboard decrypts in the browser with
+the password typed at the login screen.
 
 ## Setup (about 15 minutes)
 
