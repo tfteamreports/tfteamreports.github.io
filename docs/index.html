@@ -774,6 +774,12 @@ html{scroll-behavior:smooth}
 .ipanel .itab:hover .ic{box-shadow:0 0 0 1px #fff}
 html.dark .ipanel .itab,html.dark .ipanel .since .svc{background:#202329;color:#ececec;border-color:#3a3f47}
 html.dark .ipanel .itab:hover,html.dark .ipanel .since .svc:not(.z):hover{background:#ececec;color:#111;border-color:#ececec}
+
+/* row labels as headings over the buttons, not at the side (user 14:37 1 Dec) */
+.ipanel .ifbar,.ipanel .since{flex-wrap:wrap!important}
+.ipanel .ifl{flex:0 0 100%!important;width:auto!important;display:block;font:800 13px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);padding:0 0 6px;margin:2px 0 2px;border-bottom:1px solid var(--line)}
+.ipanel .ifl::after{content:"";display:block;width:36px;height:3px;background:var(--red);margin-top:6px;margin-bottom:-7px}
+.ipanel .since{padding-top:14px!important}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
