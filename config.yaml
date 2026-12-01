@@ -3,7 +3,7 @@
 
 vat_rate: 0.23                       # Irish standard VAT
 toolforce_prices_include_vat: true   # only used with API keys or products.csv
-top_sellers: 100                     # how many toolforce best sellers to check (after the filters below)
+top_sellers: 200                     # how many toolforce best sellers to check (after the filters below)
 min_undercut_eur: 0.50               # ignore gaps smaller than this
 request_delay_seconds: 1.5           # be polite to competitor sites
 
