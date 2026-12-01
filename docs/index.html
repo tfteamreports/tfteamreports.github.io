@@ -1142,7 +1142,7 @@ document.getElementById("csv").onclick = () => {
 </script>
 <script>
 (function(){
-  var MARKS=[{t:Date.parse("2026-11-30T20:25:00Z"),label:"9 rivals added"}];
+  var MARKS=[{t:Date.UTC(2026,10,30,20,25),label:"9 rivals added"},{t:Date.UTC(2026,11,1,12,25),label:"Top 200 from here"}];
   var RAW=null,RANGE=localStorage.getItem("tfrange")||"7d";
   var fT=function(t,o){return new Date(t).toLocaleString("en-IE",Object.assign({timeZone:"Europe/Dublin"},o))};
   function nice(lo,hi,n){var span=hi-lo||1,step=Math.pow(10,Math.floor(Math.log10(span/n))),e=span/n/step;step*=e>=5?10:e>=2?5:e>=1?2:1;
