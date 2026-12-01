@@ -655,6 +655,10 @@ html.dark .udur{background:#2a2d33;color:#ccc}html.dark .udur.new{background:#3a
 .umode button{border:0;background:none;padding:3px 10px;font:700 11px Montserrat,Arial,sans-serif;color:var(--mut);cursor:pointer}
 .umode button.on{background:#111;color:#fff}
 html.dark .umode button.on{background:#eee;color:#111}
+
+.uwhy{display:inline-block;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
+.uwhy.r{background:#ffe5e5;color:var(--red-d)}.uwhy.o{background:#fff1dc;color:#9a5c00}.uwhy.n{background:#e8eefc;color:#2a4d9a}
+html.dark .uwhy.r{background:#3a1616;color:#ff8a8a}html.dark .uwhy.o{background:#3a2e10;color:#f2c25e}html.dark .uwhy.n{background:#18233d;color:#9db8f5}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -876,14 +880,21 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   document.getElementById("comps").innerHTML = `<div class="lbcol">${lbh}${rowsH.slice(0, half).join("")}</div><div class="lbcol">${lbh}${rowsH.slice(half).join("")}</div>`;
   document.querySelectorAll(".comp").forEach(el => el.onclick = () => openRival(el.dataset.c));
   // Urgent: in-stock undercuts, worst first (biggest euro gap), user's choice 1 Dec
+  // when rivals were first tracked, so their first appearance isn't read as a price cut
+  const RIVAL_ADDS = [
+    {t: Date.UTC(2026,10,30,20,25), n: ["McQuillan Tools","Triace","Joe McKenna","Caulfield Industrial","Toolequip","Tool Depot Ireland","Mallow Tools","Keans","Powertools Ireland"]},
+    {t: Date.UTC(2026,11,1,10,40), n: ["Tool Source"]}, {t: Date.UTC(2026,11,1,11,0), n: ["DW Tool Shop"]}, {t: Date.UTC(2026,11,1,11,28), n: ["MDS Tools"]}];
   const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
     const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
     // how long it has been undercut: walk back through hourly checks while the cheapest rival stayed below Toolforce
     const pts = (trend[p.sku] || []).filter(q => q[1] != null && q[2] != null && !isNaN(parseTime(q[0])));
     let i = pts.length; while (i > 0 && pts[i-1][2] < pts[i-1][1] - 0.5) i--;
-    let since = null, open = false;
-    if (pts.length && i < pts.length) { since = parseTime(pts[i][0]); open = i === 0; }
-    return {p, rivals, score: p.gap_eur, since, open};
+    let since = null, open = false, why = "";
+    if (pts.length && i < pts.length) { since = parseTime(pts[i][0]); open = i === 0;
+      if (i > 0) { const a = pts[i-1], b = pts[i];
+        const newR = RIVAL_ADDS.some(x => since >= x.t - 3e5 && since <= x.t + 24e5 && x.n.includes(p.cheapest));
+        why = newR ? "new" : b[1] > a[1] + 0.5 && b[2] >= a[2] - 0.5 ? "ours" : "rival"; } }
+    return {p, rivals, score: p.gap_eur, since, open, why};
   });
   // newest first (user's choice 13:17 1 Dec): undercuts that began after tracking, most recent start first; then biggest gap. Toggle keeps "biggest gap".
   const UMODE = localStorage.getItem("tfumode") || "new";
@@ -921,8 +932,9 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     if (h < 1.5) return '<span class="udur new">New this hour</span>';
     const t = h < 24 ? `${Math.round(h)} hour${Math.round(h) === 1 ? "" : "s"}` : `${Math.floor(h / 24)} day${Math.floor(h / 24) === 1 ? "" : "s"}`;
     return `<span class="udur">Undercut for ${t}</span>`; };
-  document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals, since, open}) =>
-    irow(p, "urg", `${dur(since, open)} ${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
+  const WHY = {rival: '<span class="uwhy r">Rival cut price</span>', ours: '<span class="uwhy o">Toolforce price went up</span>', new: '<span class="uwhy n">Newly tracked rival</span>'};
+  document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals, since, open, why}) =>
+    irow(p, "urg", `${dur(since, open)}${WHY[why] || ""} ${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
       `<span class="gap bad">−${eur(p.gap_eur)}</span>`)).join("")
     : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
