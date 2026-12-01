@@ -1030,7 +1030,9 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
       <div class="ir-m">${mid}</div><div class="ir-r">${right}</div></div>`;
   const vs = (a, b, n) => `<span class="ir-pl"><span class="ir-l">Toolforce</span>${a}</span><span class="ir-pl them"><span class="ir-l">${n}</span><b>${b}</b></span>`;
   document.querySelectorAll(".umode button").forEach(b => { b.classList.toggle("on", b.dataset.m === UMODE);
-    b.onclick = () => { localStorage.setItem("tfumode2", b.dataset.m); location.reload(); }; });
+    b.onclick = () => { localStorage.setItem("tfumode2", b.dataset.m); sessionStorage.setItem("tfgo", "1"); location.reload(); }; });
+  if (sessionStorage.getItem("tfgo")) { sessionStorage.removeItem("tfgo"); history.scrollRestoration = "manual";
+    const go = () => document.querySelector(".ipanel .itabs").scrollIntoView({block: "start"}); requestAnimationFrame(go); setTimeout(go, 400); setTimeout(go, 1200); }
   document.getElementById("udesc").textContent = UMODE === "pri" ? "In-stock rivals beating Toolforce, best sellers with big gaps first." : UMODE === "gap" ? "In-stock rivals beating Toolforce, biggest euro gap first." : "In-stock rivals beating Toolforce, newest undercut first.";
   const dur = (since, open) => { if (since == null) return '<span class="udur new">New this hour</span>';
     const h = (Date.now() - since) / 36e5;
