@@ -121,6 +121,24 @@
   .drop.onl{border-left-color:#111}
   .drop.ourc{border-left-color:#555}
   .drop .rup{color:#1a9e4b;font-weight:700}.drop .rdn{color:var(--red);font-weight:700}
+  #insights .drops{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;overflow:visible;padding:0;scroll-snap-type:none}
+  #insights .irow{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:14px;border:0;border-bottom:1px solid var(--line);border-left:0;border-radius:0;padding:9px 4px;background:none;cursor:pointer;flex:none}
+  #insights .irow:hover{background:rgba(255,0,0,.04)}
+  #insights .irow .thumb{width:40px;height:40px;flex-basis:40px}
+  #insights .irow .nm{margin:0 0 2px;font-size:14px;-webkit-line-clamp:1}
+  #insights .irow .who{font-size:12px}
+  #insights .irow .urk{font-size:10px;padding:1px 4px}
+  .ir-m{font-size:13px;white-space:nowrap;text-align:right}.ir-m s{color:var(--mut);margin-right:2px}
+  .ir-l{color:var(--mut);font-size:12px}.ir-arr{color:var(--mut);font-size:11px;margin:0 2px}
+  .ir-r{min-width:92px;text-align:right}
+  .ir-tag{display:inline-block;font:700 10px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:#f1f1f1;border-radius:4px;padding:4px 7px;white-space:nowrap}
+  .ir-tag.bad{color:#fff;background:var(--red)}
+  #insights .irow .rup,#insights .irow .rdn{font-size:13px}
+  html.dark .drop .urk{background:#3a3f47}
+  html.dark .ir-tag{background:#2a2e35;color:#a9afb7}html.dark .ir-tag.bad{background:var(--red);color:#fff}
+  html.dark #insights .irow:hover{background:rgba(255,80,80,.06)}
+  @media (max-width:1100px){#insights .drops{grid-template-columns:1fr}}
+  @media (max-width:640px){#insights .irow{grid-template-columns:36px minmax(0,1fr) auto}#insights .irow .ir-m{display:none}#insights .irow .nm{-webkit-line-clamp:2}}
   .nodrops{color:var(--mut);font-size:14px;padding:4px 0 10px}
 
   .tright{display:flex;align-items:center;gap:16px}
@@ -587,8 +605,8 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
       </div>
-      <div class="ipane on" data-p="urgent"><p class="idesc">Top sellers where in-stock rivals beat our price, ranked by gap, sales rank and how many rivals are cheaper.</p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
-      <div class="ipane" data-p="raise"><p class="idesc">We're €5 or more below every in-stock rival. Margin we may be leaving on the table.</p><section class="drops" id="raise"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane on" data-p="urgent"><p class="idesc">Top sellers where in-stock rivals beat Toolforce, ranked by gap, sales rank and how many rivals are cheaper. Click a row for its price history.</p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane" data-p="raise"><p class="idesc">Toolforce is €5 or more below every in-stock rival. Margin that may be left on the table.</p><section class="drops" id="raise"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="only"><p class="idesc" id="onlyn">Top sellers no rival we check stocks.</p><section class="drops" id="only"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="ours"><p class="idesc">Toolforce price changes this week, and how each item's best-seller rank moved since.</p><section class="drops" id="ours"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="drops"><p class="idesc">Competitor prices that fell since the previous check.</p><section class="drops" id="drops"><div class="nodrops">Loading…</div></section></div>
@@ -732,35 +750,14 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
     const rankW = p.rank ? (101 - Math.min(p.rank, 100)) / 100 : 0.3;
     return {p, rivals, score: p.gap_eur * rankW * (1 + 0.5 * (rivals - 1))};
-  }).sort((a,b) => b.score - a.score).slice(0, 8);
-  document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals}) =>
-    `<a class="drop urg" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
-      <div class="who">${p.rank ? `<span class="urk">#${p.rank} seller</span>` : ""}${rivals} rival${rivals === 1 ? "" : "s"} cheaper</div>
-      <div class="nm">${esc(p.name)}</div>
-      <div class="pp">Ours ${eur(p.price)} · <b>${eur(p.cheapest_price)}</b> ${esc(p.cheapest)}</div>
-      <div class="pp gp">${eur(p.gap_eur)} dearer</div></div></a>`).join("")
-    : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
+  }).sort((a,b) => b.score - a.score).slice(0, 10);
   // Room to raise: we're well under the cheapest in-stock rival
   const rse = P.map(p => { const cs = p.competitors.filter(c => c.in_stock !== false);
       if (!cs.length) return null; const lo = cs.reduce((a,b) => b.price < a.price ? b : a);
       return {p, lo, n: cs.length, room: lo.price - p.price}; })
-    .filter(x => x && x.room >= 5).sort((a,b) => (b.room * Math.min(b.n, 3)) - (a.room * Math.min(a.n, 3))).slice(0, 8);
-  document.getElementById("raise").innerHTML = rse.length ? rse.map(({p, lo, n, room}) =>
-    `<a class="drop rse" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
-      <div class="who">${p.rank ? `<span class="urk">#${p.rank} seller</span>` : ""}${n} rival${n === 1 ? "" : "s"} dearer</div>
-      <div class="nm">${esc(p.name)}</div>
-      <div class="pp">Ours ${eur(p.price)} · cheapest rival <b>${eur(lo.price)}</b> ${esc(lo.competitor)}</div>
-      <div class="pp gu">${eur(room)} headroom</div></div></a>`).join("")
-    : '<div class="nodrops">No clear room to raise right now.</div>';
+    .filter(x => x && x.room >= 5).sort((a,b) => (b.room * Math.min(b.n, 3)) - (a.room * Math.min(a.n, 3))).slice(0, 10);
   // Only at Toolforce: no rival lists it (and not in the Screwfix snapshot)
   const only = P.filter(p => !p.competitors.length && !(SFX.items && SFX.items[p.sku])).sort((a,b) => (a.rank || 999) - (b.rank || 999));
-  document.getElementById("onlyn").textContent = only.length ? `${only.length} top sellers no rival stocks, so you set the price` : "top sellers no rival stocks";
-  document.getElementById("only").innerHTML = only.length ? only.slice(0, 15).map(p =>
-    `<a class="drop onl" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
-      <div class="who">${p.rank ? `<span class="urk">#${p.rank} seller</span>` : ""}${esc(p.brand || "")}</div>
-      <div class="nm">${esc(p.name)}</div>
-      <div class="pp">Ours <b>${eur(p.price)}</b> · no rival found</div></div></a>`).join("")
-    : '<div class="nodrops">Every top seller is stocked by at least one rival.</div>';
   // Did our price change work: our last price change in the trend window, rank before vs now
   const oc = [];
   P.forEach(p => { const pts = trend[p.sku] || []; if (pts.length < 2) return;
@@ -769,25 +766,36 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     const before = pts[i-1], now = pts[pts.length-1];
     oc.push({p, from: before[1], to: now[1], rb: before[3], rn: p.rank, when: parseTime(pts[i][0])}); });
   oc.sort((a,b) => b.when - a.when);
-  document.getElementById("ours").innerHTML = oc.length ? oc.slice(0, 12).map(({p, from, to, rb, rn, when}) => {
-    const mv = rb && rn ? rb - rn : null;
-    const rk = mv == null ? (rn ? `now #${rn} seller` : "") : mv > 0 ? `<span class="rup">▲ up ${mv} places</span> (#${rb} → #${rn})` : mv < 0 ? `<span class="rdn">▼ down ${-mv}</span> (#${rb} → #${rn})` : `no rank change (#${rn})`;
-    return `<a class="drop ourc" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
-      <div class="who">Changed ${isNaN(when) ? "" : ago(when)}</div>
-      <div class="nm">${esc(p.name)}</div>
-      <div class="pp"><s>${eur(from)}</s><b>${eur(to)}</b>${p.cheapest_price ? ` · rival ${eur(p.cheapest_price)}` : ""}</div>
-      <div class="pp">${rk}</div></div></a>`; }).join("")
-    : '<div class="nodrops">No Toolforce price changes this week yet. When you change a price, it shows here with how its sales rank moved.</div>';
   const drops = [];
   P.forEach(p => p.competitors.forEach(c => { if (c.change && c.change < 0) drops.push({p, c}); }));
   drops.sort((a,b) => a.c.change - b.c.change);
+  const irow = (p, cls, sub, mid, right) => `<div class="drop irow ${cls}" data-sku="${esc(p.sku)}" title="Open price history">${thumb(p)}
+      <div class="ir-n"><div class="nm">${esc(p.name)}</div><div class="who">${p.rank ? `<span class="urk">#${p.rank}</span>` : ""}${sub}</div></div>
+      <div class="ir-m">${mid}</div><div class="ir-r">${right}</div></div>`;
+  const vs = (a, b, n) => `<span class="ir-l">Toolforce</span> ${a} <span class="ir-arr">vs</span> <b>${b}</b> <span class="ir-l">${n}</span>`;
+  document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals}) =>
+    irow(p, "urg", `${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
+      `<span class="gap bad">−${eur(p.gap_eur)}</span>`)).join("")
+    : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
+  document.getElementById("raise").innerHTML = rse.length ? rse.map(({p, lo, n, room}) =>
+    irow(p, "rse", `${n} rival${n === 1 ? "" : "s"}, all dearer · ${esc(p.sku)}`, vs(eur(p.price), eur(lo.price), esc(lo.competitor)),
+      `<span class="gap ok">+${eur(room)}</span>`)).join("")
+    : '<div class="nodrops">No clear room to raise right now.</div>';
+  document.getElementById("onlyn").textContent = only.length ? `${only.length} top sellers no rival stocks, so you set the price.` : "Top sellers no rival stocks.";
+  document.getElementById("only").innerHTML = only.length ? only.slice(0, 20).map(p =>
+    irow(p, "onl", `${esc(p.brand || "")} · ${esc(p.sku)}`, `<span class="ir-l">Toolforce</span> <b>${eur(p.price)}</b>`, `<span class="ir-tag">No rival</span>`)).join("")
+    : '<div class="nodrops">Every top seller is stocked by at least one rival.</div>';
+  document.getElementById("ours").innerHTML = oc.length ? oc.slice(0, 12).map(({p, from, to, rb, rn, when}) => {
+    const mv = rb && rn ? rb - rn : null;
+    const rk = mv == null ? "" : mv > 0 ? `<span class="rup">▲ ${mv} place${mv === 1 ? "" : "s"}</span>` : mv < 0 ? `<span class="rdn">▼ ${-mv} place${mv === -1 ? "" : "s"}</span>` : `<span class="ir-l">rank same</span>`;
+    return irow(p, "ourc", `Changed ${isNaN(when) ? "" : ago(when)}${p.cheapest_price ? ` · cheapest rival ${eur(p.cheapest_price)}` : ""}`,
+      `<s>${eur(from)}</s> <b>${eur(to)}</b>`, rk || `<span class="ir-l">–</span>`); }).join("")
+    : '<div class="nodrops">No Toolforce price changes this week yet. When you change a price, it shows here with how its sales rank moved.</div>';
   document.getElementById("drops").innerHTML = drops.length ? drops.slice(0, 12).map(({p, c}) => {
     const hit = c.price < p.price - 0.5;
-    return `<a class="drop ${hit ? "hit" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">${thumb(p)}<div>
-      <div class="who">${esc(c.competitor)} <span class="dn2">▼${eur(-c.change)}</span></div>
-      <div class="nm">${esc(p.name)}</div>
-      <div class="pp"><s>${eur(c.price - c.change)}</s><b>${eur(c.price)}</b> · ours ${eur(p.price)}</div>
-      ${hit ? '<span class="tag">Cheaper than ours</span>' : ""}</div></a>`; }).join("")
+    return irow(p, hit ? "hit" : "", `${esc(c.competitor)} <span class="dn2">▼${eur(-c.change)}</span>`,
+      `<s>${eur(c.price - c.change)}</s> <b>${eur(c.price)}</b> <span class="ir-l">· Toolforce ${eur(p.price)}</span>`,
+      hit ? '<span class="ir-tag bad">Cheaper than ours</span>' : '<span class="ir-tag">Still dearer</span>'); }).join("")
     : '<div class="nodrops">No competitor price drops since the last check.</div>';
   ["urgent","raise","only","ours","drops"].forEach(id => {
     document.getElementById("n-" + id).textContent = document.querySelectorAll("#" + id + " .drop").length; });
@@ -944,6 +952,7 @@ function openRival(name){
   };
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
 }
+document.addEventListener("click", e => { const r = e.target.closest("#insights .irow"); if (r) openHistory(r.dataset.sku); });
 function closeHistory(){ document.getElementById("hmodal").hidden = true; document.body.style.overflow = ""; }
 document.getElementById("rows").addEventListener("click", e => { const m = e.target.closest(".cpmore"); if (m) { m.closest(".cplist").classList.add("open"); return; } const b = e.target.closest(".hbtn, .spark"); if (!b) return;
   const sku = b.dataset.sku || b.closest("td").querySelector(".hbtn")?.dataset.sku; if (sku) openHistory(sku); });
