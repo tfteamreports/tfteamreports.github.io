@@ -1154,7 +1154,7 @@ function buildTop(P){
   const c = (t.competitors || []).filter(x => x.in_stock !== false).sort((a,b) => a.price - b.price)[0] || {};
   const rn = esc(t.cheapest || c.competitor || "Rival"), pct = t.gap_pct != null ? t.gap_pct : Math.round(t.gap_eur / t.cheapest_price * 100);
   el.className = "tophl";
-  el.innerHTML = `${thumb(t)}<div class="thb"><span class="thl">Biggest problem now</span>
+  el.innerHTML = `${thumb(t)}<div class="thb"><span class="thl">Biggest undercut</span>
       <a class="thn" href="#" data-sku="${esc(t.sku)}">${esc(t.name)}</a>
       <span class="ths">${esc(t.sku)}${t.rank ? " · #" + t.rank + " seller" : ""} ${UTAG[t.sku] || ""}</span></div>
     <div class="thp"><span><small>Toolforce</small>${eur(t.price)}</span><span class="them"><small>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${rn} ↗</a>` : rn}</small>${eur(t.cheapest_price)}</span><span class="gap bad">−${eur(t.gap_eur)}<em>${pct}% dearer</em></span></div>
