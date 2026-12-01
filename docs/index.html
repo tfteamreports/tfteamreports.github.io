@@ -806,7 +806,10 @@ html.dark .usortw select{background:#202329;color:#ececec;border-color:#3a3f47}
 #products .bar .tab{border-radius:0!important;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;margin:0}
 #products .bar .tab:hover{background:#111;color:#fff;border-color:#111}
 #products .bar .tab.on{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
-#products .bar .tab.ltog{margin-left:auto}
+#insights .sech{align-items:center}
+.ltog{margin-left:auto;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:7px 12px;cursor:pointer}
+.ltog:hover{background:#111;color:#fff;border-color:#111}
+html.dark .ltog{background:#202329;color:#ececec;border-color:#3a3f47}
 #products .lend{display:flex;gap:8px;justify-content:center;padding:14px}
 #products .lend .tab{border-radius:0;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer}
 #products .lend .tab:hover{background:#111;color:#fff;border-color:#111}
@@ -868,7 +871,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best">–</b><em id="k-bestsub">&nbsp;</em></button>
   </section>
   <section class="sec" id="insights">
-    <div class="sech"><h2>Insights</h2></div>
+    <div class="sech"><h2>Insights</h2><button class="ltog" id="ltog" type="button">Hide list ▲</button></div>
     <div class="tophl" id="tophl"></div>
     <div class="ipanel">
       <div class="ifbar"><div class="itabs" role="tablist">
@@ -915,7 +918,6 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
       <button class="tab" data-v="raise">Room to raise<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
       <span class="tabsrt"></span>
-      <button class="tab ltog" id="ltog" type="button">Hide list ▲</button>
     </div>
     <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
     <span class="cfil" id="cfil" hidden></span>
