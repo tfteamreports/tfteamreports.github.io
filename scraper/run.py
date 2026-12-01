@@ -722,7 +722,11 @@ def main():
 
     health = []
     for c in comps:
-        req, err = HEALTH.get(_host(c.get("base_url", "")), [0, 0])
+        hosts = {_host(c.get(k, "")) for k in ("base_url", "api_url") if c.get(k)}
+        if c.get("type") == "micksgarage_search":
+            hosts.add("liveservices.micksgarage.com")  # its API host, not base_url
+        req = sum(HEALTH.get(h, [0, 0])[0] for h in hosts)
+        err = sum(HEALTH.get(h, [0, 0])[1] for h in hosts)
         found_n = sum(1 for r in rows if any(x["competitor"] == c["name"] for x in r["competitors"]))
         rate = err / req if req else 1
         status = "down" if (req == 0 or rate >= 0.8) else ("partial" if rate >= 0.2 else "ok")
