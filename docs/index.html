@@ -333,7 +333,7 @@
     .ipane{display:block!important;padding:8px 10px;break-inside:avoid}
     .ipane[data-p="ours"],.ipane[data-p="only"]{display:none!important}
     .ipane::before{display:block;font:800 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#111;margin-bottom:4px}
-    .ipane[data-p="urgent"]::before{content:"Urgent"}
+    .ipane[data-p="urgent"]::before{content:"Undercut now"}
     .ipane[data-p="raise"]::before{content:"Room to raise"}
     .ipane[data-p="watch"]::before{content:"Watch: cheaper but out of stock"}
     .ipane[data-p="drops"]::before{content:"Rival price drops"}
@@ -780,6 +780,15 @@ html.dark .ipanel .itab:hover,html.dark .ipanel .since .svc:not(.z):hover{backgr
 .ipanel .ifl{flex:0 0 100%!important;width:auto!important;display:block;font:800 13px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);padding:0 0 6px;margin:2px 0 2px;border-bottom:1px solid var(--line)}
 .ipanel .ifl::after{content:"";display:block;width:36px;height:3px;background:var(--red);margin-top:6px;margin-bottom:-7px}
 .ipanel .since{padding-top:14px!important}
+
+/* one row of five buttons, no headings (user 14:44 1 Dec) */
+.ipanel .itab[data-p="watch"],.ipanel #since{display:none!important}
+.ipanel .svc{border-radius:0!important;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;display:inline-flex;align-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.ipanel .svc .ic{border-radius:0;font:800 11px/18px Montserrat,Arial,sans-serif;padding:0 6px;min-width:20px;margin-left:6px}
+.ipanel .svc:not(.z):hover{border-color:#111;background:#111;color:#fff}
+.ipanel .svc.on{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}.ipanel .svc.on .ic{background:#fff!important;color:var(--red)!important}
+.ipanel .svc.z{opacity:.45;cursor:default}
+html.dark .ipanel .svc{background:#202329;color:#ececec;border-color:#3a3f47}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -831,8 +840,8 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     <div class="sech"><h2>Insights</h2></div>
     <div class="tophl" id="tophl"></div>
     <div class="ipanel">
-      <div class="ifbar"><span class="ifl">Show</span><div class="itabs" role="tablist">
-        <button class="itab on" data-p="urgent">Urgent<span class="ic" id="n-urgent">0</span></button>
+      <div class="ifbar"><div class="itabs" role="tablist">
+        <button class="itab on" data-p="urgent">Undercut now<span class="ic" id="n-urgent">0</span></button>
         <button class="itab" data-p="watch">Watch<span class="ic k" id="n-watch">0</span></button>
         <button class="itab" data-p="raise">Room to raise<span class="ic g" id="n-raise">0</span></button>
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
@@ -1188,7 +1197,7 @@ const SV = (() => { const now = Date.now(); let v = {}; try { v = JSON.parse(loc
 let SINCE = {}, UTAG = {};
 function buildSince(P){
   const el = document.getElementById("since"); if (!el) return;
-  const base = SV || Date.now() - 24 * 3600e3, first = !SV;
+  const base = Date.now() - 24 * 3600e3, first = true; // always last 24h (user 14:44 1 Dec: one simple row)
   const at = (pts, t) => { let b = null; for (const x of pts) { if (parseTime(x[0]) <= t) b = x; else break; } return b; };
   const G = {nu: [], fx: [], rd: [], tf: []};
   P.forEach(p => { const pts = trend[p.sku] || []; if (pts.length < 2) return;
@@ -1201,13 +1210,15 @@ function buildSince(P){
   Object.values(G).forEach(l => l.sort((x, y) => y.d / Math.sqrt(y.p.rank || 400) - x.d / Math.sqrt(x.p.rank || 400))); // importance: size of change weighted by sales rank
   SINCE = G;
   const when = first ? "in the last 24 hours" : "since your last visit · " + new Date(base).toLocaleString("en-IE", {weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Dublin"});
-  const chip = (k, n, lbl, c) => `<button type="button" class="svc ${n ? c : "z"}" data-k="${k}" ${n ? "" : "disabled"}><b>${n}</b>${lbl}</button>`;
+  const chip = (k, n, lbl, c) => `<button type="button" class="svc ${n ? c : "z"}" data-k="${k}" ${n ? "" : "disabled"}>${lbl}<span class="ic ${c === "bad" ? "" : "k"}">${n}</span></button>`;
   const tot = G.nu.length + G.fx.length + G.rd.length + G.tf.length;
-  el.innerHTML = `<span class="ifl" title="${esc(when)}">${first ? "Last 24 hours" : "Since last visit"}</span>` + (tot ?
-    chip("nu", G.nu.length, "new undercuts", "bad") + chip("fx", G.fx.length, "no longer undercut", "good") +
-    chip("rd", G.rd.length, "rival price drops", "amb") + chip("tf", G.tf.length, "Toolforce price changes", "k")
-    : `<span class="svnone">Nothing has changed. Next check due within the hour.</span>`);
-  el.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => b.classList.contains("on") ? clearSince() : openSince(b.dataset.k, when));
+  // one row of five (user 14:44 1 Dec): New today + Rival price drops sit in the main button row after "Undercut now"
+  const row = document.querySelector(".ipanel .itabs"), raise = row.querySelector('[data-p="raise"]');
+  row.querySelectorAll(".svc").forEach(x => x.remove());
+  el.innerHTML = chip("nu", G.nu.length, "New today", "bad") + chip("rd", G.rd.length, "Rival price drops", "amb");
+  [...el.children].forEach(b => { b.title = "Changes in the last 24 hours"; row.insertBefore(b, raise); });
+  el.hidden = true;
+  row.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => b.classList.contains("on") ? clearSince() : openSince(b.dataset.k, when));
   const cur = document.querySelector(".svc.on"); if (cur && !cur.disabled) openSince(cur.dataset.k, when);
 }
 // one-line headline: the single biggest in-stock undercut right now
