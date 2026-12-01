@@ -141,7 +141,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T12:31:37Z",
+ "updated_utc": "2026-12-01T12:56:55Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -189,7 +189,7 @@
      "title": "Autel MaxiCHECK MX900C Diagnostic System",
      "in_stock": true,
      "gap": 129.95,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -321,7 +321,7 @@
      "title": "4933498026 Milwaukee M18JS2000-0 Jump Starter",
      "in_stock": true,
      "gap": 59.1,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -330,7 +330,7 @@
      "title": "Milwaukee M18 Automotive Jump Starter Booster Pack M18JS2000-0",
      "in_stock": true,
      "gap": 56.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -339,7 +339,7 @@
      "title": "Milwaukee M18JS2000-0 M18 FUEL Jump Starter 2000A (Bare Unit)",
      "in_stock": false,
      "gap": 49.97,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -348,7 +348,7 @@
      "title": "Milwaukee M18 JS2000-0 HOT-SHOT Jump Starter 2000A - Body Only",
      "in_stock": true,
      "gap": 40.19,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -357,7 +357,7 @@
      "title": "M18JS2000-0 M18 FUEL Jump Starter 2000A (Bare Unit)",
      "in_stock": true,
      "gap": -0.03,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -366,7 +366,7 @@
      "title": "M18JS2000-0 M18 FUEL Jump Starter 2000A, Bare Unit",
      "in_stock": true,
      "gap": -19.98,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -375,7 +375,7 @@
      "title": "Milwaukee M18JS2000-0 FUEL Jump Starter 2000A (Bare Unit)",
      "in_stock": true,
      "gap": -19.98,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -384,7 +384,7 @@
      "title": "M18JS2000-0 - M18  FUEL Jump Starter - 2000A - Bare Unit - 4933498026",
      "in_stock": true,
      "gap": -29.3,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -393,7 +393,7 @@
      "title": "Milwaukee M18JS2000-0 M18 FUEL Jump Starter 2000A (Bare Unit)",
      "in_stock": true,
      "gap": -75.03,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "ToolGuy",
@@ -422,7 +422,7 @@
      "title": "M18ONEFHIWF12-503X Impact Wrench with 3 x 5.0ah Batteries",
      "in_stock": true,
      "gap": 55.59,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "ToolGuy",
@@ -451,7 +451,7 @@
      "title": "Milwaukee QUIK-LOK cultivator attachment - M18 FOPH-CA",
      "in_stock": true,
      "gap": 53.35,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -460,7 +460,7 @@
      "title": "M18FOPH-CA QUIK-LOK 18V Cultivator Attachment",
      "in_stock": true,
      "gap": 10.3,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -469,7 +469,7 @@
      "title": "M18FOPH-CA QUIK-LOK 18V Cultivator Attachment",
      "in_stock": true,
      "gap": -13.38,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -478,7 +478,7 @@
      "title": "M18FOPH-CA QUIK-LOK 18V Cultivator Attachment",
      "in_stock": true,
      "gap": -51.14,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -487,7 +487,7 @@
      "title": "Milwaukee QUIK-LOK™ Cultivator Attachment M18FOPH-CA",
      "in_stock": true,
      "gap": -121.42,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "MDS Tools",
@@ -516,7 +516,7 @@
      "title": "Sealey AK5634M Premier Impact Socket Set 1/2\"Sq Drive 34pc",
      "in_stock": true,
      "gap": 51.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -525,7 +525,7 @@
      "title": "Premier Impact Socket Set 1/2\"Sq Drive 34pc",
      "in_stock": true,
      "gap": 41.39,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -534,7 +534,7 @@
      "title": "Sealey Premier AK5634M Impact Socket 34pc Set - 1/2\"",
      "in_stock": true,
      "gap": 27.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -543,7 +543,7 @@
      "title": "Sealey Impact Socket Set 1/2\"Sq Drive 34pc Model No. AK5634M",
      "in_stock": true,
      "gap": 6.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -552,7 +552,7 @@
      "title": "Impact Socket Set 1/2&#8243;Sq Drive 34pc",
      "in_stock": true,
      "gap": -63.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -774,7 +774,7 @@
      "title": "M12FDGA2-0 M12 Variable Speed Angled Die Grinder (Bare Unit)",
      "in_stock": true,
      "gap": 49.52,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -783,7 +783,7 @@
      "title": "Milwaukee M12FDGA2-0 M12 Variable Speed Angled Die Grinder (Bare Unit)",
      "in_stock": true,
      "gap": 29.56,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -792,7 +792,7 @@
      "title": "4933498979 Milwaukee M12FDGA2-0 Angled Die Grinder G2",
      "in_stock": true,
      "gap": -5.63,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -801,7 +801,7 @@
      "title": "M12FDGA2-0 - M12F Angled Die Grinder Variable Speed - 4933498979",
      "in_stock": true,
      "gap": -9.86,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -830,7 +830,7 @@
      "title": "M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
      "in_stock": true,
      "gap": 48.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -839,7 +839,7 @@
      "title": "M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
      "in_stock": true,
      "gap": 15.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -848,7 +848,7 @@
      "title": "Milwaukee QUIK-LOK short hedge trimmer attachment - M18 FOPH-SHTA",
      "in_stock": false,
      "gap": 1.26,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -857,7 +857,7 @@
      "title": "Milwaukee QUIK-LOK™ Short Hedge Trimmer Attachment M18FOPH-SHTA",
      "in_stock": true,
      "gap": -5.84,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -866,7 +866,7 @@
      "title": "M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
      "in_stock": true,
      "gap": -22.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -875,7 +875,7 @@
      "title": "Milwaukee M18FOPH-SHTA QUIK-LOK 18V Short Hedge Trimmer Attachment",
      "in_stock": true,
      "gap": -22.8,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -1301,7 +1301,7 @@
      "title": "M12FRAIWF38-0 3/8\" Right Angle Impact Wrench (Bare Unit)",
      "in_stock": true,
      "gap": 40.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1310,7 +1310,7 @@
      "title": "4933471700 Milwaukee M12FRAIWF38-0 3/8 RIGHT ANGLE IMPACT WRENCH (BARE UNIT)",
      "in_stock": true,
      "gap": 35.62,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1319,7 +1319,7 @@
      "title": "Milwaukee M12FRAIWF38-0 Fuel Right Angle Impact Wrench - 3/8\"",
      "in_stock": true,
      "gap": 30.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -1328,7 +1328,7 @@
      "title": "M12FRAIWF380 - Milwaukee M12 FUEL ⅜″ right angle impact wrench with friction ring",
      "in_stock": true,
      "gap": 22.08,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1337,7 +1337,7 @@
      "title": "Milwaukee M12 FRAIWF38-0 3/8 RIGHT ANGLE IMPACT WRENCH (BARE UNIT)",
      "in_stock": true,
      "gap": 15.91,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1346,7 +1346,7 @@
      "title": "M12FRAIWF38-0 M12 FUEL Right Angle Impact Wrench - 3/8\" (Bare unit - no batteries or charger)",
      "in_stock": true,
      "gap": 13.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -1355,7 +1355,7 @@
      "title": "Milwuakee M12FRAIWF38-0 3/8\" Right Angle Impact Wrench(Bare)",
      "in_stock": true,
      "gap": 10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -1364,7 +1364,7 @@
      "title": "Milwaukee M12 Fuel 3/8 Right Angle Impact Wrench",
      "in_stock": true,
      "gap": -10.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -1373,7 +1373,7 @@
      "title": "12v Fuel 3/8\" Drive Right Angle Impact Wrench - Body Only - M12FRAIWF38-0 - 4933471700",
      "in_stock": true,
      "gap": -14.82,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -1402,7 +1402,7 @@
      "title": "Milwaukee QUIK-LOK bristle brush attachment - M18 FOPH-BBA",
      "in_stock": true,
      "gap": 39.99,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -1411,7 +1411,7 @@
      "title": "Milwaukee QUIK-LOK bristle brush attachment M18FOPH-BBA",
      "in_stock": true,
      "gap": 35.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1420,7 +1420,7 @@
      "title": "M18FOPH-BBA M18 Bristle Brush Attachment (Bare Unit)",
      "in_stock": true,
      "gap": 30.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -1429,7 +1429,7 @@
      "title": "M18FOPH-BBA M18 Bristle Brush Attachment, Bare Unit",
      "in_stock": true,
      "gap": 24.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1438,7 +1438,7 @@
      "title": "M18FOPH-BBA M18 FUEL Outdoor Power Head Bristle Brush Attachment (Bare unit - no batteries or charger)",
      "in_stock": true,
      "gap": 6.84,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1447,7 +1447,7 @@
      "title": "Milwaukee M18FOPH-BBA Quik-Lok Bristle Brush Attachment",
      "in_stock": true,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -1456,7 +1456,7 @@
      "title": "Milwaukee M18FOPH-BBA M18 Bristle Brush Attachment (Bare)",
      "in_stock": false,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1465,7 +1465,7 @@
      "title": "4932479985 Milwaukee M18FOPH-BBA BRISTLE1 Pc Brush Attachment",
      "in_stock": true,
      "gap": -34.79,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "MDS Tools",
@@ -1494,7 +1494,7 @@
      "title": "Milwaukee M18 FUEL ONE-KEY 1 high torque D-handle impact wrench with friction ring and extended anvil M18ONEFHIWF1D -121C",
      "in_stock": true,
      "gap": 39.56,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1503,7 +1503,7 @@
      "title": "Milwaukee M18ONEFHIWF1D-121C Fuel D Handle Impact Wrench Kit - 1\"",
      "in_stock": true,
      "gap": 32.55,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -1512,7 +1512,7 @@
      "title": "4933499252 M18ONEFHIWF1D-121C M18 High Torque 1\" Impact Wrench, 1 x12.0Ah Forge Battery",
      "in_stock": true,
      "gap": -67.7,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1521,7 +1521,7 @@
      "title": "M18ONEFHIWF1D-121C 18V FUEL D-Handle 1\" Impact Wrench (1x12.0Ah Forge Battery)",
      "in_stock": null,
      "gap": -118.44,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1530,7 +1530,7 @@
      "title": "M18ONEFHIWF1D-121C 18V FUEL D-Handle 1\" Impact Wrench (1x12.0Ah Forge Battery)",
      "in_stock": true,
      "gap": -135.29,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -1539,7 +1539,7 @@
      "title": "Milwaukee M18ONEFHIWF1D-121C 18V FUEL D-Handle 1\" Impact Wrench (1x12.0Ah Forge)",
      "in_stock": true,
      "gap": -168.4,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1548,7 +1548,7 @@
      "title": "4933499252 Milwaukee M18ONEFHIWF1D-121C I MPACT WRENCH",
      "in_stock": true,
      "gap": -171.77,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -1557,7 +1557,7 @@
      "title": "M18 ONEFHIWF1D-121C - Milwaukee M18 FUEL ONE-KEY 1″ high torque D-handle impact wrench with friction ring and extended anvil",
      "in_stock": true,
      "gap": -179.63,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -1586,7 +1586,7 @@
      "title": "Sealey AK5818M Premier Deep Impact Socket Set 1/2\"Sq Drive 16pc",
      "in_stock": true,
      "gap": 37.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -1799,7 +1799,7 @@
      "title": "DEWALT 12V & 18V XR Powerstack Fast Charger DCB1104",
      "in_stock": true,
      "gap": 34.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -1808,7 +1808,7 @@
      "title": "Dewalt DCB1104 12V/18V XR Multi-Voltage 4A Charger",
      "in_stock": true,
      "gap": 34.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1817,7 +1817,7 @@
      "title": "DCB1104-GB 12v-18v XR Battery Charger",
      "in_stock": true,
      "gap": 24.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1826,7 +1826,7 @@
      "title": "DCB1104 Multi-Voltage Charger 12-18V Li-ion",
      "in_stock": true,
      "gap": 10.34,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -1835,7 +1835,7 @@
      "title": "DeWalt DCB1104-GB 12v-18v XR Battery Charger",
      "in_stock": false,
      "gap": 0.01,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -1844,7 +1844,7 @@
      "title": "DCB1104 - DeWalt 18V Charger",
      "in_stock": false,
      "gap": -2.7,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -1853,7 +1853,7 @@
      "title": "DCB1104-GB 12V - 18V XR Battery Charger",
      "in_stock": true,
      "gap": -21.15,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -1862,7 +1862,7 @@
      "title": "Dewalt DCBP518H2-XJ 2x18volt Powerstack 5amp batteries &amp; Charger DCB1104-GB",
      "in_stock": true,
      "gap": -210.05,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Keans",
@@ -2010,7 +2010,7 @@
      "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter",
      "in_stock": true,
      "gap": 32.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -2019,7 +2019,7 @@
      "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter M3–M12",
      "in_stock": false,
      "gap": 16.7,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2028,7 +2028,7 @@
      "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter",
      "in_stock": true,
      "gap": 16.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "DW Tool Shop",
@@ -2037,7 +2037,7 @@
      "title": "Sealey AK3985 Long-Arm Threaded Nut Riveter",
      "in_stock": true,
      "gap": 7.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -2046,7 +2046,7 @@
      "title": "Long-Arm Threaded Nut Riveter",
      "in_stock": true,
      "gap": -36.2,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -2075,7 +2075,7 @@
      "title": "Milwaukee QUIK-LOK brush cutter attachment - M18 FOPH-BCA",
      "in_stock": true,
      "gap": 32.35,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -2084,7 +2084,7 @@
      "title": "Milwaukee QUIK-LOK brush cutter attachment M18FOPH-BCA",
      "in_stock": true,
      "gap": 28.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2093,7 +2093,7 @@
      "title": "M18FOPH-BCA M18 Brush Cutter Attachment (Bare Unit)",
      "in_stock": true,
      "gap": 10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -2102,7 +2102,7 @@
      "title": "Milwaukee M18FOPH-BCA M18 Brush Cutter Attachment (Bare)",
      "in_stock": true,
      "gap": 10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2111,7 +2111,7 @@
      "title": "Milwaukee M18FOPH-BCA Quik-Lok Brush Cutter Attachment",
      "in_stock": true,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -2120,7 +2120,7 @@
      "title": "M18FOPH-BCA M18 Brush Cutter Attachment (Bare Unit)",
      "in_stock": true,
      "gap": -18.02,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "MDS Tools",
@@ -2232,7 +2232,7 @@
      "title": "Milwaukee M12BHCS3L-0 3.7L Chemical Sprayer (Bare Unit)",
      "in_stock": true,
      "gap": 30.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2241,7 +2241,7 @@
      "title": "M12BHCS3L-0 3.7L Chemical sprayer (Bare Unit)",
      "in_stock": true,
      "gap": 20.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -2250,7 +2250,7 @@
      "title": "M12 BHCS3L-0 - Milwaukee M12 handheld chemical sprayer 3.7 l",
      "in_stock": true,
      "gap": 2.85,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -2259,7 +2259,7 @@
      "title": "Milwaukee M12BHCS3L-0 Chemical Sprayer Kit - 3.7L",
      "in_stock": true,
      "gap": -0.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -2268,7 +2268,7 @@
      "title": "M12BHCS3L-0  12V Handheld  Chemical Sprayer, 3.7 Litre, Bare Unit",
      "in_stock": true,
      "gap": -7.6,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -2277,7 +2277,7 @@
      "title": "4933480781 Milwaukee M12BHCS3L-0 Chemical Sprayer 3.7L",
      "in_stock": true,
      "gap": -10.18,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -2286,7 +2286,7 @@
      "title": "M12BHCS3L-0 3.7L Chemical sprayer (Bare Unit)",
      "in_stock": true,
      "gap": -13.69,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -2416,7 +2416,7 @@
      "title": "Premier Hammer-Thru Screwdriver Set 9pc - Hi-Vis Green",
      "in_stock": true,
      "gap": 29.42,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -2425,7 +2425,7 @@
      "title": "Hammer-Thru Screwdriver Set 9pc &#8211; Hi-Vis Green",
      "in_stock": true,
      "gap": -9.14,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -2454,7 +2454,7 @@
      "title": "Sealey Premier AK63258 Combination Spanner 25pc Set",
      "in_stock": true,
      "gap": 29.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -2463,7 +2463,7 @@
      "title": "Combination Spanner Set 25pc",
      "in_stock": true,
      "gap": -61.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -2629,7 +2629,7 @@
      "title": "Premier TRX-Star/Security TRX-Star/Hex/Ribe/Spline Bit Set 3/8\" & 1/2\"Sq Drive 74pc",
      "in_stock": true,
      "gap": 27.97,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -2638,7 +2638,7 @@
      "title": "TRX-Star*/Security TRX-Star*/Hex/Ribe/Spline Bit Set 3/8&#8243; &amp; 1/2&#8243;Sq Drive 74pc",
      "in_stock": true,
      "gap": -19.54,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -2786,7 +2786,7 @@
      "title": "SIP 06459 50 Litre Airmate RC2/50 2HP Air Compressor (8 CFM)",
      "in_stock": true,
      "gap": 26.6,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -3053,7 +3053,7 @@
      "title": "HSS Cobalt Fully Ground Drill Bit Set 19pc",
      "in_stock": true,
      "gap": 25.42,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -3062,7 +3062,7 @@
      "title": "Sealey AK4701 HSS Cobalt Fully Ground Drill Bit Set 19pc",
      "in_stock": true,
      "gap": 17.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -3071,7 +3071,7 @@
      "title": "HSS Cobalt Fully Ground Drill Bit Set 19pc",
      "in_stock": true,
      "gap": -31.4,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -3100,7 +3100,7 @@
      "title": "Sealey AK21956 Premier Security TRX-Star*/Hex/Ribe/Spline Bit Set 3/8\" & 1/2\"Sq Drive 56pc",
      "in_stock": true,
      "gap": 24.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -3109,7 +3109,7 @@
      "title": "Security TRX-Star*/Hex/Ribe/Spline Bit Set 3/8&#8243; &amp; 1/2&#8243;Sq Drive 56pc",
      "in_stock": true,
      "gap": -11.58,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -3138,7 +3138,7 @@
      "title": "Dewalt DWST1-81079 TStak DAB Jobsite Radio and Charger",
      "in_stock": true,
      "gap": 24.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertools Ireland",
@@ -3147,7 +3147,7 @@
      "title": "DeWalt DWST1-81079-GB 18v Bluetooth DAB TSTAK Jobsite Radio",
      "in_stock": false,
      "gap": 9.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -3156,7 +3156,7 @@
      "title": "DeWalt DWST1-81079 TSTAK™ Radio 240V & Li-ion Bare Unit",
      "in_stock": false,
      "gap": -10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -3165,7 +3165,7 @@
      "title": "DWST1-81079 TSTAK™ Radio 240V & Li-ion Bare Unit",
      "in_stock": true,
      "gap": -12.63,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -3174,7 +3174,7 @@
      "title": "DWST1-81079 TStak DAB Jobsite Radio and Charger",
      "in_stock": true,
      "gap": -16.32,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -3183,7 +3183,7 @@
      "title": "DeWALT DWST1-81079-GB 240V T-Stack Radio (works Li-ion batteries)",
      "in_stock": true,
      "gap": -19.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -3192,7 +3192,7 @@
      "title": "TSTAK - DWST1-81079 - Jobsite Radio - Body Only",
      "in_stock": true,
      "gap": -28.62,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3201,7 +3201,7 @@
      "title": "DWST1-81079 TStak DAB Jobsite Radio and Charger",
      "in_stock": true,
      "gap": -70.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Tool Source",
@@ -3425,7 +3425,7 @@
      "title": "M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker (Bare Unit)",
      "in_stock": true,
      "gap": 20.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -3434,7 +3434,7 @@
      "title": "Milwaukee M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker (Bare Unit)",
      "in_stock": false,
      "gap": 20.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -3443,7 +3443,7 @@
      "title": "Milwaukee M18 Jobsite Speaker - M18SPEJSG2-0",
      "in_stock": true,
      "gap": 11.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -3452,7 +3452,7 @@
      "title": "4933493530 M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker, Bare Unit",
      "in_stock": true,
      "gap": 4.7,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -3461,7 +3461,7 @@
      "title": "Milwaukee M18 jobsite speaker M18SPEJSG2-0",
      "in_stock": true,
      "gap": -0.04,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -3470,7 +3470,7 @@
      "title": "M18SPEJSG2-0 M18 GEN 2 Jobsite Speaker (Bare Unit)",
      "in_stock": true,
      "gap": -7.54,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -3499,7 +3499,7 @@
      "title": "Sealey AK70NBC Metric/Imperial  Nut & Bolt Thread Checker 26pc",
      "in_stock": true,
      "gap": 19.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -3508,7 +3508,7 @@
      "title": "Metric/Imperial Nut &amp; Bolt Thread Checker 26pc",
      "in_stock": true,
      "gap": -3.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -3629,7 +3629,7 @@
      "title": "Makita DGA452Z 18v 115mm LXT Angle Grinder Bare Unit",
      "in_stock": false,
      "gap": 27.66,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -3638,7 +3638,7 @@
      "title": "DGA452Z Makita Angle Grinder 115mm Slide Switch",
      "in_stock": true,
      "gap": 18.12,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -3647,7 +3647,7 @@
      "title": "DGA452Z LXT Angle Grinder 115mm 18V Bare Unit",
      "in_stock": true,
      "gap": 14.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -3656,7 +3656,7 @@
      "title": "Makita DGA452Z Angle Grinder 18V 115mm Body only",
      "in_stock": true,
      "gap": 8.66,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "DW Tool Shop",
@@ -3665,7 +3665,7 @@
      "title": "Makita DGA452Z 18v Angle Grinder 115mm LXT, Body Only",
      "in_stock": true,
      "gap": 1.71,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -3674,7 +3674,7 @@
      "title": "DGA452Z - LXT  - 18v Angle Grinder",
      "in_stock": true,
      "gap": -14.11,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3683,7 +3683,7 @@
      "title": "DGA452Z 18V Angle Grinder (Bare Unit)",
      "in_stock": true,
      "gap": -22.29,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -3692,7 +3692,7 @@
      "title": "Makita DGA452Z 18V LXT Cordless Angle Grinder Body Only",
      "in_stock": true,
      "gap": -22.34,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -3701,7 +3701,7 @@
      "title": "MAKITA DGA452Z 18V 115MM LXT ANGLE GRINDER BARE UNIT",
      "in_stock": true,
      "gap": -32.34,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -3710,7 +3710,7 @@
      "title": "Makita DGA452Z LXT 115mm Angle Grinder 18V (Bare Unit)",
      "in_stock": true,
      "gap": -52.29,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -3719,7 +3719,7 @@
      "title": "DGA452Z 115mm LXT 18 Volt Cordless Angle Grinder Body Only",
      "in_stock": true,
      "gap": -60.24,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "ToolGuy",
@@ -3786,7 +3786,7 @@
      "title": "Sealey AK5816M Premier Deep Impact Socket Set 1/2\"Sq Drive 16pc",
      "in_stock": true,
      "gap": 17.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "DW Tool Shop",
@@ -3833,7 +3833,7 @@
      "title": "M12 UCL-0 - Milwaukee M12 undercarriage light",
      "in_stock": true,
      "gap": 17.86,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -3842,7 +3842,7 @@
      "title": "Milwaukee M12 undercarriage light M12UCL-0",
      "in_stock": true,
      "gap": 15.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -3851,7 +3851,7 @@
      "title": "Milwaukee M12UCL-0 Under Carriage Light",
      "in_stock": true,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3860,7 +3860,7 @@
      "title": "M12UCL-0 12V Under Carraige Light (Bare Unit)",
      "in_stock": true,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -3869,7 +3869,7 @@
      "title": "Milwaukee M12UCL-0 12V Under Carraige Light (Bare Unit)",
      "in_stock": true,
      "gap": 0.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -3878,7 +3878,7 @@
      "title": "M12UCL-0 M12 - Undercarriage Light - 4933478868",
      "in_stock": true,
      "gap": -0.22,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -3887,7 +3887,7 @@
      "title": "M12UCL-0 M12 Under Carriage Light",
      "in_stock": true,
      "gap": -19.84,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "MDS Tools",
@@ -3916,7 +3916,7 @@
      "title": "Knuckle for AK730 &amp; AK7302 1/2&#8243;Sq Drive",
      "in_stock": true,
      "gap": 17.75,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -4210,7 +4210,7 @@
      "title": "KRTGR6541 8 Function Sprinkler",
      "in_stock": null,
      "gap": 15.58,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4219,7 +4219,7 @@
      "title": "8-Function Digital Multimeter with Thermocouple",
      "in_stock": true,
      "gap": 9.22,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Keans",
@@ -4228,7 +4228,7 @@
      "title": "756L Micro LED extra dense lights  8 function warm white",
      "in_stock": true,
      "gap": 8.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -4237,7 +4237,7 @@
      "title": "Sealey 8-Function Digital Multimeter with Thermocouple MM20",
      "in_stock": true,
      "gap": 8.03,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -4246,7 +4246,7 @@
      "title": "Sealey MM20HV 8-Function Digital Multimeter with Thermocouple - Hi-Vis Green",
      "in_stock": true,
      "gap": 4.54,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "DW Tool Shop",
@@ -4255,7 +4255,7 @@
      "title": "Sealey MM20HV 8-Function Hi-Vis Digital Multimeter with Thermocouple",
      "in_stock": true,
      "gap": 3.58,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -4264,7 +4264,7 @@
      "title": "Sealey MM20HV 8-Function Digital Multimeter with Thermocouple - Hi-Vis Green",
      "in_stock": true,
      "gap": -5.47,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -4273,7 +4273,7 @@
      "title": "8-Function Digital Multimeter with Thermocouple",
      "in_stock": true,
      "gap": -10.03,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -4302,7 +4302,7 @@
      "title": "Sealey Siegen Auto Darkening Welding Helmet Shade 9-13 S01001",
      "in_stock": true,
      "gap": 15.45,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4311,7 +4311,7 @@
      "title": "Siegen Auto Darkening Welding Helmet Shade 9-13",
      "in_stock": true,
      "gap": 14.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -4320,7 +4320,7 @@
      "title": "S01001 Siegen Auto Darkening Welding Helmet Shade 9-13",
      "in_stock": true,
      "gap": 10.9,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -4329,7 +4329,7 @@
      "title": "Siegen Auto Darkening Welding Helmet Shade 9-13",
      "in_stock": true,
      "gap": -14.49,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -4358,7 +4358,7 @@
      "title": "Milwaukee M18™ Jobsite Radio DAB+ M18RADDAB+G2-0",
      "in_stock": true,
      "gap": 14.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -4367,7 +4367,7 @@
      "title": "M18 RADDAB+G2-0 Jobsite Radio Dab+ 240V & Li-ion Bare Unit",
      "in_stock": true,
      "gap": 6.56,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -4376,7 +4376,7 @@
      "title": "Milwaukee M18RADDAB+G2-0 Cordless Digital Jobsite Radio Gen 2 (Bare Unit)",
      "in_stock": true,
      "gap": 4.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -4385,7 +4385,7 @@
      "title": "M18RADDAB+G2-0 - Jobsite Radio - Dab+ - 4933492345",
      "in_stock": true,
      "gap": -4.02,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -4394,7 +4394,7 @@
      "title": "4933492345 Milwaukee M18RADDAB+G2-0 DAB+ JOBSITE RADIO GEN 2 (BARE UNIT)",
      "in_stock": true,
      "gap": -4.57,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -4403,7 +4403,7 @@
      "title": "M18RADDAB+G2-0 M18 JOBSITE RADIO DAB+",
      "in_stock": true,
      "gap": -17.55,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -4412,7 +4412,7 @@
      "title": "Milwaukee M18RADDAB+G2-0 240volt &#038; 18volt Radio Digital Bluetooth with USB Charger",
      "in_stock": true,
      "gap": -19.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -4421,7 +4421,7 @@
      "title": "MILWAUKEE M18 RADDAB+G2-0 DAB+ JOBSITE RADIO GEN 2 (BARE UNIT)",
      "in_stock": true,
      "gap": -29.53,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -4654,7 +4654,7 @@
      "title": "AP9243BB 3-Drawer Red/Grey Portable Tool Chest",
      "in_stock": true,
      "gap": 12.97,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -4663,7 +4663,7 @@
      "title": "American PRO(R) Tool Chest 3 Drawer &#8211; Red/Grey",
      "in_stock": true,
      "gap": -14.64,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -4692,7 +4692,7 @@
      "title": "Sealey AK6250 Premier Platinum Hex Socket Bit Set 3/8\"Sq Drive 9pc",
      "in_stock": true,
      "gap": 12.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -4786,7 +4786,7 @@
      "title": "Sealey AK63257 Premier Offset Double End Ring Spanner Set 8pc",
      "in_stock": true,
      "gap": 12.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4795,7 +4795,7 @@
      "title": "Premier Offset Double End Ring Spanner Set 8pc",
      "in_stock": true,
      "gap": 8.61,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -4804,7 +4804,7 @@
      "title": "Metric Double End Ring Spanner Set 6-22mm AK63257",
      "in_stock": true,
      "gap": 4.26,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -4813,7 +4813,7 @@
      "title": "Offset Double End Ring Spanner Set 8pc",
      "in_stock": true,
      "gap": -17.83,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -4842,7 +4842,7 @@
      "title": "Milwaukee M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder with Paddle Switch (Bare Unit)",
      "in_stock": true,
      "gap": 11.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -4851,7 +4851,7 @@
      "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
      "in_stock": true,
      "gap": 7.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -4860,7 +4860,7 @@
      "title": "Milwaukee M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder w/ Paddle Switch (Bare Unit)",
      "in_stock": false,
      "gap": 7.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -4869,7 +4869,7 @@
      "title": "M18BLSAG115XPD-0 18V 115mm Brushless Angle Grinder With Paddle Switch (Bare Unit)",
      "in_stock": true,
      "gap": -1.66,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -4878,7 +4878,7 @@
      "title": "M18 BLSAG115XPD-0 - (Body Only) Milwaukee M18 Brushless 115 mm angle grinder with paddle switch",
      "in_stock": true,
      "gap": -9.1,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -4887,7 +4887,7 @@
      "title": "Milwaukee M18 Brushless 115mm angle grinder with paddle switch M18BLSAG115XPD-0",
      "in_stock": true,
      "gap": -12.04,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Tool Source",
@@ -4999,7 +4999,7 @@
      "title": "DeWalt DW088CG Green Beam Cross Line Laser with Carry Case",
      "in_stock": false,
      "gap": 24.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "McQuillan Tools",
@@ -5008,7 +5008,7 @@
      "title": "Dewalt DW088CG Cross Line Green Laser",
      "in_stock": true,
      "gap": 10.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -5017,7 +5017,7 @@
      "title": "DW088CG Green Cross Line Laser",
      "in_stock": true,
      "gap": 0.86,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -5026,7 +5026,7 @@
      "title": "DEWALT DW088CG Self Levelling Cross Green Line Laser Level",
      "in_stock": true,
      "gap": -9.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -5035,7 +5035,7 @@
      "title": "DW088CG Self Levelling Cross Green Line Laser Level",
      "in_stock": true,
      "gap": -20.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -5044,7 +5044,7 @@
      "title": "DeWalt DW088CG Cross Line Green Laser",
      "in_stock": true,
      "gap": -23.04,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -5053,7 +5053,7 @@
      "title": "DeWALT DW088CG-XJ Self Levelling Green Crossline Laser Level",
      "in_stock": true,
      "gap": -29.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -5062,7 +5062,7 @@
      "title": "DeWalt DW088CG Cross Line Green Laser",
      "in_stock": true,
      "gap": -34.82,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -5071,7 +5071,7 @@
      "title": "DeWalt DW088CG Cross Line Green Laser",
      "in_stock": true,
      "gap": -50.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -5080,7 +5080,7 @@
      "title": "Dewalt Cross Line Green Laser Level 50mtr - DW088CG",
      "in_stock": false,
      "gap": -63.42,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "McQuillan Tools",
@@ -5109,7 +5109,7 @@
      "title": "SIP 05731 Weldmate 120A Mig/ Arc/ Tig Welder",
      "in_stock": true,
      "gap": 10.49,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -5138,7 +5138,7 @@
      "title": "Sealey AP521 Cantilever Toolbox 4 Tray 530mm",
      "in_stock": true,
      "gap": 10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -5147,7 +5147,7 @@
      "title": "Cantilever Toolbox with 4 Trays 530mm",
      "in_stock": true,
      "gap": -3.86,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "DW Tool Shop",
@@ -5250,7 +5250,7 @@
      "title": "Sealey AK6251 Premier Platinum TRX-Star* Socket Bit Set 3/8\"Sq Drive 9pc",
      "in_stock": true,
      "gap": 9.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -5259,7 +5259,7 @@
      "title": "Platinum TRX-Star* Socket Bit Set 3/8&#8243;Sq Drive 9pc",
      "in_stock": true,
      "gap": -11.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -5344,7 +5344,7 @@
      "title": "Circlip Pliers Set 4pc",
      "in_stock": true,
      "gap": 9.03,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -5353,7 +5353,7 @@
      "title": "Sealey AK8440 Circlip Pliers Set 4pc",
      "in_stock": true,
      "gap": 7.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -5362,7 +5362,7 @@
      "title": "Sealey AK8440 Circlip Pliers 4pc Set",
      "in_stock": true,
      "gap": 6.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -5371,7 +5371,7 @@
      "title": "Circlip Pliers Set 4pc",
      "in_stock": true,
      "gap": -7.7,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -5676,7 +5676,7 @@
      "title": "Sealey TG100/1 Gasless Flux Cored MIG Wire 0.9mm 0.9kg - A5.20 Class E71T-GS",
      "in_stock": true,
      "gap": 8.96,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -5864,7 +5864,7 @@
      "title": "Makita BL1860B 18V 6.0Ah Li-ion Battery",
      "in_stock": true,
      "gap": 7.67,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "DW Tool Shop",
@@ -5873,7 +5873,7 @@
      "title": "Makita BL1860B 18v 6.0Ah Li-Ion Battery",
      "in_stock": true,
      "gap": 0.72,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -5882,7 +5882,7 @@
      "title": "Makita Battery BL1860B 18V 6.0Ah Li-ion",
      "in_stock": true,
      "gap": -7.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -5891,7 +5891,7 @@
      "title": "BL1860B 18V 6Ah LXT Li-ion Genuine Makstar Battery Pack",
      "in_stock": true,
      "gap": -17.32,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -5900,7 +5900,7 @@
      "title": "Makita 18v BL1860B 6Ah Li ion Battery",
      "in_stock": false,
      "gap": -62.28,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Powertools Ireland",
@@ -5929,7 +5929,7 @@
      "title": "Sealey 1600W Hot Air Gun 375°C/500°C HS105",
      "in_stock": false,
      "gap": 11.76,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -5938,7 +5938,7 @@
      "title": "1600W Heat Gun 375°C/500°C",
      "in_stock": true,
      "gap": 7.38,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "DW Tool Shop",
@@ -5947,7 +5947,7 @@
      "title": "Sealey HS105 1600W Hot Air Gun 375?C/500?C",
      "in_stock": true,
      "gap": 3.81,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -5956,7 +5956,7 @@
      "title": "1600W Heat Gun 375 degC/500 degC",
      "in_stock": true,
      "gap": -11.45,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -5965,7 +5965,7 @@
      "title": "Scheppach HS105 2000W 10&#8221; 250mm Bench Table Saw Legstand &#038; Blade 240v",
      "in_stock": false,
      "gap": -337.24,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -6023,7 +6023,7 @@
      "title": "4932471274 Shockwave Right Angle Attachment",
      "in_stock": true,
      "gap": 6.72,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -6032,7 +6032,7 @@
      "title": "Milwaukee Shockwave Right Angle Drill Attachment 11pc Set",
      "in_stock": true,
      "gap": 4.95,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -6041,7 +6041,7 @@
      "title": "Milwaukee SHOCKWAVE CD Right Angle Attachment 11pcs",
      "in_stock": true,
      "gap": -16.8,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -6050,7 +6050,7 @@
      "title": "4932471274 Milwaukee Shockwave Cd Right Angle Attachment 11pcs",
      "in_stock": true,
      "gap": -17.03,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -6209,7 +6209,7 @@
      "title": "GA4550 Angle grinder",
      "in_stock": true,
      "gap": 5.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -6460,7 +6460,7 @@
      "title": "C18 RAD-0 Right Angle Drill Driver 18V Bare Unit",
      "in_stock": true,
      "gap": 3.19,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "THMP",
@@ -6469,7 +6469,7 @@
      "title": "M18 compact right angle drill C18RAD-0",
      "in_stock": true,
      "gap": -4.44,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -6478,7 +6478,7 @@
      "title": "C18RAD-0 18V Angle Drill Driver (Bare Unit)",
      "in_stock": true,
      "gap": -5.4,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -6487,7 +6487,7 @@
      "title": "C18RAD-0 M18 Right Angle Drill Driver (Bare unit - no batteries or charger)",
      "in_stock": false,
      "gap": -15.45,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -6496,7 +6496,7 @@
      "title": "Milwaukee M18 C18RAD-0 Compact Right Angle Drill",
      "in_stock": true,
      "gap": -15.45,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -6505,7 +6505,7 @@
      "title": "18v Right Angle Drill - Body Only - C18RAD-0 - 4933427189",
      "in_stock": true,
      "gap": -43.8,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Carey Tools",
@@ -6534,7 +6534,7 @@
      "title": "SIP Metoer 2300F Auto Darkening Mask (Flame Design)",
      "in_stock": true,
      "gap": 3.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -6563,7 +6563,7 @@
      "title": "Metric Tap & Die Set Split Dies 32pc",
      "in_stock": true,
      "gap": 2.46,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -6572,7 +6572,7 @@
      "title": "Sealey AK3015 Tap & Die Set Split Dies 32pc Set",
      "in_stock": true,
      "gap": 1.49,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -6581,7 +6581,7 @@
      "title": "Metric Tap &amp; Die Set Split Dies 32pc",
      "in_stock": true,
      "gap": -28.3,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Munster Auto",
@@ -6695,7 +6695,7 @@
      "title": "Adjustable-Height Mobile Workstation 50kg Capacity",
      "in_stock": true,
      "gap": 1.91,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -6704,7 +6704,7 @@
      "title": "FSA 90 Grass Trimmer Kit (AP200 Battery & Charger)",
      "in_stock": null,
      "gap": -685.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -6733,7 +6733,7 @@
      "title": "Milwaukee M12 LED lantern light M12LL-0",
      "in_stock": true,
      "gap": 1.53,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -6742,7 +6742,7 @@
      "title": "M12LL-0 Lantern Light (Bare Unit)",
      "in_stock": true,
      "gap": -4.43,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -6751,7 +6751,7 @@
      "title": "Milwaukee M12LL-0 Lantern Light (Bare Unit)",
      "in_stock": false,
      "gap": -4.43,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -6760,7 +6760,7 @@
      "title": "360° LANTERN/Flood Light - Body Only - M12LL-0 12V - 4932430562",
      "in_stock": true,
      "gap": -6.73,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -6769,7 +6769,7 @@
      "title": "Milwaukee M12 LL-0 M12 360 Degree Illumination Lantern (Bare unit - no batteries or charger)",
      "in_stock": true,
      "gap": -7.46,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -6778,7 +6778,7 @@
      "title": "M12LL-0 Lantern Light (Bare Unit)",
      "in_stock": true,
      "gap": -11.59,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "THMP",
@@ -6845,7 +6845,7 @@
      "title": "Milwaukee 4932472126 Metric Framing Square",
      "in_stock": true,
      "gap": 0.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -6854,7 +6854,7 @@
      "title": "MILWAUKEE FRAMING SQUARE METRIC -1 PC",
      "in_stock": true,
      "gap": -15.3,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -6863,7 +6863,7 @@
      "title": "4932472126 Milwaukee FRAMING SQUARE METRIC -1PC",
      "in_stock": true,
      "gap": -17.83,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -7098,7 +7098,7 @@
      "title": "Automatic Gearbox Oil Filler Set for Mercedes 9G-Tronic",
      "in_stock": true,
      "gap": -0.96,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -7127,7 +7127,7 @@
      "title": "Milwaukee 4932478621 Ball End Hex Key Set 9pc 1.5mm - 10mm",
      "in_stock": true,
      "gap": -1.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -7194,7 +7194,7 @@
      "title": "MILWAUKEE ADJUSTABLE WRENCH SET -2 PCS",
      "in_stock": true,
      "gap": -1.62,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -7203,7 +7203,7 @@
      "title": "48227400 150/250mm Adjustable Wrench Twin Pack",
      "in_stock": true,
      "gap": -8.72,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -7212,7 +7212,7 @@
      "title": "48227400 Milwaukee ADJUSTABLE WRENCH SET -2PCS",
      "in_stock": false,
      "gap": -23.44,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "One Stop Motorshop",
@@ -7241,7 +7241,7 @@
      "title": "Impact Universal Joint 1/2&#8243;Sq Drive",
      "in_stock": true,
      "gap": -1.96,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -7270,7 +7270,7 @@
      "title": "American PRO(R) Toolbox 2 Drawer",
      "in_stock": true,
      "gap": -3.14,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -7299,7 +7299,7 @@
      "title": "SIP 07972 Super Major Hose Reel - 12 Metre",
      "in_stock": true,
      "gap": -3.28,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "McQuillan Tools",
@@ -7469,7 +7469,7 @@
      "title": "Draper 35574  Ratchet Crimping Pliers (Red,Yellow, Blue Crimps)",
      "in_stock": true,
      "gap": -5.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "DW Tool Shop",
@@ -7478,7 +7478,7 @@
      "title": "Draper 35574 Ratchet Action Terminal Crimping Tool",
      "in_stock": true,
      "gap": -9.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolequip",
@@ -7675,7 +7675,7 @@
      "title": "20&#8243; Industrial High Velocity Floor Fan 230V",
      "in_stock": true,
      "gap": -6.81,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -7704,7 +7704,7 @@
      "title": "Deluxe Air Operated Underbody Coating/Wax Injector Gun",
      "in_stock": true,
      "gap": -6.92,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -7771,7 +7771,7 @@
      "title": "Low Profile Impact Socket Set 1/2&#8243;Sq Drive 13pc",
      "in_stock": true,
      "gap": -7.44,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8021,7 +8021,7 @@
      "title": "Breaker Bar 1/2&#8243;Sq Drive 750mm &#8211; Hi-Vis Green",
      "in_stock": true,
      "gap": -9.87,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8200,7 +8200,7 @@
      "title": "M18BLPP2E-502B Brushless Wrench & Grinder Power Pack",
      "in_stock": true,
      "gap": -10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -8209,7 +8209,7 @@
      "title": "Milwaukee M18BLPP2E-502B Brushless Wrench & Grinder Power Pack",
      "in_stock": false,
      "gap": -40.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -8218,7 +8218,7 @@
      "title": "M18BLPP2E-502B Brushless Wrench & Grinder Power Pack",
      "in_stock": true,
      "gap": -53.65,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -8227,7 +8227,7 @@
      "title": "Milwaukee M18BLPP2E-502B brushless promo power pack",
      "in_stock": true,
      "gap": -59.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -8236,7 +8236,7 @@
      "title": "M18BLPP2E-502B - Milwaukee M18 Brushless 1/2\" Wrench & Grinder Pack (2 x 5ah)",
      "in_stock": false,
      "gap": -106.6,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -8265,7 +8265,7 @@
      "title": "Non-Spill Automotive Coolant Filling Set 15pc",
      "in_stock": true,
      "gap": -10.03,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8294,7 +8294,7 @@
      "title": "Wobble/Rigid Extension Bar Set 3/8&#8243;Sq Drive 3pc",
      "in_stock": true,
      "gap": -13.14,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8352,7 +8352,7 @@
      "title": "Wobble/Rigid Extension Bar Set 1/2&#8243;Sq Drive 3pc",
      "in_stock": true,
      "gap": -13.36,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8381,7 +8381,7 @@
      "title": "Letter &amp; Number Punch Set 10mm 36pc",
      "in_stock": true,
      "gap": -13.58,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8410,7 +8410,7 @@
      "title": "DCE512N XR Brushless Fan 18V Bare Unit",
      "in_stock": false,
      "gap": -1.62,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -8419,7 +8419,7 @@
      "title": "DEWALT DCE512N 18V XR Fan (Bare Unit)",
      "in_stock": false,
      "gap": -10.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -8428,7 +8428,7 @@
      "title": "DeWALT DCE512N-XJ Cordless Fan suits 18V and 54volt batterie",
      "in_stock": true,
      "gap": -13.96,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -8437,7 +8437,7 @@
      "title": "DCE512N-XJ 18v XR Fan, Bare Unit",
      "in_stock": true,
      "gap": -16.42,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -8446,7 +8446,7 @@
      "title": "DCE512N 18V XR Fan (Bare Unit)",
      "in_stock": false,
      "gap": -20.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -8455,7 +8455,7 @@
      "title": "DeWalt 18v DCE512N XR Fan (Bare Unit)",
      "in_stock": true,
      "gap": -20.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -8464,7 +8464,7 @@
      "title": "DCE512N-XJ - 18v XR - Cordless Fan Body Only",
      "in_stock": true,
      "gap": -28.72,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolequip",
@@ -8493,7 +8493,7 @@
      "title": "TRX-Star* Socket Bit Set 3/8&#8243;Sq Drive 10pc",
      "in_stock": true,
      "gap": -14.53,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8672,7 +8672,7 @@
      "title": "Circlip Pliers Set 180mm 4pc",
      "in_stock": true,
      "gap": -16.32,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8701,7 +8701,7 @@
      "title": "SMD LED Rechargeable Spray Gun Light 5W",
      "in_stock": true,
      "gap": -17.19,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -8759,7 +8759,7 @@
      "title": "DCM848N XR Brushless Polisher 125mm 18V Bare Unit",
      "in_stock": true,
      "gap": -18.4,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -8768,7 +8768,7 @@
      "title": "DCM848N-XJ 18 Volt Brushless Dual Action Polisher Body Only",
      "in_stock": true,
      "gap": -24.59,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -8777,7 +8777,7 @@
      "title": "DCM848N 125mm 18V Brushless Dual Action Polisher (Bare Unit)",
      "in_stock": true,
      "gap": -27.79,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -8786,7 +8786,7 @@
      "title": "DeWalt 18v DCM848N Brushless Polisher 125mm (Bare Unit)",
      "in_stock": false,
      "gap": -27.79,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -8795,7 +8795,7 @@
      "title": "DCM848N - 18v - Brushless Dual Action Polisher - Body Only - 125mm",
      "in_stock": true,
      "gap": -66.41,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Carey Tools",
@@ -8900,7 +8900,7 @@
      "title": "DCG405FN XR Brushless Flat Head Grinder 125mm 18V Bare Unit",
      "in_stock": false,
      "gap": 16.83,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -8909,7 +8909,7 @@
      "title": "DCG405FN 18V XR Brushless Flathead Angle Grinder (Bare Unit)",
      "in_stock": true,
      "gap": -20.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -8918,7 +8918,7 @@
      "title": "DCG405FN-XJ 125mm 18 Volt XR Brushless Angle Grinder Body Only",
      "in_stock": true,
      "gap": -22.2,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -8985,7 +8985,7 @@
      "title": "American PRO(R) Topchest 9 Drawer &#8211; Black/Grey",
      "in_stock": true,
      "gap": -22.31,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -9014,7 +9014,7 @@
      "title": "M18FJS-502X 18 Volt Fuel Brushless Top Handle Jigsaw, 2 x 5.0Ah Batteries",
      "in_stock": true,
      "gap": -23.6,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -9023,7 +9023,7 @@
      "title": "4933464728 Milwaukee M18FJS-502X TOP HANDLE JIGSAW (2 X 5.0AH BATTERIES CHARGER IN HD BOX)",
      "in_stock": true,
      "gap": -27.33,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -9032,7 +9032,7 @@
      "title": "18v FUEL Top Handle Jigsaw - M18FJS-502X - 4933464728",
      "in_stock": true,
      "gap": -40.82,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -9041,7 +9041,7 @@
      "title": "M18FJS-502X M18 FUEL Top Handle Jigsaw (2x5Ah)",
      "in_stock": false,
      "gap": -50.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -9050,7 +9050,7 @@
      "title": "M18FJS-502X M18 FUEL Top Handle Jigsaw (2x5Ah)",
      "in_stock": false,
      "gap": -55.52,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -9059,7 +9059,7 @@
      "title": "M18 FJS-502X - Milwaukee M18 FUEL TOP HANDLE JIGSAW",
      "in_stock": false,
      "gap": -67.82,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Caulfield Industrial",
@@ -9227,7 +9227,7 @@
      "title": "American PRO(R) Rollcab 5 Drawer &#8211; Black/Grey",
      "in_stock": true,
      "gap": -28.3,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -9312,7 +9312,7 @@
      "title": "Draper 24981 50L Direct Drive Air Compressor 2HP (7.3 CFM)",
      "in_stock": true,
      "gap": -35.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Mallow Tools",
@@ -9341,7 +9341,7 @@
      "title": "American PRO(R) Rollcab 7 Drawer &#8211; Red/Grey",
      "in_stock": true,
      "gap": -39.97,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -9350,7 +9350,7 @@
      "title": "AP22507BB 7-Drawer Red/Grey Rollcab Cabinet",
      "in_stock": true,
      "gap": -139.19,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -9379,7 +9379,7 @@
      "title": "Impact Socket Set 1/2&#8243;Sq Drive 34pc",
      "in_stock": true,
      "gap": -81.72,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Triace",
@@ -9827,7 +9827,7 @@
      "title": "SIP 02883 Meteor 2185 Electronic Auto Darkening Welding Headshield",
      "in_stock": false,
      "gap": 1.01,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": null,
@@ -10217,7 +10217,7 @@
      "title": "Milwaukee 4932480180 Easy Load Trimmer Head for M18BLLT and M18FOPH-LTA",
      "in_stock": false,
      "gap": 10.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -10226,7 +10226,7 @@
      "title": "4932480180 Easy Load Trimmer Head for M18BLLT and M18FOPH-LTA",
      "in_stock": false,
      "gap": -2.88,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": null,
