@@ -1706,7 +1706,7 @@ function start(){
   addEventListener("touchmove", () => { if (fol && !following) stopFol(); }, {passive: true});
   S[sid] = {n: name, t: Date.now()}; draw();
   const es = new EventSource(TOPIC + "/sse?since=3m");
-  es.onmessage = e => { try { const m = JSON.parse(JSON.parse(e.data).message); if (!m || !m.s || !m.n || /^hark/i.test(m.n)) return;
+  es.onmessage = e => { try { const m = JSON.parse(JSON.parse(e.data).message); if (!m || !m.s || !m.n || (/^hark/i.test(m.n) || !/[a-z]{2}/i.test(m.n))) return;
     if (m.a === "off") delete S[m.s]; else S[m.s] = {n: String(m.n).slice(0, 30), w: SECS.some(x => x[1] === m.w) ? m.w : "", t: Date.now() - Math.max(0, Date.now() / 1000 - (JSON.parse(e.data).time || 0)) * 1000};
     draw(); if (fol) { if (![...Object.values(S)].some(v => v.n.toLowerCase() === fol)) stopFol(); else if (m.n && String(m.n).toLowerCase() === fol) { if (m.w) goTo(m.w); showBar(); } } } catch(_){} };
   beat("on"); setInterval(() => { S[sid] = {n: name, t: Date.now()}; beat("on"); }, 60e3); setInterval(draw, 20e3);
@@ -1720,7 +1720,7 @@ function start(){
     try {
       const txt = await (await fetch(TOPIC + "/json?poll=1&since=" + Math.floor(mid / 1000))).text();
       const P = new Map();
-      txt.split("\n").forEach(l => { try { const e = JSON.parse(l); if (e.event !== "message") return; const m = JSON.parse(e.message); if (!m.n || m.s === "x" || /^hark/i.test(m.n)) return;
+      txt.split("\n").forEach(l => { try { const e = JSON.parse(l); if (e.event !== "message") return; const m = JSON.parse(e.message); if (!m.n || m.s === "x" || (/^hark/i.test(m.n) || !/[a-z]{2}/i.test(m.n))) return;
         const n = String(m.n).slice(0, 30), k = n.toLowerCase(), o = P.get(k) || {n, a: e.time, b: e.time}; o.a = Math.min(o.a, e.time); o.b = Math.max(o.b, e.time); P.set(k, o); } catch(_){} });
       const now = Date.now() / 1000, rows = [...P.values()].sort((a, b) => b.b - a.b);
       pop.innerHTML = '<b>Looked today</b>' + (rows.length ? rows.map(o => `<div class="wrow"><span class="av" style="background:${col(o.n)}">${esc2(ini(o.n))}</span><span class="wn">${esc2(o.n)}</span><span class="wt">${now - o.b < 150 ? '<i class="won">now</i>' : hm(o.a) + "–" + hm(o.b)}</span></div>`).join("") : '<div class="wmut">Nobody yet</div>') + '<div class="wmut">Times are first and last seen.</div>';
