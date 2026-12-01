@@ -575,6 +575,8 @@ html.dark .kpi .kic{background:#2a2e35;color:#ececec}html.dark .kpi.hot .kic{bac
 .thm:hover{border-color:#ff0000}.thm svg{width:17px;height:17px}.thm .sun{display:none}html.dark .thm .sun{display:block}html.dark .thm .moon{display:none}
 @media print{.thm{display:none!important}html.dark{--ink:#1a1a1a;--txt:#333;--mut:#5c5c5c;--line:#e5e5e5;--bg:#fff}}
 
+.sd.wk{background:#f0a500}.wkp{margin-left:8px;font:700 10.5px Karla,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a6100;background:#fff4d6;border-radius:999px;padding:2px 8px;white-space:nowrap}
+html.dark .wkp{background:#3a2e10;color:#f0c15a}
 /* Toolforce-site header (1 Dec) */
 .top{position:static!important;border-bottom:0!important}
 .top .in{min-height:150px!important;padding:0 32px!important;gap:48px!important;flex-wrap:nowrap!important;max-width:var(--w)}
@@ -793,14 +795,18 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && c.gap > 0.5 && c.in_stock !== false));
     return {name, listed: listed.length, cheaper: cheaper.length,
       total: cheaper.reduce((s,p) => s + p.competitors.find(c => c.competitor === name).gap, 0)};
-  }).sort((a,b) => b.cheaper - a.cheaper);
+  });
+  const sfRows = window.sfRows = () => P.filter(p => SFX.items && SFX.items[p.sku]).map(p => { const it = SFX.items[p.sku]; return {p, c: {competitor: "Screwfix", price: it.price, url: it.url, gap: +(p.price - it.price).toFixed(2)}}; });
+  const sfr = sfRows();
+  if (sfr.length) { const ch = sfr.filter(x => x.c.gap > 0.5); stats.push({name: "Screwfix", listed: sfr.length, cheaper: ch.length, total: ch.reduce((t,x) => t + x.c.gap, 0), weekly: true}); }
+  stats.sort((a,b) => b.cheaper - a.cheaper);
   const lbh = `<div class="lbh"><span>#</span><span>Rival</span><span>Cheaper than Toolforce</span><span class="r">Shared</span><span class="r">Avg under</span></div>`;
   const rowsH = stats.map((s, i) => {
-    const h = HL[s.name], st = h ? h.status : "ok", pct = s.listed ? s.cheaper / s.listed * 100 : 0;
+    const h = HL[s.name], st = s.weekly ? "wk" : h ? h.status : "ok", pct = s.listed ? s.cheaper / s.listed * 100 : 0;
     const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
     return `<div class="comp crow" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
-      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${esc(s.name)}${st !== "ok" ? hpill(s.name) : ""}</span>
+      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${esc(s.name)}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
       <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b></span>
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
@@ -990,17 +996,18 @@ function openHistory(sku){
 }
 function openRival(name){
   const P = data.products, h = (data.rival_health || []).find(x => x.name === name);
-  const rows = P.map(p => ({p, c: p.competitors.find(c => c.competitor === name)})).filter(x => x.c);
+  const isSF = name === "Screwfix";
+  const rows = isSF ? sfRows() : P.map(p => ({p, c: p.competitors.find(c => c.competitor === name)})).filter(x => x.c);
   const cheaper = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock !== false).sort((a,b) => b.c.gap - a.c.gap);
   const oos = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock === false).length;
   const ours = rows.length - cheaper.length - oos;
   const tot = cheaper.reduce((s,x) => s + x.c.gap, 0);
   const chip = (k, v, c="") => `<div class="hchip ${c}"><small>${k}</small><b>${v}</b></div>`;
-  const st = h ? (h.status === "ok" ? "checked OK" : h.status === "partial" ? "partly checked" : "didn't respond") : "not checked";
+  const st = isSF ? "checked weekly (" + (SFX.checked || "") + ")" : h ? (h.status === "ok" ? "checked OK" : h.status === "partial" ? "partly checked" : "didn't respond") : "not checked";
   const list = cheaper.map(({p, c}) => `<div class="rvrow">${thumb(p)}<div class="rvn"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</small></div><span class="rvp"><small>Toolforce</small>${eur(p.price)}</span><a class="rvp them" href="${esc(c.url)}" target="_blank" rel="noopener"><small>${esc(name)} ↗</small>${eur(c.price)}</a><span class="gap bad">−${eur(c.gap)}</span></div>`).join("")
     || `<div class="hnone">${esc(name)} isn't cheaper than Toolforce on anything right now.</div>`;
   document.getElementById("hbody").innerHTML = `
-    <div class="hhead"><div><div class="eyebrow">Rival · site ${st.toLowerCase()} on last check</div><h3>${esc(name)}</h3></div></div>
+    <div class="hhead"><div><div class="eyebrow">Rival · ${isSF ? st : "site " + st.toLowerCase() + " on last check"}</div><h3>${esc(name)}</h3></div></div>
     <div class="hchips">
       ${chip("Products shared", rows.length)}
       ${chip("Cheaper than Toolforce", cheaper.length, cheaper.length ? "bad" : "good")}
@@ -1010,8 +1017,8 @@ function openRival(name){
     </div>
     ${oos ? `<p class="rvnote">${oos} more ${oos === 1 ? "is" : "are"} cheaper there but out of stock, so not counted.</p>` : ""}
     <h4>Where ${esc(name)} is cheaper</h4><div class="hlist rvlist">${list}</div>
-    <button class="hopen" id="rvtable">Show all ${rows.length} shared products in the table ›</button>`;
-  document.getElementById("rvtable").onclick = () => {
+    ${isSF ? `<p class="rvnote">Screwfix blocks automatic checks, so its prices are refreshed weekly rather than hourly and aren't counted in the undercut totals.</p>` : `<button class="hopen" id="rvtable">Show all ${rows.length} shared products in the table ›</button>`}`;
+  if (!isSF) document.getElementById("rvtable").onclick = () => {
     closeHistory(); comp = name;
     view = "matched"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "matched"));
     document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
