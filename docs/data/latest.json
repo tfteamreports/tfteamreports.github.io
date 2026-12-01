@@ -87,7 +87,7 @@
   {
    "name": "Toolequip",
    "requests": 112,
-   "errors": 3,
+   "errors": 0,
    "found": 21,
    "status": "ok"
   },
@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T08:41:33Z",
+ "updated_utc": "2026-12-01T09:48:58Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -387,7 +387,7 @@
      "title": "DCB547-XJ 18/54 Volt XR FlexVolt 9.0Ah Battery Pack",
      "in_stock": true,
      "gap": 24.96,
-     "change": 25.0
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -654,7 +654,7 @@
      "title": "DCR020 18V DAB(+)/FM Compact Radio",
      "in_stock": true,
      "gap": -4.79,
-     "change": 44.96
+     "change": 0.0
     },
     {
      "competitor": "Carey Tools",
@@ -1116,7 +1116,7 @@
      "title": "DCB548-XJ 18/54 Volt XR FlexVolt 12.0Ah Battery Pack",
      "in_stock": true,
      "gap": -50.0,
-     "change": 79.96
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -1181,7 +1181,7 @@
      "title": "DCG405N 18V XR 125mm Brushless Angle Grinder (Bare Unit)",
      "in_stock": true,
      "gap": 22.96,
-     "change": 20.0
+     "change": 0.0
     },
     {
      "competitor": "Joe McKenna",
