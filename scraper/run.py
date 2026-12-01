@@ -565,12 +565,13 @@ def main():
     comps = CFG["competitors"]
     min_gap = float(CFG.get("min_undercut_eur", 0.5))
 
-    prev, prev_img = {}, {}
+    prev, prev_img, prev_stk = {}, {}, {}
     latest = DATA / "latest.json"
     if latest.exists():
         try:
             for row in json.loads(latest.read_text())["products"]:
                 prev[row["sku"]] = {c["competitor"]: c["price"] for c in row["competitors"]}
+                prev_stk[row["sku"]] = {c["competitor"]: (c.get("in_stock"), c.get("restocked_utc")) for c in row["competitors"]}
                 if row.get("image"):
                     prev_img[row["sku"]] = row["image"]
         except Exception:  # noqa: BLE001
@@ -602,6 +603,16 @@ def main():
             if res["price"] < 0.4 * p["price"]:
                 continue  # far too cheap: almost certainly a different item
             before = prev.get(p["sku"], {}).get(comp["name"])
+            # Back in stock: was out of stock last check, now sellable. Kept for 48h while still in stock.
+            was_stk, was_rs = prev_stk.get(p["sku"], {}).get(comp["name"], (None, None))
+            restocked = None
+            if res.get("in_stock") is not False:
+                if was_stk is False:
+                    restocked = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                elif was_rs and dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(was_rs, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc) < dt.timedelta(hours=48):
+                    restocked = was_rs
+            if restocked:
+                res = {**res, "restocked_utc": restocked}
             found.append({
                 "competitor": comp["name"], **res,
                 "gap": round(p["price"] - res["price"], 2),
