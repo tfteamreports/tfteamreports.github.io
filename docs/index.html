@@ -798,6 +798,21 @@ html.dark .ipanel .svc{background:#202329;color:#ececec;border-color:#3a3f47}
 .usortw select:hover,.usortw select:focus{border-color:#111;outline:0}
 html.dark .usortw select{background:#202329;color:#ececec;border-color:#3a3f47}
 @media print{.usortw{display:none!important}}
+
+/* ONE list: all products live in Insights, filtered by buttons (user 14:51 1 Dec) */
+#insights .ipanel,#products > .sech{display:none!important}
+#insights #products{margin-top:16px;padding:0}
+#products .bar .tabs{display:flex;flex-wrap:wrap;gap:8px;border:0;background:none;align-items:center}
+#products .bar .tab{border-radius:0!important;border:1px solid #d6d6d6;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;margin:0}
+#products .bar .tab:hover{background:#111;color:#fff;border-color:#111}
+#products .bar .tab.on{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+#products .bar .tab .c{border-radius:0!important;margin-left:6px;padding:0 6px;font:800 11px/18px Montserrat,Arial,sans-serif;background:#333;color:#fff}
+#products .bar .tab[data-v="under"] .c{background:var(--red)}
+#products .bar .tab.on .c{background:#fff!important;color:var(--red)!important}
+#products .usortw{display:inline-flex!important;margin-left:8px}
+.utags{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+html.dark #products .bar .tab{background:#202329;color:#ececec;border-color:#3a3f47}
+@media print{#products .usortw{display:none!important}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -831,7 +846,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
   </div>
 </div></div>
-  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#rivals">Rivals</a><a href="#trends">Trends</a><a href="#products">Products</a></div></nav>
+  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#rivals">Rivals</a><a href="#trends">Trends</a><a href="#products" hidden>Products</a></div></nav>
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
 <header class="hero"><div class="in"><div class="prdate" id="prdate"></div>
@@ -887,9 +902,12 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
 
   <div class="bar">
     <div class="tabs">
-      <button class="tab on" data-v="under">Undercut<span class="c" id="c-under"></span></button>
-      <button class="tab" data-v="matched">All matched<span class="c" id="c-matched"></span></button>
-      <button class="tab" data-v="all">Everything<span class="c" id="c-all"></span></button>
+      <button class="tab" data-v="all">All products<span class="c" id="c-all"></span></button>
+      <button class="tab on" data-v="under">Undercut now<span class="c" id="c-under"></span></button>
+      <button class="tab" data-v="drops">Rival price drops<span class="c" id="c-drops"></span></button>
+      <button class="tab" data-v="raise">Room to raise<span class="c" id="c-raise"></span></button>
+      <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
+      <span class="tabsrt"></span>
     </div>
     <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
     <span class="cfil" id="cfil" hidden></span>
@@ -939,7 +957,7 @@ function spark(sku){
 const bcEdit = p => { const m = String(p.image || "").match(/\/s-(\w+)\/.*\/products\/(\d+)\//);
   return m ? `<a class="bced" href="https://store-${m[1]}.mybigcommerce.com/manage/products/edit/${m[2]}" target="_blank" rel="noopener" title="Open in BigCommerce admin to change the price">Edit price ↗</a>` : ""; };
 const thumb = p => p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
-let brandF = "", data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1;
+let brandF = "", data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1, thSort = false, USINCE = {};
 
 function parseTime(s){
   let t = new Date(s);
@@ -983,10 +1001,9 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   document.getElementById("k-avgpct").textContent = ug.length ? `Toolforce ${avgPct.toFixed(1)}% dearer on those ${ug.length}` : "";
   const goTab = v => { view = v; comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
-  document.getElementById("kp-best").onclick = () => goTab("matched");
-  document.getElementById("kp-avg").onclick = () => { document.querySelector('.itab[data-p="urgent"]')?.click(); document.querySelector(".ipanel .itabs").scrollIntoView({behavior: "smooth", block: "start"}); };
+  document.getElementById("kp-best").onclick = () => goTab("all");
+  document.getElementById("kp-avg").onclick = () => goTab("under");
   document.getElementById("c-under").textContent = under.length;
-  document.getElementById("c-matched").textContent = matched.length;
   document.getElementById("c-all").textContent = P.length;
 
   const HL = {}; (d.rival_health || []).forEach(h => HL[h.name] = h);
@@ -1075,6 +1092,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     const t = h < 24 ? `${Math.round(h)} hour${Math.round(h) === 1 ? "" : "s"}` : `${Math.floor(h / 24)} day${Math.floor(h / 24) === 1 ? "" : "s"}`;
     return `<span class="udur">Undercut for ${t}</span>`; };
   const WHY = {rival: '<span class="uwhy r">Rival cut price</span>', ours: '<span class="uwhy o">Toolforce price went up</span>', new: '<span class="uwhy n">Newly tracked rival</span>'};
+  USINCE = {}; urgAll.forEach(u => USINCE[u.p.sku] = u.open || u.since == null ? (u.since == null && !u.open ? Date.now() : 0) : u.since);
   UTAG = {}; urgAll.forEach(u => { UTAG[u.p.sku] = dur(u.since, u.open) + (u.why ? WHY[u.why] : ""); });
   const drawUrg = () => { udesc(); document.querySelectorAll(".umode button").forEach(b => b.classList.toggle("on", b.dataset.m === UMODE));
   document.getElementById("urgent").innerHTML = urg.length ? urg.slice(0, 10).map(({p, rivals, since, open, why}) =>
@@ -1085,7 +1103,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   // switch sort in place: no reload, page stays where it is, list fades over (user 14:33 1 Dec "make it smoother")
   const us = document.getElementById("usort"); us.value = UMODE;
   us.onchange = () => { const b = {dataset: {m: us.value}};
-    UMODE = b.dataset.m; localStorage.setItem("tfumode3", UMODE); const box = document.getElementById("urgent");
+    UMODE = b.dataset.m; localStorage.setItem("tfumode3", UMODE); thSort = false; render(); const box = document.getElementById("urgent");
     box.style.opacity = 0; setTimeout(() => { usort(); drawUrg(); box.style.opacity = 1; }, 160); };
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
       const lo = ins.length ? Math.min(...ins) : Infinity;
@@ -1187,12 +1205,21 @@ function buildNotes(d){
 
 function rowsFor(){
   const q = document.getElementById("q").value.toLowerCase();
-  let r = data.products.filter(p =>
-    (view === "all" || (view === "matched" ? p.competitors.length : p.undercut)) &&
+  const RD = {}; (SINCE.rd || []).forEach(x => RD[x.p.sku] = x.d);
+  const room = p => { const cs = p.competitors.filter(c => c.in_stock !== false); return cs.length ? Math.min(...cs.map(c => c.price)) - p.price : 0; };
+  const inView = p => view === "all" ? true : view === "under" ? p.undercut : view === "drops" ? RD[p.sku] != null
+    : view === "raise" ? room(p) >= 5 : view === "only" ? !p.competitors.length && !(SFX.items && SFX.items[p.sku]) : view === "matched" ? p.competitors.length : true;
+  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; VCOUNT[v] = data.products.filter(inView).length; view = keep; });
+  let r = data.products.filter(p => inView(p) &&
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
     (!brandF || p.brand === brandF) &&
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
+  if (!thSort) { // one list, sorted by the Sort dropdown (user 14:51 1 Dec)
+    const M = localStorage.getItem("tfumode3") || "new";
+    const amt = p => view === "raise" ? room(p) : view === "drops" ? (RD[p.sku] || 0) : (p.undercut ? p.gap_eur : 0);
+    const key = p => M === "gap" ? amt(p) : M === "new" && view === "under" ? (USINCE[p.sku] || 0) : amt(p) / Math.sqrt(p.rank || 400);
+    return r.sort((a,b) => (key(b) - key(a)) || (M === "new" && view === "under" ? b.gap_eur - a.gap_eur : 0) || (a.rank || 999) - (b.rank || 999)); }
   return r.sort((a,b) => { const x = a[sortKey], y = b[sortKey];
     if (x == null) return 1; if (y == null) return -1;
     return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
@@ -1204,7 +1231,7 @@ const SV = (() => { const now = Date.now(); let v = {}; try { v = JSON.parse(loc
   if (!v.cur || now - v.cur > 30 * 60e3) { v.prev = v.cur || null; v.cur = now; } else v.cur = now;
   try { localStorage.setItem("tfVisit", JSON.stringify(v)); } catch(e) {}
   return v.prev; })();
-let SINCE = {}, UTAG = {};
+let SINCE = {}, UTAG = {}, VCOUNT = {};
 function buildSince(P){
   const el = document.getElementById("since"); if (!el) return;
   const base = Date.now() - 24 * 3600e3, first = true; // always last 24h (user 14:44 1 Dec: one simple row)
@@ -1292,6 +1319,7 @@ function render(){
   cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
   if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
+  ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = VCOUNT[v] ?? ""; });
   document.getElementById("empty").hidden = rows.length > 0;
   document.getElementById("rows").innerHTML = rows.map(p => {
     const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map((c, i, all) => {
@@ -1310,7 +1338,7 @@ function render(){
       : `<span class="gap ok">${p.gap_eur <= 0 ? "Cheapest" : "Level"}</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span><div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span>${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></td>
       <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span></td>
       <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}</td>
@@ -1384,7 +1412,7 @@ function openRival(name){
     ${isSF ? `<p class="rvnote">Screwfix blocks automatic checks, so its prices are refreshed weekly rather than hourly and aren't counted in the undercut totals.</p>` : `<button class="hopen" id="rvtable">Show all ${rows.length} shared products in the table ›</button>`}`;
   if (!isSF) document.getElementById("rvtable").onclick = () => {
     closeHistory(); comp = name;
-    view = "matched"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "matched"));
+    view = "all"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "all"));
     document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
     render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"});
   };
@@ -1407,17 +1435,19 @@ document.getElementById("svx").onclick = clearSince;
 document.querySelectorAll(".itab").forEach(b => b.onclick = () => {
   document.querySelectorAll(".itab").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".svc").forEach(x => x.classList.remove("on"));
   document.querySelectorAll(".ipane").forEach(x => x.classList.toggle("on", x.dataset.p === b.dataset.p)); goArea(".ipanel .itabs"); });
-const navA = [...document.querySelectorAll(".snav a")];
+document.getElementById("tophl").after(document.getElementById("products"));
+document.querySelector("#products .tabsrt").replaceWith(document.getElementById("usortw"));
+const navA = [...document.querySelectorAll(".snav a:not([hidden])")];
 const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
 addEventListener("scroll", () => { let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
   navA.forEach((a, i) => a.classList.toggle("on", i === k)); }, {passive: true});
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
-  view = b.dataset.v; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
+  view = b.dataset.v; thSort = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
 let qt; document.getElementById("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(render, 150); });
 const opened = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - opened > 15 * 60e3) location.reload(); });
 document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
-  const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1); sortKey = k;
+  const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1); sortKey = k; thSort = true;
   document.querySelectorAll("th").forEach(x => x.classList.remove("sorted","asc"));
   th.classList.add("sorted"); if (sortDir > 0) th.classList.add("asc"); render(); });
 document.getElementById("csv").onclick = () => {
