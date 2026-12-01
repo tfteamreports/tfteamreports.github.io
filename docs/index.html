@@ -659,6 +659,17 @@ html.dark .umode button.on{background:#eee;color:#111}
 .uwhy{display:inline-block;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
 .uwhy.r{background:#ffe5e5;color:var(--red-d)}.uwhy.o{background:#fff1dc;color:#9a5c00}.uwhy.n{background:#e8eefc;color:#2a4d9a}
 html.dark .uwhy.r{background:#3a1616;color:#ff8a8a}html.dark .uwhy.o{background:#3a2e10;color:#f2c25e}html.dark .uwhy.n{background:#18233d;color:#9db8f5}
+
+.brandbk{background:#fff;border:1px solid var(--line,#e4e4e4);border-radius:10px;padding:12px 16px;margin:14px 0 4px}
+.bbh{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}.bbh b{font:700 14px Montserrat,Arial,sans-serif}.bbh span{color:var(--mut);font-size:12px}
+.bbl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.bbr{display:grid;grid-template-columns:120px 1fr 150px 90px 210px;gap:12px;align-items:center;border:0;border-bottom:1px solid var(--line,#eee);background:none;padding:8px 2px;text-align:left;font:13px Karla,Arial,sans-serif;color:inherit;cursor:pointer}
+.bbr:hover{background:#fafafa}.bbn{font-weight:700}
+.bbbar{height:8px;background:#eee;border-radius:4px;overflow:hidden}.bbbar i{display:block;height:100%;background:#ff0000}
+.bbu b{color:var(--red-d)}.bba{font-weight:700}.bbt{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1300px){.bbl{grid-template-columns:1fr}}
+@media (max-width:700px){.bbr{grid-template-columns:90px 1fr 110px;font-size:12px}.bba,.bbt{display:none}}
+html.dark .brandbk{background:#1a1d22;border-color:#2c3036}html.dark .bbr{border-color:#2c3036}html.dark .bbr:hover{background:#22262c}html.dark .bbbar{background:#2c3036}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -707,6 +718,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     <button class="kpi" id="kp-avg" title="See the most urgent items"><small>Average undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9"/></svg></i><b id="k-avg">–</b><em id="k-avgpct">&nbsp;</em></button>
     <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best">–</b><em id="k-bestsub">&nbsp;</em></button>
   </section>
+  <section class="brandbk"><div class="bbh"><b>By brand</b><span>Undercut by an in-stock rival · click a brand to filter the table</span></div><div id="brands" class="bbl"></div></section>
 
   <section class="sec" id="insights">
     <div class="sech"><h2>Insights</h2><p>What needs a decision today, updated every check</p></div>
@@ -996,6 +1008,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   document.getElementById("h-checks").textContent = Math.max(0, ...Object.values(trend).map(v => v.length));
   document.getElementById("hsub").textContent = `Top ${P.length} best sellers · ${matched.length} found at a rival · checked hourly`;
   buildNotes(d);
+  buildBrands(P);
   render();
 }).catch(() => document.getElementById("upd").textContent = "No data yet");
 
@@ -1043,6 +1056,25 @@ function rowsFor(){
   return r.sort((a,b) => { const x = a[sortKey], y = b[sortKey];
     if (x == null) return 1; if (y == null) return -1;
     return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
+}
+
+function buildBrands(P){
+  const by = {}; P.forEach(p => { if (!p.brand) return; (by[p.brand] = by[p.brand] || []).push(p); });
+  const rows = Object.entries(by).map(([b, ps]) => {
+    const m = ps.filter(p => p.competitors.length), u = ps.filter(p => p.undercut && p.gap_eur > 0.5);
+    const rc = {}; u.forEach(p => p.competitors.forEach(c => { if (c.in_stock !== false && c.price < p.price - 0.5) rc[c.competitor] = (rc[c.competitor] || 0) + 1; }));
+    const top = Object.entries(rc).sort((a, b) => b[1] - a[1])[0];
+    return {b, n: ps.length, m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top};
+  }).filter(x => x.m).sort((a, b) => b.u - a.u || b.m - a.m);
+  const el = document.getElementById("brands");
+  el.innerHTML = rows.map(x => { const pc = Math.round(x.u / x.m * 100);
+    return `<button type="button" class="bbr" data-b="${esc(x.b)}"><span class="bbn">${esc(x.b)}</span>
+      <span class="bbbar"><i style="width:${pc}%"></i></span><span class="bbu"><b>${x.u}</b> of ${x.m} undercut · ${pc}%</span>
+      <span class="bba">${x.u ? "avg −" + eur(x.avg) : "–"}</span><span class="bbt">${x.top ? `Most often ${esc(x.top[0])} (${x.top[1]})` : "No rival cheaper"}</span></button>`; }).join("");
+  el.querySelectorAll(".bbr").forEach(btn => btn.onclick = () => {
+    brandF = btn.dataset.b; document.getElementById("brandf").value = brandF;
+    view = "under"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "under"));
+    render(); document.getElementById("products").scrollIntoView({behavior: "smooth"}); });
 }
 
 function render(){
