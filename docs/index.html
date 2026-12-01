@@ -29,7 +29,7 @@
   @keyframes p{70%{box-shadow:0 0 0 8px #2ecc7100}100%{box-shadow:0 0 0 0 #2ecc7100}}
   main{max-width:var(--w);margin:0 auto;padding:20px}
   /* kpis */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;position:relative;overflow:hidden}
   .kpi small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
   .kpi b{display:block;font-size:30px;font-weight:800;color:var(--ink);margin-top:2px;line-height:1.2}
@@ -186,7 +186,7 @@
   @media (max-width:760px){.drop{flex-basis:78%}}
   @media (max-width:760px){
     main{padding:14px}
-    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpis>:last-child{grid-column:span 2}
     .kpi{padding:12px 14px} .kpi b{font-size:24px}
     .brand img{height:22px} .brand span{display:none}
     .upd{font-size:12px}
@@ -761,7 +761,6 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
 <main>
   <section class="kpis" id="overview">
     <button class="kpi hot" id="kp-under" title="Show every undercut product"><small>Being undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></i><b><span id="k-under">–</span><span class="kd" id="k-underd"></span></b><em id="k-underpct">&nbsp;</em></button>
-    <button class="kpi hot" id="kp-gap" title="Open its price history"><small>Biggest gap</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><b id="k-gap">–</b><em id="k-gapname">&nbsp;</em></button>
     <button class="kpi" id="kp-avg" title="See the most urgent items"><small>Average undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9"/></svg></i><b id="k-avg">–</b><em id="k-avgpct">&nbsp;</em></button>
     <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best">–</b><em id="k-bestsub">&nbsp;</em></button>
   </section>
@@ -895,8 +894,6 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   document.getElementById("k-underpct").textContent = matched.length ? Math.round(under.length / matched.length * 100) + "% of matched" : "";
   const holds = P.filter(p => p.hold).length;
   if (holds) document.getElementById("k-underpct").textContent += " · " + holds + " more where rival is out of stock";
-  document.getElementById("k-gap").textContent = top ? eur(top.gap_eur) : "€0";
-  document.getElementById("k-gapname").textContent = top ? top.sku + " vs " + top.cheapest : "";
   document.getElementById("k-best").textContent = best;
   document.getElementById("k-bestsub").textContent = `of ${matched.length} matched · ${P.length - matched.length} only at Toolforce`;
   const ug = under.filter(p => p.gap_eur > 0), avg = ug.length ? ug.reduce((a,p) => a + p.gap_eur, 0) / ug.length : 0;
@@ -906,7 +903,6 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const goTab = v => { view = v; comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
   document.getElementById("kp-best").onclick = () => goTab("matched");
-  document.getElementById("kp-gap").onclick = () => top && openHistory(top.sku);
   document.getElementById("kp-avg").onclick = () => { document.querySelector('.itab[data-p="urgent"]')?.click(); document.getElementById("insights").scrollIntoView({behavior: "smooth"}); };
   document.getElementById("c-under").textContent = under.length;
   document.getElementById("c-matched").textContent = matched.length;
