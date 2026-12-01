@@ -71,14 +71,14 @@ def _host(url: str) -> str:
 HOST_DELAY: dict[str, float] = {}  # grows when a site starts refusing us
 
 
-def get(url: str, **kw):
+def get(url: str, method: str = "GET", **kw):
     host = _host(url)
     h = HEALTH.setdefault(host, [0, 0])
     h[0] += 1
     for attempt in range(3):
         time.sleep(HOST_DELAY.get(host, DELAY))
         try:
-            r = S.get(url, timeout=25, **kw)
+            r = S.request(method, url, timeout=25, **kw)
             if r.status_code in (403, 429, 500, 502, 503) and attempt < 2:
                 HOST_DELAY[host] = min(HOST_DELAY.get(host, DELAY) * 2, 8.0)  # slow down for this site
                 time.sleep(10 * (attempt + 1))
@@ -548,7 +548,85 @@ def mds_search(comp: dict, product: dict):
     return None
 
 
+def howden_search(comp: dict, product: dict):
+    """howdentools.com (Howden Tools, Co. Cavan; custom PHP shop, EUR by default).
+    /search/CODE/1 lists .product_block cards with the shop's SKU in .product_sku
+    (titles carry no codes), stock in .product_stock (instock / nostock = 'Coming
+    Soon') and an inc VAT price block: .nowprice when on sale, else .mainprice."""
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        try:
+            html = get(f"{base}/search/{quote_plus(code)}/1").text
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        for box in soup.select(".product_block")[:15]:
+            a = box.select_one(".product_title a")
+            sku = box.select_one(".product_sku")
+            if not a or not sku:
+                continue
+            title = a.get_text(" ", strip=True)
+            if not matches(product, title, sku.get_text(" ", strip=True)):
+                continue
+            inc = box.select_one(".incvatprice")
+            el = None
+            if inc:
+                for sel in (".nowprice", ".mainprice"):
+                    el = next((d for d in inc.select(sel) if "hidden" not in (d.get("class") or [])), None)
+                    if el:
+                        break
+            txt = el.get_text(" ", strip=True) if el else ""
+            if "€" not in txt:
+                continue  # not a EUR price (shop has a £ switch)
+            price = money(txt)
+            if not price:
+                continue
+            st = box.select_one(".product_stock")
+            stock = None if not st else "instock" in (st.get("class") or [])
+            return {"price": round(price, 2), "url": urljoin(base, a["href"]), "title": title,
+                    "in_stock": stock}
+    return None
+
+
+def micksgarage_search(comp: dict, product: dict):
+    """micksgarage.com (Dublin; Angular site). Its search API
+    liveservices.micksgarage.com/productservice/api/products/getgroups takes
+    {"Keyword": CODE} and returns products with Title, StockRef (the maker's
+    code), SellPrice (EUR inc VAT, as shown on the page) and stock quantities
+    per warehouse/supplier (the page says 'In stock' when any is above 0)."""
+    api = comp.get("api_url", "https://liveservices.micksgarage.com/productservice/api/products/getgroups")
+    base = comp["base_url"].rstrip("/")
+    for code in product["codes"]:
+        body = {"Keyword": code, "GroupingParams": {"GroupingField": "Department"}, "Rows": 20}
+        try:
+            data = get(api, method="POST", json=body).json()
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        for g in data.get("Groups") or []:
+            for it in (g.get("Products") or [])[:10]:
+                if it.get("ModelID"):
+                    continue  # car-specific part, never one of our tools
+                title = it.get("Title") or it.get("Name") or ""
+                extra = f"{it.get('StockRef') or ''} {it.get('brand') or ''}"
+                if not matches(product, title, extra):
+                    continue
+                price = it.get("SellPrice")
+                if not price:
+                    continue
+                qty = sum(float(v or 0) for k, v in it.items() if k.startswith("Quantity") and isinstance(v, (int, float)))
+                stock = qty > 0 or bool(it.get("InDublinDC") or it.get("InSwinfordDC"))
+                url = f"{base}/d/{it.get('DepartmentRoute')}/products/{it.get('id')}"
+                if it.get("TitleRoute"):
+                    url += "/" + it["TitleRoute"]
+                return {"price": round(float(price), 2), "url": url, "title": title, "in_stock": stock}
+    return None
+
+
 ADAPTERS = {
+    "howden_search": howden_search,
+    "micksgarage_search": micksgarage_search,
     "mds_search": mds_search,
     "woo_store": woo_store,
     "shopify_suggest": shopify_suggest,
