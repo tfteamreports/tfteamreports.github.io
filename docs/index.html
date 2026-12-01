@@ -744,6 +744,11 @@ html.dark .tophl .thumb{background:#fff}html.dark .thp small,html.dark .thp smal
 html.dark .ipanel .itab{background:#202329;color:#ececec;border-color:#2c3037}html.dark .ipanel .itab.on{background:#ececec;color:#111}
 html.dark .ipanel .itabs{background:none}html.dark .ipanel .since{background:none}
 @media print{.ifbar,.ipanel .since{display:none!important}.ipane[data-p="drops"]{display:none!important}}
+
+.ifl{font:700 13px Montserrat,Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);width:130px;flex:0 0 130px;white-space:nowrap}
+.ifl small{display:none}
+.ipanel .ifbar{padding:14px 16px 6px}.ipanel .since{padding:6px 16px 12px}
+@media (max-width:640px){.ifl{width:auto;flex-basis:100%}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -1162,7 +1167,7 @@ function buildSince(P){
   const when = first ? "in the last 24 hours" : "since your last visit · " + new Date(base).toLocaleString("en-IE", {weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Dublin"});
   const chip = (k, n, lbl, c) => `<button type="button" class="svc ${n ? c : "z"}" data-k="${k}" ${n ? "" : "disabled"}><b>${n}</b>${lbl}</button>`;
   const tot = G.nu.length + G.fx.length + G.rd.length + G.tf.length;
-  el.innerHTML = `<span class="ifl">Changed <small>${when.replace("since your last visit", "since last visit")}</small></span>` + (tot ?
+  el.innerHTML = `<span class="ifl" title="${esc(when)}">${first ? "Last 24 hours" : "Since last visit"}</span>` + (tot ?
     chip("nu", G.nu.length, "new undercuts", "bad") + chip("fx", G.fx.length, "no longer undercut", "good") +
     chip("rd", G.rd.length, "rival price drops", "amb") + chip("tf", G.tf.length, "Toolforce price changes", "k")
     : `<span class="svnone">Nothing has changed. Next check due within the hour.</span>`);
