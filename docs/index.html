@@ -308,6 +308,26 @@
 .trleg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
 @media(max-width:760px){.trgrid{grid-template-columns:1fr}}
 @media print{#trends{break-inside:avoid}}
+
+  .gs{position:relative;max-width:1200px;margin:18px auto 0;padding:0 24px}
+  .gs .gbox{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 14px}
+  .gs .gbox:focus-within{border-color:var(--red)}
+  .gs svg{width:20px;height:20px;flex:0 0 20px;color:var(--mut)}
+  .gs input{flex:1;border:0;outline:0;padding:14px 0;font:16px Karla,sans-serif;background:none;min-width:0}
+  .gs kbd{font:700 11px Montserrat,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+  .gres{position:absolute;left:24px;right:24px;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.14);z-index:45;max-height:min(70vh,520px);overflow:auto}
+  .gitem{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+  .gitem:hover,.gitem.sel{background:#fff4f4}
+  .gitem img,.gitem .ph{width:44px;height:44px;flex:0 0 44px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .gitem .gt{flex:1;min-width:0}.gitem .gn{font-weight:700;font-size:14px;line-height:1.25;color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .gitem .gk{font-size:12px;color:var(--mut)}
+  .gitem .gp{text-align:right;font-size:13px;white-space:nowrap}.gitem .gp b{display:block;font:700 15px Montserrat,sans-serif;color:var(--ink)}
+  .gtag{display:inline-block;margin-top:2px;font:700 11px Montserrat,sans-serif;padding:2px 6px;border-radius:4px}
+  .gtag.bad{background:#ffe5e5;color:var(--red-d)}.gtag.ok{background:#e3f5ea;color:var(--green)}.gtag.hold{background:#fff1dc;color:#9a5c00}.gtag.na{background:#eee;color:#555}
+  .gall{display:block;width:100%;padding:12px 14px;border:0;background:#fafafa;font:700 13px Montserrat,sans-serif;color:var(--red);cursor:pointer;text-align:left}
+  .gnone{padding:14px;color:var(--mut);font-size:14px}
+  @media (max-width:760px){.gs{padding:0 12px;margin-top:12px}.gres{left:12px;right:12px}.gs kbd{display:none}.gitem{padding:10px 12px}}
+  @media print{.gs{display:none!important}}
 </style>
 </head>
 <body>
@@ -371,6 +391,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
   <div class="hsub" id="hsub">Top 100 best sellers · checked hourly</div></div>
   <div class="hside"><button class="btn red hprt" onclick="printReport()">Print report</button><div class="hstat"><b id="h-rivals">–</b><span>rivals tracked</span></div><div class="hstat"><b id="h-checks">–</b><span>checks this week</span></div></div>
 </div></header>
+<div class="gs" id="gs"><div class="gbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search product, part number, brand or rival" autocomplete="off" aria-label="Search all products"><kbd>/</kbd></div><div class="gres" id="gres" hidden></div></div>
 <main>
   <section class="kpis" id="overview">
     <div class="kpi"><small>Top sellers checked</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg></i><b id="k-checked">–</b><em id="k-matched">&nbsp;</em></div>
@@ -787,6 +808,63 @@ document.getElementById("csv").onclick = () => {
     draw(document.getElementById("tr1"),[{pts:u,c:"#ff0000",fill:"rgba(255,0,0,.08)"}],{zero:true,fmt:function(v){return Math.round(v)}});
     draw(document.getElementById("tr2"),[{pts:o,c:"#111"},{pts:c,c:"#ff0000",dash:true}],{fmt:function(v){return"€"+Math.round(v)},leg:'<div class="trleg"><i style="background:#111"></i>Toolforce<i style="background:#ff0000"></i>Cheapest rival</div>'});
   }).catch(function(){});
+})();
+
+// ---- Global search: any product, part number, brand or rival ----
+(function(){
+  const gq = document.getElementById("gq"), gres = document.getElementById("gres"), gs = document.getElementById("gs");
+  let hits = [], sel = -1;
+  const norm = t => String(t || "").toLowerCase().replace(/[^a-z0-9€.]+/g, " ");
+  const tight = t => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  function find(q){
+    const words = norm(q).split(" ").filter(Boolean), qt = tight(q);
+    if (!words.length || !data) return [];
+    return data.products.map(p => {
+      const hay = norm([p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" "));
+      const skuHit = qt.length >= 3 && tight(p.sku).includes(qt);
+      if (!skuHit && !words.every(w => hay.includes(w))) return null;
+      let score = skuHit ? 100 : 0;
+      if (norm(p.name).startsWith(words[0])) score += 20;
+      score += p.undercut ? 10 : 0; score -= (p.rank || 200) / 50;
+      return {p, score};
+    }).filter(Boolean).sort((a,b) => b.score - a.score).map(x => x.p);
+  }
+  function tag(p){
+    if (p.gap_eur == null) return '<span class="gtag na">Only at Toolforce</span>';
+    if (p.hold) return '<span class="gtag hold">Hold price</span>';
+    if (p.undercut) return `<span class="gtag bad">${esc(p.cheapest)} −${eur(p.gap_eur)}</span>`;
+    return `<span class="gtag ok">${p.gap_eur <= 0 ? "Toolforce cheapest" : "Level"}</span>`;
+  }
+  function show(){
+    const q = gq.value.trim();
+    if (!q) { gres.hidden = true; return; }
+    hits = find(q); sel = -1;
+    const list = hits.slice(0, 8).map((p, i) => `<div class="gitem" data-i="${i}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="gt"><div class="gn">${esc(p.name)}</div><div class="gk">${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</div></div><div class="gp"><b>${eur(p.price)}</b>${tag(p)}</div></div>`).join("");
+    gres.innerHTML = hits.length ? list + `<button class="gall" id="gall">Show all ${hits.length} in the product table ›</button>` : `<div class="gnone">Nothing in the top 100 matches "${esc(q)}".</div>`;
+    gres.hidden = false;
+    const all = document.getElementById("gall"); if (all) all.onclick = toTable;
+    gres.querySelectorAll(".gitem").forEach(el => el.onclick = () => pick(+el.dataset.i));
+  }
+  function pick(i){ const p = hits[i]; if (!p) return; gres.hidden = true; openHistory(p.sku); }
+  function toTable(){
+    gres.hidden = true;
+    const q = document.getElementById("q"); q.value = gq.value.trim();
+    view = "all"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "all"));
+    comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on"));
+    render(); document.getElementById("products").scrollIntoView({behavior: "smooth"});
+  }
+  function mark(){ gres.querySelectorAll(".gitem").forEach((el, i) => el.classList.toggle("sel", i === sel)); }
+  let t; gq.addEventListener("input", () => { clearTimeout(t); t = setTimeout(show, 120); });
+  gq.addEventListener("focus", () => { if (gq.value.trim()) show(); });
+  gq.addEventListener("keydown", e => {
+    const n = Math.min(hits.length, 8);
+    if (e.key === "ArrowDown" && n) { sel = (sel + 1) % n; mark(); e.preventDefault(); }
+    else if (e.key === "ArrowUp" && n) { sel = (sel - 1 + n) % n; mark(); e.preventDefault(); }
+    else if (e.key === "Enter") { sel >= 0 ? pick(sel) : (hits.length === 1 ? pick(0) : toTable()); e.preventDefault(); }
+    else if (e.key === "Escape") { gres.hidden = true; gq.blur(); }
+  });
+  document.addEventListener("click", e => { if (!gs.contains(e.target)) gres.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); gq.focus(); } });
 })();
 </script>
 </body>
