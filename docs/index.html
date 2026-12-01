@@ -335,6 +335,7 @@
     .ipane::before{display:block;font:800 11px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#111;margin-bottom:4px}
     .ipane[data-p="urgent"]::before{content:"Urgent"}
     .ipane[data-p="raise"]::before{content:"Room to raise"}
+    .ipane[data-p="watch"]::before{content:"Watch: cheaper but out of stock"}
     .ipane[data-p="drops"]::before{content:"Rival price drops"}
     .drops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:0}
     .drop{flex:none;padding:6px;transform:none!important}
@@ -692,12 +693,14 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     <div class="ipanel">
       <div class="itabs" role="tablist">
         <button class="itab on" data-p="urgent">Urgent<span class="ic" id="n-urgent">0</span></button>
+        <button class="itab" data-p="watch">Watch<span class="ic k" id="n-watch">0</span></button>
         <button class="itab" data-p="raise">Room to raise<span class="ic g" id="n-raise">0</span></button>
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
       </div>
       <div class="ipane on" data-p="urgent"><p class="idesc">Top sellers where an in-stock rival beats Toolforce, worst first (biggest euro gap). Click a row for its price history.</p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
+      <div class="ipane" data-p="watch"><p class="idesc">A rival is cheaper than Toolforce but out of stock, biggest gap first. The bell tells you when one comes back in stock.</p><section class="drops" id="watch"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="raise"><p class="idesc">Toolforce is €5 or more below every in-stock rival, biggest headroom first. Margin that may be left on the table.</p><section class="drops" id="raise"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="only"><p class="idesc" id="onlyn">Top sellers no rival we check stocks.</p><section class="drops" id="only"><div class="nodrops">Loading…</div></section></div>
       <div class="ipane" data-p="ours"><p class="idesc">Toolforce price changes this week, and how each item's best-seller rank moved since.</p><section class="drops" id="ours"><div class="nodrops">Loading…</div></section></div>
@@ -887,6 +890,14 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     irow(p, "urg", `${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
       `<span class="gap bad">−${eur(p.gap_eur)}</span>`)).join("")
     : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
+  const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
+      const lo = ins.length ? Math.min(...ins) : Infinity;
+      const oos = p.competitors.filter(c => c.in_stock === false && c.price < p.price - 0.5 && c.price < lo - 0.5).sort((a,b) => a.price - b.price);
+      return oos.length ? {p, c: oos[0], n: oos.length} : null; }).filter(Boolean).sort((a,b) => (b.p.price - b.c.price) - (a.p.price - a.c.price));
+  document.getElementById("watch").innerHTML = wat.length ? wat.slice(0, 20).map(({p, c, n}) =>
+    irow(p, "wat", `${n > 1 ? n + " rivals" : esc(c.competitor)} cheaper, out of stock · ${esc(p.sku)}`, vs(eur(p.price), eur(c.price), esc(c.competitor)),
+      `<span class="gap hold">−${eur(p.price - c.price)}</span><span class="pct">out of stock</span>`)).join("")
+    : '<div class="nodrops">No cheaper rivals sitting out of stock right now.</div>';
   document.getElementById("raise").innerHTML = rse.length ? rse.map(({p, lo, n, room}) =>
     irow(p, "rse", `${n} rival${n === 1 ? "" : "s"}, all dearer · ${esc(p.sku)}`, vs(eur(p.price), eur(lo.price), esc(lo.competitor)),
       `<span class="gap ok">+${eur(room)}</span><span class="pct">still cheapest up to ${eur(lo.price - 0.01)}</span>`)).join("")
@@ -922,7 +933,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
       `<s>${eur(c.price - c.change)}</s> <b>${eur(c.price)}</b> <span class="ir-l">· Toolforce ${eur(p.price)}</span>`,
       hit ? '<span class="ir-tag bad">Cheaper than ours</span>' : '<span class="ir-tag">Still dearer</span>'); }).join("")
     : '<div class="nodrops">No competitor price drops since the last check.</div>';
-  ["urgent","raise","only","ours","drops"].forEach(id => {
+  ["urgent","watch","raise","only","ours","drops"].forEach(id => {
     document.getElementById("n-" + id).textContent = document.querySelectorAll("#" + id + " .drop").length; });
   document.getElementById("n-ours").textContent = ocN;
   document.getElementById("n-only").textContent = only.length;
@@ -942,6 +953,8 @@ function buildNotes(d){
       if (seen) notes.push({p, kind: "under", t: `Now undercut by ${p.cheapest}`, s: `${eur(p.cheapest_price)} vs ours ${eur(p.price)} (−${eur(p.gap_eur)})`, url: p.url});
     }
     p.competitors.forEach(c => {
+      if (old && old.o && old.o.includes(c.competitor) && c.in_stock !== false && c.price < p.price - 0.5)
+        notes.push({p, kind: "under", t: `${c.competitor} back in stock, cheaper`, s: `${eur(c.price)} vs ours ${eur(p.price)} (−${eur(p.price - c.price)})`, url: c.url});
       const was = seen ? old && old.c[c.competitor] : (c.change ? c.price - c.change : null);
       if (was != null && c.price < was - 0.009)
         notes.push({p, kind: "drop", t: `${c.competitor} dropped ${eur(was - c.price)}`, s: `${eur(was)} → ${eur(c.price)} · ours ${eur(p.price)}`, url: c.url});
@@ -949,7 +962,7 @@ function buildNotes(d){
   });
   notes.sort((a,b) => (a.kind === "under" ? 0 : 1) - (b.kind === "under" ? 0 : 1));
   const snap = () => { const o = {t: d.updated_utc, p: {}};
-    d.products.forEach(p => o.p[p.sku] = {u: !!p.undercut, c: Object.fromEntries(p.competitors.map(c => [c.competitor, c.price]))});
+    d.products.forEach(p => o.p[p.sku] = {u: !!p.undercut, o: p.competitors.filter(c => c.in_stock === false).map(c => c.competitor), c: Object.fromEntries(p.competitors.map(c => [c.competitor, c.price]))});
     localStorage.setItem(KEY, JSON.stringify(o)); };
   const bc = document.getElementById("bc"), list = document.getElementById("nlist"), panel = document.getElementById("npanel");
   const draw = unread => {
