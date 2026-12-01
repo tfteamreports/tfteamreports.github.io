@@ -145,6 +145,7 @@
   #products .cplist{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}
   #products .cpmore{grid-column:auto}#products .cplist{align-items:start}
   .hline{display:flex;align-items:center;gap:8px;margin-top:6px}.hline .spark,.hline .hbtn{margin:0}
+  .sfx.sfno{color:var(--mut);font-weight:600;border-style:dashed;cursor:default}.sfx.sfno:hover{color:var(--mut);border-color:var(--line)}
   .tomatch{display:block;margin-top:6px;font-size:12px;color:var(--mut)}.tomatch b{color:var(--ink)}
   .bsel{height:40px;border:1px solid var(--line);border-radius:6px;background:#fff;font:600 13px Karla,sans-serif;color:var(--ink);padding:0 10px;cursor:pointer}
   html.dark .spark path:first-child{stroke:#ececec}
@@ -881,7 +882,8 @@ function render(){
     }).join("") || '<span class="oos">Not found at competitors</span>';
     const sf = SFX.items && SFX.items[p.sku];
     const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">Screwfix</a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
-      : `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Check Screwfix ↗</a>`;
+      : (SFX.missing || []).includes(p.sku) ? `<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span>`
+      : `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
       : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span><span class="tomatch">Match at <b>${eur(p.cheapest_price)}</b></span>`
