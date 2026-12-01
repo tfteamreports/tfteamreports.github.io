@@ -642,12 +642,12 @@ th{top:52px!important}
 
 .bish{grid-column:1/-1;font:700 11px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red-d);padding:6px 2px 2px}
 .bish.k{color:var(--mut);margin-top:6px}
-.bist{display:inline-block;background:#e3f5ea;color:#13753a;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
+.bist{display:inline-block;white-space:nowrap;background:#e3f5ea;color:#13753a;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
 .drop.bis{border-left:3px solid #1f9d55}
 .itab.bisdot{position:relative}.itab.bisdot::after{content:"";position:absolute;top:9px;right:6px;width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 2px #fff}
 html.dark .bist{background:#173a26;color:#6fdc98}html.dark .itab.bisdot::after{box-shadow:0 0 0 2px #1a1d22}
 
-.udur{display:inline-block;background:#f1f1f1;color:#444;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
+.udur{display:inline-block;white-space:nowrap;background:#f1f1f1;color:#444;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
 .udur.new{background:#ffe5e5;color:var(--red-d)}
 html.dark .udur{background:#2a2d33;color:#ccc}html.dark .udur.new{background:#3a1616;color:#ff8a8a}
 
@@ -656,7 +656,7 @@ html.dark .udur{background:#2a2d33;color:#ccc}html.dark .udur.new{background:#3a
 .umode button.on{background:#111;color:#fff}
 html.dark .umode button.on{background:#eee;color:#111}
 
-.uwhy{display:inline-block;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
+.uwhy{display:inline-block;white-space:nowrap;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
 .uwhy.r{background:#ffe5e5;color:var(--red-d)}.uwhy.o{background:#fff1dc;color:#9a5c00}.uwhy.n{background:#e8eefc;color:#2a4d9a}
 html.dark .uwhy.r{background:#3a1616;color:#ff8a8a}html.dark .uwhy.o{background:#3a2e10;color:#f2c25e}html.dark .uwhy.n{background:#18233d;color:#9db8f5}
 
@@ -703,7 +703,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
   </div>
 </div></div>
-  <nav class="snav rnav"><div class="in"><a href="#insights" class="on">Insights</a><a href="#overview">Overview</a><a href="#rivals">Rivals</a><a href="#trends">Trends</a><a href="#products">Products</a></div></nav>
+  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#rivals">Rivals</a><a href="#trends">Trends</a><a href="#products">Products</a></div></nav>
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
 <header class="hero"><div class="in"><div class="prdate" id="prdate"></div>
@@ -712,6 +712,12 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
   <div class="hside"><button class="btn red hprt" onclick="printReport()">Print report</button><div class="hstat"><b id="h-rivals">–</b><span>rivals tracked</span></div><div class="hstat"><b id="h-checks">–</b><span>price checks so far</span></div></div>
 </div></header>
 <main>
+  <section class="kpis" id="overview">
+    <button class="kpi hot" id="kp-under" title="Show every undercut product"><small>Being undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></i><b><span id="k-under">–</span><span class="kd" id="k-underd"></span></b><em id="k-underpct">&nbsp;</em></button>
+    <button class="kpi hot" id="kp-gap" title="Open its price history"><small>Biggest gap</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><b id="k-gap">–</b><em id="k-gapname">&nbsp;</em></button>
+    <button class="kpi" id="kp-avg" title="See the most urgent items"><small>Average undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9"/></svg></i><b id="k-avg">–</b><em id="k-avgpct">&nbsp;</em></button>
+    <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best">–</b><em id="k-bestsub">&nbsp;</em></button>
+  </section>
   <section class="sec" id="insights">
     <div class="sech"><h2>Insights</h2><p>What needs a decision today, updated every check</p></div>
     <div class="ipanel">
@@ -732,12 +738,6 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     </div>
   </section>
 
-  <section class="kpis" id="overview">
-    <button class="kpi hot" id="kp-under" title="Show every undercut product"><small>Being undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></i><b><span id="k-under">–</span><span class="kd" id="k-underd"></span></b><em id="k-underpct">&nbsp;</em></button>
-    <button class="kpi hot" id="kp-gap" title="Open its price history"><small>Biggest gap</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><b id="k-gap">–</b><em id="k-gapname">&nbsp;</em></button>
-    <button class="kpi" id="kp-avg" title="See the most urgent items"><small>Average undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9"/></svg></i><b id="k-avg">–</b><em id="k-avgpct">&nbsp;</em></button>
-    <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best">–</b><em id="k-bestsub">&nbsp;</em></button>
-  </section>
 
   <section class="sec" id="rivals">
     <div class="sech"><h2>Who's undercutting Toolforce</h2><p>Click a rival to see where they beat Toolforce</p></div>
@@ -1371,8 +1371,8 @@ let started = false; const S = {};
 function start(){
   const name = localStorage.getItem("tfName"); if (!name || started) return; started = true;
   const sid = sessionStorage.getItem("tfSid") || (Math.random().toString(36).slice(2) + Date.now().toString(36)); sessionStorage.setItem("tfSid", sid);
-  const SECS = [["insights","Insights"],["overview","Overview"],["rivals","Rivals"],["trends","Trends"],["products","Products"]];
-  const where = () => { let w = "Insights"; const y = innerHeight * 0.35; SECS.forEach(([id, l]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) w = l; }); return w; };
+  const SECS = [["overview","Overview"],["insights","Insights"],["rivals","Rivals"],["trends","Trends"],["products","Products"]];
+  const where = () => { let w = "Overview"; const y = innerHeight * 0.35; SECS.forEach(([id, l]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) w = l; }); return w; };
   let lastW = where();
   const beat = a => { const body = JSON.stringify({n: name, s: sid, a, w: lastW}); try { if (a === "off" && navigator.sendBeacon) navigator.sendBeacon(TOPIC, body); else fetch(TOPIC, {method: "POST", body, keepalive: true}).catch(() => {}); } catch(e){} };
   const draw = () => {
