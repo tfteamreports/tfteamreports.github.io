@@ -586,7 +586,7 @@ html.dark .wkp{background:#3a2e10;color:#f0c15a}
 .who .wl{font:600 13px Karla,sans-serif;color:#aaa;margin-right:10px;white-space:nowrap}
 @media (max-width:760px){.who .wl{display:none}.who .av{width:28px;height:28px;font-size:12px}}
 @media print{.who{display:none!important}}
-.who .av[data-k]:not(.me){cursor:pointer}.who .av.fol{box-shadow:0 0 0 2px #ff0000;z-index:2}
+.who .av.fol{box-shadow:0 0 0 2px #ff0000;z-index:2}
 .fbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:110;background:#111;color:#fff;border-radius:999px;padding:7px 8px 7px 8px;display:flex;align-items:center;gap:10px;font:14px Karla,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
 .fbar[hidden]{display:none}
 .fbar .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px Montserrat,sans-serif;color:#fff}
@@ -1640,8 +1640,6 @@ function start(){
   let following = false;
   const stopFol = () => { fol = null; fbar.hidden = true; draw(); };
   const showBar = () => { const v = Object.values(S).find(v => v.n.toLowerCase() === fol); const w = theirW(fol); fbar.innerHTML = `<span class="av" style="background:${col(v ? v.n : "?")}">${esc2(ini(v ? v.n : "?"))}</span> Following <b>${esc2(v ? v.n : "")}</b>${w ? " · " + esc2(w) : ""} <button type="button">Stop</button>`; fbar.hidden = false; fbar.querySelector("button").onclick = stopFol; };
-  document.getElementById("who").addEventListener("click", e => { const a = e.target.closest(".av[data-k]"); if (!a || a.classList.contains("me")) return; e.stopPropagation();
-    const k = a.dataset.k; if (fol === k) return stopFol(); fol = k; const w = theirW(k); if (w) goTo(w); showBar(); draw(); });
   addEventListener("wheel", () => { if (fol && !following) stopFol(); }, {passive: true});
   addEventListener("touchmove", () => { if (fol && !following) stopFol(); }, {passive: true});
   S[sid] = {n: name, t: Date.now()}; draw();
