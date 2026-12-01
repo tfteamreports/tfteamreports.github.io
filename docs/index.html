@@ -1070,18 +1070,22 @@ function buildBrands(P){
     return {b, n: ps.length, m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top};
   }).filter(x => x.m).sort((a, b) => b.u - a.u || b.m - a.m);
   BSTAT = Object.fromEntries(rows.map(x => [x.b, x]));
+  const m = P.filter(p => p.competitors.length), u = P.filter(p => p.undercut && p.gap_eur > 0.5), rc = {};
+  u.forEach(p => p.competitors.forEach(c => { if (c.in_stock !== false && c.price < p.price - 0.5) rc[c.competitor] = (rc[c.competitor] || 0) + 1; }));
+  BSTAT[""] = {b: "All brands", m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top: Object.entries(rc).sort((a, b) => b[1] - a[1])[0]};
 }
 
 function render(){
   const bs = document.getElementById("brandf");
   if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; const st = BSTAT[b]; bs.add(new Option(st ? `${b} · ${st.u} of ${st.m} undercut` : `${b} (${n})`, b)); });
+    if (BSTAT[""]) bs.options[0].text = `All brands · ${BSTAT[""].u} of ${BSTAT[""].m} undercut`;
     bs.onchange = () => { brandF = bs.value; render(); }; }
-  const bsum = document.getElementById("bsum"), st = brandF && BSTAT[brandF];
+  const bsum = document.getElementById("bsum"), st = BSTAT[brandF];
   bsum.hidden = !st;
-  if (st) bsum.innerHTML = `<b>${esc(brandF)}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} undercut (${Math.round(st.u / st.m * 100)}%)` +
+  if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} undercut (${Math.round(st.u / st.m * 100)}%)` +
     (st.u ? ` · average gap <b>−${eur(st.avg)}</b>` : "") + (st.top ? ` · most often beaten by <b>${esc(st.top[0])}</b> (${st.top[1]})` : "") +
-    ` <button type="button" title="Show all brands">×</button>`;
-  if (st) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
+    (brandF ? ` <button type="button" title="Show all brands">×</button>` : "");
+  if (st && brandF) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
   const cf = document.getElementById("cfil");
   cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
   if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
