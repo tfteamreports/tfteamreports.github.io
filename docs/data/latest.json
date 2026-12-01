@@ -4,7 +4,7 @@
    "name": "Munster Auto",
    "requests": 121,
    "errors": 0,
-   "found": 32,
+   "found": 31,
    "status": "ok"
   },
   {
@@ -38,7 +38,7 @@
   {
    "name": "Powertool",
    "requests": 136,
-   "errors": 0,
+   "errors": 1,
    "found": 20,
    "status": "ok"
   },
@@ -52,7 +52,7 @@
   {
    "name": "ToolGuy",
    "requests": 134,
-   "errors": 0,
+   "errors": 1,
    "found": 28,
    "status": "ok"
   },
@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T00:04:27Z",
+ "updated_utc": "2026-12-01T01:02:32Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -142,10 +142,10 @@
  ],
  "summary": {
   "checked": 100,
-  "matched": 87,
-  "undercut": 47,
+  "matched": 86,
+  "undercut": 44,
   "hold": 4,
-  "biggest_gap_eur": 65.4
+  "biggest_gap_eur": 48.11
  },
  "products": [
   {
@@ -159,15 +159,6 @@
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41404/138227/Makita_18v_Pole_Hedge_Trimmer_46cm_body__1794613596__95120.1795057317.jpg?c=1",
    "competitors": [
     {
-     "competitor": "Caulfield Industrial",
-     "price": 182.66,
-     "url": "https://www.caulfieldindustrial.com/p/makita-dun461wz-18v-lxt-460mm-pole-hedge-trimmer-bare-unit/h15893",
-     "title": "DUN461WZ 18V LXT 460mm Pole Hedge Trimmer, Bare Unit",
-     "in_stock": true,
-     "gap": 65.4,
-     "change": 0.0
-    },
-    {
      "competitor": "Toolfix",
      "price": 199.95,
      "url": "https://www.toolfix.ie/p/makita-dun461wz-18v-lxt-460mm-pole-hedge-trimmer--bare-unit/dun461wz",
@@ -175,6 +166,15 @@
      "in_stock": null,
      "gap": 48.11,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 202.95,
+     "url": "https://www.caulfieldindustrial.com/p/makita-dun461wz-18v-lxt-460mm-pole-hedge-trimmer-bare-unit/h15893",
+     "title": "DUN461WZ 18V LXT 460mm Pole Hedge Trimmer, Bare Unit",
+     "in_stock": true,
+     "gap": 45.11,
+     "change": 20.29
     },
     {
      "competitor": "ToolGuy",
@@ -195,10 +195,10 @@
      "change": 0.0
     }
    ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 182.66,
-   "gap_eur": 65.4,
-   "gap_pct": 26.4,
+   "cheapest": "Toolfix",
+   "cheapest_price": 199.95,
+   "gap_eur": 48.11,
+   "gap_pct": 19.4,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -336,15 +336,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 127.3,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18hb55-4932464712-m18-55ah-high-output-li-ion-battery/h16018",
-     "title": "M18HB5.5 4932464712 M18 5.5Ah High Output Li-Ion Battery",
-     "in_stock": true,
-     "gap": 22.65,
-     "change": 0.0
-    },
-    {
      "competitor": "ToolGuy",
      "price": 128.94,
      "url": "https://www.toolguy.ie/p/4932464712-milwaukee-m18hb55-55ah-red-lithium-ion-high-output-battery/4932464712",
@@ -361,6 +352,15 @@
      "in_stock": true,
      "gap": 11.57,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 141.45,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18hb55-4932464712-m18-55ah-high-output-li-ion-battery/h16018",
+     "title": "M18HB5.5 4932464712 M18 5.5Ah High Output Li-Ion Battery",
+     "in_stock": true,
+     "gap": 8.5,
+     "change": 14.15
     },
     {
      "competitor": "Toolfix",
@@ -500,15 +500,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 188.19,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcr020-18-volt-dab_fm-compact-radio-bare-unit/g13486",
-     "title": "DCR020 18 Volt DAB(+)/FM Compact Radio Bare Unit",
-     "in_stock": true,
-     "gap": -45.44,
-     "change": 0.0
-    },
-    {
      "competitor": "Toolequip",
      "price": 198.0,
      "url": "https://toolequip.ie/shop/dewalt-dcr020-gb-digital-radio-240volt-18volt/",
@@ -516,6 +507,15 @@
      "in_stock": true,
      "gap": -55.25,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 209.1,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcr020-18-volt-dab_fm-compact-radio-bare-unit/g13486",
+     "title": "DCR020 18 Volt DAB(+)/FM Compact Radio Bare Unit",
+     "in_stock": true,
+     "gap": -66.35,
+     "change": 20.91
     }
    ],
    "cheapest": "Powertool",
@@ -621,15 +621,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 210.32,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-4933478750-l4-rlepb-301-usb-rechargeable-hearing-assit-earplugs-with-bluetooth/h15338",
-     "title": "4933478750 L4 RLEPB-301 USB Rechargeable Hearing Assit Earplugs with Bluetooth",
-     "in_stock": true,
-     "gap": 1.23,
-     "change": 0.0
-    },
-    {
      "competitor": "Powertool",
      "price": 215.25,
      "url": "https://www.powertool.ie/p/milwaukee-l4-rlepb-301---usb-rechargeable-hearing-assist-earplugs-w_bluetooth---4933478750/4933478750",
@@ -646,6 +637,15 @@
      "in_stock": true,
      "gap": -16.44,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 233.69,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-4933478750-l4-rlepb-301-usb-rechargeable-hearing-assit-earplugs-with-bluetooth/h15338",
+     "title": "4933478750 L4 RLEPB-301 USB Rechargeable Hearing Assit Earplugs with Bluetooth",
+     "in_stock": true,
+     "gap": -22.14,
+     "change": 23.37
     },
     {
      "competitor": "The Tool Shed",
@@ -722,15 +722,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 249.07,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb548-xj-18-and-54-volt-cordless-xr-flexvolt-li-ion-battery-1-x-12ah-batteries/g14232",
-     "title": "DCB548-XJ 18 and 54 Volt Cordless XR Flexvolt Li-Ion Battery, 1 x 12Ah Batteries",
-     "in_stock": true,
-     "gap": 0.88,
-     "change": 0.0
-    },
-    {
      "competitor": "Carey Tools",
      "price": 271.58,
      "url": "https://www.careytools.com/products/123881",
@@ -738,6 +729,15 @@
      "in_stock": false,
      "gap": -21.63,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 276.75,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb548-xj-18-and-54-volt-cordless-xr-flexvolt-li-ion-battery-1-x-12ah-batteries/g14232",
+     "title": "DCB548-XJ 18 and 54 Volt Cordless XR Flexvolt Li-Ion Battery, 1 x 12Ah Batteries",
+     "in_stock": true,
+     "gap": -26.8,
+     "change": 27.68
     },
     {
      "competitor": "Mallow Tools",
@@ -814,15 +814,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 204.79,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18bi-0-m18-tyre-inflator-4933478706-bare-unit/h14354",
-     "title": "M18BI-0 M18 Tyre inflator 4933478706 Bare Unit",
-     "in_stock": true,
-     "gap": 6.51,
-     "change": 0.0
-    },
-    {
      "competitor": "Toolfix",
      "price": 214.95,
      "url": "https://www.toolfix.ie/p/milwaukee-m18bi-0-m18-fuel-tyre-inflator-bare-unit/4933478706",
@@ -848,6 +839,15 @@
      "in_stock": true,
      "gap": -8.87,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 227.55,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18bi-0-m18-tyre-inflator-4933478706-bare-unit/h14354",
+     "title": "M18BI-0 M18 Tyre inflator 4933478706 Bare Unit",
+     "in_stock": true,
+     "gap": -16.25,
+     "change": 22.76
     }
    ],
    "cheapest": "ToolGuy",
@@ -894,15 +894,6 @@
      "title": "DeWalt 18V XR Angle Grinder B'Less Bare Unit DCG405N",
      "in_stock": true,
      "gap": 13.91,
-     "change": 0.0
-    },
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 171.57,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcg405n-xj-18v-xr-125mm-brushless-angle-grinder-bare-unit/g13932",
-     "title": "DCG405N-XJ 18V XR 125mm Brushless Angle Grinder, Bare Unit",
-     "in_stock": true,
-     "gap": 1.34,
      "change": 0.0
     },
     {
@@ -960,6 +951,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Caulfield Industrial",
+     "price": 190.64,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcg405n-xj-18v-xr-125mm-brushless-angle-grinder-bare-unit/g13932",
+     "title": "DCG405N-XJ 18V XR 125mm Brushless Angle Grinder, Bare Unit",
+     "in_stock": true,
+     "gap": -17.73,
+     "change": 19.07
+    },
+    {
      "competitor": "Mallow Tools",
      "price": 199.95,
      "url": "https://mallowtools.ie/products/dewalt-18v-dcg405n-xr-brushless-grinder-125mm-bare-unit",
@@ -982,116 +982,6 @@
    "cheapest_price": 144.99,
    "gap_eur": 27.92,
    "gap_pct": 16.1,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee M18 Fuel High-Torque Impact Wrench 1/2\" Dr Kit With One-Key",
-   "sku": "M18ONEFHIWF12-502X",
-   "brand": "Milwaukee",
-   "rank": 33,
-   "price": 559.95,
-   "url": "https://toolforce.ie/milwaukee-m18-fuel-high-torque-impact-wrench-1-2-dr-kit-with-one-key/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4475/120216/milwaukee_m18onefhiwf12_one_key__62313_1_1794474292__96958.1794968608.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 536.89,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18onefhiwf12-502x-fuel-high-torque-1_2-impact-wrench-with-friction-2-x-50ah-batteries/g14047",
-     "title": "M18ONEFHIWF12-502X Fuel High-Torque 1/2\" Impact Wrench with Friction, 2 x 5.0Ah Batteries",
-     "in_stock": true,
-     "gap": 23.06,
-     "change": 0.0
-    },
-    {
-     "competitor": "Keans",
-     "price": 549.0,
-     "url": "https://www.keanscm.ie/products/milwaukee-m18onefhiwf12-502x-fuel-one-key-1-2-impact-wrench-2x5ah",
-     "title": "Milwaukee M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
-     "in_stock": false,
-     "gap": 10.95,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 565.0,
-     "url": "https://www.thetoolshed.ie/products/milwaukee-m18onefhiwf12-502x-fuel-one-key-high-torque-impact-wrench-kit-1-2",
-     "title": "Milwaukee M18ONEFHIWF12-502X Fuel One-Key High Torque Impact Wrench Kit - 1/2\"",
-     "in_stock": true,
-     "gap": -5.05,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 565.74,
-     "url": "https://munsterauto.ie/m18onefhiwf12-502x-fuel-one-key-1-2-impact-wrench-2x5ah/",
-     "title": "M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
-     "in_stock": true,
-     "gap": -5.79,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 569.95,
-     "url": "https://www.toolfix.ie/p/milwaukee-m18onefhiwf12-502x-fuel-one-key-1_2-impact-wrench-2x5ah/4933459728",
-     "title": "M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
-     "in_stock": true,
-     "gap": -10.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 569.95,
-     "url": "https://mallowtools.ie/products/milwaukee-18v-1-2-fhiwf-fuel-impact-wrench-2-x-5ah",
-     "title": "Milwaukee M18ONEFHIWF12-502X 1/2'' Impact Wrench (x2 5Ah)",
-     "in_stock": true,
-     "gap": -10.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "THMP",
-     "price": 577.99,
-     "url": "https://thmp.ie/products/milwaukeefuel-one-key-1-2-impact-wrench-2x5ah-m18onefhiwf12-502x",
-     "title": "Milwaukee FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah) M18ONEFHIWF12-502X",
-     "in_stock": true,
-     "gap": -18.04,
-     "change": 0.0
-    },
-    {
-     "competitor": "Tool Depot Ireland",
-     "price": 595.0,
-     "url": "https://www.tooldepotireland.ie/product/milwaukee-m18onefhiwf12-502x-m18-one-key-fuel-high-torque-1-2-impact-wrench-with-friction-ring/",
-     "title": "Milwaukee M18ONEFHIWF12-502X M18 One Key Fuel High-Torque 1/2&#8243; Impact Wrench With Friction Ring",
-     "in_stock": true,
-     "gap": -35.05,
-     "change": 0.0
-    },
-    {
-     "competitor": "ToolGuy",
-     "price": 597.66,
-     "url": "https://www.toolguy.ie/p/4933459728-milwaukee-m18onefhiwf12-502x-one-key-1_2-impact-wrench-2-x-50ah-batteries/4933459728",
-     "title": "4933459728 Milwaukee M18ONEFHIWF12-502X ONE-KEY 1/2\" Impact Wrench (2 x 5.0Ah Batteries)",
-     "in_stock": true,
-     "gap": -37.71,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolequip",
-     "price": 599.0,
-     "url": "https://toolequip.ie/shop/milwaukee-m18onefhiwf12-502x-one-key-impact-wrench-1-2drive-18v-kit/",
-     "title": "Milwaukee M18ONEFHIWF12-502X One Key 1/2&#8243; Impact Wrench 18V Kit",
-     "in_stock": true,
-     "gap": -39.05,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 536.89,
-   "gap_eur": 23.06,
-   "gap_pct": 4.1,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1247,15 +1137,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 182.66,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18-fsagv115xpdb-0-m18-fuel-115mm-variable-speed--braking-angle-grinder-bare-unit-/h13601",
-     "title": "M18 FSAGV115XPDB-0 M18 Fuel 115mm Variable Speed + Braking Angle Grinder, Bare Unit",
-     "in_stock": true,
-     "gap": -16.61,
-     "change": 0.0
-    },
-    {
      "competitor": "The Tool Shed",
      "price": 184.95,
      "url": "https://www.thetoolshed.ie/products/milwaukee-m18-fuel-4-5-rapid-stop-grinder-m18fsagv115xpdb-0",
@@ -1290,6 +1171,15 @@
      "in_stock": true,
      "gap": -28.95,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 202.95,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18-fsagv115xpdb-0-m18-fuel-115mm-variable-speed--braking-angle-grinder-bare-unit-/h13601",
+     "title": "M18 FSAGV115XPDB-0 M18 Fuel 115mm Variable Speed + Braking Angle Grinder, Bare Unit",
+     "in_stock": true,
+     "gap": -36.9,
+     "change": 20.29
     },
     {
      "competitor": "Powertool",
@@ -1647,12 +1537,12 @@
     },
     {
      "competitor": "Caulfield Industrial",
-     "price": 68.4,
+     "price": 76.0,
      "url": "https://www.caulfieldindustrial.com/p/sealey-s701g-14mm-set-up-spray-gun-professional-gravity-feed/p-e13953",
      "title": "S701G 1.4mm Set-up Spray Gun Professional Gravity Feed",
      "in_stock": true,
-     "gap": -6.96,
-     "change": 0.0
+     "gap": -14.56,
+     "change": 7.6
     },
     {
      "competitor": "Triace",
@@ -1767,15 +1657,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 90.0,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m12hb5-12v-5ah-high-output-red-litihum-battery/h15795",
-     "title": "M12HB5 12v 5ah High Output Red Litihum Battery",
-     "in_stock": true,
-     "gap": -15.65,
-     "change": 0.0
-    },
-    {
      "competitor": "Powertools Ireland",
      "price": 90.0,
      "url": "https://powertoolsireland.ie/products/m12hb5-12v-5ah-high-output-red-litihum-battery",
@@ -1801,6 +1682,15 @@
      "in_stock": true,
      "gap": -25.6,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 100.0,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m12hb5-12v-5ah-high-output-red-litihum-battery/h15795",
+     "title": "M12HB5 12v 5ah High Output Red Litihum Battery",
+     "in_stock": true,
+     "gap": -25.65,
+     "change": 10.0
     }
    ],
    "cheapest": "THMP",
@@ -1919,127 +1809,6 @@
    "cheapest_price": 68.99,
    "gap_eur": 10.96,
    "gap_pct": 13.7,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "MILWAUKEE QUIK-LOK HEDGE TRIMMER ATTACHMENT M18FOPH-HTA",
-   "sku": "M18FOPH-HTA",
-   "brand": "Milwaukee",
-   "rank": 11,
-   "price": 193.15,
-   "url": "https://toolforce.ie/milwaukee-quik-lok-hedge-trimmer-attachment-m18foph-hta/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4393/120054/m18foph_hta__01623_1630313869_1280_1280_1794473874__36248.1794968406.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 182.66,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-hta-m18-hedge-trimmer-attachment/h13791",
-     "title": "M18FOPH-HTA M18 Hedge Trimmer Attachment",
-     "in_stock": true,
-     "gap": 10.49,
-     "change": 0.0
-    },
-    {
-     "competitor": "THMP",
-     "price": 185.99,
-     "url": "https://thmp.ie/products/milwaukee-quik-lok-hedge-trimmer-attachment-m18foph-hta",
-     "title": "Milwaukee QUIK-LOK hedge trimmer attachment M18FOPH-HTA",
-     "in_stock": true,
-     "gap": 7.16,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 189.99,
-     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-hta-m18-hedge-trimmer-attachment-bare-unit/4932464959",
-     "title": "M18FOPH-HTA M18 Hedge Trimmer Attachment (Bare Unit)",
-     "in_stock": true,
-     "gap": 3.16,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 209.95,
-     "url": "https://mallowtools.ie/products/milwaukee-m18foph-hta-m18-hedge-trimmer-attachment-bare",
-     "title": "Milwaukee M18FOPH-HTA M18 Hedge Trimmer Attachment (Bare)",
-     "in_stock": true,
-     "gap": -16.8,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 219.0,
-     "url": "https://www.thetoolshed.ie/products/milwaukee-quik-lok-hedge-trimmer-attachment-m18-foph-hta",
-     "title": "Milwaukee M18FOPH-HTA Quik-Lok Hedge Trimmer Attachment - 508mm",
-     "in_stock": true,
-     "gap": -25.85,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 223.8,
-     "url": "https://munsterauto.ie/m18foph-hta-m18-fuel-outdoor/",
-     "title": "M18FOPH-HTA M18 FUEL Outdoor Power Head Hedge Trimmer Attachment (Attachment only)",
-     "in_stock": true,
-     "gap": -30.65,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 182.66,
-   "gap_eur": 10.49,
-   "gap_pct": 5.4,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee Quik-Lok Grass Trimmer Attachment M18FOPH-LTA",
-   "sku": "M18FOPH-LTA",
-   "brand": "Milwaukee",
-   "rank": 53,
-   "price": 153.95,
-   "url": "https://toolforce.ie/milwaukee-quik-lok-grass-trimmer-attachment-m18foph-lta/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48120/154812/milwaukee_m18foph__87567_1772020205_1280_1794701504__51092.1795131685.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 143.91,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-lta-m18-fuel-line-trimmer-attachment-bare-unit-/h14374",
-     "title": "M18FOPH-LTA M18 FUEL Line Trimmer Attachment, Bare Unit",
-     "in_stock": null,
-     "gap": 10.04,
-     "change": 0.0
-    },
-    {
-     "competitor": "THMP",
-     "price": 145.99,
-     "url": "https://thmp.ie/products/milwaukee-quik-lok-grass-trimmer-attachment-m18foph-lta",
-     "title": "Milwaukee QUIK-LOK grass trimmer attachment M18FOPH-LTA",
-     "in_stock": true,
-     "gap": 7.96,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 159.95,
-     "url": "https://mallowtools.ie/products/milwaukee-m18foph-lta-fuel-line-trimmer-attachment-bare",
-     "title": "Milwaukee M18FOPH-LTA FUEL Line Trimmer Attachment (Bare)",
-     "in_stock": false,
-     "gap": -6.0,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 143.91,
-   "gap_eur": 10.04,
-   "gap_pct": 6.5,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2165,12 +1934,12 @@
     },
     {
      "competitor": "Caulfield Industrial",
-     "price": 105.16,
+     "price": 116.85,
      "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18b5-18-volt-50ah-battery/g13676",
      "title": "M18B5 18 Volt 5.0Ah Battery",
      "in_stock": false,
-     "gap": -28.74,
-     "change": 0.0
+     "gap": -40.43,
+     "change": 11.69
     }
    ],
    "cheapest": "THMP",
@@ -2285,15 +2054,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 165.99,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb547-xj-18_54-volt-xr-flexvolt-convertible-battery-pack-1-x-90ah-batteries/g14436",
-     "title": "DCB547-XJ 18/54 Volt XR Flexvolt Convertible Battery Pack, 1 x 9.0Ah Batteries",
-     "in_stock": true,
-     "gap": -6.32,
-     "change": 0.0
-    },
-    {
      "competitor": "Toolequip",
      "price": 179.0,
      "url": "https://toolequip.ie/shop/dewalt-dcb547-xj-xr-flexvolt-battery-54-18volt-9amp/",
@@ -2310,6 +2070,15 @@
      "in_stock": true,
      "gap": -19.33,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 184.44,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb547-xj-18_54-volt-xr-flexvolt-convertible-battery-pack-1-x-90ah-batteries/g14436",
+     "title": "DCB547-XJ 18/54 Volt XR Flexvolt Convertible Battery Pack, 1 x 9.0Ah Batteries",
+     "in_stock": true,
+     "gap": -24.77,
+     "change": 18.45
     },
     {
      "competitor": "Mallow Tools",
@@ -2343,80 +2112,6 @@
    "cheapest_price": 149.99,
    "gap_eur": 9.68,
    "gap_pct": 6.1,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "MILWAUKEE QUIK-LOK CHAINSAW ATTACHMENT M18FOPH-CSA",
-   "sku": "M18FOPH-CSA",
-   "brand": "Milwaukee",
-   "rank": 26,
-   "price": 170.15,
-   "url": "https://toolforce.ie/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1676/116681/m18foph_csa_1__88894_1630315490_1280_128_1794454956__84708.1794953016.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 160.51,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-csa-quik-lok-chainsaw-attachment/h13792",
-     "title": "M18FOPH-CSA QUIK-LOK Chainsaw Attachment",
-     "in_stock": null,
-     "gap": 9.64,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 179.95,
-     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-csa-quik-lok-chainsaw-attachment-bare-unit/4932464957",
-     "title": "M18FOPH-CSA QUIK-LOK Chainsaw Attachment (Bare Unit)",
-     "in_stock": null,
-     "gap": -9.8,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 179.95,
-     "url": "https://mallowtools.ie/products/milwaukee-m18foph-csa-quik-lok-chainsaw-attachment-bare",
-     "title": "Milwaukee M18FOPH-CSA QUIK-LOK Chainsaw Attachment (Bare)",
-     "in_stock": true,
-     "gap": -9.8,
-     "change": 0.0
-    },
-    {
-     "competitor": "THMP",
-     "price": 180.99,
-     "url": "https://thmp.ie/products/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa",
-     "title": "Milwaukee QUIK-LOK chainsaw attachment M18FOPH-CSA",
-     "in_stock": true,
-     "gap": -10.84,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 219.0,
-     "url": "https://www.thetoolshed.ie/products/milwaukee-quik-lok-chainsaw-attachment-m18-foph-csa",
-     "title": "Milwaukee M18FOPH-CSA QUIK-LOK Chainsaw Attachment - 254mm",
-     "in_stock": true,
-     "gap": -48.85,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 221.34,
-     "url": "https://munsterauto.ie/m18foph-csa-m18-fuel-outdoor/",
-     "title": "M18FOPH-CSA M18 FUEL Outdoor Power Head Attachment Chain Saw Attachment (Attachment only)",
-     "in_stock": true,
-     "gap": -51.19,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 160.51,
-   "gap_eur": 9.64,
-   "gap_pct": 5.7,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2647,6 +2342,53 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee Quik-Lok Grass Trimmer Attachment M18FOPH-LTA",
+   "sku": "M18FOPH-LTA",
+   "brand": "Milwaukee",
+   "rank": 53,
+   "price": 153.95,
+   "url": "https://toolforce.ie/milwaukee-quik-lok-grass-trimmer-attachment-m18foph-lta/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/48120/154812/milwaukee_m18foph__87567_1772020205_1280_1794701504__51092.1795131685.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 145.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-lok-grass-trimmer-attachment-m18foph-lta",
+     "title": "Milwaukee QUIK-LOK grass trimmer attachment M18FOPH-LTA",
+     "in_stock": true,
+     "gap": 7.96,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 159.9,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-lta-m18-fuel-line-trimmer-attachment-bare-unit-/h14374",
+     "title": "M18FOPH-LTA M18 FUEL Line Trimmer Attachment, Bare Unit",
+     "in_stock": null,
+     "gap": -5.95,
+     "change": 15.99
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 159.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18foph-lta-fuel-line-trimmer-attachment-bare",
+     "title": "Milwaukee M18FOPH-LTA FUEL Line Trimmer Attachment (Bare)",
+     "in_stock": false,
+     "gap": -6.0,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 145.99,
+   "gap_eur": 7.96,
+   "gap_pct": 5.2,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18 3Ah High Output Battery M18HB3",
    "sku": "M18HB3",
    "brand": "Milwaukee",
@@ -2706,6 +2448,80 @@
    "cheapest_price": 79.99,
    "gap_eur": 7.96,
    "gap_pct": 9.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "MILWAUKEE QUIK-LOK HEDGE TRIMMER ATTACHMENT M18FOPH-HTA",
+   "sku": "M18FOPH-HTA",
+   "brand": "Milwaukee",
+   "rank": 11,
+   "price": 193.15,
+   "url": "https://toolforce.ie/milwaukee-quik-lok-hedge-trimmer-attachment-m18foph-hta/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4393/120054/m18foph_hta__01623_1630313869_1280_1280_1794473874__36248.1794968406.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "THMP",
+     "price": 185.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-lok-hedge-trimmer-attachment-m18foph-hta",
+     "title": "Milwaukee QUIK-LOK hedge trimmer attachment M18FOPH-HTA",
+     "in_stock": true,
+     "gap": 7.16,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 189.99,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-hta-m18-hedge-trimmer-attachment-bare-unit/4932464959",
+     "title": "M18FOPH-HTA M18 Hedge Trimmer Attachment (Bare Unit)",
+     "in_stock": true,
+     "gap": 3.16,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 202.95,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-hta-m18-hedge-trimmer-attachment/h13791",
+     "title": "M18FOPH-HTA M18 Hedge Trimmer Attachment",
+     "in_stock": true,
+     "gap": -9.8,
+     "change": 20.29
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 209.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18foph-hta-m18-hedge-trimmer-attachment-bare",
+     "title": "Milwaukee M18FOPH-HTA M18 Hedge Trimmer Attachment (Bare)",
+     "in_stock": true,
+     "gap": -16.8,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 219.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-quik-lok-hedge-trimmer-attachment-m18-foph-hta",
+     "title": "Milwaukee M18FOPH-HTA Quik-Lok Hedge Trimmer Attachment - 508mm",
+     "in_stock": true,
+     "gap": -25.85,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 223.8,
+     "url": "https://munsterauto.ie/m18foph-hta-m18-fuel-outdoor/",
+     "title": "M18FOPH-HTA M18 FUEL Outdoor Power Head Hedge Trimmer Attachment (Attachment only)",
+     "in_stock": true,
+     "gap": -30.65,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 185.99,
+   "gap_eur": 7.16,
+   "gap_pct": 3.7,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -2816,15 +2632,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 34.22,
-     "url": "https://www.caulfieldindustrial.com/p/sealey-ak219-42-piece-3_8-and-1_2-drive-hex_spline-bit-set/p-e02837",
-     "title": "AK219 42 Piece 3/8\" and 1/2\" Drive Hex/Spline Bit Set",
-     "in_stock": true,
-     "gap": -1.06,
-     "change": 0.0
-    },
-    {
      "competitor": "One Stop Motorshop",
      "price": 35.5,
      "url": "https://onestopmotorshop.ie/products/sealey-hex-spline-bit-set",
@@ -2832,50 +2639,21 @@
      "in_stock": true,
      "gap": -2.34,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 38.02,
+     "url": "https://www.caulfieldindustrial.com/p/sealey-ak219-42-piece-3_8-and-1_2-drive-hex_spline-bit-set/p-e02837",
+     "title": "AK219 42 Piece 3/8\" and 1/2\" Drive Hex/Spline Bit Set",
+     "in_stock": true,
+     "gap": -4.86,
+     "change": 3.8
     }
    ],
    "cheapest": "Munster Auto",
    "cheapest_price": 27.0,
    "gap_eur": 6.16,
    "gap_pct": 18.6,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Sealey Letter & Number Punch Set 36pc 8mm AK8297",
-   "sku": "AK8297",
-   "brand": "Sealey",
-   "rank": 99,
-   "price": 38.95,
-   "url": "https://toolforce.ie/letter-number-punch-set-36pc-8mm-ak8297/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40901/137148/AK8297__20834_1662128990_1280_1280_1794606283__62954.1795052067.png?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 33.15,
-     "url": "https://www.caulfieldindustrial.com/p/sealey-ak8297-letter-and-number-punch-set-8mm-36-piece-set/h03640",
-     "title": "AK8297 Letter & Number Punch Set, 8mm 36 Piece Set",
-     "in_stock": true,
-     "gap": 5.8,
-     "change": 0.0
-    },
-    {
-     "competitor": "Triace",
-     "price": 45.61,
-     "url": "https://www.triace.ie/p/workshop-tools-equipment/letter-number-punch-set-36pc-8mm/",
-     "title": "Letter &amp; Number Punch Set 8mm 36pc",
-     "in_stock": true,
-     "gap": -6.66,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 33.15,
-   "gap_eur": 5.8,
-   "gap_pct": 14.9,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3013,15 +2791,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 132.83,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb546-xj-18_54-volt-xr-flexvolt-battery-pack-1-x-60ah-batteries/g13595",
-     "title": "DCB546-XJ 18/54 Volt XR Flexvolt Battery Pack, 1 x 6.0Ah Batteries",
-     "in_stock": true,
-     "gap": -7.93,
-     "change": 0.0
-    },
-    {
      "competitor": "Toolequip",
      "price": 139.0,
      "url": "https://toolequip.ie/shop/dewalt-dcb546-xj-battery-flexvolt-li-ion-6amp-18-54v/",
@@ -3038,6 +2807,15 @@
      "in_stock": true,
      "gap": -15.32,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 147.59,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb546-xj-18_54-volt-xr-flexvolt-battery-pack-1-x-60ah-batteries/g13595",
+     "title": "DCB546-XJ 18/54 Volt XR Flexvolt Battery Pack, 1 x 6.0Ah Batteries",
+     "in_stock": true,
+     "gap": -22.69,
+     "change": 14.76
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -3071,98 +2849,6 @@
    "cheapest_price": 119.99,
    "gap_eur": 4.91,
    "gap_pct": 3.9,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt DCMPH566N-XJ 18v XR Cordless Pole Hedge Trimmer",
-   "sku": "DCMPH566N-XJ",
-   "brand": "DeWalt",
-   "rank": 71,
-   "price": 278.95,
-   "url": "https://toolforce.ie/dewalt-dcmph566n-xj-18v-xr-cordless-pole-hedge-trimmer/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51167/171611/DCMPH566N_XJ_1__89083_1782648805_1280_12_1794771932__63906.1795202333.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 275.64,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcmph566n-xj-18v-pole-hedge-trimmer-body-only/g14961",
-     "title": "DCMPH566N-XJ 18v Pole Hedge Trimmer Body Only",
-     "in_stock": true,
-     "gap": 3.31,
-     "change": 0.0
-    },
-    {
-     "competitor": "Tool Depot Ireland",
-     "price": 299.0,
-     "url": "https://www.tooldepotireland.ie/product/dewalt-dcmph566n-xr-pole-hedge-trimmer-18v-body-only/",
-     "title": "DEWALT DCMPH566N XR Pole Hedge Trimmer 18V Body Only",
-     "in_stock": true,
-     "gap": -20.05,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 299.95,
-     "url": "https://www.toolfix.ie/p/dewalt-dcmph566n-xj-18v-pole-hedge-trimmer-bare-unit/dcmph566n-xj",
-     "title": "DCMPH566N-XJ 18V Pole Hedge Trimmer (Bare Unit)",
-     "in_stock": true,
-     "gap": -21.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertool",
-     "price": 306.27,
-     "url": "https://www.powertool.ie/p/dewalt-dcmph566n---18v-xr-pole-hedge-trimmer---bare-unit/dcmph566n",
-     "title": "DCMPH566N - 18v XR Pole Hedge Trimmer - Bare unit",
-     "in_stock": true,
-     "gap": -27.32,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 309.95,
-     "url": "https://mallowtools.ie/products/dcmph566n-xr-pole-hedge-trimmer-18v-bare-unit",
-     "title": "DeWalt DCMPH566N XR Pole Hedge Trimmer 18V (Bare Unit)",
-     "in_stock": true,
-     "gap": -31.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 330.99,
-     "url": "https://www.thetoolshed.ie/products/dewalt-dcmph566n-18v-xr-pole-hedge-trimmer",
-     "title": "DeWalt DCMPH566N 18V XR Pole Hedge Trimmer - 550mm",
-     "in_stock": true,
-     "gap": -52.04,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolequip",
-     "price": 332.1,
-     "url": "https://toolequip.ie/shop/dewalt-dcmph566n-xj-18volt-pole-angled-hedge-trimmer-body-only/",
-     "title": "Dewalt 18volt Pole Angled Hedge Trimmer Body Only DCMPH566N-XJ",
-     "in_stock": true,
-     "gap": -53.15,
-     "change": 0.0
-    },
-    {
-     "competitor": "Carey Tools",
-     "price": 363.65,
-     "url": "https://www.careytools.com/products/125050",
-     "title": "DCMPH566N XR Pole Hedge Trimmer 18V Bare Unit",
-     "in_stock": true,
-     "gap": -84.7,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 275.64,
-   "gap_eur": 3.31,
-   "gap_pct": 1.2,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3248,6 +2934,44 @@
    "cheapest_price": 40.53,
    "gap_eur": 2.42,
    "gap_pct": 5.6,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Letter & Number Punch Set 36pc 8mm AK8297",
+   "sku": "AK8297",
+   "brand": "Sealey",
+   "rank": 99,
+   "price": 38.95,
+   "url": "https://toolforce.ie/letter-number-punch-set-36pc-8mm-ak8297/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40901/137148/AK8297__20834_1662128990_1280_1280_1794606283__62954.1795052067.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 36.84,
+     "url": "https://www.caulfieldindustrial.com/p/sealey-ak8297-letter-and-number-punch-set-8mm-36-piece-set/h03640",
+     "title": "AK8297 Letter & Number Punch Set, 8mm 36 Piece Set",
+     "in_stock": true,
+     "gap": 2.11,
+     "change": 3.69
+    },
+    {
+     "competitor": "Triace",
+     "price": 45.61,
+     "url": "https://www.triace.ie/p/workshop-tools-equipment/letter-number-punch-set-36pc-8mm/",
+     "title": "Letter &amp; Number Punch Set 8mm 36pc",
+     "in_stock": true,
+     "gap": -6.66,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 36.84,
+   "gap_eur": 2.11,
+   "gap_pct": 5.4,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3368,12 +3092,12 @@
     },
     {
      "competitor": "Caulfield Industrial",
-     "price": 125.05,
+     "price": 138.95,
      "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18b2-18-volt-red-lithium-ion-battery-pack-1-x-20ah-batteries/e13985",
      "title": "M18B2 18 Volt Red Lithium-Ion Battery Pack, 1 x 2.0Ah Batteries",
      "in_stock": true,
-     "gap": -70.1,
-     "change": 0.0
+     "gap": -84.0,
+     "change": 13.9
     }
    ],
    "cheapest": "Toolequip",
@@ -3507,7 +3231,7 @@
      "title": "DCMBL562N-XJ 18V XR Brushless Blower, Bare Unit",
      "in_stock": true,
      "gap": -4.1,
-     "change": 19.06
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -3722,6 +3446,116 @@
    "match_margin_pct": null
   },
   {
+   "name": "Milwaukee M18 Fuel High-Torque Impact Wrench 1/2\" Dr Kit With One-Key",
+   "sku": "M18ONEFHIWF12-502X",
+   "brand": "Milwaukee",
+   "rank": 33,
+   "price": 559.95,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-high-torque-impact-wrench-1-2-dr-kit-with-one-key/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4475/120216/milwaukee_m18onefhiwf12_one_key__62313_1_1794474292__96958.1794968608.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Keans",
+     "price": 549.0,
+     "url": "https://www.keanscm.ie/products/milwaukee-m18onefhiwf12-502x-fuel-one-key-1-2-impact-wrench-2x5ah",
+     "title": "Milwaukee M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
+     "in_stock": false,
+     "gap": 10.95,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 565.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m18onefhiwf12-502x-fuel-one-key-high-torque-impact-wrench-kit-1-2",
+     "title": "Milwaukee M18ONEFHIWF12-502X Fuel One-Key High Torque Impact Wrench Kit - 1/2\"",
+     "in_stock": true,
+     "gap": -5.05,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 565.74,
+     "url": "https://munsterauto.ie/m18onefhiwf12-502x-fuel-one-key-1-2-impact-wrench-2x5ah/",
+     "title": "M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
+     "in_stock": true,
+     "gap": -5.79,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 569.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18onefhiwf12-502x-fuel-one-key-1_2-impact-wrench-2x5ah/4933459728",
+     "title": "M18ONEFHIWF12-502X FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah)",
+     "in_stock": true,
+     "gap": -10.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 569.95,
+     "url": "https://mallowtools.ie/products/milwaukee-18v-1-2-fhiwf-fuel-impact-wrench-2-x-5ah",
+     "title": "Milwaukee M18ONEFHIWF12-502X 1/2'' Impact Wrench (x2 5Ah)",
+     "in_stock": true,
+     "gap": -10.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "THMP",
+     "price": 577.99,
+     "url": "https://thmp.ie/products/milwaukeefuel-one-key-1-2-impact-wrench-2x5ah-m18onefhiwf12-502x",
+     "title": "Milwaukee FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah) M18ONEFHIWF12-502X",
+     "in_stock": true,
+     "gap": -18.04,
+     "change": 0.0
+    },
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 595.0,
+     "url": "https://www.tooldepotireland.ie/product/milwaukee-m18onefhiwf12-502x-m18-one-key-fuel-high-torque-1-2-impact-wrench-with-friction-ring/",
+     "title": "Milwaukee M18ONEFHIWF12-502X M18 One Key Fuel High-Torque 1/2&#8243; Impact Wrench With Friction Ring",
+     "in_stock": true,
+     "gap": -35.05,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 596.55,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18onefhiwf12-502x-fuel-high-torque-1_2-impact-wrench-with-friction-2-x-50ah-batteries/g14047",
+     "title": "M18ONEFHIWF12-502X Fuel High-Torque 1/2\" Impact Wrench with Friction, 2 x 5.0Ah Batteries",
+     "in_stock": true,
+     "gap": -36.6,
+     "change": 59.66
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 597.66,
+     "url": "https://www.toolguy.ie/p/4933459728-milwaukee-m18onefhiwf12-502x-one-key-1_2-impact-wrench-2-x-50ah-batteries/4933459728",
+     "title": "4933459728 Milwaukee M18ONEFHIWF12-502X ONE-KEY 1/2\" Impact Wrench (2 x 5.0Ah Batteries)",
+     "in_stock": true,
+     "gap": -37.71,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 599.0,
+     "url": "https://toolequip.ie/shop/milwaukee-m18onefhiwf12-502x-one-key-impact-wrench-1-2drive-18v-kit/",
+     "title": "Milwaukee M18ONEFHIWF12-502X One Key 1/2&#8243; Impact Wrench 18V Kit",
+     "in_stock": true,
+     "gap": -39.05,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "The Tool Shed",
+   "cheapest_price": 565.0,
+   "gap_eur": -5.05,
+   "gap_pct": -0.9,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Keans",
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee M18  High Power LED Search light M18SLED-0",
    "sku": "M18SLED-0",
    "brand": "Milwaukee",
@@ -3777,15 +3611,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 132.83,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18sled-0-18v-led-search-light-bare-unit/g13739",
-     "title": "M18SLED-0 18V LED Search Light, Bare Unit",
-     "in_stock": true,
-     "gap": -15.41,
-     "change": 0.0
-    },
-    {
      "competitor": "One Stop Motorshop",
      "price": 143.61,
      "url": "https://onestopmotorshop.ie/products/milwaukee-m18-sled-0-m18-trueview-led-spot-light-bare-unit-no-batteries-or-charger-4933459159",
@@ -3793,6 +3618,15 @@
      "in_stock": true,
      "gap": -26.19,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 147.59,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18sled-0-18v-led-search-light-bare-unit/g13739",
+     "title": "M18SLED-0 18V LED Search Light, Bare Unit",
+     "in_stock": true,
+     "gap": -30.17,
+     "change": 14.76
     },
     {
      "competitor": "The Tool Shed",
@@ -4027,6 +3861,80 @@
    "cheapest_price": 34.94,
    "gap_eur": -7.94,
    "gap_pct": -29.4,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "MILWAUKEE QUIK-LOK CHAINSAW ATTACHMENT M18FOPH-CSA",
+   "sku": "M18FOPH-CSA",
+   "brand": "Milwaukee",
+   "rank": 26,
+   "price": 170.15,
+   "url": "https://toolforce.ie/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1676/116681/m18foph_csa_1__88894_1630315490_1280_128_1794454956__84708.1794953016.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 178.35,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-csa-quik-lok-chainsaw-attachment/h13792",
+     "title": "M18FOPH-CSA QUIK-LOK Chainsaw Attachment",
+     "in_stock": null,
+     "gap": -8.2,
+     "change": 17.84
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 179.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18foph-csa-quik-lok-chainsaw-attachment-bare-unit/4932464957",
+     "title": "M18FOPH-CSA QUIK-LOK Chainsaw Attachment (Bare Unit)",
+     "in_stock": null,
+     "gap": -9.8,
+     "change": 0.0
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 179.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18foph-csa-quik-lok-chainsaw-attachment-bare",
+     "title": "Milwaukee M18FOPH-CSA QUIK-LOK Chainsaw Attachment (Bare)",
+     "in_stock": true,
+     "gap": -9.8,
+     "change": 0.0
+    },
+    {
+     "competitor": "THMP",
+     "price": 180.99,
+     "url": "https://thmp.ie/products/milwaukee-quik-lok-chainsaw-attachment-m18foph-csa",
+     "title": "Milwaukee QUIK-LOK chainsaw attachment M18FOPH-CSA",
+     "in_stock": true,
+     "gap": -10.84,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 219.0,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-quik-lok-chainsaw-attachment-m18-foph-csa",
+     "title": "Milwaukee M18FOPH-CSA QUIK-LOK Chainsaw Attachment - 254mm",
+     "in_stock": true,
+     "gap": -48.85,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 221.34,
+     "url": "https://munsterauto.ie/m18foph-csa-m18-fuel-outdoor/",
+     "title": "M18FOPH-CSA M18 FUEL Outdoor Power Head Attachment Chain Saw Attachment (Attachment only)",
+     "in_stock": true,
+     "gap": -51.19,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 178.35,
+   "gap_eur": -8.2,
+   "gap_pct": -4.8,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -4284,7 +4192,7 @@
      "title": "M18FAC-0 18V Fuel Air Compressor, Bare Unit",
      "in_stock": true,
      "gap": -123.72,
-     "change": 65.8
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -4463,6 +4371,98 @@
    "cheapest_price": 152.15,
    "gap_eur": -19.2,
    "gap_pct": -14.4,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt DCMPH566N-XJ 18v XR Cordless Pole Hedge Trimmer",
+   "sku": "DCMPH566N-XJ",
+   "brand": "DeWalt",
+   "rank": 71,
+   "price": 278.95,
+   "url": "https://toolforce.ie/dewalt-dcmph566n-xj-18v-xr-cordless-pole-hedge-trimmer/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51167/171611/DCMPH566N_XJ_1__89083_1782648805_1280_12_1794771932__63906.1795202333.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Tool Depot Ireland",
+     "price": 299.0,
+     "url": "https://www.tooldepotireland.ie/product/dewalt-dcmph566n-xr-pole-hedge-trimmer-18v-body-only/",
+     "title": "DEWALT DCMPH566N XR Pole Hedge Trimmer 18V Body Only",
+     "in_stock": true,
+     "gap": -20.05,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 299.95,
+     "url": "https://www.toolfix.ie/p/dewalt-dcmph566n-xj-18v-pole-hedge-trimmer-bare-unit/dcmph566n-xj",
+     "title": "DCMPH566N-XJ 18V Pole Hedge Trimmer (Bare Unit)",
+     "in_stock": true,
+     "gap": -21.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "Powertool",
+     "price": 306.27,
+     "url": "https://www.powertool.ie/p/dewalt-dcmph566n---18v-xr-pole-hedge-trimmer---bare-unit/dcmph566n",
+     "title": "DCMPH566N - 18v XR Pole Hedge Trimmer - Bare unit",
+     "in_stock": true,
+     "gap": -27.32,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 306.27,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcmph566n-xj-18v-pole-hedge-trimmer-body-only/g14961",
+     "title": "DCMPH566N-XJ 18v Pole Hedge Trimmer Body Only",
+     "in_stock": true,
+     "gap": -27.32,
+     "change": 30.63
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 309.95,
+     "url": "https://mallowtools.ie/products/dcmph566n-xr-pole-hedge-trimmer-18v-bare-unit",
+     "title": "DeWalt DCMPH566N XR Pole Hedge Trimmer 18V (Bare Unit)",
+     "in_stock": true,
+     "gap": -31.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 330.99,
+     "url": "https://www.thetoolshed.ie/products/dewalt-dcmph566n-18v-xr-pole-hedge-trimmer",
+     "title": "DeWalt DCMPH566N 18V XR Pole Hedge Trimmer - 550mm",
+     "in_stock": true,
+     "gap": -52.04,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 332.1,
+     "url": "https://toolequip.ie/shop/dewalt-dcmph566n-xj-18volt-pole-angled-hedge-trimmer-body-only/",
+     "title": "Dewalt 18volt Pole Angled Hedge Trimmer Body Only DCMPH566N-XJ",
+     "in_stock": true,
+     "gap": -53.15,
+     "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 363.65,
+     "url": "https://www.careytools.com/products/125050",
+     "title": "DCMPH566N XR Pole Hedge Trimmer 18V Bare Unit",
+     "in_stock": true,
+     "gap": -84.7,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Tool Depot Ireland",
+   "cheapest_price": 299.0,
+   "gap_eur": -20.05,
+   "gap_pct": -7.2,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -4689,7 +4689,7 @@
      "title": "DCB549-XJ 18V/54V 15.0Ah XR FLEXVOLT Battery",
      "in_stock": true,
      "gap": -32.89,
-     "change": 35.05
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -5165,24 +5165,14 @@
    "url": "https://toolforce.ie/milwaukee-fixtec-to-sds-replacement-chuck-adapter-4932352299/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/42800/142104/4932352299__53678_1757587426_1280_1280_1794636069__06275.1795075203.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Munster Auto",
-     "price": 33.15,
-     "url": "https://munsterauto.ie/4932352299-fixtec-sds-chuck-adaptor/",
-     "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
-     "in_stock": false,
-     "gap": 13.8,
-     "change": 0.0
-    }
-   ],
+   "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
    "gap_eur": null,
    "gap_pct": null,
    "undercut": false,
-   "hold": true,
-   "hold_by": "Munster Auto",
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
