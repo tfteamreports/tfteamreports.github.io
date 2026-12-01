@@ -730,7 +730,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
     <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
     <span class="cfil" id="cfil" hidden></span>
     <input type="search" id="q" placeholder="Search product or part number">
-    <button class="btn" id="csv">Download CSV</button>
+    <button class="btn" id="csv" title="Spreadsheet of the rows shown, opens in Excel">Download spreadsheet</button>
     <button class="btn red" id="prt">Print / PDF report</button>
   </div>
 
@@ -1114,13 +1114,16 @@ document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
   document.querySelectorAll("th").forEach(x => x.classList.remove("sorted","asc"));
   th.classList.add("sorted"); if (sortDir > 0) th.classList.add("asc"); render(); });
 document.getElementById("csv").onclick = () => {
-  const head = ["Product","SKU","Our price","Cheapest competitor","Their price","Gap EUR","Gap %","Our URL","Their URL"];
+  const head = ["Product","SKU","Brand","Toolforce price","Cheapest rival","Rival price","Match at","Gap EUR","Gap %","Rival stock","Rivals cheaper","Toolforce URL","Rival URL"];
   const lines = rowsFor().map(p => { const c = p.competitors.find(x => x.competitor === p.cheapest) || {};
-    return [p.name, p.sku, p.price, p.cheapest || "", p.cheapest_price ?? "", p.gap_eur ?? "", p.gap_pct ?? "", p.url, c.url || ""]
+    const n = p.competitors.filter(x => x.gap > 0.5 && x.in_stock !== false).length;
+    return [p.name, p.sku, p.brand || "", p.price, p.cheapest || "", p.cheapest_price ?? "", p.undercut ? p.cheapest_price : "", p.gap_eur ?? "", p.gap_pct ?? "",
+      c.in_stock === false ? "Out of stock" : (c.competitor ? "In stock" : ""), n, p.url, c.url || ""]
       .map(v => '"' + String(v).replace(/"/g,'""') + '"').join(","); });
-  const blob = new Blob([[head.join(","), ...lines].join("\n")], {type:"text/csv"});
+  const blob = new Blob(["\ufeff" + [head.join(","), ...lines].join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const tag = {under:"undercuts",matched:"matched",all:"all"}[view] || "prices";
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-  a.download = "toolforce-undercuts.csv"; a.click(); };
+  a.download = `toolforce-${tag}${brandF ? "-" + brandF.toLowerCase().replace(/\W+/g,"-") : ""}-${new Date().toISOString().slice(0,10)}.csv`; a.click(); };
 </script>
 <script>
 (function(){
