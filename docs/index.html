@@ -35,7 +35,15 @@
   .kpi.hot{border-top:4px solid var(--red)} .kpi.hot b{color:var(--red)}
   /* competitor strip */
   h2{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin:26px 0 10px}
-  .comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  #comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  td.comps{display:table-cell}
+  .cplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:22px;row-gap:2px}
+  .cplist .cp{font-size:13.5px;padding:3px 0;border-bottom:1px dashed #eee}
+  .cplist .sfx{justify-self:start;margin-top:4px}
+  .cplist .xtra{display:none}.cplist.open .xtra{display:flex}.cplist.open .cpmore{display:none}
+  .cpmore{grid-column:1/-1;justify-self:start;margin-top:4px;background:none;border:1px solid var(--line);border-radius:4px;padding:3px 10px;font:600 12px Karla,sans-serif;color:var(--ink);cursor:pointer}.cpmore:hover{border-color:var(--red);color:var(--red)}
+  @media print{.cplist .xtra{display:flex}.cpmore{display:none}}
+  td.pname{width:30%;min-width:300px}
   .comp{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
   .comp:hover,.comp.on{border-color:var(--red)}
   .comp .n{font-family:Montserrat,sans-serif;font-weight:700;color:var(--ink)}
@@ -146,7 +154,7 @@
     td{border:0;padding:3px 0}
     td.num{text-align:left}
     td[data-l]::before{content:attr(data-l);display:inline-block;width:110px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-    td.comps{padding:8px 0}
+    td.comps{padding:8px 0;display:block}
     .pct{display:inline;margin-left:8px}
     .tabs{width:100%} .tab{flex:1;padding:10px 6px}
   }
@@ -273,7 +281,7 @@
     .drop{flex:none;padding:6px;transform:none!important}
     .drop .thumb{width:32px;height:32px;flex-basis:32px}
     .sec{margin-top:14px;break-inside:auto}
-    .comps{grid-template-columns:repeat(4,1fr);gap:6px}
+    #comps{grid-template-columns:repeat(4,1fr);gap:6px}
     #products{break-before:page}
     th{position:static;font-size:9px;padding:6px 8px}
     td{padding:6px 8px}
@@ -332,10 +340,10 @@
   /* wide screens: use the space */
   @media (min-width:1400px){
     main{padding:22px 32px}.top .in,.snav .in,.hero .in,.ftband .in{padding-left:32px;padding-right:32px}.gs{padding:0 32px}.gres{left:32px;right:32px}
-    .kpis{gap:18px}.comps{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+    .kpis{gap:18px}#comps{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
     .drop{flex-basis:280px}
   }
-  @media (min-width:1800px){:root{--w:2400px}.comps{grid-template-columns:repeat(6,1fr)}}
+  @media (min-width:1800px){:root{--w:2400px}#comps{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
@@ -673,10 +681,11 @@ function render(){
   const rows = rowsFor();
   document.getElementById("empty").hidden = rows.length > 0;
   document.getElementById("rows").innerHTML = rows.map(p => {
-    const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map(c => {
+    const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map((c, i, all) => {
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
-      return `<div class="cp ${cls}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
+      const more = all.length > 6 && i >= 5 ? " xtra" : "";
+      return (i === 5 && more ? `<button class="cpmore" type="button">+${all.length - 5} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
     }).join("") || '<span class="oos">Not found at competitors</span>';
     const sf = SFX.items && SFX.items[p.sku];
     const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">Screwfix</a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
@@ -689,7 +698,7 @@ function render(){
     return `<tr class="${p.undercut ? "under" : ""}">
       <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span>${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></td>
       <td class="num" data-l="Our price"><span class="ours">${eur(p.price)}</span></td>
-      <td class="comps">${cs}${sfx}</td>
+      <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}</td>
       <td class="num" data-l="To match">${match}</td>
     </tr>`;
@@ -737,7 +746,7 @@ function openHistory(sku){
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
 }
 function closeHistory(){ document.getElementById("hmodal").hidden = true; document.body.style.overflow = ""; }
-document.getElementById("rows").addEventListener("click", e => { const b = e.target.closest(".hbtn, .spark"); if (!b) return;
+document.getElementById("rows").addEventListener("click", e => { const m = e.target.closest(".cpmore"); if (m) { m.closest(".cplist").classList.add("open"); return; } const b = e.target.closest(".hbtn, .spark"); if (!b) return;
   const sku = b.dataset.sku || b.closest("td").querySelector(".hbtn")?.dataset.sku; if (sku) openHistory(sku); });
 document.getElementById("hx").onclick = closeHistory;
 document.getElementById("hmodal").addEventListener("click", e => { if (e.target.id === "hmodal") closeHistory(); });
