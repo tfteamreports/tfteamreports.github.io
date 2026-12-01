@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T04:53:10Z",
+ "updated_utc": "2026-12-01T05:52:20Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -1125,7 +1125,7 @@
      "title": "Milwaukee M18FSAGV115XPDB-0 18v brushless 115mm Angle Grinder Body Only",
      "in_stock": true,
      "gap": 1.05,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -1867,7 +1867,7 @@
      "title": "Milwaukee M18B5 18volt Li-ion battery 5amp",
      "in_stock": true,
      "gap": -8.58,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertools Ireland",
