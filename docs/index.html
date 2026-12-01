@@ -789,6 +789,15 @@ html.dark .ipanel .itab:hover,html.dark .ipanel .since .svc:not(.z):hover{backgr
 .ipanel .svc.on{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}.ipanel .svc.on .ic{background:#fff!important;color:var(--red)!important}
 .ipanel .svc.z{opacity:.45;cursor:default}
 html.dark .ipanel .svc{background:#202329;color:#ececec;border-color:#3a3f47}
+
+/* sort as a dropdown at the end of the button row, only for Undercut now (user 14:47 1 Dec) */
+.ipanel .umode{display:none!important}
+.usortw{margin-left:auto;display:none;align-items:center;gap:8px;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.ipanel:has(.ipane[data-p="urgent"].on) .usortw{display:inline-flex}
+.usortw select{border:1px solid #d6d6d6;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;padding:8px 28px 8px 10px;cursor:pointer;appearance:auto}
+.usortw select:hover,.usortw select:focus{border-color:#111;outline:0}
+html.dark .usortw select{background:#202329;color:#ececec;border-color:#3a3f47}
+@media print{.usortw{display:none!important}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -847,7 +856,7 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
-      </div></div>
+      </div><label class="usortw" id="usortw">Sort <select id="usort"><option value="new">Newest first</option><option value="pri">Priority</option><option value="gap">Biggest gap</option></select></label></div>
       <div class="since" id="since"></div>
       <div class="ipane" data-p="since"><p class="idesc"><span id="sdesc"></span> Click a row for its price history.<button type="button" class="svx" id="svx">× Clear</button></p><section class="drops" id="sincel"></section></div>
       <div class="ipane on" data-p="urgent"><p class="idesc"><span id="udesc">Top sellers where an in-stock rival beats Toolforce.</span> Click a row for its price history.<span class="umode"><button type="button" data-m="new">Newest first</button><button type="button" data-m="pri" title="Gap weighted by how well the item sells">Priority</button><button type="button" data-m="gap">Biggest gap</button></span></p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
@@ -1074,9 +1083,10 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>'; };
   drawUrg();
   // switch sort in place: no reload, page stays where it is, list fades over (user 14:33 1 Dec "make it smoother")
-  document.querySelectorAll(".umode button").forEach(b => b.onclick = () => { if (b.dataset.m === UMODE) return;
+  const us = document.getElementById("usort"); us.value = UMODE;
+  us.onchange = () => { const b = {dataset: {m: us.value}};
     UMODE = b.dataset.m; localStorage.setItem("tfumode3", UMODE); const box = document.getElementById("urgent");
-    box.style.opacity = 0; setTimeout(() => { usort(); drawUrg(); box.style.opacity = 1; }, 160); });
+    box.style.opacity = 0; setTimeout(() => { usort(); drawUrg(); box.style.opacity = 1; }, 160); };
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
       const lo = ins.length ? Math.min(...ins) : Infinity;
       const oos = p.competitors.filter(c => c.in_stock === false && c.price < p.price - 0.5 && c.price < lo - 0.5).sort((a,b) => a.price - b.price);
