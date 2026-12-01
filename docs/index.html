@@ -904,9 +904,10 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const vs = (a, b, n) => `<span class="ir-l">Toolforce</span> ${a} <span class="ir-arr">vs</span> <b>${b}</b> <span class="ir-l">${n}</span>`;
   const dur = (since, open) => { if (since == null) return '<span class="udur new">New this hour</span>';
     const h = (Date.now() - since) / 36e5;
-    if (h < 1.5 && !open) return '<span class="udur new">New this hour</span>';
+    if (open) return `<span class="udur" title="Undercut at every check since this item was first tracked">Undercut since tracking began</span>`;
+    if (h < 1.5) return '<span class="udur new">New this hour</span>';
     const t = h < 24 ? `${Math.round(h)} hour${Math.round(h) === 1 ? "" : "s"}` : `${Math.floor(h / 24)} day${Math.floor(h / 24) === 1 ? "" : "s"}`;
-    return `<span class="udur">Undercut ${open ? "at least " : "for "}${t}</span>`; };
+    return `<span class="udur">Undercut for ${t}</span>`; };
   document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals, since, open}) =>
     irow(p, "urg", `${dur(since, open)} ${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
       `<span class="gap bad">−${eur(p.gap_eur)}</span>`)).join("")
