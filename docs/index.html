@@ -843,12 +843,31 @@ html.dark #products .bar .tab{background:#202329;color:#ececec;border-color:#3a3
 </div>
 </form></div>
 <script>
-(function(){var H="9bd46a8fcb84e66a9a068e4d672f3512bb62fd4d0ca9938909bfad61d6f2d785",g=document.getElementById("gate");
-async function sha(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
-if(/[?&]lock/.test(location.search))localStorage.removeItem("tfGate");var ok=localStorage.getItem("tfGate")===H,nm=document.getElementById("gateName");if(ok&&localStorage.getItem("tfName")){g.remove();return}
-if(ok){document.getElementById("gpwf").style.display="none";nm.autofocus=true;setTimeout(function(){nm.focus()},50)}
+/* Data is published encrypted (AES-256-GCM, key = PBKDF2-SHA256 of the password, 300k iters, salt in data/salt.json).
+   The password is checked by decrypting latest.json; the derived key is remembered in localStorage (tfKey2). */
+(function(){var g=document.getElementById("gate"),nm=document.getElementById("gateName"),KS="tfKey2",kres,KP=new Promise(function(r){kres=r}),stored=false;
+function u8(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function b64(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function imp(raw){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"])}
+async function derive(pw){var s=await (await fetch("data/salt.json",{cache:"no-cache"})).json();var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:u8(s.salt),iterations:s.iter||300000},base,256))}
+async function dec(k,txt){var b=u8(txt.trim()),p=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12)));
+if(p[0]===31&&p[1]===139)p=new Uint8Array(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());return JSON.parse(new TextDecoder().decode(p))}
+async function getEnc(k,url,opt){var i=url.indexOf("?"),u=i<0?url+".enc":url.slice(0,i)+".enc"+url.slice(i),r=await fetch(u,opt);if(!r.ok)throw new Error("HTTP "+r.status);return dec(k,await r.text())}
+/* every data fetch goes through here: tfGet("data/x.json[?q]", fetchOpts) -> parsed JSON */
+window.tfGet=function(url,opt){return KP.then(function(k){return getEnc(k,url,opt)}).catch(function(e){if(e&&e.name==="OperationError"&&stored){localStorage.removeItem(KS);location.reload()}throw e})};
+localStorage.removeItem("tfGate");if(/[?&]lock/.test(location.search))localStorage.removeItem(KS);
+var raw=localStorage.getItem(KS),key=null;
+function done(k,n){localStorage.setItem("tfName",n);g.remove();kres(k);dispatchEvent(new Event("tfname"))}
+if(raw){stored=true;imp(u8(raw)).then(function(k){key=k;if(localStorage.getItem("tfName")){g.remove();kres(k)}}).catch(function(){localStorage.removeItem(KS);location.reload()});
+if(localStorage.getItem("tfName"))g.style.display="none";else{document.getElementById("gpwf").style.display="none";nm.autofocus=true;setTimeout(function(){nm.focus()},50)}}
+function err(t){var f=document.getElementById("gateForm");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");document.getElementById("gateErr").textContent=t}
 document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault();var n=nm.value.trim().replace(/\s+/g," ");if(!n){document.getElementById("gateErr").textContent="Please enter your name";nm.focus();return}
-if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStorage.setItem("tfGate",H);localStorage.setItem("tfName",n);g.remove();dispatchEvent(new Event("tfname"))}else{var f=document.getElementById("gateForm");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");document.getElementById("gateErr").textContent="Wrong password, try again"}};})();
+if(key){done(key,n);return}
+var btn=g.querySelector(".gbtn"),pw=document.getElementById("gatePw").value.trim();if(!pw){err("Wrong password, try again");return}
+btn.disabled=true;btn.textContent="CHECKING…";document.getElementById("gateErr").textContent="";
+try{var r=await derive(pw),k=await imp(r);await getEnc(k,"data/latest.json",{cache:"no-cache"});localStorage.setItem(KS,b64(r));stored=true;done(k,n)}
+catch(x){err(x&&x.name==="OperationError"?"Wrong password, try again":"Couldn't reach the data, try again in a minute")}
+finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 </script>
 
 <div class="top"><div class="in">
@@ -960,8 +979,8 @@ if(ok||await sha(document.getElementById("gatePw").value.trim())===H){localStora
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let trend = {}, SFX = {};
-const sfxP = fetch("data/screwfix.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { SFX = j || {}; }).catch(() => {});
-const trendP = fetch("data/trend.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(t => { trend = t || {}; }).catch(() => {});
+const sfxP = tfGet("data/screwfix.json", {cache: "no-cache"}).then(j => { SFX = j || {}; }).catch(() => {});
+const trendP = tfGet("data/trend.json", {cache: "no-cache"}).then(t => { trend = t || {}; }).catch(() => {});
 function spark(sku){
   const pts = (trend[sku] || []).filter(p => p[1] != null);
   if (pts.length < 2) return "";
@@ -988,7 +1007,7 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
   if (m < 1) return "just now"; if (m < 60) return m + " min ago";
   const h = Math.round(m / 60); return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago"; }
 
-Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cache"})).then(r => r.json()).then(d => {
+Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cache"})).then(d => {
   data = d;
   const t = parseTime(d.updated_utc);
   if (!isNaN(t)) {
@@ -1489,7 +1508,7 @@ document.getElementById("csv").onclick = () => {
 <script>
 (function(){
   var loaded=null, btn=document.getElementById("rfr");
-  function latest(){return fetch("data/latest.json?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){return d.updated_utc})}
+  function latest(){return tfGet("data/latest.json?ts="+Date.now(),{cache:"no-store"}).then(function(d){return d.updated_utc})}
   latest().then(function(u){loaded=u}).catch(function(){});
   function bar(msg,act){var b=document.getElementById("newbar");if(!b){b=document.createElement("div");b.id="newbar";document.body.appendChild(b)}
     b.innerHTML="<span>"+msg+"</span>"+(act?"<button>Show</button>":"");b.style.display="flex";
@@ -1552,7 +1571,7 @@ document.getElementById("csv").onclick = () => {
   document.querySelectorAll("#trange button").forEach(function(b){b.classList.toggle("on",b.dataset.r===RANGE);b.onclick=function(){RANGE=b.dataset.r;localStorage.setItem("tfrange",RANGE);
     document.querySelectorAll("#trange button").forEach(function(x){x.classList.toggle("on",x===b)});paint()}});
   var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(paint,200)});
-  fetch("data/trend.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(t){RAW=t;paint()}).catch(function(){});
+  tfGet("data/trend.json",{cache:"no-cache"}).then(function(t){RAW=t;paint()}).catch(function(){});
 })();
 
 // ---- Global search: any product, part number, brand or rival ----

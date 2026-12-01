@@ -1,2 +1,6 @@
 __pycache__/
 .venv/
+# price data is committed only as encrypted *.json.enc (scraper/crypt.py)
+docs/data/*.json
+!docs/data/salt.json
+docs/data/history/*.json
