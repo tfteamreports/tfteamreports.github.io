@@ -38,21 +38,21 @@
   {
    "name": "Powertool",
    "requests": 134,
-   "errors": 0,
+   "errors": 1,
    "found": 21,
    "status": "ok"
   },
   {
    "name": "Toolfix",
    "requests": 122,
-   "errors": 0,
+   "errors": 1,
    "found": 33,
    "status": "ok"
   },
   {
    "name": "ToolGuy",
    "requests": 132,
-   "errors": 0,
+   "errors": 1,
    "found": 30,
    "status": "ok"
   },
@@ -73,7 +73,7 @@
   {
    "name": "Joe McKenna",
    "requests": 151,
-   "errors": 0,
+   "errors": 1,
    "found": 3,
    "status": "ok"
   },
@@ -127,6 +127,13 @@
    "status": "ok"
   },
   {
+   "name": "MDS Tools",
+   "requests": 121,
+   "errors": 0,
+   "found": 19,
+   "status": "ok"
+  },
+  {
    "name": "Powertools Ireland",
    "requests": 120,
    "errors": 0,
@@ -134,7 +141,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T11:06:56Z",
+ "updated_utc": "2026-12-01T11:35:54Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -154,13 +161,14 @@
   "Keans",
   "Tool Source",
   "DW Tool Shop",
+  "MDS Tools",
   "Powertools Ireland"
  ],
  "summary": {
   "checked": 100,
   "matched": 87,
-  "undercut": 50,
-  "hold": 6,
+  "undercut": 51,
+  "hold": 7,
   "biggest_gap_eur": 69.68
  },
  "products": [
@@ -217,13 +225,51 @@
      "title": "Makita DUN461WZ 18V LXT Pole Hedge Trimmer - Body Only",
      "in_stock": true,
      "gap": 47.68,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
    "cheapest_price": 199.95,
    "gap_eur": 69.68,
    "gap_pct": 25.8,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Stand Light  Cordless Tower Light Kit  M18SAL2-502B",
+   "sku": "M18SAL2-502B",
+   "brand": "Milwaukee",
+   "rank": 135,
+   "price": 546.95,
+   "url": "https://toolforce.ie/milwaukee-m18-stand-light-cordless-tower-light-kit-m18sal2-502b/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51859/244816/M18SAL_502X__71556_1728140912_1280_1280_1794793748__12445.1795509940.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "MDS Tools",
+     "price": 485.85,
+     "url": "https://www.mdstools.ie/product/m18sal2-502b---milwaukee-m18-led-stand-light-2-x-5ah-batt",
+     "title": "M18SAL2-502B - Milwaukee M18 LED Stand Light (2 x 5ah Batt)",
+     "in_stock": true,
+     "gap": 61.1,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 587.93,
+     "url": "https://www.careytools.com/products/155676",
+     "title": "M18 SAL2-502B LED TRUEVIEW™ Stand Light 18V 2 x5.0Ah Li-ion",
+     "in_stock": true,
+     "gap": -40.98,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "MDS Tools",
+   "cheapest_price": 485.85,
+   "gap_eur": 61.1,
+   "gap_pct": 11.2,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -505,6 +551,15 @@
      "change": 0.0
     },
     {
+     "competitor": "MDS Tools",
+     "price": 224.48,
+     "url": "https://www.mdstools.ie/product/milwaukee-m18-tyre-inflator-body-only",
+     "title": "M18 BI-0 - Milwaukee M18 Inflator",
+     "in_stock": true,
+     "gap": 5.19,
+     "change": null
+    },
+    {
      "competitor": "Caulfield Industrial",
      "price": 227.55,
      "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18bi-0-m18-tyre-inflator-4933478706-bare-unit/h14354",
@@ -615,6 +670,15 @@
      "in_stock": true,
      "gap": 30.16,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 130.0,
+     "url": "https://www.mdstools.ie/product/dcr020---dewalt-digital-radio-108---18v",
+     "title": "DCR020 - DeWalt Digital Radio 10.8 - 18V",
+     "in_stock": false,
+     "gap": 25.16,
+     "change": null
     },
     {
      "competitor": "The Tool Shed",
@@ -774,6 +838,15 @@
      "change": 0.0
     },
     {
+     "competitor": "MDS Tools",
+     "price": 589.17,
+     "url": "https://www.mdstools.ie/product/milwaukee-m18-gen-4-drill-grinder-pack-2-x-5ah-battery",
+     "title": "M18 FPP2H3-502X - Milwaukee M18 FUEL promo power pack",
+     "in_stock": false,
+     "gap": 10.78,
+     "change": null
+    },
+    {
      "competitor": "Munster Auto",
      "price": 605.1,
      "url": "https://munsterauto.ie/m18fpp2h3-502x-power-pack-2x5ah/",
@@ -882,6 +955,15 @@
      "in_stock": true,
      "gap": -4.97,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 155.6,
+     "url": "https://www.mdstools.ie/product/m18-hb55-m18trade-high-outputtrade-55-ah-battery",
+     "title": "M18 HB5.5 - Milwaukee M18 HIGH OUTPUT 5.5 Ah battery",
+     "in_stock": false,
+     "gap": -5.65,
+     "change": null
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1021,6 +1103,15 @@
      "in_stock": true,
      "gap": -25.05,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 287.7,
+     "url": "https://www.mdstools.ie/product/m18-fb6-m18trade-forgetrade-60-ah-battery",
+     "title": "M18 FB6 - Milwaukee M18 FORGE 6.0 Ah battery",
+     "in_stock": false,
+     "gap": -27.75,
+     "change": null
     },
     {
      "competitor": "One Stop Motorshop",
@@ -1351,6 +1442,15 @@
      "in_stock": true,
      "gap": -32.22,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 231.86,
+     "url": "https://www.mdstools.ie/product/dcg405n---dewalt-brushless-4-12-grinder-body-only",
+     "title": "DCG405N - Dewalt Brushless 125mm Grinder (Body Only)",
+     "in_stock": false,
+     "gap": -43.91,
+     "change": null
     }
    ],
    "cheapest": "Keans",
@@ -1508,6 +1608,15 @@
      "in_stock": true,
      "gap": -2.32,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 608.85,
+     "url": "https://www.mdstools.ie/product/milwaukee-fuel-air-compressor-body-only",
+     "title": "M18 FAC-0 - Milwaukee M18 FUEL air compressor",
+     "in_stock": true,
+     "gap": -34.3,
+     "change": null
     },
     {
      "competitor": "Toolfix",
@@ -1739,6 +1848,15 @@
      "change": 0.0
     },
     {
+     "competitor": "MDS Tools",
+     "price": 191.33,
+     "url": "https://www.mdstools.ie/product/quik-lok-hedge-trimmer-attachment",
+     "title": "Milwaukee QUIK-LOK hedge trimmer attachment - M18 FOPH-HTA",
+     "in_stock": false,
+     "gap": 18.62,
+     "change": null
+    },
+    {
      "competitor": "Caulfield Industrial",
      "price": 202.95,
      "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-hta-m18-hedge-trimmer-attachment/h13791",
@@ -1916,6 +2034,15 @@
      "change": 0.0
     },
     {
+     "competitor": "MDS Tools",
+     "price": 158.06,
+     "url": "https://www.mdstools.ie/product/quik-lok-edger-attachment",
+     "title": "Milwaukee QUIK-LOK edger attachment - M18 FOPH-EA",
+     "in_stock": false,
+     "gap": 1.89,
+     "change": null
+    },
+    {
      "competitor": "The Tool Shed",
      "price": 169.99,
      "url": "https://www.thetoolshed.ie/products/milwaukee-quik-lok-edger-attachment-m18-foph-ea",
@@ -1961,6 +2088,15 @@
      "in_stock": true,
      "gap": 0.14,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 84.03,
+     "url": "https://www.mdstools.ie/product/m12-hb5-m12trade-50-ah-high-outputtrade-battery-pack",
+     "title": "M12 HB5 - Milwaukee M12 5.0 Ah HIGH OUTPUT battery pack",
+     "in_stock": true,
+     "gap": -4.08,
+     "change": null
     },
     {
      "competitor": "The Tool Shed",
@@ -2127,6 +2263,15 @@
      "in_stock": true,
      "gap": -11.83,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 147.6,
+     "url": "https://www.mdstools.ie/product/dcb546---dewalt-1854v-flexvolt-battery-62ah",
+     "title": "DCB546 - DeWalt 18/54V Flexvolt Battery 6/2ah",
+     "in_stock": false,
+     "gap": -11.84,
+     "change": null
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -2494,7 +2639,7 @@
      "title": "Sealey AK206 Prybar Set 4pc",
      "in_stock": true,
      "gap": 2.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -2550,7 +2695,7 @@
      "title": "Sealey AK219 42pc TRX-Star / Hex / Spline Bit Set",
      "in_stock": true,
      "gap": 2.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -2588,7 +2733,7 @@
      "title": "Sealey AK5816M Impact Socket Set 16pc 1/2\"Sq Drive Deep",
      "in_stock": true,
      "gap": 11.0,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -2627,6 +2772,15 @@
      "in_stock": true,
      "gap": 10.96,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 78.11,
+     "url": "https://www.mdstools.ie/product/quik-lok-extension-attachment",
+     "title": "Milwaukee QUIK-LOK extension attachment - M18 FOPH-EXA",
+     "in_stock": true,
+     "gap": 1.84,
+     "change": null
     },
     {
      "competitor": "Toolfix",
@@ -2693,6 +2847,15 @@
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/4563/120560/4932479638__88980_1628608162_1280_1280_1794476084__11088.1794969033.jpg?c=1",
    "competitors": [
+    {
+     "competitor": "MDS Tools",
+     "price": 60.89,
+     "url": "https://www.mdstools.ie/product/milwaukee-packout-workplace-first-aid-kit",
+     "title": "Milwaukee Packout First Aid Kit BS 8599 - 4932479638",
+     "in_stock": false,
+     "gap": 14.06,
+     "change": null
+    },
     {
      "competitor": "THMP",
      "price": 64.99,
@@ -3129,6 +3292,15 @@
      "change": 0.0
     },
     {
+     "competitor": "MDS Tools",
+     "price": 153.75,
+     "url": "https://www.mdstools.ie/product/quik-lok-line-trimmer-attachment",
+     "title": "Milwaukee QUIK-LOK grass trimmer attachment - M18 FOPH-LTA",
+     "in_stock": true,
+     "gap": 0.2,
+     "change": null
+    },
+    {
      "competitor": "Caulfield Industrial",
      "price": 159.9,
      "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-lta-m18-fuel-line-trimmer-attachment-bare-unit-/h14374",
@@ -3174,6 +3346,15 @@
      "in_stock": true,
      "gap": 7.96,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 83.03,
+     "url": "https://www.mdstools.ie/product/m18-hb3-m18trade-high-outputtrade-30-ah-battery",
+     "title": "M18 HB3 - Milwaukee M18 HIGH OUTPUT 3.0 Ah battery",
+     "in_stock": false,
+     "gap": 4.92,
+     "change": null
     },
     {
      "competitor": "Mallow Tools",
@@ -3295,6 +3476,15 @@
      "in_stock": true,
      "gap": 3.96,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 202.95,
+     "url": "https://www.mdstools.ie/product/quik-lok-chainsaw-attachment",
+     "title": "Milwaukee QUIK-LOK chainsaw attachment - M18 FOPH-CSA",
+     "in_stock": false,
+     "gap": -18.0,
+     "change": null
     },
     {
      "competitor": "The Tool Shed",
@@ -3463,6 +3653,15 @@
      "in_stock": true,
      "gap": -4.08,
      "change": 0.0
+    },
+    {
+     "competitor": "MDS Tools",
+     "price": 132.75,
+     "url": "https://www.mdstools.ie/product/milwaukee-led-spotlight-body-only-1250-lumens",
+     "title": "Milwaukee M18 TRUEVIEW LED Spot Light - M18 SLED-0",
+     "in_stock": true,
+     "gap": -5.12,
+     "change": null
     },
     {
      "competitor": "Munster Auto",
@@ -3686,7 +3885,7 @@
      "title": "Sealey S01138 Angled Pry Bar Set with Hammer Cap 4 Piece",
      "in_stock": true,
      "gap": 1.11,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Triace",
@@ -4420,7 +4619,7 @@
      "title": "Draper 82583 EPDM Trolley Pump Sprayer (15L)",
      "in_stock": true,
      "gap": -8.0,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": "DW Tool Shop",
@@ -4559,6 +4758,15 @@
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/2135/117433/M18FPP2BD_502__65434_1765802154_1280_128_1794458646__13866.1794955829.jpg?c=1",
    "competitors": [
     {
+     "competitor": "MDS Tools",
+     "price": 686.09,
+     "url": "https://www.mdstools.ie/product/m18-fpp2bd-502p-m18-fpp2bd-502p",
+     "title": "Milwaukee M18 FPP2BD-502P",
+     "in_stock": false,
+     "gap": 3.86,
+     "change": null
+    },
+    {
      "competitor": "Mallow Tools",
      "price": 699.94,
      "url": "https://mallowtools.ie/products/milwaukee-m18fpp2bd-502p-1-2-wrench-grinder-kit-x2-5ah",
@@ -4600,8 +4808,8 @@
    "gap_eur": -9.99,
    "gap_pct": -1.4,
    "undercut": false,
-   "hold": false,
-   "hold_by": null,
+   "hold": true,
+   "hold_by": "MDS Tools",
    "match_margin_pct": null
   },
   {
@@ -5037,7 +5245,7 @@
      "title": "Makita DUB187Z 18v LXT Cordless Brushless Blower/Vacuum - Body Only",
      "in_stock": true,
      "gap": -24.32,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -5201,35 +5409,6 @@
    "cheapest_price": 174.96,
    "gap_eur": -30.33,
    "gap_pct": -21.0,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee M18 Stand Light  Cordless Tower Light Kit  M18SAL2-502B",
-   "sku": "M18SAL2-502B",
-   "brand": "Milwaukee",
-   "rank": 135,
-   "price": 546.95,
-   "url": "https://toolforce.ie/milwaukee-m18-stand-light-cordless-tower-light-kit-m18sal2-502b/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51859/244816/M18SAL_502X__71556_1728140912_1280_1280_1794793748__12445.1795509940.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Carey Tools",
-     "price": 587.93,
-     "url": "https://www.careytools.com/products/155676",
-     "title": "M18 SAL2-502B LED TRUEVIEW™ Stand Light 18V 2 x5.0Ah Li-ion",
-     "in_stock": true,
-     "gap": -40.98,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Carey Tools",
-   "cheapest_price": 587.93,
-   "gap_eur": -40.98,
-   "gap_pct": -7.5,
    "undercut": false,
    "hold": false,
    "hold_by": null,
