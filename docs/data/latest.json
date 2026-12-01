@@ -58,9 +58,9 @@
   },
   {
    "name": "McQuillan Tools",
-   "requests": 121,
+   "requests": 122,
    "errors": 0,
-   "found": 1,
+   "found": 0,
    "status": "ok"
   },
   {
@@ -113,6 +113,13 @@
    "status": "ok"
   },
   {
+   "name": "Tool Source",
+   "requests": 116,
+   "errors": 0,
+   "found": 17,
+   "status": "ok"
+  },
+  {
    "name": "Powertools Ireland",
    "requests": 120,
    "errors": 0,
@@ -120,7 +127,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T09:48:58Z",
+ "updated_utc": "2026-12-01T10:47:20Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -138,13 +145,14 @@
   "Tool Depot Ireland",
   "Mallow Tools",
   "Keans",
+  "Tool Source",
   "Powertools Ireland"
  ],
  "summary": {
   "checked": 100,
   "matched": 86,
-  "undercut": 49,
-  "hold": 4,
+  "undercut": 48,
+  "hold": 6,
   "biggest_gap_eur": 69.68
  },
  "products": [
@@ -205,80 +213,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee M18 Fuel 125mm Flathead  Angle Grinder M18FSAGF125XPDB-0X",
-   "sku": "M18FSAGF125XPDB-0X",
-   "brand": "Milwaukee",
-   "rank": 43,
-   "price": 259.95,
-   "url": "https://toolforce.ie/milwaukee-m18-fuel-125mm-flathead-angle-grinder-m18fsagf125xpdb-0x/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50110/243258/M18FSAGF125XPDB_0X_resized__65878_176579_1794740066__64996.1795504955.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "ToolGuy",
-     "price": 206.36,
-     "url": "https://www.toolguy.ie/p/4933478439-milwaukee-m18fsagf125xpdb-0x-125mm-braking-flathead-angle-grinder-gen-ii-bare-unit/4933478439",
-     "title": "4933478439 Milwaukee M18FSAGF125XPDB-0X 125mm Braking Flathead Angle Grinder Gen II (Bare Unit)",
-     "in_stock": true,
-     "gap": 53.59,
-     "change": 0.0
-    },
-    {
-     "competitor": "THMP",
-     "price": 227.99,
-     "url": "https://thmp.ie/products/milwaukee-m18-fueltm-125-mm-flathead-braking-angle-grinder-with-paddle-switch-m18fsagf125xpdb-0x",
-     "title": "Milwaukee M18 FUEL™ 125 Mm Flathead Braking Angle Grinder With Paddle Switch M18FSAGF125XPDB-0X",
-     "in_stock": true,
-     "gap": 31.96,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 249.95,
-     "url": "https://www.toolfix.ie/p/milwaukee-m18fsagf125xpdb-0x-18v-flathead-angle-grinder-125-mm-bare-unit/4933478439",
-     "title": "M18FSAGF125XPDB-0X 18V Flathead Angle Grinder 125 mm (Bare Unit)",
-     "in_stock": false,
-     "gap": 10.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "Munster Auto",
-     "price": 263.16,
-     "url": "https://munsterauto.ie/m18fsagf125xpdb-0x-18v-flathead-angle-grinder-125-mm-bare-unit/",
-     "title": "M18FSAGF125XPDB-0X 18V Flathead Angle Grinder 125 mm (Bare Unit)",
-     "in_stock": true,
-     "gap": -3.21,
-     "change": 0.0
-    },
-    {
-     "competitor": "The Tool Shed",
-     "price": 299.95,
-     "url": "https://www.thetoolshed.ie/products/milwaukee-m18-fuel-125mm-flathead-angle-grinder-m18fsagf125xpdb-0x",
-     "title": "Milwaukee M18FSAGF125XPDB-0X Fuel Flathead  Angle Grinder - 125mm",
-     "in_stock": true,
-     "gap": -40.0,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 299.95,
-     "url": "https://mallowtools.ie/products/milwaukee-m18fsagf125xpdb-0x-flathead-angle-grinder-125mm",
-     "title": "Milwaukee M18FSAGF125XPDB-0X Flathead Angle Grinder 125mm",
-     "in_stock": true,
-     "gap": -40.0,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "ToolGuy",
-   "cheapest_price": 206.36,
-   "gap_eur": 53.59,
-   "gap_pct": 20.6,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee L4RLEPB USB Rechargeable Ear Buds With Bluetooth",
    "sku": "4933478750",
    "brand": "Milwaukee",
@@ -305,6 +239,15 @@
      "in_stock": true,
      "gap": 14.7,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 220.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-l4-rlepb-301-hearing-assist-earplugs-bluetooth-4933478750",
+     "title": "Milwaukee L4 RLEPB-301 Earbuds with Bluetooth (4933478750)",
+     "in_stock": true,
+     "gap": 9.95,
+     "change": null
     },
     {
      "competitor": "THMP",
@@ -379,6 +322,15 @@
      "in_stock": true,
      "gap": 40.95,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 170.0,
+     "url": "https://www.toolsource.ie/products/dewaltdcb547-xj-18-54-volt-xr-flexvolt-9-0ah-power-tool-battery-pack",
+     "title": "Dewalt DCB547-XJ 18/54 Volt XR Flexvolt 9.0Ah Battery Pack",
+     "in_stock": false,
+     "gap": 29.95,
+     "change": null
     },
     {
      "competitor": "Toolfix",
@@ -527,6 +479,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Tool Source",
+     "price": 222.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18bi-0-18v-inflator-body",
+     "title": "Milwaukee M18BI-0 18V Cordless Inflator (Body Only)",
+     "in_stock": false,
+     "gap": 7.67,
+     "change": null
+    },
+    {
      "competitor": "Caulfield Industrial",
      "price": 227.55,
      "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18bi-0-m18-tyre-inflator-4933478706-bare-unit/h14354",
@@ -628,6 +589,15 @@
      "in_stock": true,
      "gap": 45.16,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 125.0,
+     "url": "https://www.toolsource.ie/products/dewalt-dcr020-18v-xr-dab-fm-compact-radio",
+     "title": "Dewalt DCR020 18V XR Compact Jobsite Radio",
+     "in_stock": true,
+     "gap": 30.16,
+     "change": null
     },
     {
      "competitor": "The Tool Shed",
@@ -1027,6 +997,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Tool Source",
+     "price": 285.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18fb6-6-0-ah-forge-power-tool-battery",
+     "title": "Milwaukee M18FB6 6.0Ah Forge Battery",
+     "in_stock": true,
+     "gap": -25.05,
+     "change": null
+    },
+    {
      "competitor": "One Stop Motorshop",
      "price": 325.6,
      "url": "https://onestopmotorshop.ie/products/milwaukee-m18-fb6-forge-battery-6-0-ah-4932492533",
@@ -1049,6 +1028,89 @@
    "cheapest_price": 226.32,
    "gap_eur": 33.63,
    "gap_pct": 12.9,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee M18 Fuel 125mm Flathead  Angle Grinder M18FSAGF125XPDB-0X",
+   "sku": "M18FSAGF125XPDB-0X",
+   "brand": "Milwaukee",
+   "rank": 43,
+   "price": 259.95,
+   "url": "https://toolforce.ie/milwaukee-m18-fuel-125mm-flathead-angle-grinder-m18fsagf125xpdb-0x/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50110/243258/M18FSAGF125XPDB_0X_resized__65878_176579_1794740066__64996.1795504955.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "ToolGuy",
+     "price": 206.36,
+     "url": "https://www.toolguy.ie/p/4933478439-milwaukee-m18fsagf125xpdb-0x-125mm-braking-flathead-angle-grinder-gen-ii-bare-unit/4933478439",
+     "title": "4933478439 Milwaukee M18FSAGF125XPDB-0X 125mm Braking Flathead Angle Grinder Gen II (Bare Unit)",
+     "in_stock": false,
+     "gap": 53.59,
+     "change": 0.0
+    },
+    {
+     "competitor": "THMP",
+     "price": 227.99,
+     "url": "https://thmp.ie/products/milwaukee-m18-fueltm-125-mm-flathead-braking-angle-grinder-with-paddle-switch-m18fsagf125xpdb-0x",
+     "title": "Milwaukee M18 FUEL™ 125 Mm Flathead Braking Angle Grinder With Paddle Switch M18FSAGF125XPDB-0X",
+     "in_stock": true,
+     "gap": 31.96,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 249.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18fsagf125xpdb-0x-18v-flathead-angle-grinder-125-mm-bare-unit/4933478439",
+     "title": "M18FSAGF125XPDB-0X 18V Flathead Angle Grinder 125 mm (Bare Unit)",
+     "in_stock": false,
+     "gap": 10.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 263.16,
+     "url": "https://munsterauto.ie/m18fsagf125xpdb-0x-18v-flathead-angle-grinder-125-mm-bare-unit/",
+     "title": "M18FSAGF125XPDB-0X 18V Flathead Angle Grinder 125 mm (Bare Unit)",
+     "in_stock": true,
+     "gap": -3.21,
+     "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 290.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18fsagf125xpdb-0x-125-mm-flathead-braking-angle-grinder",
+     "title": "Milwaukee M18FSAGF125XPDB-0X 18V FUEL 125mm Flathead Braking Angle Grinder (Bare Unit)",
+     "in_stock": false,
+     "gap": -30.05,
+     "change": null
+    },
+    {
+     "competitor": "The Tool Shed",
+     "price": 299.95,
+     "url": "https://www.thetoolshed.ie/products/milwaukee-m18-fuel-125mm-flathead-angle-grinder-m18fsagf125xpdb-0x",
+     "title": "Milwaukee M18FSAGF125XPDB-0X Fuel Flathead  Angle Grinder - 125mm",
+     "in_stock": true,
+     "gap": -40.0,
+     "change": 0.0
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 299.95,
+     "url": "https://mallowtools.ie/products/milwaukee-m18fsagf125xpdb-0x-flathead-angle-grinder-125mm",
+     "title": "Milwaukee M18FSAGF125XPDB-0X Flathead Angle Grinder 125mm",
+     "in_stock": true,
+     "gap": -40.0,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "THMP",
+   "cheapest_price": 227.99,
+   "gap_eur": 31.96,
+   "gap_pct": 12.3,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1090,6 +1152,15 @@
      "in_stock": true,
      "gap": 0.95,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 270.0,
+     "url": "https://www.toolsource.ie/products/dewalt-xr-flexvolt-12ah-power-tool-battery-dcb548-xj",
+     "title": "Dewalt DCB548-XJ 12Ah 18V/54V XR Flexvolt Li-Ion Battery Pack",
+     "in_stock": true,
+     "gap": -20.05,
+     "change": null
     },
     {
      "competitor": "Carey Tools",
@@ -1157,15 +1228,6 @@
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/50720/167734/Ecomm_Medium_DCG405N_1__04812_1710835483_1794756291__97380.1795184972.jpg?c=1",
    "competitors": [
     {
-     "competitor": "McQuillan Tools",
-     "price": 159.0,
-     "url": "https://mcquillantools.ie/dewalt-dcg405n-18v-brushless-li-ion-grinder-bare-unit/",
-     "title": "Dewalt DCG405N 18V Brushless Li-Ion Grinder - Bare Unit",
-     "in_stock": true,
-     "gap": 28.95,
-     "change": 0.0
-    },
-    {
      "competitor": "Keans",
      "price": 159.0,
      "url": "https://www.keanscm.ie/products/dewalt-18v-xr-angle-grinder-bless-bare-unit",
@@ -1182,6 +1244,15 @@
      "in_stock": true,
      "gap": 22.96,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 165.0,
+     "url": "https://www.toolsource.ie/products/dewalt-dcg412n-18v-grinder-bod",
+     "title": "Dewalt DCG405N 18V XR Brushless 125mm Angle Grinder (Bare)",
+     "in_stock": true,
+     "gap": 22.95,
+     "change": null
     },
     {
      "competitor": "Joe McKenna",
@@ -1265,7 +1336,7 @@
      "change": 0.0
     }
    ],
-   "cheapest": "McQuillan Tools",
+   "cheapest": "Keans",
    "cheapest_price": 159.0,
    "gap_eur": 28.95,
    "gap_pct": 15.4,
@@ -1319,6 +1390,15 @@
      "in_stock": null,
      "gap": 8.76,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 170.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18fsagv115xpdb-0-115mm-angle-grinder-body",
+     "title": "Milwaukee M18FSAGV115XPDB-0 18V FUEL 115mm Paddle Switch Angle Grinder (Body Only)",
+     "in_stock": true,
+     "gap": 4.33,
+     "change": null
     },
     {
      "competitor": "The Tool Shed",
@@ -1559,6 +1639,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Tool Source",
+     "price": 120.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18al-0-trueview-led-rov-area-light",
+     "title": "Milwaukee M18AL-0  TRUEVIEW LED Area Light",
+     "in_stock": true,
+     "gap": 9.95,
+     "change": null
+    },
+    {
      "competitor": "The Tool Shed",
      "price": 129.99,
      "url": "https://www.thetoolshed.ie/products/milwaukee-m18-led-area-light-m18-al-0",
@@ -1749,7 +1838,7 @@
      "price": 107.93,
      "url": "https://www.toolguy.ie/p/4933498148-milwaukee-m18alis-0-m18-service-area-light/4933498148",
      "title": "4933498148 Milwaukee M18ALIS-0 M18 Service Area Light",
-     "in_stock": true,
+     "in_stock": false,
      "gap": -3.97,
      "change": 0.0
     },
@@ -1987,6 +2076,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Tool Source",
+     "price": 125.0,
+     "url": "https://www.toolsource.ie/products/dewalt-xr-flexvolt-6ah-battery-dcb546",
+     "title": "Dewalt XR Flexvolt 6Ah Battery DCB546",
+     "in_stock": false,
+     "gap": 10.76,
+     "change": null
+    },
+    {
      "competitor": "Toolequip",
      "price": 139.0,
      "url": "https://toolequip.ie/shop/dewalt-dcb546-xj-battery-flexvolt-li-ion-6amp-18-54v/",
@@ -2086,6 +2184,15 @@
      "in_stock": true,
      "gap": 14.17,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 79.95,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18b5-5-0-ah-battery-red-lithium-ion",
+     "title": "Milwaukee M18B5 5.0Ah Battery Red Li-Ion",
+     "in_stock": true,
+     "gap": 2.22,
+     "change": null
     },
     {
      "competitor": "Powertool",
@@ -2270,6 +2377,15 @@
      "in_stock": true,
      "gap": 0.0,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 495.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18fn16ga-0x-m18-fuel-16g-angled-finish-nailer-bare-unit",
+     "title": "Milwaukee M18FN16GA-0X M18 FUEL 16G Angled Finish Nailer (Bare Unit)",
+     "in_stock": true,
+     "gap": -15.05,
+     "change": null
     },
     {
      "competitor": "THMP",
@@ -2560,35 +2676,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "SIP WELDMATE® 160A MIG/ARC/TIG Welder 05733",
-   "sku": "SIP05733",
-   "brand": "SIP Industrial",
-   "rank": 145,
-   "price": 329.64,
-   "url": "https://toolforce.ie/sip-weldmate-160a-mig-arc-tig-welder-05733/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53595/251079/SIP05733_resized__67568_1765814127_1280__1794834565__53461.1795528745.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Mallow Tools",
-     "price": 319.95,
-     "url": "https://mallowtools.ie/products/sip-05733-weldmate-160a-mig-arc-tig-welder",
-     "title": "SIP 05733 Weldmate 160A Mig/ Arc/ Tig Welder",
-     "in_stock": true,
-     "gap": 9.69,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Mallow Tools",
-   "cheapest_price": 319.95,
-   "gap_eur": 9.69,
-   "gap_pct": 2.9,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee Hex Shank Forstner Self-Feed Bit Contractors 8 Piece Kit 4932479488",
    "sku": "4932479488",
    "brand": "Milwaukee",
@@ -2615,6 +2702,15 @@
      "in_stock": true,
      "gap": 0.0,
      "change": 0.0
+    },
+    {
+     "competitor": "Tool Source",
+     "price": 135.0,
+     "url": "https://www.toolsource.ie/products/milwaukee8-piece-self-feed-drill-bit-set-4932479488",
+     "title": "Milwaukee 8 Piece Self feed Drill Bit Set (4932479488)",
+     "in_stock": false,
+     "gap": -5.05,
+     "change": null
     },
     {
      "competitor": "Toolequip",
@@ -3341,6 +3437,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Tool Source",
+     "price": 170.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18sled-0-18-volt-led-search-light-body-only",
+     "title": "Milwaukee M18SLED-0 18V LED Search Light (Bare Unit)",
+     "in_stock": true,
+     "gap": -42.37,
+     "change": null
+    },
+    {
      "competitor": "Powertool",
      "price": 170.97,
      "url": "https://www.powertool.ie/p/milwaukee-m18sled-0-18v---led-search-light_spotlight---4933459159/4933459159",
@@ -3370,6 +3475,15 @@
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/52840/249265/4932492375__22983_1721118435_1280_1280_1794820680__24226.1795522728.jpg?c=1",
    "competitors": [
     {
+     "competitor": "Tool Source",
+     "price": 23.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-4932492375-fastback-camo-folding-knife",
+     "title": "Milwaukee 4932492375 FASTBACK Camo Folding Knife",
+     "in_stock": true,
+     "gap": 3.97,
+     "change": null
+    },
+    {
      "competitor": "Munster Auto",
      "price": 24.54,
      "url": "https://munsterauto.ie/4932492375-factback-camo-folding-knife/",
@@ -3388,10 +3502,10 @@
      "change": 0.0
     }
    ],
-   "cheapest": "Munster Auto",
-   "cheapest_price": 24.54,
-   "gap_eur": 2.43,
-   "gap_pct": 9.0,
+   "cheapest": "Tool Source",
+   "cheapest_price": 23.0,
+   "gap_eur": 3.97,
+   "gap_pct": 14.7,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -5041,6 +5155,15 @@
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/2771/118599/M18FFN_0C_resized__26059_1782066623_1280_1794465411__96394.1794960939.jpg?c=1",
    "competitors": [
     {
+     "competitor": "Tool Source",
+     "price": 495.0,
+     "url": "https://www.toolsource.ie/products/milwaukee-m18ffn-0-18v-fuel-cordless-framing-nailer-bare-unit",
+     "title": "Milwaukee M18FFN-0 18V FUEL Cordless Framing Nailer (Bare Unit)",
+     "in_stock": false,
+     "gap": 26.33,
+     "change": null
+    },
+    {
      "competitor": "The Tool Shed",
      "price": 649.0,
      "url": "https://www.thetoolshed.ie/products/milwaukee-m18-fuel-framing-nailer-m18-ffn-0",
@@ -5064,8 +5187,8 @@
    "gap_eur": -127.67,
    "gap_pct": -24.5,
    "undercut": false,
-   "hold": false,
-   "hold_by": null,
+   "hold": true,
+   "hold_by": "Tool Source",
    "match_margin_pct": null
   },
   {
@@ -5276,6 +5399,35 @@
    "undercut": false,
    "hold": false,
    "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP WELDMATE® 160A MIG/ARC/TIG Welder 05733",
+   "sku": "SIP05733",
+   "brand": "SIP Industrial",
+   "rank": 145,
+   "price": 329.64,
+   "url": "https://toolforce.ie/sip-weldmate-160a-mig-arc-tig-welder-05733/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/53595/251079/SIP05733_resized__67568_1765814127_1280__1794834565__53461.1795528745.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Mallow Tools",
+     "price": 319.95,
+     "url": "https://mallowtools.ie/products/sip-05733-weldmate-160a-mig-arc-tig-welder",
+     "title": "SIP 05733 Weldmate 160A Mig/ Arc/ Tig Welder",
+     "in_stock": false,
+     "gap": 9.69,
+     "change": 0.0
+    }
+   ],
+   "cheapest": null,
+   "cheapest_price": null,
+   "gap_eur": null,
+   "gap_pct": null,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Mallow Tools",
    "match_margin_pct": null
   },
   {
