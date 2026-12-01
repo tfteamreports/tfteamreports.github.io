@@ -1,37 +1,25 @@
 {
- "checked": "30 Nov",
+ "checked": "1 Dec",
  "items": {
-  "M18B5": {
-   "price": 79.95,
-   "url": "https://www.screwfix.ie/p/milwaukee-m18-b5-18v-5-0ah-li-ion-redlithium-battery/853fj"
-  },
-  "M18 FSAGV115XPDB-0": {
-   "price": 179.95,
-   "url": "https://www.screwfix.ie/p/milwaukee-m18fsagv115xpdb-0-fuel-gen-2-18v-li-ion-redlithium-4-5-brushless-cordless-angle-grinder-bare/543eu"
-  },
-  "M18BHG-0": {
-   "price": 119.95,
-   "url": "https://www.screwfix.ie/p/milwaukee-m18-bhg-0-18v-li-ion-redlithium-cordless-heat-gun-bare/323hr"
-  },
   "M18HB5.5": {
    "price": 147.95,
    "url": "https://www.screwfix.ie/p/milwaukee-m18-hb5-5-18v-5-5ah-li-ion-redlithium-high-output-battery/871hf"
-  },
-  "M12HB5": {
-   "price": 70.95,
-   "url": "https://www.screwfix.ie/p/milwaukee-m12-hb5-12v-5-0ah-li-ion-redlithium-high-output-battery/103ge"
-  },
-  "M18BI-0": {
-   "price": 200.95,
-   "url": "https://www.screwfix.ie/p/milwaukee-m18-bi-0-18v-li-ion-redlithium-cordless-inflator-bare/230ge"
   },
   "DCB546-XJ": {
    "price": 168.95,
    "url": "https://www.screwfix.ie/p/dewalt-dcb546-xj-54v-6-0ah-li-ion-xr-flexvolt-battery/2832p"
   },
-  "M18FOPH-HTA": {
-   "price": 224.95,
-   "url": "https://www.screwfix.ie/p/milwaukee-m18foph-hta-50-8cm-garden-multi-tool-hedge-trimmer-attachment/508jk"
+  "DCB547-XJ": {
+   "price": 177.95,
+   "url": "https://www.screwfix.ie/p/dewalt-dcb547-xj-54v-9-0ah-li-ion-xr-flexvolt-battery/5000t"
+  },
+  "DCB548-XJ": {
+   "price": 317.95,
+   "url": "https://www.screwfix.ie/p/dewalt-dcb548-xj-18-54v-12-0-4-0ah-li-ion-xr-flexvolt-battery/267hg"
+  },
+  "M18B2": {
+   "price": 52.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-b2-18v-2-0ah-li-ion-redlithium-battery/308gx"
   },
   "M18B4": {
    "price": 74.95,
@@ -41,13 +29,141 @@
    "price": 78.95,
    "url": "https://www.screwfix.ie/p/milwaukee-m18foph-exa-1029mm-garden-multi-tool-extension-pole/487jk"
   },
+  "M18FOPH-LTA": {
+   "price": 129.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18foph-lta-garden-multi-tool-line-trimmer-attachment/368jk"
+  },
+  "M18FAC-0": {
+   "price": 564.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18fac-0-fuel-7-6ltr-18v-li-ion-redlithium-brushless-cordless-compressor-bare/464xh"
+  },
+  "M18ALIS-0": {
+   "price": 114.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18alis-0-18v-li-ion-redlithium-cordless-led-service-area-light-2-4a-2-outlet-type-a-c-usb-charger-bare/344eu"
+  },
+  "DCMBL562N-XJ": {
+   "price": 180.95,
+   "url": "https://www.screwfix.ie/p/dewalt-dcmbl562n-xj-18v-li-ion-xr-brushless-cordless-axial-blower-bare/909pt"
+  },
+  "4932479095": {
+   "price": 73.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-tri-lobe-mixed-vde-screwdriver-set-12-pieces/457gc"
+  },
+  "M18BI-0": {
+   "price": 200.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-bi-0-18v-li-ion-redlithium-cordless-inflator-bare/230ge"
+  },
+  "M18B5": {
+   "price": 89.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-b5-18v-5-0ah-li-ion-redlithium-battery/853fj"
+  },
+  "M18BHG-0": {
+   "price": 119.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-bhg-0-18v-li-ion-redlithium-cordless-heat-gun-bare/323hr"
+  },
+  "M18FSAGF125XPDB-0X": {
+   "price": 222.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-fsagf125xpdb-0x-18v-li-ion-redlithium-high-output-5-brushless-cordless-angle-grinder-bare/253vt"
+  },
+  "M18AL-0": {
+   "price": 110.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-al-0-18v-li-ion-redlithium-cordless-led-rover-area-light-bare/315fp"
+  },
+  "M18HB3": {
+   "price": 74.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18hb3-18v-3-0ah-li-ion-redlithium-high-output-battery/205xh"
+  },
+  "DCG405N-XJ": {
+   "price": 188.95,
+   "url": "https://www.screwfix.ie/p/dewalt-dcg405n-xj-18v-li-ion-xr-5-brushless-cordless-angle-grinder-bare/276hg"
+  },
+  "M18 FSAGV115XPDB-0": {
+   "price": 179.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18fsagv115xpdb-0-fuel-gen-2-18v-li-ion-redlithium-4-5-brushless-cordless-angle-grinder-bare/543eu"
+  },
   "M18FOPH-CSA": {
    "price": 164.95,
    "url": "https://www.screwfix.ie/p/milwaukee-m18foph-csa-254mm-garden-multi-tool-chainsaw-attachment/390jk"
   },
-  "M18B2": {
-   "price": 52.95,
-   "url": "https://www.screwfix.ie/p/milwaukee-m18-b2-18v-2-0ah-li-ion-redlithium-battery/308gx"
+  "M18FOPH-HTA": {
+   "price": 224.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18foph-hta-50-8cm-garden-multi-tool-hedge-trimmer-attachment/508jk"
+  },
+  "M12HB5": {
+   "price": 70.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m12-hb5-12v-5-0ah-li-ion-redlithium-high-output-battery/103ge"
+  },
+  "M18CRAD2-0X": {
+   "price": 279.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-crad2-0x-18v-li-ion-redlithium-brushless-cordless-angle-drill-driver-bare/665kr"
+  },
+  "M18FN16GA-0": {
+   "price": 431.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-fn16ga-0-fuel-64mm-18v-li-ion-redlithium-brushless-second-fix-cordless-nail-gun-bare/729en"
+  },
+  "M12FRAIWF12-0": {
+   "price": 189.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m12-fraiwf12-0-fuel-12v-li-ion-redlithium-brushless-cordless-right-angle-impact-wrench-bare/907ge"
+  },
+  "M18SLED-0": {
+   "price": 128.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18sled-0-18v-li-ion-redlithium-cordless-search-light-bare/756kn"
+  },
+  "M18TAL-0": {
+   "price": 175.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-tal-0-18v-li-ion-redlithium-cordless-radius-area-light-bare/605hp"
+  },
+  "4932479488": {
+   "price": 138.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-hex-shank-forstner-wood-self-feed-bit-contractors-kit-8-pcs/406ge"
+  },
+  "M18ONEFHIWF12-502X": {
+   "price": 469.95,
+   "url": "https://www.screwfix.ie/p/milwaukee-m18-onefhiwf12-502x-fuel-18v-2-x-5-0ah-li-ion-redlithium-brushless-cordless-one-key-impact-wrench/445ge"
+  },
+  "DCMPH566N-XJ": {
+   "price": 299.95,
+   "url": "https://www.screwfix.ie/p/dewalt-dcmph566n-xj-55cm-18v-li-ion-xr-cordless-pole-hedge-trimmer-bare/769tt"
   }
- }
+ },
+ "missing": [
+  "DUN461W",
+  "4933478750",
+  "DCR020-GB",
+  "M18ONEFHIWF12-0X",
+  "M18FPP2H3-502X",
+  "M18 FSAGV115XPDB-0X",
+  "M18FB6",
+  "M18FOPH-EA",
+  "4932479638",
+  "WD405L",
+  "M18HB8",
+  "4932492375",
+  "4932493560",
+  "4932498514",
+  "Impact Demolition Gloves",
+  "4932492009",
+  "4932492454",
+  "M18FPP2BD-502P",
+  "4932492003",
+  "M18FROP15-0",
+  "M18MDTL-0",
+  "M18FLAG230XPDB-0",
+  "DCB549-XJ",
+  "M18 FSAG115X-0",
+  "M18SAL2-502B",
+  "DUB187Z",
+  "M18FFN-0",
+  "RTC1000",
+  "M18ONEFHIWF12-501X",
+  "4931435853",
+  "4932352299",
+  "1902092DWE",
+  "M18FPP2J7-502X",
+  "DCG413N-XJ",
+  "RJS030T",
+  "4932500670",
+  "M18BLPP4A-503B",
+  "FREEFLEX"
+ ]
 }
