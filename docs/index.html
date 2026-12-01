@@ -859,7 +859,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   // Urgent: undercut top sellers scored by gap x sales rank x how many in-stock rivals are cheaper
   const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
     const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
-    const rankW = p.rank ? (101 - Math.min(p.rank, 100)) / 100 : 0.3;
+    const rankW = p.rank ? 100 / (99 + p.rank) : 0.3; // #1 = 1, #100 ~ 0.5, #300 ~ 0.25 (old formula zeroed ranks over 100)
     return {p, rivals, score: p.gap_eur * rankW * (1 + 0.5 * (rivals - 1))};
   }).sort((a,b) => b.score - a.score).slice(0, 10);
   // Room to raise: we're well under the cheapest in-stock rival
