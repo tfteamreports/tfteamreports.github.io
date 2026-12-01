@@ -45,7 +45,7 @@
   {
    "name": "Toolfix",
    "requests": 123,
-   "errors": 0,
+   "errors": 1,
    "found": 33,
    "status": "ok"
   },
@@ -73,7 +73,7 @@
   {
    "name": "Joe McKenna",
    "requests": 152,
-   "errors": 0,
+   "errors": 1,
    "found": 3,
    "status": "ok"
   },
@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-11-30T23:02:05Z",
+ "updated_utc": "2026-12-01T00:04:27Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -143,8 +143,8 @@
  "summary": {
   "checked": 100,
   "matched": 87,
-  "undercut": 49,
-  "hold": 3,
+  "undercut": 47,
+  "hold": 4,
   "biggest_gap_eur": 65.4
  },
  "products": [
@@ -1621,62 +1621,6 @@
    "cheapest_price": 103.99,
    "gap_eur": 15.56,
    "gap_pct": 13.0,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "DeWalt 18v XR Brushless Cordless Axial Leaf Blower DCMBL562N-XJ",
-   "sku": "DCMBL562N-XJ",
-   "brand": "DeWalt",
-   "rank": 153,
-   "price": 186.55,
-   "url": "https://toolforce.ie/dewalt-18v-xr-brushless-cordless-axial-leaf-blower-dcmbl562n-xj/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51197/171734/DeWalt_Leaf_Blower_18v_Battery_XR__04530_1794772288__87772.1795202476.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 171.59,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcmbl562n-xj-18v-xr-brushless-blower-bare-unit-/h13708",
-     "title": "DCMBL562N-XJ 18V XR Brushless Blower, Bare Unit",
-     "in_stock": true,
-     "gap": 14.96,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 179.99,
-     "url": "https://www.toolfix.ie/p/dewalt-dcmbl562n-xj-18v-xr-brushless-blower-bare-unit/dcmbl562n",
-     "title": "DCMBL562N-XJ 18V XR Brushless Blower (Bare Unit)",
-     "in_stock": false,
-     "gap": 6.56,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 199.95,
-     "url": "https://mallowtools.ie/products/dewalt-18v-dcmb562n-xr-brushless-axial-blower-bare-unit",
-     "title": "DeWalt 18v DCMBL562N XR Brushless Blower (Bare Unit)",
-     "in_stock": true,
-     "gap": -13.4,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolequip",
-     "price": 206.64,
-     "url": "https://toolequip.ie/shop/dewalt-dcmbl562n-xj-18volt-garden-blower-body-only/",
-     "title": "Dewalt DCMBL562N-XJ 18V Garden Blower Body Only",
-     "in_stock": true,
-     "gap": -20.09,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 171.59,
-   "gap_eur": 14.96,
-   "gap_pct": 8.0,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -3310,80 +3254,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "DeWalt DCB549-XJ XR FlexVolt 15.0Ah Li-ion Battery",
-   "sku": "DCB549-XJ",
-   "brand": "DeWalt",
-   "rank": 154,
-   "price": 317.66,
-   "url": "https://toolforce.ie/dewalt-dcb549-xj-xr-flexvolt-15-0ah-li-ion-battery/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51119/170993/DCB549_XJ__89183_1688138149_1280_1280_1794769963__44227.1795199851.jpg?c=1",
-   "competitors": [
-    {
-     "competitor": "Caulfield Industrial",
-     "price": 315.5,
-     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb549-xj-18v_54v-150ah-xr-flexvolt-battery/h13527",
-     "title": "DCB549-XJ 18V/54V 15.0Ah XR FLEXVOLT Battery",
-     "in_stock": true,
-     "gap": 2.16,
-     "change": 0.0
-    },
-    {
-     "competitor": "Powertools Ireland",
-     "price": 320.0,
-     "url": "https://powertoolsireland.ie/products/dewalt-dcb549-xr-15-0ah-flexvolt-18-54v-battery",
-     "title": "DeWalt DCB549 XR 15.0Ah FlexVolt 18/54V Battery",
-     "in_stock": false,
-     "gap": -2.34,
-     "change": 0.0
-    },
-    {
-     "competitor": "Carey Tools",
-     "price": 342.43,
-     "url": "https://www.careytools.com/products/148596",
-     "title": "DCB549 XR FLEXVOLT® Slide Battery 18/54V 15.0/5.0Ah",
-     "in_stock": true,
-     "gap": -24.77,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolequip",
-     "price": 349.0,
-     "url": "https://toolequip.ie/shop/dewalt-dcb549-xj-battery-flexvolt-54-18volt-12amp/",
-     "title": "Dewalt 54/18volt 15amp Battery Flexvolt DCB549-XJ",
-     "in_stock": true,
-     "gap": -31.34,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolfix",
-     "price": 349.98,
-     "url": "https://www.toolfix.ie/p/dewalt-dcb549-xj-18_54-volt-xr-flexvolt-150ah-battery-pack/dcb549-xj",
-     "title": "DCB549-XJ 18/54 Volt XR FlexVolt 15.0Ah Battery Pack",
-     "in_stock": true,
-     "gap": -32.32,
-     "change": 0.0
-    },
-    {
-     "competitor": "Mallow Tools",
-     "price": 369.95,
-     "url": "https://mallowtools.ie/products/dewalt-54v-dcb549-xr-flexvolt-slide-battery15ah-5ah-li-ion",
-     "title": "DeWalt 54v DCB549 XR FlexVolt Slide Battery(15Ah/5Ah Li-ion)",
-     "in_stock": false,
-     "gap": -52.29,
-     "change": 0.0
-    }
-   ],
-   "cheapest": "Caulfield Industrial",
-   "cheapest_price": 315.5,
-   "gap_eur": 2.16,
-   "gap_pct": 0.7,
-   "undercut": true,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee Hex Shank Forstner Self-Feed Bit Contractors 8 Piece Kit 4932479488",
    "sku": "4932479488",
    "brand": "Milwaukee",
@@ -3609,6 +3479,62 @@
    "undercut": false,
    "hold": false,
    "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt 18v XR Brushless Cordless Axial Leaf Blower DCMBL562N-XJ",
+   "sku": "DCMBL562N-XJ",
+   "brand": "DeWalt",
+   "rank": 153,
+   "price": 186.55,
+   "url": "https://toolforce.ie/dewalt-18v-xr-brushless-cordless-axial-leaf-blower-dcmbl562n-xj/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51197/171734/DeWalt_Leaf_Blower_18v_Battery_XR__04530_1794772288__87772.1795202476.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Toolfix",
+     "price": 179.99,
+     "url": "https://www.toolfix.ie/p/dewalt-dcmbl562n-xj-18v-xr-brushless-blower-bare-unit/dcmbl562n",
+     "title": "DCMBL562N-XJ 18V XR Brushless Blower (Bare Unit)",
+     "in_stock": false,
+     "gap": 6.56,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 190.65,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcmbl562n-xj-18v-xr-brushless-blower-bare-unit-/h13708",
+     "title": "DCMBL562N-XJ 18V XR Brushless Blower, Bare Unit",
+     "in_stock": true,
+     "gap": -4.1,
+     "change": 19.06
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 199.95,
+     "url": "https://mallowtools.ie/products/dewalt-18v-dcmb562n-xr-brushless-axial-blower-bare-unit",
+     "title": "DeWalt 18v DCMBL562N XR Brushless Blower (Bare Unit)",
+     "in_stock": true,
+     "gap": -13.4,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 206.64,
+     "url": "https://toolequip.ie/shop/dewalt-dcmbl562n-xj-18volt-garden-blower-body-only/",
+     "title": "Dewalt DCMBL562N-XJ 18V Garden Blower Body Only",
+     "in_stock": true,
+     "gap": -20.09,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 190.65,
+   "gap_eur": -4.1,
+   "gap_pct": -2.2,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Toolfix",
    "match_margin_pct": null
   },
   {
@@ -4307,15 +4233,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Caulfield Industrial",
-     "price": 592.25,
-     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18fac-0-18v-fuel-air-compressor-bare-unit-/h13257",
-     "title": "M18FAC-0 18V Fuel Air Compressor, Bare Unit",
-     "in_stock": true,
-     "gap": -57.92,
-     "change": 0.0
-    },
-    {
      "competitor": "Toolfix",
      "price": 609.94,
      "url": "https://www.toolfix.ie/p/milwaukee-m18fac-0-m18-air-compressor-bare-unit/4933472166",
@@ -4359,6 +4276,15 @@
      "in_stock": true,
      "gap": -115.62,
      "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 658.05,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-m18fac-0-18v-fuel-air-compressor-bare-unit-/h13257",
+     "title": "M18FAC-0 18V Fuel Air Compressor, Bare Unit",
+     "in_stock": true,
+     "gap": -123.72,
+     "change": 65.8
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -4708,6 +4634,80 @@
    "undercut": false,
    "hold": true,
    "hold_by": "Keans",
+   "match_margin_pct": null
+  },
+  {
+   "name": "DeWalt DCB549-XJ XR FlexVolt 15.0Ah Li-ion Battery",
+   "sku": "DCB549-XJ",
+   "brand": "DeWalt",
+   "rank": 154,
+   "price": 317.66,
+   "url": "https://toolforce.ie/dewalt-dcb549-xj-xr-flexvolt-15-0ah-li-ion-battery/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/51119/170993/DCB549_XJ__89183_1688138149_1280_1280_1794769963__44227.1795199851.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Powertools Ireland",
+     "price": 320.0,
+     "url": "https://powertoolsireland.ie/products/dewalt-dcb549-xr-15-0ah-flexvolt-18-54v-battery",
+     "title": "DeWalt DCB549 XR 15.0Ah FlexVolt 18/54V Battery",
+     "in_stock": false,
+     "gap": -2.34,
+     "change": 0.0
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 342.43,
+     "url": "https://www.careytools.com/products/148596",
+     "title": "DCB549 XR FLEXVOLT® Slide Battery 18/54V 15.0/5.0Ah",
+     "in_stock": true,
+     "gap": -24.77,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolequip",
+     "price": 349.0,
+     "url": "https://toolequip.ie/shop/dewalt-dcb549-xj-battery-flexvolt-54-18volt-12amp/",
+     "title": "Dewalt 54/18volt 15amp Battery Flexvolt DCB549-XJ",
+     "in_stock": true,
+     "gap": -31.34,
+     "change": 0.0
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 349.98,
+     "url": "https://www.toolfix.ie/p/dewalt-dcb549-xj-18_54-volt-xr-flexvolt-150ah-battery-pack/dcb549-xj",
+     "title": "DCB549-XJ 18/54 Volt XR FlexVolt 15.0Ah Battery Pack",
+     "in_stock": true,
+     "gap": -32.32,
+     "change": 0.0
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 350.55,
+     "url": "https://www.caulfieldindustrial.com/p/dewalt-dcb549-xj-18v_54v-150ah-xr-flexvolt-battery/h13527",
+     "title": "DCB549-XJ 18V/54V 15.0Ah XR FLEXVOLT Battery",
+     "in_stock": true,
+     "gap": -32.89,
+     "change": 35.05
+    },
+    {
+     "competitor": "Mallow Tools",
+     "price": 369.95,
+     "url": "https://mallowtools.ie/products/dewalt-54v-dcb549-xr-flexvolt-slide-battery15ah-5ah-li-ion",
+     "title": "DeWalt 54v DCB549 XR FlexVolt Slide Battery(15Ah/5Ah Li-ion)",
+     "in_stock": false,
+     "gap": -52.29,
+     "change": 0.0
+    }
+   ],
+   "cheapest": "Carey Tools",
+   "cheapest_price": 342.43,
+   "gap_eur": -24.77,
+   "gap_pct": -7.8,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
    "match_margin_pct": null
   },
   {
