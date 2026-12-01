@@ -376,6 +376,24 @@
   .hero .hprt:hover{border-color:var(--red);color:var(--red)}
   @media (max-width:760px){.hero .hsub{display:block;margin:4px 0 0;padding:0;border:0}}
   @media print{.hero .eyebrow{display:block}.hero h1{display:block;font-size:20px}.hero .hsub{display:block;margin:0;padding:0;border:0}}
+
+  /* rivals leaderboard (1 Dec) */
+  #comps{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:4px 0;display:grid!important;grid-template-columns:1fr 1fr}
+  .lbcol+.lbcol{border-left:1px solid var(--line)}
+  #comps .lbh,#comps .crow{display:grid;grid-template-columns:34px minmax(150px,1.3fr) 2fr 70px 90px;align-items:center;gap:12px;padding:9px 20px;break-inside:avoid}
+  #comps .lbh{font:700 10.5px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:10px;grid-template-columns:34px minmax(150px,1.3fr) 2fr 70px 90px}
+  #comps .crow{box-shadow:none!important;border:0;border-radius:0;background:none;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+  #comps .crow:hover{background:rgba(255,0,0,.04)!important}
+  #comps .crow.on{background:rgba(255,0,0,.08)!important;box-shadow:inset 3px 0 0 var(--red)!important}
+  #comps .r{text-align:right}#comps .mut{color:var(--mut)}
+  .rk2{font:700 12px Montserrat,sans-serif;color:var(--mut)}
+  .cn{font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sd{width:7px;height:7px;border-radius:50%;flex:0 0 7px;background:#1a9e4b}.sd.partial{background:var(--amber)}.sd.down{background:var(--red)}
+  .cb{display:flex;align-items:center;gap:10px}.cb .meter{flex:1;margin:0;height:6px}.cb b{color:var(--red);min-width:22px;text-align:right;font-family:Montserrat,sans-serif}
+  html.dark #comps{background:#1a1d22}
+  @media (max-width:1100px){#comps{grid-template-columns:1fr!important}.lbcol+.lbcol{border-left:0}.lbcol+.lbcol .lbh{display:none}}
+  @media (max-width:760px){#comps .lbh{display:none}#comps .crow{grid-template-columns:24px 1fr 1.2fr 60px;padding:9px 12px}#comps .crow>span:nth-child(4){display:none}}
+  @media print{#comps{grid-template-columns:1fr 1fr!important;box-shadow:none;border:1px solid #ddd}}
   th{top:68px}
   @media (max-width:1100px){th{top:100px}}
   .top .snav .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -664,12 +682,19 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     return {name, listed: listed.length, cheaper: cheaper.length,
       total: cheaper.reduce((s,p) => s + p.competitors.find(c => c.competitor === name).gap, 0)};
   }).sort((a,b) => b.cheaper - a.cheaper);
-  document.getElementById("comps").innerHTML = stats.map(s => `
-    <div class="comp" data-c="${esc(s.name)}">
-      <div class="n">${esc(s.name)}${hpill(s.name)}</div>
-      <div class="s">${s.listed ? `Cheaper on <b>${s.cheaper}</b> of ${s.listed} shared products` : "No matches found yet"}${s.cheaper ? ` · avg ${eur(s.total / s.cheaper)} under` : ""}</div>
-      <div class="meter"><i style="width:${s.listed ? s.cheaper / s.listed * 100 : 0}%"></i></div>
-    </div>`).join("");
+  const lbh = `<div class="lbh"><span>#</span><span>Rival</span><span>Cheaper than Toolforce</span><span class="r">Shared</span><span class="r">Avg under</span></div>`;
+  const rowsH = stats.map((s, i) => {
+    const h = HL[s.name], st = h ? h.status : "ok", pct = s.listed ? s.cheaper / s.listed * 100 : 0;
+    const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
+    return `<div class="comp crow" data-c="${esc(s.name)}" title="Show only products ${esc(s.name)} sells">
+      <span class="rk2">${i + 1}</span>
+      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${esc(s.name)}${st !== "ok" ? hpill(s.name) : ""}</span>
+      <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b></span>
+      <span class="r mut">${s.listed}</span>
+      <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
+    </div>`; });
+  const half = Math.ceil(rowsH.length / 2);
+  document.getElementById("comps").innerHTML = `<div class="lbcol">${lbh}${rowsH.slice(0, half).join("")}</div><div class="lbcol">${lbh}${rowsH.slice(half).join("")}</div>`;
   document.querySelectorAll(".comp").forEach(el => el.onclick = () => {
     comp = comp === el.dataset.c ? "" : el.dataset.c;
     document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
