@@ -344,6 +344,26 @@
     .drop{flex-basis:280px}
   }
   @media (min-width:1800px){:root{--w:2400px}#comps{grid-template-columns:repeat(6,1fr)}}
+
+  /* one-row header (1 Dec) */
+  .top .in{padding:0 32px;min-height:64px;flex-wrap:nowrap;gap:28px}
+  .brand img{height:34px}
+  .top .snav{background:none;border:0;position:static;flex:1;align-self:stretch;display:flex}
+  .top .snav .in{padding:0;margin:0;max-width:none;gap:2px;min-height:0;align-items:stretch}
+  .top .snav a{display:flex;align-items:center;padding:0 16px;font-size:12.5px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+  .top .snav a.on{border-bottom-color:var(--red);color:#fff}
+  .upd{display:flex;align-items:center;gap:4px;background:#161616;border:1px solid #2a2a2a;border-radius:999px;padding:5px 6px 5px 14px}
+  .upd .rfr{margin-left:8px;border-radius:999px;padding:5px 12px}
+  html{scroll-padding-top:80px}
+  @media (max-width:1100px){
+    .top .in{flex-wrap:wrap;padding:10px 16px 0;gap:10px}
+    .top .snav{order:3;flex-basis:100%;overflow-x:auto;border-top:1px solid #222}
+    .top .snav a{padding:11px 12px}
+    html{scroll-padding-top:120px}
+  }
+  .top .snav .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  @media (max-width:760px){.upd{padding:4px 4px 4px 10px;font-size:11px;line-height:1.3}.top .in{padding:8px 12px 0}.top .snav a{padding:10px 10px;font-size:11px}.brand img{height:26px}}
+  @media print{.top .snav{display:none!important}.upd{background:none;border:0}}
   @media screen and (min-width:1500px){html{zoom:1.1}}
   @media screen and (min-width:1800px){html{zoom:1.18}}
 </style>
@@ -394,6 +414,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce">
     <span>Insights</span>
   </div>
+  <nav class="snav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#trends">Trends</a><a href="#rivals">Rivals</a><a href="#products">Products</a></div></nav>
   <div class="tright">
     <div class="upd"><span class="live" id="dot"></span><span id="upd">Loading…</span><button id="rfr" class="rfr" title="Get the newest prices">&#x21bb; Refresh</button></div>
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
@@ -401,9 +422,6 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 </div></div>
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
-<nav class="snav"><div class="in">
-  <a href="#overview" class="on">Overview</a><a href="#insights">Insights</a><a href="#trends">Trends</a><a href="#rivals">Rivals</a><a href="#products">Products</a>
-</div></nav>
 <header class="hero"><div class="in"><div class="prdate" id="prdate"></div>
   <div><div class="eyebrow">Competitor price report</div><h1>Toolforce vs Irish rivals</h1>
   <div class="hsub" id="hsub">Top 100 best sellers · checked hourly</div></div>
