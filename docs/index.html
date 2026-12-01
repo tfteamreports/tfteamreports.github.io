@@ -139,6 +139,18 @@
   html.dark #insights .irow:hover{background:rgba(255,80,80,.06)}
   @media (max-width:1100px){#insights .drops{grid-template-columns:1fr}}
   @media (max-width:640px){#insights .irow{grid-template-columns:36px minmax(0,1fr) auto}#insights .irow .ir-m{display:none}#insights .irow .nm{-webkit-line-clamp:2}}
+  /* product table refresh */
+  .cfil[hidden]{display:none!important}
+  #products td{padding-top:14px;padding-bottom:14px}
+  #products .cplist{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}
+  #products .cpmore{grid-column:auto}#products .cplist{align-items:start}
+  .hline{display:flex;align-items:center;gap:8px;margin-top:6px}.hline .spark,.hline .hbtn{margin:0}
+  .tomatch{display:block;margin-top:6px;font-size:12px;color:var(--mut)}.tomatch b{color:var(--ink)}
+  .bsel{height:40px;border:1px solid var(--line);border-radius:6px;background:#fff;font:600 13px Karla,sans-serif;color:var(--ink);padding:0 10px;cursor:pointer}
+  html.dark .spark path:first-child{stroke:#ececec}
+  html.dark .bsel{background:#1a1d22;color:#ececec;border-color:#2c3037}
+  @media (max-width:1400px){#products .cplist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:760px){#products .cplist{grid-template-columns:1fr}.bsel{width:100%}}
   .nodrops{color:var(--mut);font-size:14px;padding:4px 0 10px}
 
   .tright{display:flex;align-items:center;gap:16px}
@@ -635,6 +647,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
       <button class="tab" data-v="matched">All matched<span class="c" id="c-matched"></span></button>
       <button class="tab" data-v="all">Everything<span class="c" id="c-all"></span></button>
     </div>
+    <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
     <span class="cfil" id="cfil" hidden></span>
     <input type="search" id="q" placeholder="Search product or part number">
     <button class="btn" id="csv">Download CSV</button>
@@ -645,10 +658,9 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
     <table>
       <thead><tr>
         <th data-k="name">Product</th>
-        <th data-k="price" class="num">Our price</th>
-        <th>Competitor prices (inc VAT)</th>
+        <th data-k="price" class="num">Toolforce</th>
+        <th>Rival prices, cheapest first</th>
         <th data-k="gap_eur" class="num sorted">Gap</th>
-        <th class="num">To match</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -659,7 +671,7 @@ document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault(
 </main>
 <div class="hmodal" id="hmodal" hidden><div class="hcard" role="dialog" aria-modal="true"><button class="hx" id="hx" aria-label="Close">×</button><div id="hbody"></div></div></div>
 <div class="ftband"><div class="in"><footer class="ft">
-    All prices include VAT. Gap = our price minus the cheapest competitor. "To match" is the cheapest competitor price.
+    All prices include VAT. Gap = Toolforce price minus the cheapest in-stock rival.
     ▼ / ▲ shows a competitor's price change since the previous check. Checks run automatically every hour.
   </footer><div class="ftlogo"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"><span>Internal use only</span></div></div></div>
 
@@ -676,10 +688,10 @@ function spark(sku){
   let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 1) { hi += 1; lo -= 1; }
   const x = i => (i / (pts.length - 1) * (W - 4) + 2).toFixed(1), y = v => (H - 3 - (v - lo) / (hi - lo) * (H - 6)).toFixed(1);
   const line = k => { let d = "", pen = false; pts.forEach((p,i) => { if (p[k] == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i) + " " + y(p[k]); pen = true; }); return d; };
-  return `<div class="spark"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${line(1)}" fill="none" stroke="#111" stroke-width="1.6"/><path d="${line(2)}" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-dasharray="3 2"/></svg><span class="k"><i style="background:#111"></i>Toolforce</span><span class="k"><i style="background:#ff0000"></i>cheapest</span></div>`;
+  return `<div class="spark" title="Toolforce (black) vs cheapest rival (red dashed). Click for full history"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${line(1)}" fill="none" stroke="#111" stroke-width="1.6"/><path d="${line(2)}" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-dasharray="3 2"/></svg></div>`;
 }
 const thumb = p => p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
-let data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1;
+let brandF = "", data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1;
 
 function parseTime(s){
   let t = new Date(s);
@@ -844,6 +856,7 @@ function rowsFor(){
     (view === "all" || (view === "matched" ? p.competitors.length : p.undercut)) &&
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
+    (!brandF || p.brand === brandF) &&
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
   return r.sort((a,b) => { const x = a[sortKey], y = b[sortKey];
     if (x == null) return 1; if (y == null) return -1;
@@ -851,6 +864,9 @@ function rowsFor(){
 }
 
 function render(){
+  const bs = document.getElementById("brandf");
+  if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; bs.add(new Option(`${b} (${n})`, b)); });
+    bs.onchange = () => { brandF = bs.value; render(); }; }
   const cf = document.getElementById("cfil");
   cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
   if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
@@ -860,23 +876,22 @@ function render(){
     const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map((c, i, all) => {
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
-      const more = all.length > 6 && i >= 5 ? " xtra" : "";
-      return (i === 5 && more ? `<button class="cpmore" type="button">+${all.length - 5} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
+      const more = all.length > 7 && i >= 6 ? " xtra" : "";
+      return (i === 6 && more ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
     }).join("") || '<span class="oos">Not found at competitors</span>';
     const sf = SFX.items && SFX.items[p.sku];
     const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">Screwfix</a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
       : `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Check Screwfix ↗</a>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
-      : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span>`
+      : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span><span class="tomatch">Match at <b>${eur(p.cheapest_price)}</b></span>`
       : `<span class="gap ok">${p.gap_eur <= 0 ? "Cheapest" : "Level"}</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span>${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></td>
-      <td class="num" data-l="Our price"><span class="ours">${eur(p.price)}</span></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : ""}${esc(p.sku)}</span><div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></td>
+      <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span></td>
       <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}</td>
-      <td class="num" data-l="To match">${match}</td>
     </tr>`;
   }).join("");
 }
