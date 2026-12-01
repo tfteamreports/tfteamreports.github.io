@@ -759,6 +759,9 @@ html.dark .ipanel .itabs{background:none}html.dark .ipanel .since{background:non
 
 /* land filtered areas just under the sticky red nav (user 14:26 1 Dec) */
 section,#products,#insights,.ipanel .itabs{scroll-margin-top:64px}
+
+#urgent{transition:opacity .16s ease}
+html{scroll-behavior:smooth}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -1000,13 +1003,12 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     return {p, rivals, score: p.gap_eur, since, open, why};
   });
   // newest first (user's choice 13:17 1 Dec): undercuts that began after tracking, most recent start first; then biggest gap. Toggle keeps "biggest gap".
-  const UMODE = localStorage.getItem("tfumode2") || "pri"; // Priority default (user 14:24 1 Dec)
+  let UMODE = localStorage.getItem("tfumode2") || "pri"; // Priority default (user 14:24 1 Dec)
   const pri = u => u.score / Math.sqrt(u.p.rank || 400); // gap weighted by bestseller rank
-  urg.sort(UMODE === "pri" ? (a,b) => pri(b) - pri(a)
+  const usort = () => urg.sort(UMODE === "pri" ? (a,b) => pri(b) - pri(a)
     : UMODE === "gap" ? (a,b) => b.score - a.score || b.rivals - a.rivals
     : (a,b) => ((b.open || b.since == null ? -Infinity : b.since) - (a.open || a.since == null ? -Infinity : a.since)) || b.score - a.score);
-  const urgAll = urg.slice();
-  urg.length = Math.min(urg.length, 10);
+  usort(); const urgAll = urg.slice();
   // Room to raise: we're well under the cheapest in-stock rival
   const rse = P.map(p => { const cs = p.competitors.filter(c => c.in_stock !== false);
       if (!cs.length) return null; const lo = cs.reduce((a,b) => b.price < a.price ? b : a);
@@ -1029,11 +1031,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
       <div class="ir-n"><div class="nm">${esc(p.name)}</div><div class="who">${p.rank ? `<span class="urk">#${p.rank}</span>` : ""}${sub}</div></div>
       <div class="ir-m">${mid}</div><div class="ir-r">${right}</div></div>`;
   const vs = (a, b, n) => `<span class="ir-pl"><span class="ir-l">Toolforce</span>${a}</span><span class="ir-pl them"><span class="ir-l">${n}</span><b>${b}</b></span>`;
-  document.querySelectorAll(".umode button").forEach(b => { b.classList.toggle("on", b.dataset.m === UMODE);
-    b.onclick = () => { localStorage.setItem("tfumode2", b.dataset.m); sessionStorage.setItem("tfgo", "1"); location.reload(); }; });
-  if (sessionStorage.getItem("tfgo")) { sessionStorage.removeItem("tfgo"); history.scrollRestoration = "manual";
-    const go = () => document.querySelector(".ipanel .itabs").scrollIntoView({block: "start"}); requestAnimationFrame(go); setTimeout(go, 400); setTimeout(go, 1200); }
-  document.getElementById("udesc").textContent = UMODE === "pri" ? "In-stock rivals beating Toolforce, best sellers with big gaps first." : UMODE === "gap" ? "In-stock rivals beating Toolforce, biggest euro gap first." : "In-stock rivals beating Toolforce, newest undercut first.";
+  const udesc = () => document.getElementById("udesc").textContent = UMODE === "pri" ? "In-stock rivals beating Toolforce, best sellers with big gaps first." : UMODE === "gap" ? "In-stock rivals beating Toolforce, biggest euro gap first." : "In-stock rivals beating Toolforce, newest undercut first.";
   const dur = (since, open) => { if (since == null) return '<span class="udur new">New this hour</span>';
     const h = (Date.now() - since) / 36e5;
     if (open) return `<span class="udur" title="Undercut at every check since this item was first tracked">Undercut since tracking began</span>`;
@@ -1042,10 +1040,16 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
     return `<span class="udur">Undercut for ${t}</span>`; };
   const WHY = {rival: '<span class="uwhy r">Rival cut price</span>', ours: '<span class="uwhy o">Toolforce price went up</span>', new: '<span class="uwhy n">Newly tracked rival</span>'};
   UTAG = {}; urgAll.forEach(u => { UTAG[u.p.sku] = dur(u.since, u.open) + (u.why ? WHY[u.why] : ""); });
-  document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals, since, open, why}) =>
+  const drawUrg = () => { udesc(); document.querySelectorAll(".umode button").forEach(b => b.classList.toggle("on", b.dataset.m === UMODE));
+  document.getElementById("urgent").innerHTML = urg.length ? urg.slice(0, 10).map(({p, rivals, since, open, why}) =>
     irow(p, "urg", `${dur(since, open)}${WHY[why] || ""}<span class="ir-s">${esc(p.sku)} · ${rivals} rival${rivals === 1 ? "" : "s"} cheaper</span>`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
       `<span class="gap bad">−${eur(p.gap_eur)}</span>${bcEdit(p)}`)).join("")
-    : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
+    : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>'; };
+  drawUrg();
+  // switch sort in place: no reload, page stays where it is, list fades over (user 14:33 1 Dec "make it smoother")
+  document.querySelectorAll(".umode button").forEach(b => b.onclick = () => { if (b.dataset.m === UMODE) return;
+    UMODE = b.dataset.m; localStorage.setItem("tfumode2", UMODE); const box = document.getElementById("urgent");
+    box.style.opacity = 0; setTimeout(() => { usort(); drawUrg(); box.style.opacity = 1; }, 160); });
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
       const lo = ins.length ? Math.min(...ins) : Infinity;
       const oos = p.competitors.filter(c => c.in_stock === false && c.price < p.price - 0.5 && c.price < lo - 0.5).sort((a,b) => a.price - b.price);
