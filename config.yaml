@@ -112,6 +112,11 @@ competitors:
     base_url: https://www.keanscm.ie
     prices_include_vat: true
 
+  - name: Tool Source
+    type: shopify_suggest             # Kerry; suggest.json prices inc VAT (added 1 Dec 2026)
+    base_url: https://www.toolsource.ie
+    prices_include_vat: true
+
   - name: Powertools Ireland
     type: shopify_suggest             # suggest.json gives ex VAT prices here; 23% added
     base_url: https://powertoolsireland.ie
