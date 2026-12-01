@@ -46,7 +46,7 @@
    "name": "Toolfix",
    "requests": 257,
    "errors": 0,
-   "found": 60,
+   "found": 61,
    "status": "ok"
   },
   {
@@ -141,7 +141,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T15:54:57Z",
+ "updated_utc": "2026-12-01T16:56:30Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -3957,6 +3957,15 @@
      "change": 0.0
     },
     {
+     "competitor": "Toolfix",
+     "price": 69.99,
+     "url": "https://www.toolfix.ie/p/milwaukee-m18b5-m18-50ah-li-ion-battery/4932430483",
+     "title": "M18B5 M18 5.0Ah Li-Ion Battery",
+     "in_stock": true,
+     "gap": 12.18,
+     "change": null
+    },
+    {
      "competitor": "THMP",
      "price": 73.8,
      "url": "https://thmp.ie/products/milwaukee-m18-50-ah-battery-m18b5",
@@ -6175,7 +6184,7 @@
      "title": "Packout First Aid Kit 4932479638",
      "in_stock": true,
      "gap": 1.21,
-     "change": null
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
