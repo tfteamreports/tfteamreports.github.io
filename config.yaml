@@ -135,4 +135,4 @@ competitors:
 # Extra codes rivals use for the same Toolforce item
 aliases:
   DUN461W: [DUN461WZ]
-  CLL-C: [4933478753]          # Milwaukee EU article no. some rivals list it under
+  CLL-C: ["4933478753"]          # Milwaukee EU article no. some rivals list it under
