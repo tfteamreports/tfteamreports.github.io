@@ -87,8 +87,8 @@
   {
    "name": "Toolequip",
    "requests": 114,
-   "errors": 0,
-   "found": 21,
+   "errors": 3,
+   "found": 19,
    "status": "ok"
   },
   {
@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T02:59:01Z",
+ "updated_utc": "2026-12-01T04:01:43Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -1119,15 +1119,6 @@
      "change": 0.0
     },
     {
-     "competitor": "Toolequip",
-     "price": 165.0,
-     "url": "https://toolequip.ie/shop/milwaukee-m18fsagv115xpdb-0x-18v-brushless-115mm-angle-grinder/",
-     "title": "Milwaukee M18FSAGV115XPDB-0 18v brushless 115mm Angle Grinder Body Only",
-     "in_stock": true,
-     "gap": 1.05,
-     "change": 0.0
-    },
-    {
      "competitor": "ToolGuy",
      "price": 165.57,
      "url": "https://www.toolguy.ie/p/4933478774-milwaukee-m18fsagv115xpdb-0-m18-fuel-115mm-angle-grinder-bare-unit/4933478774",
@@ -1858,15 +1849,6 @@
      "title": "18v 5.0Ah Red Lithium-Ion Battery - M18B5 - 4932430483",
      "in_stock": true,
      "gap": -8.45,
-     "change": 0.0
-    },
-    {
-     "competitor": "Toolequip",
-     "price": 85.0,
-     "url": "https://toolequip.ie/shop/milwaukee-m18b5-18volt-li-ion-battery-5amp/",
-     "title": "Milwaukee M18B5 18volt Li-ion battery 5amp",
-     "in_stock": true,
-     "gap": -8.58,
      "change": 0.0
     },
     {
