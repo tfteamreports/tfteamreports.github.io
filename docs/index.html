@@ -653,7 +653,8 @@ function rowsFor(){
   const q = document.getElementById("q").value.toLowerCase();
   let r = data.products.filter(p =>
     (view === "all" || (view === "matched" ? p.competitors.length : p.undercut)) &&
-    (!q || (p.name + " " + p.sku).toLowerCase().includes(q)) &&
+    (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
+      (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
   return r.sort((a,b) => { const x = a[sortKey], y = b[sortKey];
     if (x == null) return 1; if (y == null) return -1;
