@@ -2,9 +2,9 @@
  "rival_health": [
   {
    "name": "Munster Auto",
-   "requests": 252,
+   "requests": 251,
    "errors": 0,
-   "found": 58,
+   "found": 59,
    "status": "ok"
   },
   {
@@ -141,7 +141,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T14:56:55Z",
+ "updated_utc": "2026-12-01T15:54:57Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -348,7 +348,7 @@
      "title": "Milwaukee M18 Automotive Jump Starter Booster Pack M18JS2000-0",
      "in_stock": true,
      "gap": 37.12,
-     "change": 19.68
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -487,7 +487,7 @@
      "title": "Milwaukee QUIK-LOK™ Cultivator Attachment M18FOPH-CA",
      "in_stock": true,
      "gap": -144.68,
-     "change": 23.26
+     "change": 0.0
     }
    ],
    "cheapest": "MDS Tools",
@@ -617,7 +617,7 @@
      "title": "Milwaukee USB RECHARGEABLE HEARING ASSIST EARPLUGS W/BLUETOOTH L4RLEPB-301",
      "in_stock": true,
      "gap": -9.9,
-     "change": 11.86
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -857,7 +857,7 @@
      "title": "Milwaukee QUIK-LOK™ Short Hedge Trimmer Attachment M18FOPH-SHTA",
      "in_stock": true,
      "gap": -17.62,
-     "change": 11.78
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -931,7 +931,7 @@
      "title": "Milwaukee M18 Inflator M18BI-0",
      "in_stock": true,
      "gap": 26.72,
-     "change": 9.96
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -1032,7 +1032,7 @@
      "title": "Milwaukee M18 FUEL™ Right Angle Drill M18CRAD2-0X",
      "in_stock": true,
      "gap": 0.15,
-     "change": 15.81
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1225,7 +1225,7 @@
      "title": "Milwaukee One-Key M18 ½″ High Torque Impact Wrench M18ONEFHIWF12-0X",
      "in_stock": true,
      "gap": -59.8,
-     "change": 19.76
+     "change": 0.0
     }
    ],
    "cheapest": "Keans",
@@ -1429,7 +1429,7 @@
      "title": "Milwaukee QUIK-LOK bristle brush attachment M18FOPH-BBA",
      "in_stock": true,
      "gap": 19.08,
-     "change": 16.88
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -1873,7 +1873,7 @@
      "title": "Milwaukee M18 FUEL ONE-KEY 1 high torque D-handle impact wrench with friction ring and extended anvil M18ONEFHIWF1D -121C",
      "in_stock": true,
      "gap": -17.45,
-     "change": 57.01
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -1965,7 +1965,7 @@
      "title": "Milwaukee QUIK-LOK brush cutter attachment M18FOPH-BCA",
      "in_stock": true,
      "gap": 21.28,
-     "change": 7.68
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2680,7 +2680,7 @@
      "title": "Milwaukee M18 FUEL 115 mm variable speed & braking angle grinder with paddle switch M18FSAGV115XPDB-0",
      "in_stock": true,
      "gap": 15.66,
-     "change": 12.3
+     "change": 0.0
     },
     {
      "competitor": "Toolequip",
@@ -2790,7 +2790,7 @@
      "title": "Milwaukee M18 area light M18AL-0",
      "in_stock": true,
      "gap": 20.48,
-     "change": 5.48
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -2909,7 +2909,7 @@
      "title": "Milwaukee M18 FORGE 6.0 Ah battery M18FB6",
      "in_stock": true,
      "gap": 20.1,
-     "change": 13.53
+     "change": 0.0
     },
     {
      "competitor": "Powertools Ireland",
@@ -3037,7 +3037,7 @@
      "title": "Milwaukee M18 FUEL™ 125 Mm Flathead Braking Angle Grinder With Paddle Switch M18FSAGF125XPDB-0X",
      "in_stock": true,
      "gap": 20.1,
-     "change": 11.86
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -3156,7 +3156,7 @@
      "title": "Milwaukee M18 jobsite speaker M18SPEJSG2-0",
      "in_stock": true,
      "gap": -12.04,
-     "change": 12.0
+     "change": 0.0
     }
    ],
    "cheapest": "Toolfix",
@@ -3203,7 +3203,7 @@
      "title": "Milwaukee QUIK-LOK hedge trimmer attachment M18FOPH-HTA",
      "in_stock": true,
      "gap": 14.38,
-     "change": 9.58
+     "change": 0.0
     },
     {
      "competitor": "Caulfield Industrial",
@@ -3306,7 +3306,7 @@
      "title": "Milwaukee M18 Area Light M18ALIS-0",
      "in_stock": true,
      "gap": 19.09,
-     "change": 3.88
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -3575,7 +3575,7 @@
      "title": "Milwaukee M12 undercarriage light M12UCL-0",
      "in_stock": true,
      "gap": 4.7,
-     "change": 11.26
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -3963,7 +3963,7 @@
      "title": "Milwaukee M18 5.0 Ah battery M18B5",
      "in_stock": true,
      "gap": 8.37,
-     "change": 7.38
+     "change": 0.0
     },
     {
      "competitor": "Tool Source",
@@ -4192,7 +4192,7 @@
      "title": "Milwaukee M18 FUEL™ 16 GA Angled Nail Finish Nailer M18FN16GA-0X",
      "in_stock": true,
      "gap": -42.8,
-     "change": 25.76
+     "change": 0.0
     },
     {
      "competitor": "Tool Depot Ireland",
@@ -4248,7 +4248,7 @@
      "title": "Milwaukee QUIK-LOK edger attachment M18FOPH-EA",
      "in_stock": true,
      "gap": 13.58,
-     "change": 7.38
+     "change": 0.0
     },
     {
      "competitor": "Mallow Tools",
@@ -4483,7 +4483,7 @@
      "title": "Milwaukee M12 5.0 Ah HIGH OUTPUT battery pack M12HB5",
      "in_stock": true,
      "gap": 12.3,
-     "change": 7.38
+     "change": 0.0
     },
     {
      "competitor": "One Stop Motorshop",
@@ -4676,7 +4676,7 @@
      "title": "Milwaukee M18 Brushless 115mm angle grinder with paddle switch M18BLSAG115XPD-0",
      "in_stock": true,
      "gap": -21.04,
-     "change": 9.0
+     "change": 0.0
     }
    ],
    "cheapest": "Tool Source",
@@ -5294,7 +5294,7 @@
      "title": "Milwaukee QUIK-LOK extension attachment M18FOPH-EXA",
      "in_stock": true,
      "gap": 7.38,
-     "change": 3.58
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -5554,7 +5554,7 @@
      "title": "Milwaukee QUIK-LOK chainsaw attachment M18FOPH-CSA",
      "in_stock": true,
      "gap": -5.7,
-     "change": 9.66
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -5628,7 +5628,7 @@
      "title": "Milwaukee M18™ Jobsite Radio DAB+ M18RADDAB+G2-0",
      "in_stock": true,
      "gap": 0.9,
-     "change": 14.06
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -5843,7 +5843,7 @@
      "title": "Milwaukee M12 FUEL ½ right angle impact wrench with friction ring M12FRAIWF12-0",
      "in_stock": true,
      "gap": -0.7,
-     "change": 9.66
+     "change": 0.0
     },
     {
      "competitor": "The Tool Shed",
@@ -5973,7 +5973,7 @@
      "title": "M18 compact right angle drill C18RAD-0",
      "in_stock": true,
      "gap": -11.82,
-     "change": 7.38
+     "change": 0.0
     },
     {
      "competitor": "Munster Auto",
@@ -6029,7 +6029,7 @@
      "title": "Milwaukee M18 heat gun M18BHG-0",
      "in_stock": true,
      "gap": 3.1,
-     "change": 5.86
+     "change": 0.0
     },
     {
      "competitor": "ToolGuy",
@@ -6166,7 +6166,16 @@
      "title": "Milwaukee PACKOUT™First Aid Kit BS 8599",
      "in_stock": true,
      "gap": 3.0,
-     "change": 6.96
+     "change": 0.0
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 73.74,
+     "url": "https://munsterauto.ie/packout-first-aid-kit-4932479638/",
+     "title": "Packout First Aid Kit 4932479638",
+     "in_stock": true,
+     "gap": 1.21,
+     "change": null
     },
     {
      "competitor": "Mallow Tools",
@@ -6627,7 +6636,7 @@
      "title": "Milwaukee QUIK-LOK grass trimmer attachment M18FOPH-LTA",
      "in_stock": true,
      "gap": 0.2,
-     "change": 7.76
+     "change": 0.0
     },
     {
      "competitor": "MDS Tools",
@@ -6826,7 +6835,7 @@
      "title": "Milwaukee M18™ TRUEVIEW™ LED Spot Light M18SLED-0",
      "in_stock": true,
      "gap": -1.52,
-     "change": 6.16
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -7068,7 +7077,7 @@
      "title": "Milwaukee M18 FUEL air compressor M18FAC-0",
      "in_stock": true,
      "gap": -2.32,
-     "change": 28.88
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
@@ -7187,7 +7196,7 @@
      "title": "Milwaukee M12 LED lantern light M12LL-0",
      "in_stock": true,
      "gap": -3.04,
-     "change": 4.57
+     "change": 0.0
     },
     {
      "competitor": "Toolfix",
@@ -7579,7 +7588,7 @@
      "title": "Milwaukee FUEL ONE-KEY 1/2\" Impact Wrench (2x5Ah) M18ONEFHIWF12-502X",
      "in_stock": true,
      "gap": -48.9,
-     "change": 30.86
+     "change": 0.0
     }
    ],
    "cheapest": "The Tool Shed",
@@ -8587,7 +8596,7 @@
      "title": "Milwaukee M18™ Tradesman Area Light M18TAL-0",
      "in_stock": true,
      "gap": -31.61,
-     "change": 9.58
+     "change": 0.0
     },
     {
      "competitor": "Powertool",
