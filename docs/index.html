@@ -639,6 +639,13 @@ th{top:52px!important}
 @media (max-width:1100px){.top .in{min-height:0!important;flex-wrap:wrap!important;padding:16px!important;gap:12px!important}.brand img{height:40px!important}.top .gs{order:3;flex:1 1 100%}.rnav .in{justify-content:flex-start;padding:0!important}.rnav a{height:44px;font-size:14px!important;padding:0 14px!important}th{top:44px!important}}
 @media (max-width:760px){.brand img{height:32px!important}.top .gres{min-width:0}}
 @media print{.rnav{display:none!important}.top .gs{display:none!important}.top .in{min-height:0!important;padding:10px 0!important}}
+
+.bish{grid-column:1/-1;font:700 11px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red-d);padding:6px 2px 2px}
+.bish.k{color:var(--mut);margin-top:6px}
+.bist{display:inline-block;background:#e3f5ea;color:#13753a;font-weight:700;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:4px}
+.drop.bis{border-left:3px solid #1f9d55}
+.itab.bisdot{position:relative}.itab.bisdot::after{content:"";position:absolute;top:9px;right:6px;width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 2px #fff}
+html.dark .bist{background:#173a26;color:#6fdc98}html.dark .itab.bisdot::after{box-shadow:0 0 0 2px #1a1d22}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -894,10 +901,17 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
       const lo = ins.length ? Math.min(...ins) : Infinity;
       const oos = p.competitors.filter(c => c.in_stock === false && c.price < p.price - 0.5 && c.price < lo - 0.5).sort((a,b) => a.price - b.price);
       return oos.length ? {p, c: oos[0], n: oos.length} : null; }).filter(Boolean).sort((a,b) => (b.p.price - b.c.price) - (a.p.price - a.c.price));
-  document.getElementById("watch").innerHTML = wat.length ? wat.slice(0, 20).map(({p, c, n}) =>
+  const bis = []; P.forEach(p => p.competitors.forEach(c => { if (c.restocked_utc && c.in_stock !== false && c.price < p.price - 0.5) bis.push({p, c}); }));
+  bis.sort((a,b) => Date.parse(b.c.restocked_utc) - Date.parse(a.c.restocked_utc));
+  const bisHtml = bis.length ? `<div class="bish">Back in stock and cheaper than Toolforce</div>` + bis.map(({p, c}) =>
+    irow(p, "bis", `<span class="bist">Back in stock</span> ${esc(c.competitor)} · ${ago(Date.parse(c.restocked_utc))} · ${esc(p.sku)}`, vs(eur(p.price), eur(c.price), esc(c.competitor)),
+      `<span class="gap bad">−${eur(p.price - c.price)}</span><span class="pct">in stock now</span>`)).join("") + `<div class="bish k">Still out of stock</div>` : "";
+  document.getElementById("watch").innerHTML = bisHtml + (wat.length ? wat.slice(0, 20).map(({p, c, n}) =>
     irow(p, "wat", `${n > 1 ? n + " rivals" : esc(c.competitor)} cheaper, out of stock · ${esc(p.sku)}`, vs(eur(p.price), eur(c.price), esc(c.competitor)),
       `<span class="gap hold">−${eur(p.price - c.price)}</span><span class="pct">out of stock</span>`)).join("")
-    : '<div class="nodrops">No cheaper rivals sitting out of stock right now.</div>';
+    : '<div class="nodrops">No cheaper rivals sitting out of stock right now.</div>');
+  const wt = document.querySelector('.itab[data-p="watch"]'); wt.classList.toggle("bisdot", bis.length > 0);
+  if (bis.length) wt.title = bis.length + " back in stock and cheaper";
   document.getElementById("raise").innerHTML = rse.length ? rse.map(({p, lo, n, room}) =>
     irow(p, "rse", `${n} rival${n === 1 ? "" : "s"}, all dearer · ${esc(p.sku)}`, vs(eur(p.price), eur(lo.price), esc(lo.competitor)),
       `<span class="gap ok">+${eur(room)}</span><span class="pct">still cheapest up to ${eur(lo.price - 0.01)}</span>`)).join("")
@@ -933,9 +947,10 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
       `<s>${eur(c.price - c.change)}</s> <b>${eur(c.price)}</b> <span class="ir-l">· Toolforce ${eur(p.price)}</span>`,
       hit ? '<span class="ir-tag bad">Cheaper than ours</span>' : '<span class="ir-tag">Still dearer</span>'); }).join("")
     : '<div class="nodrops">No competitor price drops since the last check.</div>';
-  ["urgent","watch","raise","only","ours","drops"].forEach(id => {
+  ["urgent","raise","only","ours","drops"].forEach(id => {
     document.getElementById("n-" + id).textContent = document.querySelectorAll("#" + id + " .drop").length; });
   document.getElementById("n-ours").textContent = ocN;
+  document.getElementById("n-watch").textContent = wat.length + bis.length;
   document.getElementById("n-only").textContent = only.length;
   document.getElementById("h-rivals").textContent = d.competitors.length;
   document.getElementById("h-checks").textContent = Math.max(0, ...Object.values(trend).map(v => v.length));
@@ -953,7 +968,7 @@ function buildNotes(d){
       if (seen) notes.push({p, kind: "under", t: `Now undercut by ${p.cheapest}`, s: `${eur(p.cheapest_price)} vs ours ${eur(p.price)} (−${eur(p.gap_eur)})`, url: p.url});
     }
     p.competitors.forEach(c => {
-      if (old && old.o && old.o.includes(c.competitor) && c.in_stock !== false && c.price < p.price - 0.5)
+      if (c.in_stock !== false && c.price < p.price - 0.5 && ((old && old.o && old.o.includes(c.competitor)) || (c.restocked_utc && seen && Date.parse(c.restocked_utc) > Date.parse(seen.t))))
         notes.push({p, kind: "under", t: `${c.competitor} back in stock, cheaper`, s: `${eur(c.price)} vs ours ${eur(p.price)} (−${eur(p.price - c.price)})`, url: c.url});
       const was = seen ? old && old.c[c.competitor] : (c.change ? c.price - c.change : null);
       if (was != null && c.price < was - 0.009)
