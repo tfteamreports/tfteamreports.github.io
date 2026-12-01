@@ -818,6 +818,11 @@ html.dark .ltog{background:#202329;color:#ececec;border-color:#3a3f47}
 html.dark #products .lend .tab{background:#202329;color:#ececec;border-color:#3a3f47}
 #products.lshut .card{display:none}
 @media print{#products .lend,#ltog{display:none!important}#products.lshut .card{display:block!important}}
+#products .bar .tab{position:relative}
+#products .bar .tab .ndot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff}
+#products .bar .tab .ndot[hidden]{display:none}
+#products .bar .tab.on .ndot{background:#111}
+html.dark #products .bar .tab .ndot{border-color:#15171b}
 #products .bar .tab .c{border-radius:0!important;margin-left:6px;padding:0 6px;font:800 11px/18px Montserrat,Arial,sans-serif;background:#333;color:#fff}
 #products .bar .tab[data-v="under"] .c{background:var(--red)}
 #products .bar .tab.on .c{background:#fff!important;color:var(--red)!important}
@@ -1012,7 +1017,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   document.getElementById("k-avgpct").textContent = ug.length ? `Toolforce ${avgPct.toFixed(1)}% dearer on those ${ug.length}` : "";
-  const goTab = v => { const PP=document.getElementById("products"); if(PP.classList.contains("lshut")) document.getElementById("ltog").click(); view = v; comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
+  const goTab = v => { const PP=document.getElementById("products"); if(PP.classList.contains("lshut")) document.getElementById("ltog").click(); view = v; markSeen(v); comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
   document.getElementById("kp-best").onclick = () => goTab("all");
   document.getElementById("kp-avg").onclick = () => goTab("under");
@@ -1222,7 +1227,7 @@ function rowsFor(){
   const room = p => { const cs = p.competitors.filter(c => c.in_stock !== false); return cs.length ? Math.min(...cs.map(c => c.price)) - p.price : 0; };
   const inView = p => view === "all" ? true : view === "under" ? p.undercut : view === "drops" ? RD[p.sku] != null
     : view === "raise" ? room(p) >= 5 : view === "only" ? !p.competitors.length && !(SFX.items && SFX.items[p.sku]) : view === "matched" ? p.competitors.length : true;
-  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; VCOUNT[v] = data.products.filter(inView).length; view = keep; });
+  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; { const f = data.products.filter(inView); VCOUNT[v] = f.length; VSKU[v] = f.map(p => p.sku); } view = keep; });
   let r = data.products.filter(p => inView(p) &&
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
@@ -1244,7 +1249,10 @@ const SV = (() => { const now = Date.now(); let v = {}; try { v = JSON.parse(loc
   if (!v.cur || now - v.cur > 30 * 60e3) { v.prev = v.cur || null; v.cur = now; } else v.cur = now;
   try { localStorage.setItem("tfVisit", JSON.stringify(v)); } catch(e) {}
   return v.prev; })();
-let SINCE = {}, UTAG = {}, VCOUNT = {};
+let SINCE = {}, UTAG = {}, VCOUNT = {}, VSKU = {};
+function vSeen(){ try { return JSON.parse(localStorage.getItem("tfvseen") || "{}"); } catch(e) { return {}; } }
+function markSeen(v){ const S = vSeen(); S[v] = VSKU[v] || []; try { localStorage.setItem("tfvseen", JSON.stringify(S)); } catch(e) {} drawDots(); }
+function drawDots(){ const S = vSeen(); let ch = false; ["under", "drops", "raise", "only"].forEach(v => { if (!VSKU[v]) return; if (!S[v]) { S[v] = VSKU[v]; ch = true; } const old = new Set(S[v]); const n = VSKU[v].filter(k => !old.has(k)).length; const b = document.querySelector(`#products .bar .tab[data-v="${v}"]`); if (!b) return; let d = b.querySelector(".ndot"); if (n && !d) { d = document.createElement("i"); d.className = "ndot"; b.appendChild(d); } if (d) { d.hidden = !n; d.title = n ? n + " new since you last looked" : ""; } }); if (ch) try { localStorage.setItem("tfvseen", JSON.stringify(S)); } catch(e) {} }
 function buildSince(P){
   const el = document.getElementById("since"); if (!el) return;
   const base = Date.now() - 24 * 3600e3, first = true; // always last 24h (user 14:44 1 Dec: one simple row)
@@ -1333,7 +1341,7 @@ function render(){
   cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
   if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
-  ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = VCOUNT[v] ?? ""; });
+  ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = VCOUNT[v] ?? ""; }); drawDots();
   document.getElementById("empty").hidden = rows.length > 0;
   const lk = [view, brandF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
@@ -1458,7 +1466,7 @@ const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
 addEventListener("scroll", () => { let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
   navA.forEach((a, i) => a.classList.toggle("on", i === k)); }, {passive: true});
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
-  view = b.dataset.v; thSort = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
+  view = b.dataset.v; if (b.dataset.v) markSeen(b.dataset.v); thSort = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
 let qt; document.getElementById("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(render, 150); });
 const opened = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - opened > 15 * 60e3) location.reload(); });
