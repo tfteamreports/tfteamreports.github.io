@@ -37,7 +37,7 @@
   },
   {
    "name": "Powertool",
-   "requests": 137,
+   "requests": 136,
    "errors": 0,
    "found": 20,
    "status": "ok"
@@ -52,7 +52,7 @@
   {
    "name": "ToolGuy",
    "requests": 134,
-   "errors": 1,
+   "errors": 0,
    "found": 28,
    "status": "ok"
   },
@@ -73,7 +73,7 @@
   {
    "name": "Joe McKenna",
    "requests": 152,
-   "errors": 1,
+   "errors": 0,
    "found": 3,
    "status": "ok"
   },
@@ -120,7 +120,7 @@
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T02:02:04Z",
+ "updated_utc": "2026-12-01T02:59:01Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -5173,7 +5173,7 @@
      "title": "4932352299 FIXTEC SDS+ Chuck Adaptor",
      "in_stock": false,
      "gap": 13.8,
-     "change": null
+     "change": 0.0
     }
    ],
    "cheapest": null,
