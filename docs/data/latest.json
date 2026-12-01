@@ -2,146 +2,146 @@
  "rival_health": [
   {
    "name": "Munster Auto",
-   "requests": 251,
-   "errors": 0,
-   "found": 59,
-   "status": "ok"
-  },
-  {
-   "name": "THMP",
-   "requests": 252,
-   "errors": 0,
-   "found": 50,
-   "status": "ok"
-  },
-  {
-   "name": "Carey Tools",
-   "requests": 283,
-   "errors": 0,
-   "found": 27,
-   "status": "ok"
-  },
-  {
-   "name": "One Stop Motorshop",
-   "requests": 255,
-   "errors": 0,
-   "found": 31,
-   "status": "ok"
-  },
-  {
-   "name": "The Tool Shed",
-   "requests": 253,
-   "errors": 0,
-   "found": 50,
-   "status": "ok"
-  },
-  {
-   "name": "Powertool",
-   "requests": 279,
-   "errors": 0,
-   "found": 33,
-   "status": "ok"
-  },
-  {
-   "name": "Toolfix",
-   "requests": 257,
+   "requests": 254,
    "errors": 0,
    "found": 61,
    "status": "ok"
   },
   {
-   "name": "ToolGuy",
-   "requests": 278,
+   "name": "THMP",
+   "requests": 254,
    "errors": 0,
-   "found": 43,
+   "found": 51,
+   "status": "ok"
+  },
+  {
+   "name": "Carey Tools",
+   "requests": 285,
+   "errors": 0,
+   "found": 28,
+   "status": "ok"
+  },
+  {
+   "name": "One Stop Motorshop",
+   "requests": 256,
+   "errors": 0,
+   "found": 32,
+   "status": "ok"
+  },
+  {
+   "name": "The Tool Shed",
+   "requests": 255,
+   "errors": 0,
+   "found": 51,
+   "status": "ok"
+  },
+  {
+   "name": "Powertool",
+   "requests": 282,
+   "errors": 0,
+   "found": 35,
+   "status": "ok"
+  },
+  {
+   "name": "Toolfix",
+   "requests": 260,
+   "errors": 0,
+   "found": 63,
+   "status": "ok"
+  },
+  {
+   "name": "ToolGuy",
+   "requests": 279,
+   "errors": 0,
+   "found": 44,
    "status": "ok"
   },
   {
    "name": "McQuillan Tools",
-   "requests": 258,
+   "requests": 262,
    "errors": 0,
-   "found": 2,
+   "found": 5,
    "status": "ok"
   },
   {
    "name": "Triace",
-   "requests": 258,
+   "requests": 262,
    "errors": 0,
-   "found": 58,
+   "found": 61,
    "status": "ok"
   },
   {
    "name": "Joe McKenna",
-   "requests": 308,
+   "requests": 311,
    "errors": 0,
-   "found": 3,
+   "found": 5,
    "status": "ok"
   },
   {
    "name": "Caulfield Industrial",
-   "requests": 273,
+   "requests": 278,
    "errors": 0,
-   "found": 46,
+   "found": 50,
    "status": "ok"
   },
   {
    "name": "Toolequip",
-   "requests": 246,
+   "requests": 247,
    "errors": 0,
    "found": 28,
    "status": "ok"
   },
   {
    "name": "Tool Depot Ireland",
-   "requests": 257,
+   "requests": 258,
    "errors": 0,
    "found": 22,
    "status": "ok"
   },
   {
    "name": "Mallow Tools",
-   "requests": 247,
+   "requests": 248,
    "errors": 0,
    "found": 66,
    "status": "ok"
   },
   {
    "name": "Keans",
-   "requests": 256,
+   "requests": 258,
    "errors": 0,
-   "found": 13,
+   "found": 14,
    "status": "ok"
   },
   {
    "name": "Tool Source",
-   "requests": 251,
+   "requests": 252,
    "errors": 0,
    "found": 27,
    "status": "ok"
   },
   {
    "name": "DW Tool Shop",
-   "requests": 255,
+   "requests": 256,
    "errors": 0,
    "found": 14,
    "status": "ok"
   },
   {
    "name": "MDS Tools",
-   "requests": 257,
+   "requests": 258,
    "errors": 5,
    "found": 35,
    "status": "ok"
   },
   {
    "name": "Powertools Ireland",
-   "requests": 256,
+   "requests": 257,
    "errors": 0,
    "found": 13,
    "status": "ok"
   }
  ],
- "updated_utc": "2026-12-01T17:55:41Z",
+ "updated_utc": "2026-12-01T18:53:43Z",
  "competitors": [
   "Munster Auto",
   "THMP",
@@ -166,9 +166,9 @@
  ],
  "summary": {
   "checked": 200,
-  "matched": 165,
-  "undercut": 96,
-  "hold": 10,
+  "matched": 177,
+  "undercut": 103,
+  "hold": 11,
   "biggest_gap_eur": 129.95
  },
  "products": [
@@ -882,6 +882,107 @@
    "cheapest_price": 178.35,
    "gap_eur": 48.8,
    "gap_pct": 21.5,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee CLL-C Alkaline Green Cross Line Laser",
+   "sku": "CLL-C",
+   "brand": "Milwaukee",
+   "rank": 230,
+   "price": 216.97,
+   "url": "https://toolforce.ie/milwaukee-cll-c-alkaline-green-cross-line-laser/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54190/254110/CLL_C__15379_1741858260_1280_1280_1794852540__65170.1795537100.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Keans",
+     "price": 169.0,
+     "url": "https://www.keanscm.ie/products/milwaukee-cll-c-alkaline-green-cross-line-laser",
+     "title": "Milwaukee CLL-C Alkaline Green Cross Line Laser",
+     "in_stock": true,
+     "gap": 47.97,
+     "change": null
+    },
+    {
+     "competitor": "Carey Tools",
+     "price": 184.5,
+     "url": "https://www.careytools.com/products/155333",
+     "title": "CLL-C Alkaline Green Cross Line Laser",
+     "in_stock": true,
+     "gap": 32.47,
+     "change": null
+    },
+    {
+     "competitor": "ToolGuy",
+     "price": 210.83,
+     "url": "https://www.toolguy.ie/p/4933478753-milwaukee-cll-calkaline-cross-line-laser-1x-track-clip-4x-a/4933478753",
+     "title": "4933478753 Milwaukee CLL-CAlkaline Cross Line Laser 1x Track clip, 4x A",
+     "in_stock": true,
+     "gap": 6.14,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 220.17,
+     "url": "https://www.powertool.ie/p/milwaukee-cll-c---alkaline-green-cross-line-laser---4933478753/4933478753",
+     "title": "Milwaukee CLL-C - Alkaline Green Cross Line Laser - 4933478753 | Powertool.ie | Ireland",
+     "in_stock": true,
+     "gap": -3.2,
+     "change": null
+    },
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 221.34,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-cll-c-alkaline-aa-battery-green-cross-line-laser-with-4-aa-batteries/h14768",
+     "title": "MILWAUKEE CLL-C Alkaline AA Battery Green Cross Line Laser, with 4 AA Batteries available online - Caulfield Industrial",
+     "in_stock": true,
+     "gap": -4.37,
+     "change": null
+    },
+    {
+     "competitor": "One Stop Motorshop",
+     "price": 229.86,
+     "url": "https://onestopmotorshop.ie/products/milwaukee-cll-calkaline-cross-line-laser-1x-track-clip-4x-alkaline-batteries-bmc-4933478753",
+     "title": "Milwaukee CLL-CAlkaline Cross Line Laser 1x Track clip, 4x Alkaline Batteries, BMC",
+     "in_stock": true,
+     "gap": -12.89,
+     "change": null
+    },
+    {
+     "competitor": "THMP",
+     "price": 239.85,
+     "url": "https://thmp.ie/products/milwaukee-alkaline-green-cross-line-laser-cll-c",
+     "title": "Milwaukee Alkaline Green Cross Line Laser CLL-C",
+     "in_stock": true,
+     "gap": -22.88,
+     "change": null
+    },
+    {
+     "competitor": "Munster Auto",
+     "price": 244.71,
+     "url": "https://munsterauto.ie/cll-c-alkaline-green-cross-line-laser/",
+     "title": "CLL-C Alkaline Green Cross Line Laser",
+     "in_stock": true,
+     "gap": -27.74,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 289.95,
+     "url": "https://www.toolfix.ie/p/milwaukee-cll-c-alkaline-green-cross-line-laser/4933478753",
+     "title": "Milwaukee CLL-C Alkaline Green Cross Line Laser | Toolfix | Dundalk | Co. Louth |Ireland",
+     "in_stock": true,
+     "gap": -72.98,
+     "change": null
+    }
+   ],
+   "cheapest": "Keans",
+   "cheapest_price": 169.0,
+   "gap_eur": 47.97,
+   "gap_pct": 22.1,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -1842,6 +1943,44 @@
    "cheapest_price": 82.99,
    "gap_eur": 32.96,
    "gap_pct": 28.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee FREEFLEX Allround Stretch Work Trousers - Black",
+   "sku": "FREEFLEX",
+   "brand": "Milwaukee",
+   "rank": 170,
+   "price": 124.95,
+   "url": "https://toolforce.ie/milwaukee-freeflex-allround-stretch-work-trousers-black/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54374/255335/Milwaukee_Freeflext_work_trousers__99089_1794860002__08324.1795540498.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 92.24,
+     "url": "https://www.caulfieldindustrial.com/p/milwaukee-freeflex-allround-work-trousers-black/p-r29884",
+     "title": "MILWAUKEE Freeflex Allround Work Trousers, Black available online - Caulfield Industrial",
+     "in_stock": true,
+     "gap": 32.71,
+     "change": null
+    },
+    {
+     "competitor": "Toolfix",
+     "price": 124.99,
+     "url": "https://www.toolfix.ie/p/milwaukee-freeflex-work-trousers---black/ffwp-black",
+     "title": "Milwaukee Freeflex Work Trousers - Black | Toolfix | Dundalk | Co. Louth |Ireland",
+     "in_stock": true,
+     "gap": -0.04,
+     "change": null
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 92.24,
+   "gap_eur": 32.71,
+   "gap_pct": 26.2,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -4084,6 +4223,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "SIP Retractable Auto Rewind Air Hose Reel 15M 07974",
+   "sku": "SIP07974",
+   "brand": "SIP Industrial",
+   "rank": 189,
+   "price": 143.95,
+   "url": "https://toolforce.ie/sip-retractable-hose-reel-15-meter-07974/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41280/137942/15_meter__35612_1633946524_1280_1280_1794611858__98610.1795056930.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "McQuillan Tools",
+     "price": 129.0,
+     "url": "https://mcquillantools.ie/sip-air-hose-reel-15/",
+     "title": "SIP Air Hose Reel 15",
+     "in_stock": true,
+     "gap": 14.95,
+     "change": null
+    }
+   ],
+   "cheapest": "McQuillan Tools",
+   "cheapest_price": 129.0,
+   "gap_eur": 14.95,
+   "gap_pct": 10.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Spray Gun Professional Gravity Feed S701G",
    "sku": "S701G",
    "brand": "Sealey",
@@ -5435,6 +5603,44 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey Air Hammer Kit with Chisels Medium Stroke SA12/S",
+   "sku": "SA12/S",
+   "brand": "Sealey",
+   "rank": 219,
+   "price": 56.95,
+   "url": "https://toolforce.ie/air-hammer-kit-with-chisels-medium-stroke-sa12-s/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40972/137314/SA12_S__16890_1632479497_1280_1280_1794606842__38359.1795054198.png?c=1",
+   "competitors": [
+    {
+     "competitor": "The Tool Shed",
+     "price": 49.95,
+     "url": "https://www.thetoolshed.ie/products/sealey-medium-stroke-air-hammer-kit",
+     "title": "Sealey SA12/S Medium Stroke Air Hammer Kit",
+     "in_stock": true,
+     "gap": 7.0,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 62.35,
+     "url": "https://www.triace.ie/p/hand-tools-tool-kits/air-hammer-with-chisels-medium-stroke_sa12-s/",
+     "title": "Air Hammer Kit Medium Stroke",
+     "in_stock": true,
+     "gap": -5.4,
+     "change": null
+    }
+   ],
+   "cheapest": "The Tool Shed",
+   "cheapest_price": 49.95,
+   "gap_eur": 7.0,
+   "gap_pct": 12.3,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Modular Shelf 645mm APMS70",
    "sku": "APMS70",
    "brand": "Sealey",
@@ -5689,6 +5895,35 @@
    "cheapest_price": 283.39,
    "gap_eur": 6.56,
    "gap_pct": 2.3,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper Angle Grinder 240v 115mm 750W 56480",
+   "sku": "DRA56480",
+   "brand": "Draper",
+   "rank": 287,
+   "price": 49.95,
+   "url": "https://toolforce.ie/draper-angle-grinder-115mm-750w-ag750-115d/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/35649/130777/56480_AG750_115D__88687_1635784612_1280__1794555793__20324.1795020903.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Joe McKenna",
+     "price": 44.5,
+     "url": "https://www.joemckenna.ie/p/draper-angle-grinder-115mm-750-watt/56480",
+     "title": "DRAPER ANGLE GRINDER 115MM 750 WATT | Joe McKenna's Top Branded Tool Specialists",
+     "in_stock": true,
+     "gap": 5.45,
+     "change": null
+    }
+   ],
+   "cheapest": "Joe McKenna",
+   "cheapest_price": 44.5,
+   "gap_eur": 5.45,
+   "gap_pct": 10.9,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -6150,6 +6385,44 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sealey SDS Plus Drill Bit & Chisel Set 13pc WDCS",
+   "sku": "WDCS",
+   "brand": "Sealey",
+   "rank": 148,
+   "price": 42.99,
+   "url": "https://toolforce.ie/sealey-sds-plus-drill-bit-chisel-set-13pc-wdcs/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46667/148812/WDCS__02936_1651825394_1280_1280_1794674186__76706.1795104063.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Joe McKenna",
+     "price": 39.95,
+     "url": "https://www.joemckenna.ie/p/sealey-sds-chisel-and-drill-bit-set/wdcs",
+     "title": "SEALEY SDS CHISEL & DRILL BIT SET | Joe McKenna's Top Branded Tool Specialists",
+     "in_stock": true,
+     "gap": 3.04,
+     "change": null
+    },
+    {
+     "competitor": "Triace",
+     "price": 60.82,
+     "url": "https://www.triace.ie/p/power-tools-accessories/sds-plus-drill-bit-chisel-set-13pc/",
+     "title": "SDS Plus Drill Bit &amp;amp; Chisel Set 13pc",
+     "in_stock": true,
+     "gap": -17.83,
+     "change": null
+    }
+   ],
+   "cheapest": "Joe McKenna",
+   "cheapest_price": 39.95,
+   "gap_eur": 3.04,
+   "gap_pct": 7.1,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Milwaukee Packout First Aid Kit BS8599 4932479638",
    "sku": "4932479638",
    "brand": "Milwaukee",
@@ -6455,6 +6728,35 @@
    "cheapest_price": 44.95,
    "gap_eur": 1.11,
    "gap_pct": 2.4,
+   "undercut": true,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "SIP METEOR 2300 Electronic Headshield Welding Helmet 02884",
+   "sku": "SIP02884",
+   "brand": "SIP Industrial",
+   "rank": 329,
+   "price": 75.95,
+   "url": "https://toolforce.ie/sip-50th-anniversary-edition-headshield-welding-helmet/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1495/116395/sip_02884_welding_mask_toolforce__47907__1794453248__25789.1794950742.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "McQuillan Tools",
+     "price": 74.95,
+     "url": "https://mcquillantools.ie/sip-meteor-2300-electronic-welding-shield/",
+     "title": "SIP Meteor 2300 Electronic Welding Shield (02884)",
+     "in_stock": true,
+     "gap": 1.0,
+     "change": null
+    }
+   ],
+   "cheapest": "McQuillan Tools",
+   "cheapest_price": 74.95,
+   "gap_eur": 1.0,
+   "gap_pct": 1.3,
    "undercut": true,
    "hold": false,
    "hold_by": null,
@@ -7064,6 +7366,35 @@
    "cheapest_price": 31.91,
    "gap_eur": -1.96,
    "gap_pct": -6.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Sealey Magnetic Glove Dispenser APGD",
+   "sku": "APGD",
+   "brand": "Sealey",
+   "rank": 294,
+   "price": 35.95,
+   "url": "https://toolforce.ie/magnetic-glove-dispenser-apgd/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40710/136717/APGD__50151_1633083642_1280_1280_1794602745__09770.1795051432.png?c=1",
+   "competitors": [
+    {
+     "competitor": "Triace",
+     "price": 37.99,
+     "url": "https://www.triace.ie/p/storage-workstations/magnetic-glove-dispenser/",
+     "title": "Magnetic Glove Dispenser",
+     "in_stock": true,
+     "gap": -2.04,
+     "change": null
+    }
+   ],
+   "cheapest": "Triace",
+   "cheapest_price": 37.99,
+   "gap_eur": -2.04,
+   "gap_pct": -5.7,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -7840,6 +8171,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "SIP Major Air Hose Reel 20mtr 07970",
+   "sku": "SIP07970",
+   "brand": "SIP Industrial",
+   "rank": 221,
+   "price": 68.95,
+   "url": "https://toolforce.ie/sip-major-air-hose-reel-20mtr-07970/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/49311/160807/SIP07970_resized__98036_1765793943_1280__1794725257__90527.1795156740.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 76.86,
+     "url": "https://www.caulfieldindustrial.com/p/sip-07970-20m-compressor-air-reel-20m-hose/g15162",
+     "title": "SIP 07970 20m Compressor Air Reel 20m Hose available online - Caulfield Industrial",
+     "in_stock": true,
+     "gap": -7.91,
+     "change": null
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 76.86,
+   "gap_eur": -7.91,
+   "gap_pct": -11.5,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "Sealey Screwdriver Set 4pc JIS AK4314",
    "sku": "AK4314",
    "brand": "Sealey",
@@ -8252,6 +8612,35 @@
    "cheapest_price": 499.95,
    "gap_eur": -10.0,
    "gap_pct": -2.0,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Draper Soft Grip Screwdriver set  44 Piece 81294",
+   "sku": "DRA81294",
+   "brand": "Draper",
+   "rank": 262,
+   "price": 39.95,
+   "url": "https://toolforce.ie/draper-soft-grip-screwdriver-hex-key-and-bit-set-44-piece-865-44/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/38538/133902/81294_1__75930_1630582893_1280_1280_1794580038__69329.1795036461.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "McQuillan Tools",
+     "price": 49.95,
+     "url": "https://mcquillantools.ie/draper-44-piece-screwdriver-hex-key-and-bit-set/",
+     "title": "Draper 44 Piece Screwdriver, Hex Key and Bit Set",
+     "in_stock": true,
+     "gap": -10.0,
+     "change": null
+    }
+   ],
+   "cheapest": "McQuillan Tools",
+   "cheapest_price": 49.95,
+   "gap_eur": -10.0,
+   "gap_pct": -25.0,
    "undercut": false,
    "hold": false,
    "hold_by": null,
@@ -8752,6 +9141,35 @@
    "match_margin_pct": null
   },
   {
+   "name": "Sip 3 Tier Welding Trolley 05714",
+   "sku": "SIP05714",
+   "brand": "SIP Industrial",
+   "rank": 297,
+   "price": 92.25,
+   "url": "https://toolforce.ie/sip-3-tier-welding-trolley-05714/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41257/137909/Sip_3_tier_welding_trolley_05714_toolfor_1794610840__59484.1795056889.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Caulfield Industrial",
+     "price": 110.36,
+     "url": "https://www.caulfieldindustrial.com/p/sip-05714-3-tier-welding-cart/p-g15568",
+     "title": "SIP 05714 3 Tier Welding Cart available online - Caulfield Industrial",
+     "in_stock": true,
+     "gap": -18.11,
+     "change": null
+    }
+   ],
+   "cheapest": "Caulfield Industrial",
+   "cheapest_price": 110.36,
+   "gap_eur": -18.11,
+   "gap_pct": -19.6,
+   "undercut": false,
+   "hold": false,
+   "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
    "name": "DeWalt 18v XR Brushless Cordless 125MM Dual Action Polisher Body Only DCM848N-XJ",
    "sku": "DCM848N-XJ",
    "brand": "DeWalt",
@@ -8890,6 +9308,44 @@
    "undercut": false,
    "hold": false,
    "hold_by": null,
+   "match_margin_pct": null
+  },
+  {
+   "name": "Milwaukee Starlock Multi Tool Blade Set 5 Piece 48906115",
+   "sku": "48906115",
+   "brand": "Milwaukee",
+   "rank": 217,
+   "price": 64.95,
+   "url": "https://toolforce.ie/milwaukee-starlock-multi-tool-blade-set-5-piece-48906115/",
+   "total_sold": null,
+   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43097/143459/48906115__47660_1659520636_1280_1280_1794641921__49030.1795080524.jpg?c=1",
+   "competitors": [
+    {
+     "competitor": "Munster Auto",
+     "price": 57.75,
+     "url": "https://munsterauto.ie/omt-5pc-wood-metal-set/",
+     "title": "OMT 5pc Wood / Metal Set",
+     "in_stock": false,
+     "gap": 7.2,
+     "change": null
+    },
+    {
+     "competitor": "Powertool",
+     "price": 84.87,
+     "url": "https://www.powertool.ie/p/milwaukee-multi-tool-wood--metal-blade-set---5pc---48906115/48906115",
+     "title": "Milwaukee Multi Tool Wood + Metal Blade Set - 5pc - 48906115 | Powertool.ie | Ireland",
+     "in_stock": true,
+     "gap": -19.92,
+     "change": null
+    }
+   ],
+   "cheapest": "Powertool",
+   "cheapest_price": 84.87,
+   "gap_eur": -19.92,
+   "gap_pct": -30.7,
+   "undercut": false,
+   "hold": true,
+   "hold_by": "Munster Auto",
    "match_margin_pct": null
   },
   {
@@ -9668,25 +10124,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Sealey SDS Plus Drill Bit & Chisel Set 13pc WDCS",
-   "sku": "WDCS",
-   "brand": "Sealey",
-   "rank": 148,
-   "price": 42.99,
-   "url": "https://toolforce.ie/sealey-sds-plus-drill-bit-chisel-set-13pc-wdcs/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/46667/148812/WDCS__02936_1651825394_1280_1280_1794674186__76706.1795104063.png?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Milwaukee  Adjustable Pipe Wrench Cheater 4932500670",
    "sku": "4932500670",
    "brand": "Milwaukee",
@@ -9752,44 +10189,6 @@
    "url": "https://toolforce.ie/draper-draper-storm-force-174-gasless-150a-mig-welder-mw150a-sf/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/37388/132617/DRA70050_16A__30502_1739523965_1280_1280_1794570393__70730.1795029120.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee FREEFLEX Allround Stretch Work Trousers - Black",
-   "sku": "FREEFLEX",
-   "brand": "Milwaukee",
-   "rank": 170,
-   "price": 124.95,
-   "url": "https://toolforce.ie/milwaukee-freeflex-allround-stretch-work-trousers-black/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54374/255335/Milwaukee_Freeflext_work_trousers__99089_1794860002__08324.1795540498.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "SIP Retractable Auto Rewind Air Hose Reel 15M 07974",
-   "sku": "SIP07974",
-   "brand": "SIP Industrial",
-   "rank": 189,
-   "price": 143.95,
-   "url": "https://toolforce.ie/sip-retractable-hose-reel-15-meter-07974/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41280/137942/15_meter__35612_1633946524_1280_1280_1794611858__98610.1795056930.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -9906,82 +10305,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Milwaukee Starlock Multi Tool Blade Set 5 Piece 48906115",
-   "sku": "48906115",
-   "brand": "Milwaukee",
-   "rank": 217,
-   "price": 64.95,
-   "url": "https://toolforce.ie/milwaukee-starlock-multi-tool-blade-set-5-piece-48906115/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/43097/143459/48906115__47660_1659520636_1280_1280_1794641921__49030.1795080524.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Sealey Air Hammer Kit with Chisels Medium Stroke SA12/S",
-   "sku": "SA12/S",
-   "brand": "Sealey",
-   "rank": 219,
-   "price": 56.95,
-   "url": "https://toolforce.ie/air-hammer-kit-with-chisels-medium-stroke-sa12-s/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40972/137314/SA12_S__16890_1632479497_1280_1280_1794606842__38359.1795054198.png?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "SIP Major Air Hose Reel 20mtr 07970",
-   "sku": "SIP07970",
-   "brand": "SIP Industrial",
-   "rank": 221,
-   "price": 68.95,
-   "url": "https://toolforce.ie/sip-major-air-hose-reel-20mtr-07970/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/49311/160807/SIP07970_resized__98036_1765793943_1280__1794725257__90527.1795156740.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Milwaukee CLL-C Alkaline Green Cross Line Laser",
-   "sku": "CLL-C",
-   "brand": "Milwaukee",
-   "rank": 230,
-   "price": 216.97,
-   "url": "https://toolforce.ie/milwaukee-cll-c-alkaline-green-cross-line-laser/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54190/254110/CLL_C__15379_1741858260_1280_1280_1794852540__65170.1795537100.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Makita 90 Piece Impact Driver Bit Set E-03109",
    "sku": "E03109",
    "brand": "Makita",
@@ -10058,25 +10381,6 @@
    "match_margin_pct": null
   },
   {
-   "name": "Draper Soft Grip Screwdriver set  44 Piece 81294",
-   "sku": "DRA81294",
-   "brand": "Draper",
-   "rank": 262,
-   "price": 39.95,
-   "url": "https://toolforce.ie/draper-soft-grip-screwdriver-hex-key-and-bit-set-44-piece-865-44/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/38538/133902/81294_1__75930_1630582893_1280_1280_1794580038__69329.1795036461.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
    "name": "Autel TPMS MX-Sensor 433MHz Rubber Stem MX433RUBBER",
    "sku": "MX433RUBBER",
    "brand": "Autel",
@@ -10104,63 +10408,6 @@
    "url": "https://toolforce.ie/milwaukee-m18-8-0ah-forge-batteries-fast-charger-kit-m18-forgenrg-802/",
    "total_sold": null,
    "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/54089/253488/M18_FORGENRG_802_resized__18933_17664064_1794848732__80930.1795535335.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Draper Angle Grinder 240v 115mm 750W 56480",
-   "sku": "DRA56480",
-   "brand": "Draper",
-   "rank": 287,
-   "price": 49.95,
-   "url": "https://toolforce.ie/draper-angle-grinder-115mm-750w-ag750-115d/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/35649/130777/56480_AG750_115D__88687_1635784612_1280__1794555793__20324.1795020903.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Sealey Magnetic Glove Dispenser APGD",
-   "sku": "APGD",
-   "brand": "Sealey",
-   "rank": 294,
-   "price": 35.95,
-   "url": "https://toolforce.ie/magnetic-glove-dispenser-apgd/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/40710/136717/APGD__50151_1633083642_1280_1280_1794602745__09770.1795051432.png?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
-   "match_margin_pct": null
-  },
-  {
-   "name": "Sip 3 Tier Welding Trolley 05714",
-   "sku": "SIP05714",
-   "brand": "SIP Industrial",
-   "rank": 297,
-   "price": 92.25,
-   "url": "https://toolforce.ie/sip-3-tier-welding-trolley-05714/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/41257/137909/Sip_3_tier_welding_trolley_05714_toolfor_1794610840__59484.1795056889.jpg?c=1",
    "competitors": [],
    "cheapest": null,
    "cheapest_price": null,
@@ -10245,25 +10492,6 @@
    "undercut": false,
    "hold": true,
    "hold_by": "Mallow Tools",
-   "match_margin_pct": null
-  },
-  {
-   "name": "SIP METEOR 2300 Electronic Headshield Welding Helmet 02884",
-   "sku": "SIP02884",
-   "brand": "SIP Industrial",
-   "rank": 329,
-   "price": 75.95,
-   "url": "https://toolforce.ie/sip-50th-anniversary-edition-headshield-welding-helmet/",
-   "total_sold": null,
-   "image": "https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/160x160/products/1495/116395/sip_02884_welding_mask_toolforce__47907__1794453248__25789.1794950742.jpg?c=1",
-   "competitors": [],
-   "cheapest": null,
-   "cheapest_price": null,
-   "gap_eur": null,
-   "gap_pct": null,
-   "undercut": false,
-   "hold": false,
-   "hold_by": null,
    "match_margin_pct": null
   }
  ]
