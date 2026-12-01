@@ -672,6 +672,13 @@ html.dark .uwhy.r{background:#3a1616;color:#ff8a8a}html.dark .uwhy.o{background:
 @media (max-width:1300px){.bbl{grid-template-columns:1fr}}
 @media (max-width:700px){.bbr{grid-template-columns:90px 1fr 110px;font-size:12px}.bba,.bbt{display:none}}
 html.dark .brandbk{background:#1a1d22;border-color:#2c3036}html.dark .bbr{border-color:#2c3036}html.dark .bbr:hover{background:#22262c}html.dark .bbbar{background:#2c3036}
+
+.bced{display:inline-block;margin-top:5px;font:700 11px Montserrat,Arial,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 8px;white-space:nowrap;background:#fff}
+.bced:hover{border-color:var(--red);color:var(--red)}
+.ir-r .bced{display:block;margin:5px 0 0 auto;width:max-content}
+td .bced{display:block;margin:6px 0 0 auto;width:max-content}
+html.dark .bced{background:#1a1d22;color:#ececec;border-color:#2c3037}
+@media print{.bced{display:none!important}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -807,6 +814,9 @@ function spark(sku){
   const line = k => { let d = "", pen = false; pts.forEach((p,i) => { if (p[k] == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i) + " " + y(p[k]); pen = true; }); return d; };
   return `<div class="spark" title="Toolforce (black) vs cheapest rival (red dashed). Click for full history"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${line(1)}" fill="none" stroke="#111" stroke-width="1.6"/><path d="${line(2)}" fill="none" stroke="#ff0000" stroke-width="1.6" stroke-dasharray="3 2"/></svg></div>`;
 }
+// BigCommerce admin edit page for a Toolforce product (id + store hash read from its image url)
+const bcEdit = p => { const m = String(p.image || "").match(/\/s-(\w+)\/.*\/products\/(\d+)\//);
+  return m ? `<a class="bced" href="https://store-${m[1]}.mybigcommerce.com/manage/products/edit/${m[2]}" target="_blank" rel="noopener" title="Open in BigCommerce admin to change the price">Edit price ↗</a>` : ""; };
 const thumb = p => p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
 let brandF = "", data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1;
 
@@ -949,7 +959,7 @@ Promise.all([sfxP, trendP]).then(() => fetch("data/latest.json", {cache: "no-cac
   const WHY = {rival: '<span class="uwhy r">Rival cut price</span>', ours: '<span class="uwhy o">Toolforce price went up</span>', new: '<span class="uwhy n">Newly tracked rival</span>'};
   document.getElementById("urgent").innerHTML = urg.length ? urg.map(({p, rivals, since, open, why}) =>
     irow(p, "urg", `${dur(since, open)}${WHY[why] || ""} ${rivals} rival${rivals === 1 ? "" : "s"} cheaper · ${esc(p.sku)}`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)),
-      `<span class="gap bad">−${eur(p.gap_eur)}</span>`)).join("")
+      `<span class="gap bad">−${eur(p.gap_eur)}</span>${bcEdit(p)}`)).join("")
     : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>';
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
       const lo = ins.length ? Math.min(...ins) : Infinity;
@@ -1104,7 +1114,7 @@ function render(){
       : `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
-      : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span><span class="tomatch">Match at <b>${eur(p.cheapest_price)}</b></span>`
+      : p.undercut ? `<span class="gap bad">−${eur(p.gap_eur)}</span><span class="pct">${p.gap_pct}% dearer</span><span class="tomatch">Match at <b>${eur(p.cheapest_price)}</b></span>${bcEdit(p)}`
       : `<span class="gap ok">${p.gap_eur <= 0 ? "Cheapest" : "Level"}</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
@@ -1188,7 +1198,7 @@ function openRival(name){
   };
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
 }
-document.addEventListener("click", e => { const r = e.target.closest("#insights .irow"); if (r) openHistory(r.dataset.sku); });
+document.addEventListener("click", e => { if (e.target.closest("a")) return; const r = e.target.closest("#insights .irow"); if (r) openHistory(r.dataset.sku); });
 function closeHistory(){ document.getElementById("hmodal").hidden = true; document.body.style.overflow = ""; }
 document.getElementById("rows").addEventListener("click", e => { const m = e.target.closest(".cpmore"); if (m) { m.closest(".cplist").classList.add("open"); return; } const b = e.target.closest(".hbtn, .spark"); if (!b) return;
   const sku = b.dataset.sku || b.closest("td").querySelector(".hbtn")?.dataset.sku; if (sku) openHistory(sku); });
