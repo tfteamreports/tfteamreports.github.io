@@ -14,9 +14,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Checks run 07:00-22:00 Dublin time only (user's choice, 2 Dec). Scheduled runs outside that are skipped;
+  # a manual "Run workflow" always runs.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.t.outputs.go }}
+    steps:
+      - id: t
+        run: |
+          h=$(TZ=Europe/Dublin date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$h" -lt 7 ] || [ "$h" -gt 22 ]; }; then
+            echo "Dublin hour $h: outside 07-22, skipping"; echo "go=false" >> "$GITHUB_OUTPUT"
+          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
   # The product list is split in four (scraper/run.py --shard K/4) and checked in
   # parallel; the merge job then writes the dashboard data and commits once.
   check:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
