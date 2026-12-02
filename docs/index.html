@@ -502,6 +502,12 @@ html.dark table th{background:#000!important}
 #products .usortw,#products .bsel{font-size:13px!important}
 #products .usortw select,#products .bar select{font-size:13px!important;padding:10px 30px 10px 12px!important}
 @media (max-width:760px){#products .bar .tab{padding:11px 13px 10px!important}}
+/* list search box easier to notice (2 Dec) */
+#products #q{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center/18px!important;border:2px solid #111!important;border-radius:0!important;padding:11px 14px 11px 40px!important;font:600 14px Montserrat,Arial,sans-serif!important;color:#111;min-width:260px}
+#products #q::placeholder{color:#666;font-weight:500}
+#products #q:focus{outline:0!important;border-color:#ff0000!important;box-shadow:0 0 0 3px rgba(255,0,0,.15)}
+html.dark #products #q{background:#202329 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ddd' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center/18px!important;border-color:#bbb!important;color:#eee}
+html.dark #products #q::placeholder{color:#aaa}
 </style>
 </head>
 <body>
@@ -1026,7 +1032,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     </div>
     <div class="lctl"><select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select><span class="tabsrt"></span></div>
     </div>
-    <input type="search" id="q" placeholder="Search product or part number">
+    <input type="search" id="q" placeholder="Search this list: product or part number">
     <span class="cfil" id="cfil" hidden></span>
     <button class="btn" id="csv" title="Spreadsheet of the rows shown, opens in Excel">Download spreadsheet</button>
     <button class="btn red" id="prt">Print / PDF report</button>
