@@ -91,6 +91,7 @@ competitors:
     type: powertool_search            # trade site, prices shown ex VAT; 23% added
     base_url: https://www.caulfieldindustrial.com
     prices_include_vat: false
+    request_delay: 4                  # blocks bursts (403); go slow
 
   - name: Toolequip
     type: woo_store
