@@ -1055,6 +1055,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   <section class="sec" id="rivals">
     <div class="sech"><h2>Who's undercutting Toolforce</h2><p>Click a rival to see where they beat Toolforce</p><div class="rsr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rq" type="text" placeholder="Search rivals" autocomplete="off" spellcheck="false" aria-label="Search rivals"><button type="button" id="rqx" aria-label="Clear search" title="Clear" hidden>×</button></div></div>
     <div class="rivwarn" id="rivwarn" hidden></div>
+    <details class="lostm" id="lostm" hidden></details>
     <section class="comps" id="comps"></section>
   </section>
   <section class="sec" id="trends">
@@ -1217,6 +1218,13 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   const down = (d.rival_health || []).filter(h => h.status !== "ok");
   if (down.length) document.getElementById("rivwarn").innerHTML = `<b>Heads up:</b> ${down.map(h => esc(h.name) + (h.status === "down" ? " didn't respond" : " was only partly checked")).join(", ")} on the last check, so a missing price there may not mean they don't stock it.`;
   document.getElementById("rivwarn").hidden = !down.length;
+  // lost matches (user 2 Dec): rival price was there, now missing 2+ checks in a row (page moved, delisted or link broken)
+  { const lm = document.getElementById("lostm"), L = (d.lost_matches || []).filter(x => x.misses >= 2);
+    lm.hidden = !L.length;
+    if (L.length) { const ago = t => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); return h < 1 ? "under an hour" : h < 48 ? h + "h" : Math.round(h / 24) + " days"; };
+      lm.innerHTML = `<summary><b>Lost rival prices: ${L.length}</b> <span>Found before, missing now. The rival page may have moved or been removed.</span></summary>` +
+        `<div class="lmh"><span>Product</span><span>Rival</span><span class="r">Last price</span><span class="r">Missing for</span></div>` +
+        L.map(x => `<div class="lmr"><span><b>${esc(x.sku)}</b> ${esc(x.name || "")}</span><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.competitor)}</a>` : esc(x.competitor)}</span><span class="r">${x.last_price != null ? eur(x.last_price) : "–"}</span><span class="r">${ago(x.since_utc)}</span></div>`).join(""); } }
   const stats = d.competitors.map(name => {
     const listed = P.filter(p => p.competitors.some(c => c.competitor === name));
     const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && c.gap > 0.5 && c.in_stock !== false));
@@ -1941,6 +1949,18 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
   html.dark #rows tr{background:#151515}html.dark #rows td[data-l]{background:#1d1d1d;border-top-color:#eee}
   html.dark #rows td[data-l="Gap"]{border-top-color:var(--red)}
 }
+</style>
+<style id="lostcss">
+.lostm{border:1px solid #000;margin-bottom:12px;background:var(--card,#fff);font-size:13px}
+.lostm summary{cursor:pointer;padding:10px 14px;background:#000;color:#fff;border-bottom:3px solid #ff0000;list-style:none}
+.lostm summary::-webkit-details-marker{display:none}
+.lostm summary b{font:700 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.lostm summary span{font-size:12px;color:#ccc;margin-left:8px}
+.lostm .lmh,.lostm .lmr{display:grid;grid-template-columns:2.4fr 1fr 90px 90px;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line,#e5e5e5)}
+.lostm .lmh{font:700 12px Montserrat,sans-serif;text-transform:uppercase;color:var(--mut,#666)}
+.lostm .r{text-align:right}
+.lostm a{color:inherit;text-decoration:underline}
+@media (max-width:760px){.lostm .lmh{display:none}.lostm .lmr{grid-template-columns:1fr auto;}.lostm .lmr>span:nth-child(3){display:none}}
 </style>
 </body>
 </html>
