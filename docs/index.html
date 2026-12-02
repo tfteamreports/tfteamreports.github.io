@@ -66,8 +66,7 @@
   /* table */
   .card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
   table{width:100%;border-collapse:collapse}
-  th{background:#fafafa;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
-  th.sorted{color:var(--ink)} th.sorted::after{content:" ▾"} th.sorted.asc::after{content:" ▴"}
+  th{background:#fafafa;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
   td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
   tr:last-child td{border-bottom:0}
   .num{text-align:right;white-space:nowrap}
@@ -254,7 +253,6 @@
   .card{border:0;border-radius:var(--r);box-shadow:var(--sh);overflow:visible}
   th:first-child{border-top-left-radius:var(--r)} th:last-child{border-top-right-radius:var(--r)}
   th{position:sticky;top:101px;z-index:2;background:#111;color:#bbb;border-bottom:0}
-  th.sorted{color:#fff}
   tbody tr{transition:background .1s}
   tbody tr:hover{background:#fcfcfc}
   tbody tr.under{background:#fffafa}
@@ -869,12 +867,13 @@ html.dark #products .bar .tab.on{color:#ff4d4d!important}
 #products .bar .lctl .bsel:hover,#products .bar .lctl .bsel:focus{border-color:#111;outline:0}
 html.dark #products .bar .lstrip{border-bottom-color:#3a3f47}
 html.dark #products .bar .lctl .bsel{background:#202329;color:#ececec;border-color:#3a3f47}
-@media (max-width:1380px){#products .bar .lstrip{flex-wrap:wrap;gap:0;border-bottom:0}
+@media (max-width:1480px){#products .bar .lstrip{flex-wrap:wrap;gap:0;border-bottom:0}
   #products .bar .lstrip .tabs{flex:1 1 100%!important;border-bottom:1px solid #d6d6d6!important}
   html.dark #products .bar .lstrip .tabs{border-bottom-color:#3a3f47!important}
   #products .bar .lctl{flex:1 1 100%;padding:10px 0 0}
   #products .bar .lctl{justify-content:flex-end}
-  #products .bar .lctl .bsel{flex:0 1 220px;min-width:0}#products .bar .lctl .usortw{flex:0 1 240px;min-width:0}}
+  #products .bar .lctl .bsel{flex:0 1 220px;min-width:0}#products .bar .lctl .usortw{flex:0 1 300px;min-width:0}
+  #products .bar .lctl .usortw select{flex:1 1 auto;min-width:0;width:100%}}
 @media (max-width:760px){#products .bar .lctl .bsel{flex:1 1 0}#products .bar .lctl .usortw{flex:1.5 1 0}
   #products .bar .lctl .usortw select{flex:1;min-width:0}}
 @media print{#products .bar .lctl{display:none!important}}
@@ -971,7 +970,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
-      </div><label class="usortw" id="usortw">Sort <select id="usort"><option value="new">Newest first</option><option value="pri">Priority</option></select></label></div>
+      </div><label class="usortw" id="usortw">Sort <select id="usort"><option value="new">Newest first</option><option value="pri">Priority</option><option value="gap">Biggest gap</option><option value="price">Toolforce price (high to low)</option><option value="name">Product A to Z</option></select></label></div>
       <div class="since" id="since"></div>
       <div class="ipane" data-p="since"><p class="idesc"><span id="sdesc"></span> Click a row for its price history.<button type="button" class="svx" id="svx">× Clear</button></p><section class="drops" id="sincel"></section></div>
       <div class="ipane on" data-p="urgent"><p class="idesc"><span id="udesc">Top sellers where an in-stock rival beats Toolforce.</span> Click a row for its price history.<span class="umode"><button type="button" data-m="new">Newest first</button><button type="button" data-m="pri" title="Gap weighted by how well the item sells">Priority</button></span></p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
@@ -1021,10 +1020,10 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   <div class="card">
     <table>
       <thead><tr>
-        <th data-k="name">Product</th>
-        <th data-k="price" class="num">Toolforce</th>
+        <th>Product</th>
+        <th class="num">Toolforce</th>
         <th>Rival prices, cheapest first</th>
-        <th data-k="gap_eur" class="num sorted">Gap</th>
+        <th class="num">Gap</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -1066,7 +1065,10 @@ const bcEdit = p => { const m = String(p.image || "").match(/\/s-(\w+)\/.*\/prod
 const gpct = (g, base) => { const v = base ? Math.abs(g) / base * 100 : null; return v == null ? "" : v > 0 && v < 1 ? "<1%" : Math.round(v) + "%"; };
 const gapTxt = (g, base) => { const pc = gpct(g, base); return (g > 0 ? "−" : "+") + eur(Math.abs(g)) + (pc ? " · " + pc : ""); };
 const thumb = p => p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
-let brandF = "", setF = "", data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1, thSort = false, USINCE = {};
+let brandF = "", setF = "", data, view = "under", comp = "", USINCE = {};
+// the Sort dropdown is the only way to sort the list (user 2 Dec 12:22); an unknown saved value falls back to Newest first
+const SMODES = ["new", "pri", "gap", "price", "name"];
+const sortMode = () => { const m = localStorage.getItem("tfumode3"); return SMODES.includes(m) ? m : "new"; };
 
 function parseTime(s){
   let t = new Date(s);
@@ -1189,10 +1191,12 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
     return {p, rivals, score: p.gap_eur, since, open, why};
   });
   // newest first (user's choice 13:17 1 Dec): undercuts that began after tracking, most recent start first; then biggest gap. Toggle keeps "biggest gap".
-  let UMODE = localStorage.getItem("tfumode3") || "new"; if (UMODE === "gap") UMODE = "new"; // Biggest gap option removed 2 Dec (Gap column heading sorts it) // Newest first default, then Priority (user 14:39 1 Dec)
+  let UMODE = sortMode(); // Newest first default (user 14:39 1 Dec); options Newest first, Priority, Biggest gap, Toolforce price, Product A to Z (2 Dec)
   const pri = u => u.score / Math.sqrt(u.p.rank || 100); // gap weighted by bestseller rank
   const usort = () => urg.sort(UMODE === "pri" ? (a,b) => pri(b) - pri(a)
     : UMODE === "gap" ? (a,b) => b.score - a.score || b.rivals - a.rivals
+    : UMODE === "price" ? (a,b) => b.p.price - a.p.price
+    : UMODE === "name" ? (a,b) => String(a.p.name).localeCompare(String(b.p.name))
     : (a,b) => ((b.open || b.since == null ? -Infinity : b.since) - (a.open || a.since == null ? -Infinity : a.since)) || b.score - a.score);
   usort(); const urgAll = urg.slice();
   // Room to raise: we're well under the cheapest in-stock rival
@@ -1217,7 +1221,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
       <div class="ir-n"><div class="nm">${esc(p.name)}</div><div class="who">${p.rank ? `<span class="urk">#${p.rank}</span>` : ""}${sub}</div></div>
       <div class="ir-m">${mid}</div><div class="ir-r">${right}</div></div>`;
   const vs = (a, b, n) => `<span class="ir-pl"><span class="ir-l">Toolforce</span>${a}</span><span class="ir-pl them"><span class="ir-l">${n}</span><b>${b}</b></span>`;
-  const udesc = () => document.getElementById("udesc").textContent = UMODE === "pri" ? "In-stock rivals beating Toolforce, best sellers with big gaps first." : UMODE === "gap" ? "In-stock rivals beating Toolforce, biggest euro gap first." : "In-stock rivals beating Toolforce, newest undercut first.";
+  const udesc = () => document.getElementById("udesc").textContent = UMODE === "pri" ? "In-stock rivals beating Toolforce, best sellers with big gaps first." : UMODE === "gap" ? "In-stock rivals beating Toolforce, biggest euro gap first." : UMODE === "price" ? "In-stock rivals beating Toolforce, dearest Toolforce price first." : UMODE === "name" ? "In-stock rivals beating Toolforce, A to Z." : "In-stock rivals beating Toolforce, newest undercut first.";
   const dur = (since, open) => { if (since == null) return '<span class="udur new">New this hour</span>';
     const h = (Date.now() - since) / 36e5;
     if (open) return `<span class="udur" title="Undercut at every check since this item was first tracked">Undercut since tracking began</span>`;
@@ -1236,7 +1240,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   // switch sort in place: no reload, page stays where it is, list fades over (user 14:33 1 Dec "make it smoother")
   const us = document.getElementById("usort"); us.value = UMODE;
   us.onchange = () => { const b = {dataset: {m: us.value}};
-    UMODE = b.dataset.m; localStorage.setItem("tfumode3", UMODE); thSort = false; render(); const box = document.getElementById("urgent");
+    UMODE = SMODES.includes(b.dataset.m) ? b.dataset.m : "new"; localStorage.setItem("tfumode3", UMODE); render(); const box = document.getElementById("urgent");
     box.style.opacity = 0; setTimeout(() => { usort(); drawUrg(); box.style.opacity = 1; }, 160); };
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
       const lo = ins.length ? Math.min(...ins) : Infinity;
@@ -1348,14 +1352,13 @@ function rowsFor(){
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
     (!brandF || p.brand === brandF) &&
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
-  if (!thSort) { // one list, sorted by the Sort dropdown (user 14:51 1 Dec)
-    const M = localStorage.getItem("tfumode3") || "new";
+  { // one list, sorted only by the Sort dropdown (user 14:51 1 Dec; headings no longer sort, 2 Dec)
+    const M = sortMode();
+    if (M === "price") return r.sort((a,b) => (b.price ?? -1) - (a.price ?? -1) || String(a.name).localeCompare(String(b.name)));
+    if (M === "name") { const nm = p => String(p.name || "").replace(/\s+/g, " ").trim(); return r.sort((a,b) => nm(a).localeCompare(nm(b), "en-IE", {sensitivity: "base", numeric: true})); }
     const amt = p => view === "raise" ? room(p) : view === "drops" ? (RD[p.sku] || 0) : (p.undercut ? p.gap_eur : 0);
     const key = p => M === "gap" ? amt(p) : M === "new" && view === "under" ? (USINCE[p.sku] || 0) : amt(p) / Math.sqrt(p.rank || 100);
     return r.sort((a,b) => (key(b) - key(a)) || (M === "new" && view === "under" ? b.gap_eur - a.gap_eur : 0) || (a.rank || 999) - (b.rank || 999)); }
-  return r.sort((a,b) => { const x = a[sortKey], y = b[sortKey];
-    if (x == null) return 1; if (y == null) return -1;
-    return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
 }
 
 let BSTAT = {};
@@ -1583,14 +1586,10 @@ const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
 addEventListener("scroll", () => { let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
   navA.forEach((a, i) => a.classList.toggle("on", i === k)); }, {passive: true});
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
-  view = b.dataset.v; if (b.dataset.v) markSeen(b.dataset.v); thSort = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
+  view = b.dataset.v; if (b.dataset.v) markSeen(b.dataset.v); document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
 let qt; document.getElementById("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(render, 150); });
 const opened = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - opened > 15 * 60e3) location.reload(); });
-document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
-  const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1); sortKey = k; thSort = true;
-  document.querySelectorAll("th").forEach(x => x.classList.remove("sorted","asc"));
-  th.classList.add("sorted"); if (sortDir > 0) th.classList.add("asc"); render(); });
 document.getElementById("csv").onclick = () => {
   const head = ["Product","SKU","Brand","Toolforce price","Cheapest rival","Rival price","Match at","Gap EUR","Gap %","Rival stock","Rivals cheaper","Toolforce week ago","Cheapest rival week ago","Toolforce URL","Rival URL"];
   const lines = rowsFor().map(p => { const c = p.competitors.find(x => x.competitor === p.cheapest) || {};
