@@ -8,6 +8,11 @@ Toolforce competitor price undercut checker.
 3. Writes docs/data/latest.json (read by the dashboard) and a dated
    snapshot in docs/data/history/.
 
+On GitHub Actions the list is split across parallel jobs:
+  run.py --shard 0/2 --part part-0.json   (and 1/2)  check one share each
+  run.py --merge part-0.json part-1.json            write the outputs above
+Plain `run.py` still checks everything in one go.
+
 No AI, no paid services. Runs on GitHub Actions for free.
 """
 from __future__ import annotations
@@ -180,10 +185,12 @@ def _product_row(p: dict, rank) -> dict:
     }
 
 
-def pinned_products(have: list[dict]) -> list[dict]:
+def pinned_products(have: list[dict], pins: list[str] | None = None) -> list[dict]:
     """config.yaml pinned_skus: always checked, whatever their bestseller rank,
-    price or brand. Each is looked up by SKU in the toolforce.ie search."""
-    pins = [str(s).strip() for s in (CFG.get("pinned_skus") or []) if str(s).strip()]
+    price or brand. Each is looked up by SKU in the toolforce.ie search.
+    `pins` limits it to some of them (one shard's share)."""
+    if pins is None:
+        pins = [str(s).strip() for s in (CFG.get("pinned_skus") or []) if str(s).strip()]
     by_norm = {norm(p["sku"]): p for p in have}
     base = CFG["toolforce"]["base_url"].rstrip("/")
     out, missing = [], []
@@ -780,9 +787,38 @@ ADAPTERS = {
 
 
 # ------------------------------------------------------------------- main
-def main():
+def shard_spec(spec: str | None) -> tuple[int, int]:
+    """'0/2' -> (0, 2). None -> (0, 1): the whole list."""
+    if not spec:
+        return 0, 1
+    k, n = (int(x) for x in spec.split("/"))
+    if not (n >= 1 and 0 <= k < n):
+        sys.exit(f"bad --shard {spec}: want K/N with 0 <= K < N")
+    return k, n
+
+
+def collect_products(k: int = 0, n: int = 1) -> list[dict]:
+    """Best sellers + pinned SKUs. With n > 1, only shard k of n: best sellers by
+    position (i % n == k) and the extra pinned SKUs (in config order, those not
+    already best sellers) the same way, so each shard pays for its own share of
+    the toolforce.ie pinned lookups and the shards come out about the same size."""
     products = toolforce_products()
-    products += pinned_products(products)
+    if n == 1:
+        return products + pinned_products(products)
+    pins = [str(s).strip() for s in (CFG.get("pinned_skus") or []) if str(s).strip()]
+    top = {norm(p["sku"]): p for p in products}
+    for s in pins:  # mark before splitting: a pinned best seller keeps its tag in whichever shard gets it
+        if norm(s) in top:
+            top[norm(s)]["pinned"] = True
+    extra = list(dict.fromkeys(s for s in pins if norm(s) not in top))
+    mine_top = [p for i, p in enumerate(products) if i % n == k]
+    mine_pins = [s for j, s in enumerate(extra) if j % n == k]
+    print(f"Shard {k}/{n}: {len(mine_top)} of {len(products)} best sellers, "
+          f"{len(mine_pins)} of {len(extra)} extra pinned SKUs")
+    return mine_top + pinned_products(mine_top, mine_pins)
+
+
+def check_products(products: list[dict]) -> list[dict]:
     comps = CFG["competitors"]
     min_gap = float(CFG.get("min_undercut_eur", 0.5))
 
@@ -868,13 +904,26 @@ def main():
             row["match_margin_pct"] = round((match_ex - p["cost_ex_vat"]) / match_ex * 100, 1)
         rows.append(row)
 
-    health = []
-    for c in comps:
+    return rows
+
+
+def comp_requests() -> dict[str, list[int]]:
+    """Per competitor: [requests, errors] made by this process."""
+    out = {}
+    for c in CFG["competitors"]:
         hosts = {_host(c.get(k, "")) for k in ("base_url", "api_url") if c.get(k)}
         if c.get("type") == "micksgarage_search":
             hosts.add("liveservices.micksgarage.com")  # its API host, not base_url
-        req = sum(HEALTH.get(h, [0, 0])[0] for h in hosts)
-        err = sum(HEALTH.get(h, [0, 0])[1] for h in hosts)
+        out[c["name"]] = [sum(HEALTH.get(h, [0, 0])[0] for h in hosts),
+                          sum(HEALTH.get(h, [0, 0])[1] for h in hosts)]
+    return out
+
+
+def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
+    comps = CFG["competitors"]
+    health = []
+    for c in comps:
+        req, err = reqs.get(c["name"], [0, 0])
         found_n = sum(1 for r in rows if any(x["competitor"] == c["name"] for x in r["competitors"]))
         rate = err / req if req else 1
         status = "down" if (req == 0 or rate >= 0.8) else ("partial" if rate >= 0.2 else "ok")
@@ -896,10 +945,52 @@ def main():
     }
     DATA.mkdir(parents=True, exist_ok=True)
     HIST.mkdir(parents=True, exist_ok=True)
-    latest.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    (DATA / "latest.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     (HIST / f"{now:%Y-%m-%d}.json").write_text(json.dumps(out, ensure_ascii=False))
     update_trend(out)
     print(f"Done: {out['summary']}")
+
+
+def merge_parts(paths: list[str]) -> tuple[list[dict], dict[str, list[int]]]:
+    """Combine shard part files: rows (one per SKU) and summed request counts."""
+    rows, seen, reqs = [], set(), {}
+    for path in paths:
+        part = json.loads(Path(path).read_text())
+        print(f"{path}: shard {part.get('shard')}, {len(part['rows'])} products, "
+              f"{part.get('seconds', 0) / 60:.1f} min")
+        for r in part["rows"]:
+            if r["sku"] in seen:
+                continue  # best seller order shifted between shards' scans: keep one row
+            seen.add(r["sku"])
+            rows.append(r)
+        for name, (q, e) in part["requests"].items():
+            t = reqs.setdefault(name, [0, 0])
+            t[0] += q
+            t[1] += e
+    return rows, reqs
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="Toolforce competitor price check")
+    ap.add_argument("--shard", help="K/N: check only shard K of N (0-based) and write --part")
+    ap.add_argument("--part", help="shard output file (with --shard)")
+    ap.add_argument("--merge", nargs="+", metavar="PART", help="combine shard part files and write the dashboard data")
+    a = ap.parse_args()
+    if a.merge:
+        write_outputs(*merge_parts(a.merge))
+        return
+    t0 = time.time()
+    k, n = shard_spec(a.shard)
+    rows = check_products(collect_products(k, n))
+    if a.shard:
+        part = Path(a.part or f"part-{k}.json")
+        part.parent.mkdir(parents=True, exist_ok=True)
+        part.write_text(json.dumps({"shard": f"{k}/{n}", "seconds": round(time.time() - t0),
+                                    "rows": rows, "requests": comp_requests()}, ensure_ascii=False))
+        print(f"Shard {k}/{n} done: {len(rows)} products in {(time.time() - t0) / 60:.1f} min -> {part}")
+        return
+    write_outputs(rows, comp_requests())
 
 
 def update_trend(out: dict, keep: int = 168) -> None:

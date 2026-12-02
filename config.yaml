@@ -223,8 +223,8 @@ pinned_skus:
   - "DLX2145TJ"
   - "DLX2336S"  # out of stock on toolforce.ie when added; sibling of a pinned tool
 
-  # Similar DeWalt core power tools, added 2 Dec 2026. Twin packs and kits first; body-only tools
-  # trimmed to the higher-priced core picks to keep the hourly run under ~40 min (list in project notes).
+  # Similar DeWalt core power tools, added 2 Dec 2026. Twin packs and kits first, then body-only core tools
+  # (the rest of the body-only list was added once the check was split into two parallel shards).
   # Twin packs / multi-tool kits
   - "DCK266P2-GB"
   - "DCK266P2T-GB"
@@ -298,6 +298,95 @@ pinned_skus:
   - "DCH273N-XJ"
   # Nailers
   - "DCN660N-XJ"
+  # More DeWalt body-only tools (held back from the first DeWalt batch for run time), added 2 Dec 2026
+  - "DCD999NT-XJ"
+  - "DCF892N-XJ"
+  - "DCF900N"
+  - "DCG407N-XJ"
+  - "DCS355N-XJ"
+  - "DCS380N-XJ"
+  - "DCS391N-XJ"
+  - "DCS565N-XJ"
+  - "DCS727N-XJ"
+  - "DCS782N-XJ"
+  - "DWS777-GB"
+  - "DWE7485-GB"
+  - "DWE7485-LX"
+  - "DWE7492-LX"
+  - "DCH172N-XJ"
+  - "DCH253N-XJ"
+  - "DCH614N-XJ"
+  - "DCH832N-XJ"
+  - "DCH892N-XJ"
+  - "DCW604NT-XJ"
+  - "DCP580N-XJ"
+  - "DCN890N-XJ"
+
+  # Milwaukee core power tools, added 2 Dec 2026 (in stock on toolforce.ie when added, not already
+  # best sellers). Multi-tool kits first, then single tools with batteries, then M18/M12 body only.
+  # Multi-tool kits / twin packs
+  - "M18FPP2A3-502X"
+  - "M18FPP2F3-502X"
+  - "M18FPP2AQ2-564P"
+  - "M18FPP2AI-502B"
+  - "M18FPP2J9-802X"
+  - "M18FPP5A3-502B"
+  - "M18FPP6A3-503B"
+  - "M18FPP6L3-503B"
+  - "M18FPP7L3-503B"
+  - "M18FPP8L3-503B"
+  - "M18BLK100"
+  - "M18BLK200"
+  - "M18BLK300"
+  - "M18BLK400"
+  - "M18BLPPTF1-502X"
+  - "M18ONEPP2Q-502B"
+  - "M12BLPP2B-422B"
+  - "M12FPP2A2-602X"
+  - "M12BLK1500"
+  - "M18FPP2BE-522B"
+  # Tool kits (tool + batteries)
+  - "M18FID3-502X"
+  - "M18FPD3-502X"
+  - "M18FH-502X"
+  - "M18FIW2F12-502X"
+  - "M18FMTIW2F12-502X"
+  - "M18FHIW2F12-502X"
+  - "M18ONEFHIWF34-502X"
+  - "M18ONEFHIWF1-802X"
+  - "M18FMT-502X"
+  - "M18FSZ-501X"
+  - "M18ONEFSAG115XPDB-502X"
+  - "M18FCSDC165-552C"
+  - "M18ONEFHX-552C"
+  - "M18FHZ-502X"
+  - "M12FPD2-602X"
+  - "M12FDD-202X"
+  - "M18FBJS-502X"
+  - "M18BLHACD26-402X"
+  - "M12FIR38G2-252B"
+  - "M18GG-502P"
+  # Body only
+  - "M18FPD3-0"
+  - "M18FID3-0"
+  - "M18FH-0"
+  - "M18ONEFHX-0X"
+  - "M18FIW2F12-0X"
+  - "M18FMTIW2F12-0X"
+  - "M18FHIW2F12-0X"
+  - "M18ONEFHIWF34-0"
+  - "M18ONEFHIWF1-0X"
+  - "M18FSZ-0"
+  - "M18FMT-0"
+  - "M18FHSAG125XPDB-0"
+  - "M18FCS552-0"
+  - "M18FMS254-0"
+  - "M18FTS210-0"
+  - "M18FHZ-0"
+  - "M18GG-0"
+  - "M12FID2-0"
+  - "M12FIR38G2-0"
+  - "M12FCIWF12G3-0"
 
 # Extra codes rivals use for the same Toolforce item
 aliases:
@@ -324,3 +413,10 @@ drop_codes:
   DCS356N-XJ: [3-Speed]          # "3-Speed" would match any 3-speed tool
   DCS356P2-GB: [3-Speed]
   DCF900P2T-GB: [DCF900P2T-G]    # title typo
+  DWE7485-LX: [DWE7485]          # 110V saw; rivals' plain DWE7485 is usually the 240V one (-GB)
+  # Milwaukee (2 Dec 2026): base codes in kit/body-only titles, and spec words read as codes
+  M18FCSDC165-552C: [M18FCSDC165] # kit titled "M18FCSDC165 ..."; would also match the -0C body-only saw
+  M12FIR38G2-0: [M12FIR38G2]     # body-only titled "... M12FIR38G2"; would also match the -252B kit
+  M12FCIWF12G3-0: [M12FCIWF12G3] # body-only titled "... M12FCIWF12G3"
+  M18FH-0: [4-Mode]              # "4-Mode" would match any 4-mode SDS drill
+  M18FH-502X: [4-Mode]
