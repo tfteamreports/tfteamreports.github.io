@@ -336,7 +336,7 @@
     .ipane[data-p="urgent"]::before{content:"Rivals cheaper"}
     .ipane[data-p="raise"]::before{content:"Toolforce cheapest"}
     .ipane[data-p="watch"]::before{content:"Watch: cheaper but out of stock"}
-    .ipane[data-p="drops"]::before{content:"Rival price drops"}
+    .ipane[data-p="drops"]::before{content:"Rivals cut prices"}
     .drops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:0}
     .drop{flex:none;padding:6px;transform:none!important}
     .drop .thumb{width:32px;height:32px;flex-basis:32px}
@@ -1035,7 +1035,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
         <button class="itab" data-p="raise">Toolforce cheapest<span class="ic g" id="n-raise">0</span></button>
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
-        <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
+        <button class="itab" data-p="drops">Rivals cut prices<span class="ic k" id="n-drops">0</span></button>
       </div><label class="usortw" id="usortw">Sort <select id="usort"><option value="new">Newest first</option><option value="pri">Priority (best sellers first)</option><option value="gap">Biggest gap</option><option value="price">Toolforce price (high to low)</option><option value="name">Product A to Z</option></select></label></div>
       <div class="since" id="since"></div>
       <div class="ipane" data-p="since"><p class="idesc"><span id="sdesc"></span> Click a row for its price history.<button type="button" class="svx" id="svx">× Clear</button></p><section class="drops" id="sincel"></section></div>
@@ -1059,7 +1059,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="trgrid">
       <div class="trc"><h3>Items where a rival is cheaper</h3><div class="trbig" id="tr1n">–</div><div id="tr1"></div></div>
       <div class="trc"><h3>Average price, Toolforce vs cheapest rival</h3><div class="trbig" id="tr2n">–</div><div id="tr2"></div></div>
-      <div class="trc"><h3 id="tr3h">Rival price drops per day</h3><div class="trbig" id="tr3n">–</div><div id="tr3"></div></div>
+      <div class="trc"><h3 id="tr3h">Rival price cuts per day</h3><div class="trbig" id="tr3n">–</div><div id="tr3"></div></div>
       <div class="trc"><h3>Biggest price moves</h3><div class="trbig" id="tr4n">–</div><div id="tr4"></div></div>
     </div>
   </section>
@@ -1072,7 +1072,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="tabs">
       <button class="tab" data-v="all">All products<span class="c" id="c-all"></span></button>
       <button class="tab on" data-v="under">Rivals cheaper<span class="c" id="c-under"></span></button>
-      <button class="tab" data-v="drops">Rival price drops<span class="c" id="c-drops"></span></button>
+      <button class="tab" data-v="drops">Rivals cut prices<span class="c" id="c-drops"></span></button>
       <button class="tab" data-v="raise">Toolforce cheapest<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
     </div>
@@ -1462,7 +1462,7 @@ function buildSince(P){
   // one row of five (user 14:44 1 Dec): New today + Rival price drops sit in the main button row after "Undercut now"
   const row = document.querySelector(".ipanel .itabs"), raise = row.querySelector('[data-p="raise"]');
   row.querySelectorAll(".svc").forEach(x => x.remove());
-  el.innerHTML = chip("rd", G.rd.length, "Rival price drops", "amb"); // "New today" removed (user 14:49 1 Dec: confusing next to Undercut now; Newest first sort covers it)
+  el.innerHTML = chip("rd", G.rd.length, "Rivals cut prices", "amb"); // "New today" removed (user 14:49 1 Dec: confusing next to Undercut now; Newest first sort covers it)
   [...el.children].forEach(b => { b.title = "Changes in the last 24 hours"; row.insertBefore(b, raise); });
   el.hidden = true;
   row.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => b.classList.contains("on") ? clearSince() : openSince(b.dataset.k, when));
@@ -1490,7 +1490,7 @@ function goArea(sel){ const el = document.querySelector(sel); if (!el) return; c
 function clearSince(){ document.querySelectorAll(".svc").forEach(x => x.classList.remove("on")); document.querySelector('.itab[data-p="urgent"]').click(); }
 function openSince(k, when){
   const T = {nu: ["New undercuts", "A rival now beats Toolforce on these"], fx: ["No longer undercut", "Toolforce is cheapest or level again"],
-    rd: ["Rival price drops", "The cheapest rival price fell"], tf: ["Toolforce price changes", "Toolforce's own price moved"]}[k];
+    rd: ["Rivals cut prices", "The cheapest rival price fell"], tf: ["Toolforce price changes", "Toolforce's own price moved"]}[k];
   const rows = SINCE[k].map(({p, a, b}) => { const tf = k === "tf", o = tf ? a[1] : a[2], n = tf ? b[1] : b[2];
     return `<div class="rvrow svrow" data-sku="${esc(p.sku)}">${thumb(p)}<div class="rvn"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}${p.cheapest ? " · cheapest " + esc(p.cheapest) : ""}</small></div><span class="rvp"><small>${tf ? "Toolforce was" : "Cheapest was"}</small>${eur(o)}</span><span class="rvp"><small>Now</small>${eur(n)}</span><span class="gap ${k === "nu" ? "bad" : k === "fx" ? "good" : ""}">${k === "nu" ? "−" + eur(b[1] - b[2]) : k === "fx" ? "Fixed" : (n > o ? "+" : "−") + eur(Math.abs(n - o))}</span>${k === "nu" ? bcEdit(p) : ""}</div>`; }).join("");
   document.getElementById("sdesc").textContent = T[0] + " " + when + ". " + T[1] + ".";
@@ -1744,7 +1744,7 @@ document.getElementById("csv").onclick = () => {
         var r=q.filter(function(p){return p[2]!=null});if(r.length>1){var a=r[0][2],z=r[r.length-1][2];if(Math.abs(z-a)>=0.5)mv.push({sku:sku,a:a,z:z,d:z-a,o:r[r.length-1][1]})}});
       var ks2=[];if(ks.length){for(var k=Math.floor(ks[0]/bs)*bs;k<=last;k+=bs)ks2.push(k)}
       var dp=ks2.map(function(k){return[k,dr[k]||0]}),tot=dp.reduce(function(s,p){return s+p[1]},0);
-      document.getElementById("tr3h").textContent="Rival price drops per "+(hr?"hour":"day");
+      document.getElementById("tr3h").textContent="Rival price cuts per "+(hr?"hour":"day");
       document.getElementById("tr3n").innerHTML=tot+'<small>rival price cuts '+(RANGE==="all"?"since the first check":"in the last "+(hr?"24 hours":"7 days"))+'</small>';
       if(dp.length>1)draw(document.getElementById("tr3"),[{pts:dp,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Price drops"}],{zero:true,fmt:function(v){return Math.round(v)},fmt2:function(v){return v+" drops"}});else document.getElementById("tr3").innerHTML='<p class="trnone">Not enough checks yet.</p>';
       mv.sort(function(a,b){return Math.abs(b.d)-Math.abs(a.d)});var top=mv.slice(0,5);
