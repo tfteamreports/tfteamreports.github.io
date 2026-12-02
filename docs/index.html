@@ -1078,7 +1078,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <tbody id="rows"></tbody>
     </table>
     <div class="empty" id="empty" hidden>Nothing here. Nice.</div>
-    <div class="lend"><button class="tab more" type="button" id="lmore" hidden></button><button class="tab" type="button" id="lnext">Go to Rivals ↓</button></div>
+    <div class="lend"><button class="tab more" type="button" id="lmore" hidden></button></div>
   </div>
   </section>
 
@@ -1859,7 +1859,7 @@ start(); addEventListener("tfname", start);
 
 // Hide list / Close list removed (user 2 Dec): list always shown
 (function(){document.getElementById("products").classList.remove("lshut");try{localStorage.removeItem("tflshut")}catch(e){}
-document.getElementById("lnext").onclick=()=>goArea("#comps");})();
+{const ln=document.getElementById("lnext");if(ln)ln.onclick=()=>goArea("#comps");}})();
 
 document.getElementById("lmore").onclick = () => { LIM += 20; render(); };
 addEventListener("beforeprint", () => { LIM = 1e9; render(); });
