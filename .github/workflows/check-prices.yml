@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The product list is split in two (scraper/run.py --shard K/2) and checked in
+  # The product list is split in four (scraper/run.py --shard K/4) and checked in
   # parallel; the merge job then writes the dashboard data and commits once.
   check:
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,11 +34,11 @@ jobs:
         env:
           DATA_PASS: ${{ secrets.DATA_PASS }}
         run: python scraper/crypt.py decrypt-all
-      - name: Run price check (shard ${{ matrix.shard }} of 2)
+      - name: Run price check (shard ${{ matrix.shard }} of 4)
         env:
           BC_STORE_HASH: ${{ secrets.BC_STORE_HASH }}
           BC_ACCESS_TOKEN: ${{ secrets.BC_ACCESS_TOKEN }}
-        run: python scraper/run.py --shard ${{ matrix.shard }}/2 --part part/part-${{ matrix.shard }}.json
+        run: python scraper/run.py --shard ${{ matrix.shard }}/4 --part part/part-${{ matrix.shard }}.json
       - name: Encrypt shard result
         env:
           DATA_PASS: ${{ secrets.DATA_PASS }}
