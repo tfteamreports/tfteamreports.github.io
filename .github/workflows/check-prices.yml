@@ -14,9 +14,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The product list is split in two (scraper/run.py --shard K/2) and checked in
+  # parallel; the merge job then writes the dashboard data and commits once.
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,15 +34,53 @@ jobs:
         env:
           DATA_PASS: ${{ secrets.DATA_PASS }}
         run: python scraper/crypt.py decrypt-all
-      - name: Run price check
+      - name: Run price check (shard ${{ matrix.shard }} of 2)
         env:
           BC_STORE_HASH: ${{ secrets.BC_STORE_HASH }}
           BC_ACCESS_TOKEN: ${{ secrets.BC_ACCESS_TOKEN }}
-        run: python scraper/run.py
+        run: python scraper/run.py --shard ${{ matrix.shard }}/2 --part part/part-${{ matrix.shard }}.json
+      - name: Encrypt shard result
+        env:
+          DATA_PASS: ${{ secrets.DATA_PASS }}
+        run: |
+          python scraper/crypt.py encrypt part/part-${{ matrix.shard }}.json
+          rm part/part-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: part/part-${{ matrix.shard }}.json.enc   # encrypted only: artifacts of a public repo are downloadable
+          retention-days: 1
+
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: part
+          merge-multiple: true
+      - name: Decrypt data
+        env:
+          DATA_PASS: ${{ secrets.DATA_PASS }}
+        run: |
+          python scraper/crypt.py decrypt-all
+          for f in part/*.json.enc; do python scraper/crypt.py decrypt "$f"; done
+      - name: Merge shards
+        run: python scraper/run.py --merge part/part-*.json
       - name: Encrypt data
         env:
           DATA_PASS: ${{ secrets.DATA_PASS }}
-        run: python scraper/crypt.py encrypt-all
+        run: |
+          rm -rf part
+          python scraper/crypt.py encrypt-all
       - name: Save results (encrypted files only)
         run: |
           git config user.name  "price-bot"
