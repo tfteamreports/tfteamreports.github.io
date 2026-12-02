@@ -76,6 +76,11 @@ def _host(url: str) -> str:
 HOST_DELAY: dict[str, float] = {}  # grows when a site starts refusing us
 HOST_FAILS: dict[str, int] = {}     # consecutive failed calls per site
 DEAD_AFTER = 4                      # after this many failures in a row, skip the site for the rest of the run
+# per-site minimum gap between requests (config: request_delay on a competitor), for sites that block bursts
+HOST_MIN: dict[str, float] = {
+    _host(c["base_url"]): float(c["request_delay"])
+    for c in CFG.get("competitors", []) if c.get("request_delay") and c.get("base_url")
+}
 
 
 def get(url: str, method: str = "GET", **kw):
@@ -86,7 +91,7 @@ def get(url: str, method: str = "GET", **kw):
         h[1] += 1
         raise requests.RequestException(f"{host} skipped: not answering this run")
     for attempt in range(2):
-        time.sleep(HOST_DELAY.get(host, DELAY))
+        time.sleep(max(HOST_DELAY.get(host, DELAY), HOST_MIN.get(host, 0)))
         try:
             r = S.request(method, url, timeout=12, **kw)
             if r.status_code in (403, 429, 500, 502, 503) and attempt < 1:
