@@ -74,31 +74,45 @@ def _host(url: str) -> str:
 
 
 HOST_DELAY: dict[str, float] = {}  # grows when a site starts refusing us
+HOST_FAILS: dict[str, int] = {}     # consecutive failed calls per site
+DEAD_AFTER = 4                      # after this many failures in a row, skip the site for the rest of the run
 
 
 def get(url: str, method: str = "GET", **kw):
     host = _host(url)
     h = HEALTH.setdefault(host, [0, 0])
     h[0] += 1
-    for attempt in range(3):
+    if HOST_FAILS.get(host, 0) >= DEAD_AFTER:
+        h[1] += 1
+        raise requests.RequestException(f"{host} skipped: not answering this run")
+    for attempt in range(2):
         time.sleep(HOST_DELAY.get(host, DELAY))
         try:
-            r = S.request(method, url, timeout=25, **kw)
-            if r.status_code in (403, 429, 500, 502, 503) and attempt < 2:
-                HOST_DELAY[host] = min(HOST_DELAY.get(host, DELAY) * 2, 8.0)  # slow down for this site
-                time.sleep(10 * (attempt + 1))
+            r = S.request(method, url, timeout=12, **kw)
+            if r.status_code in (403, 429, 500, 502, 503) and attempt < 1:
+                HOST_DELAY[host] = min(HOST_DELAY.get(host, DELAY) * 2, 4.0)  # slow down for this site
+                time.sleep(3)
                 continue
             r.raise_for_status()
+            HOST_FAILS[host] = 0
             return r
-        except requests.RequestException:
-            if attempt < 2:
-                time.sleep(5)
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                raise  # a missing page is an answer, not a slow site
+            if attempt < 1:
+                time.sleep(2)
                 continue
-            h[1] += 1
-            raise
+            break
+        except requests.RequestException:
+            if attempt < 1:
+                time.sleep(2)
+                continue
+            break
     h[1] += 1
-    r.raise_for_status()
-    return r
+    HOST_FAILS[host] = HOST_FAILS.get(host, 0) + 1
+    if HOST_FAILS[host] == DEAD_AFTER:
+        print(f"  !! {host} failed {DEAD_AFTER} times in a row, skipping it for the rest of this run")
+    raise requests.RequestException(f"{host} not answering")
 
 
 def inc_vat(price: float | None, includes: bool) -> float | None:
@@ -847,6 +861,13 @@ def check_products(products: list[dict]) -> list[dict]:
         print(f"[{i}/{len(products)}] {p['name']}")
         found = []
         def look(comp):
+            t1 = time.time()
+            try:
+                return _look(comp)
+            finally:
+                if time.time() - t1 > 20:
+                    print(f"  slow: {comp['name']} took {time.time() - t1:.0f}s")
+        def _look(comp):
             try:
                 res = ADAPTERS[comp["type"]](comp, p)
                 if not res and comp["type"] != "url_map":
