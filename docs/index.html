@@ -87,6 +87,8 @@
   .gap.na{background:var(--bg);color:var(--mut);font-weight:600}
   .pct{display:block;font-size:13px;color:var(--mut);margin-top:4px}
   .wkago{display:block;font-family:Montserrat,sans-serif;font-size:12px;font-weight:500;color:var(--mut);margin-top:4px;line-height:1.35}
+  .sugg{display:block;font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;color:var(--txt);margin-top:4px}
+  .sugg b{font-weight:800}
   .wkago b{font-weight:700;color:var(--txt)}
   .match{font-size:13px;color:var(--ink)} .match small{display:block;color:var(--mut);font-size:12px}
   .empty{padding:50px 20px;text-align:center;color:var(--mut)}
@@ -633,7 +635,7 @@ html.dark #gate .gfoot{color:#a6abb2}
 }
 
 /* dark mode (1 Dec) */
-html.dark .wkago{color:#b8bdc4}html.dark .wkago b{color:#d4d7dc}
+html.dark .sugg{color:#e6e8eb}html.dark .wkago{color:#b8bdc4}html.dark .wkago b{color:#d4d7dc}
 html.dark{--ink:#f0f0f0;--txt:#d4d7dc;--mut:#b8bdc4;--line:#2c3037;--bg:#0f1114;--sh:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);color-scheme:dark}
 html.dark body{background:var(--bg);color:var(--txt)}
 html.dark .thumb,html.dark .gitem img,html.dark .gitem .ph,html.dark .pwrap img{background:#fff}
@@ -1111,6 +1113,9 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
 // last week's prices from the daily snapshot 7 days back (or the oldest one), latest.json week_ago; nothing shown when missing
 const wkDay = w => { const d = w && w.date && new Date(w.date + "T12:00:00Z"); return d && !isNaN(d) ? d.toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"}) : ""; };
+// suggested price: a .99 price just under the cheapest in-stock rival (undercut rows only)
+const suggP = p => p.undercut && p.cheapest_price > 1 ? Math.floor(p.cheapest_price) - 0.01 : null;
+const sugTxt = p => { const v = suggP(p); return v == null ? "" : `<span class="sugg" title="A .99 price just under ${esc(p.cheapest || "the cheapest rival")} at ${eur(p.cheapest_price)}">Suggested: <b>${eur(v)}</b></span>`; };
 const wkTxt = p => { const w = p.week_ago; if (!w || w.price == null) return "";
   return `<span class="wkago" title="Prices at the last check on ${esc(wkDay(w))}${w.cheapest ? " · cheapest in-stock rival then: " + esc(w.cheapest) : ""}">Week ago (${esc(wkDay(w))}): <b>${eur(w.price)}</b>${w.cheapest_price != null ? ` · rival <b>${eur(w.cheapest_price)}</b>` : ""}</span>`; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1305,7 +1310,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   UTAG = {}; urgAll.forEach(u => { UTAG[u.p.sku] = dur(u.since, u.open) + (u.why ? WHY[u.why] : ""); });
   const drawUrg = () => { udesc(); document.querySelectorAll(".umode button").forEach(b => b.classList.toggle("on", b.dataset.m === UMODE));
   document.getElementById("urgent").innerHTML = urg.length ? urg.slice(0, 10).map(({p, rivals, since, open, why}) =>
-    irow(p, "urg", `${dur(since, open)}${WHY[why] || ""}<span class="ir-s">${esc(p.sku)} · ${rivals} rival${rivals === 1 ? "" : "s"} cheaper</span>`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)) + wkTxt(p),
+    irow(p, "urg", `${dur(since, open)}${WHY[why] || ""}<span class="ir-s">${esc(p.sku)} · ${rivals} rival${rivals === 1 ? "" : "s"} cheaper</span>`, vs(eur(p.price), eur(p.cheapest_price), esc(p.cheapest)) + sugTxt(p) + wkTxt(p),
       `<span class="gap bad">${gapTxt(p.gap_eur, p.cheapest_price)}</span>${bcEdit(p)}`)).join("")
     : '<div class="nodrops">Nothing urgent: no top sellers undercut right now.</div>'; };
   drawUrg();
@@ -1555,7 +1560,7 @@ function render(){
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
       <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : p.pinned ? `<b class="rk" title="You added this, so it stays checked even outside the top 200">Added by you</b> · ` : ""}${esc(p.sku)}</span>${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></td>
-      <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span>${wkTxt(p)}</td>
+      <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span>${sugTxt(p)}${wkTxt(p)}</td>
       <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}</td>
     </tr>`;
@@ -1665,10 +1670,10 @@ let qt; document.getElementById("q").addEventListener("input", () => { clearTime
 const opened = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - opened > 15 * 60e3) location.reload(); });
 document.getElementById("csv").onclick = () => {
-  const head = ["Product","SKU","Brand","Toolforce price","Cheapest rival","Rival price","Match at","Gap EUR","Gap %","Rival stock","Rivals cheaper","Toolforce week ago","Cheapest rival week ago","Toolforce URL","Rival URL"];
+  const head = ["Product","SKU","Brand","Toolforce price","Cheapest rival","Rival price","Match at","Suggested price","Gap EUR","Gap %","Rival stock","Rivals cheaper","Toolforce week ago","Cheapest rival week ago","Toolforce URL","Rival URL"];
   const lines = rowsFor().map(p => { const c = p.competitors.find(x => x.competitor === p.cheapest) || {};
     const n = p.competitors.filter(x => x.gap > 0.5 && x.in_stock !== false).length;
-    return [p.name, p.sku, p.brand || "", p.price, p.cheapest || "", p.cheapest_price ?? "", p.undercut ? p.cheapest_price : "", p.gap_eur ?? "", p.gap_pct ?? "",
+    return [p.name, p.sku, p.brand || "", p.price, p.cheapest || "", p.cheapest_price ?? "", p.undercut ? p.cheapest_price : "", suggP(p) ?? "", p.gap_eur ?? "", p.gap_pct ?? "",
       c.in_stock === false ? "Out of stock" : (c.competitor ? "In stock" : ""), n, p.week_ago?.price ?? "", p.week_ago?.cheapest_price ?? "", p.url, c.url || ""]
       .map(v => '"' + String(v).replace(/"/g,'""') + '"').join(","); });
   const blob = new Blob(["\ufeff" + [head.join(","), ...lines].join("\r\n")], {type:"text/csv;charset=utf-8"});
