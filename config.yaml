@@ -3,13 +3,13 @@
 
 vat_rate: 0.23                       # Irish standard VAT
 toolforce_prices_include_vat: true   # only used with API keys or products.csv
-top_sellers: 200                     # how many toolforce best sellers to check (after the filters below)
+top_sellers: 277                     # how many toolforce best sellers to check (after the filters below)
 min_undercut_eur: 0.50               # ignore gaps smaller than this
 request_delay_seconds: 1.5           # be polite to competitor sites
 
 toolforce:
   base_url: https://toolforce.ie
-  min_price_eur: 25      # skip cheap consumables (discs, bits, wipes) where a gap is pennies
+  min_price_eur: 0       # skip cheap consumables (discs, bits, wipes) where a gap is pennies
   brands:                # only brands other Irish shops also stock, so every row can be compared
     - Milwaukee
     - DeWalt
