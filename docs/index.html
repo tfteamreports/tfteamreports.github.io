@@ -508,6 +508,16 @@ html.dark table th{background:#000!important}
 #products #q:focus{outline:0!important;border-color:#ff0000!important}
 #products #q::-webkit-search-cancel-button{margin-right:6px}
 html.dark #products #q{background-color:#fff!important;color:#222}
+/* section headings Toolforce-themed (2 Dec): black band, white heading, red underline */
+.sech{background:#000!important;color:#fff;border-left:0!important;border-bottom:4px solid #ff0000;padding:16px 22px!important;margin-bottom:16px!important;align-items:center!important}
+.sech h2{color:#fff!important;font:800 18px Montserrat,Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
+.sech p{color:#bbb!important;font-size:13px!important}
+.sech .ltog{background:#000;color:#fff;border-color:#555}
+.sech .ltog:hover{background:#ff0000;border-color:#ff0000;color:#fff}
+.sech .trange{background:#111;border-color:#444;border-radius:0}.sech .trange button{color:#ddd}.sech .trange button.on{background:#ff0000;color:#fff}
+html.dark .sech{background:#000!important}
+@media (max-width:760px){.sech{padding:12px 14px!important}.sech h2{font-size:15px!important}}
+@media print{.sech{background:none!important;color:#000}.sech h2{color:#000!important}}
 </style>
 </head>
 <body>
@@ -982,7 +992,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best"><span class="skel" aria-label="Loading"></span></b><em id="k-bestsub"><span class="skel w"></span></em></button>
   </section>
   <section class="sec" id="insights">
-    <div class="sech"><h2>Insights</h2><button class="ltog" id="ltog" type="button">Hide list ▲</button></div>
+    <div class="sech"><h2>Insights</h2><p id="isub"></p><button class="ltog" id="ltog" type="button">Hide list ▲</button></div>
     <div class="tophl" id="tophl"></div>
     <div class="ipanel">
       <div class="ifbar"><div class="itabs" role="tablist">
@@ -1119,6 +1129,7 @@ function tfFresh(u){
   const hm = t.toLocaleTimeString("en-IE",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Europe/Dublin"});
   const day = dub(t) === dub(new Date()) ? "" : t.toLocaleDateString("en-IE",{weekday:"short",timeZone:"Europe/Dublin"}) + " ";
   up.innerHTML = "Last checked <b>" + day + hm + "</b><span class=\"upx\"> · " + ago(t) + " · checks hourly</span>";
+  { const is = document.getElementById("isub"); if (is && typeof data !== "undefined" && data && data.products) is.textContent = data.products.length + " products · checked " + day + hm; }
   const stale = age > 2 * 3600e3; dot.classList.toggle("stale", stale);
   if (st) { st.hidden = !stale; if (stale) { const h = Math.floor(age / 3600e3), a = h < 48 ? h + "h" : Math.floor(h / 24) + " days";
     st.className = "stalew" + (age > 6 * 3600e3 ? " red" : "");
