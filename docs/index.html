@@ -333,8 +333,8 @@
     .ipane{display:block!important;padding:8px 10px;break-inside:avoid}
     .ipane[data-p="ours"],.ipane[data-p="only"]{display:none!important}
     .ipane::before{display:block;font:800 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#111;margin-bottom:4px}
-    .ipane[data-p="urgent"]::before{content:"Undercut now"}
-    .ipane[data-p="raise"]::before{content:"Room to raise"}
+    .ipane[data-p="urgent"]::before{content:"Rivals cheaper"}
+    .ipane[data-p="raise"]::before{content:"Toolforce cheapest"}
     .ipane[data-p="watch"]::before{content:"Watch: cheaper but out of stock"}
     .ipane[data-p="drops"]::before{content:"Rival price drops"}
     .drops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:0}
@@ -945,9 +945,9 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="tophl" id="tophl"></div>
     <div class="ipanel">
       <div class="ifbar"><div class="itabs" role="tablist">
-        <button class="itab on" data-p="urgent">Undercut now<span class="ic" id="n-urgent">0</span></button>
+        <button class="itab on" data-p="urgent">Rivals cheaper<span class="ic" id="n-urgent">0</span></button>
         <button class="itab" data-p="watch">Watch<span class="ic k" id="n-watch">0</span></button>
-        <button class="itab" data-p="raise">Room to raise<span class="ic g" id="n-raise">0</span></button>
+        <button class="itab" data-p="raise">Toolforce cheapest<span class="ic g" id="n-raise">0</span></button>
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Rival price drops<span class="ic k" id="n-drops">0</span></button>
@@ -983,9 +983,9 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   <div class="bar">
     <div class="tabs">
       <button class="tab" data-v="all">All products<span class="c" id="c-all"></span></button>
-      <button class="tab on" data-v="under">Undercut now<span class="c" id="c-under"></span></button>
+      <button class="tab on" data-v="under">Rivals cheaper<span class="c" id="c-under"></span></button>
       <button class="tab" data-v="drops">Rival price drops<span class="c" id="c-drops"></span></button>
-      <button class="tab" data-v="raise">Room to raise<span class="c" id="c-raise"></span></button>
+      <button class="tab" data-v="raise">Toolforce cheapest<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
     </div>
     <input type="search" id="q" placeholder="Search product or part number">
