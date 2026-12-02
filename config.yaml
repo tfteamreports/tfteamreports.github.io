@@ -223,6 +223,82 @@ pinned_skus:
   - "DLX2145TJ"
   - "DLX2336S"  # out of stock on toolforce.ie when added; sibling of a pinned tool
 
+  # Similar DeWalt core power tools, added 2 Dec 2026. Twin packs and kits first; body-only tools
+  # trimmed to the higher-priced core picks to keep the hourly run under ~40 min (list in project notes).
+  # Twin packs / multi-tool kits
+  - "DCK266P2-GB"
+  - "DCK266P2T-GB"
+  - "DCK266M2T-GB"
+  - "DCK2050H2T-GB"
+  - "DCK2052H2T-GB"
+  - "DCK2532P2-GB"
+  - "DCK663P3-GB"
+  - "DCK694P3-GB"  # out of stock on toolforce.ie when added; sibling of DCK663P3
+  - "DCK623P3-GB"  # out of stock when added; 6-piece sibling of DCK663P3
+  - "DCK690P3T-GB"  # out of stock when added; 6-piece sibling of DCK663P3
+  - "DCK853P4-GB"  # out of stock when added; 8-piece big brother of the 6-piece kits
+  - "DCK2110L2T-GB"  # out of stock when added; 12V twin pack, sibling of the DCK266 packs
+  - "DCK264P2T-GB"  # out of stock when added; nailer twin pack, sibling of pinned DCN660N
+  # Kits (tool + batteries)
+  - "DCD796P1-GB"
+  - "DCD799P1T-GB"
+  - "DCD1007H2T-GB"
+  - "DCD991P2-GB"
+  - "DCD703L2T-GB"
+  - "DCD706D2-GB"
+  - "DCF850E2T"
+  - "DCF921P2G-GB"
+  - "DCF892P2T-GB"
+  - "DCF891P2G-GB"
+  - "DCF900P2T-GB"
+  - "DCF902D2-GB"
+  - "DCS356P2-GB"
+  - "DCS389T2-GB"
+  - "DCS565P2T"
+  - "DCS578T2-GB"
+  - "DCS579T2-GB"
+  - "DCS781X2-GB"
+  - "DCS7485T2"
+  - "DCH273P2-GB"
+  - "DCH273P2TS-GB"
+  - "DCW620H2-GB"
+  - "DCP580P2T"
+  # Combi/drill drivers (body only)
+  - "DCD796N"
+  - "DCD996N"
+  - "DCD803NT-XJ"
+  # Impact drivers
+  - "DCF887N-XJ"
+  - "DCF850N-XJ"
+  - "DCF870N-XJ"
+  # Impact wrenches
+  - "DCF921N-XJ"
+  - "DCF961N-XJ"
+  - "DCF964N-XJ"
+  # Angle grinders
+  - "DCG404N-XJ"
+  - "DCG418N-XJ"
+  - "DCG460NK-XJ"
+  # Multi-tools
+  - "DCS356N-XJ"
+  # Recip saws
+  - "DCS367N-XJ"
+  - "DCS386NT-XJ"
+  # Circular/plunge saws
+  - "DCS572N-XJ"
+  - "DCS579NT-XJ"
+  - "DCS520NT-XJ"
+  # Mitre saws
+  - "DCS365N-XJ"
+  - "DCS777N-XJ"
+  - "DCS781N-XJ"
+  # Table saws
+  - "DCS7485N-XJ"
+  # SDS hammers
+  - "DCH273N-XJ"
+  # Nailers
+  - "DCN660N-XJ"
+
 # Extra codes rivals use for the same Toolforce item
 aliases:
   DUN461W: [DUN461WZ]
@@ -237,3 +313,12 @@ drop_codes:
   DHR202ZKX6: [DHR202Z]          # bit-set bundle titled "DHR202Z ..."; DHR202Z is the body-only tool
   DUN461WRT: [DUN461]            # kit titled "DUN461 ..."; DUN461W is the body-only tool
   SP6000J/1: [SP6000]            # 110V saw titled "SP6000"; rivals' plain SP6000 is usually the 240V one
+  # DeWalt (2 Dec 2026): base codes in kit titles that are the body-only tool, and spec words read as codes
+  DCF850E2T: [DCF850]            # kit titled "DCF850 ..."; DCF850N is the body-only tool
+  DCF870N-XJ: [DCF870]           # body-only titled "DCF870 ..."; plain DCF870 also matches the kit
+  DCK264P2T-GB: ["DCN692/DCN660"] # the two nailers inside the twin pack
+  DCK663P3-GB: [6-Piece]         # "6-Piece" matched other brands' 6-piece kits in testing
+  DCK694P3-GB: [6-Piece]
+  DCS356N-XJ: [3-Speed]          # "3-Speed" would match any 3-speed tool
+  DCS356P2-GB: [3-Speed]
+  DCF900P2T-GB: [DCF900P2T-G]    # title typo

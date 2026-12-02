@@ -322,6 +322,12 @@ def matches(product: dict, title: str, extra: str = "") -> bool:
     low = title.lower()
     if any(w in low for w in ACCESSORY_WORDS) and not any(w in product["name"].lower() for w in ACCESSORY_WORDS):
         return False  # a part/accessory for the product, not the product itself
+    # mains voltage: a 110V site tool and the 230/240V one share a model code (DWE7485-LX / -GB)
+    ours = product["name"].lower()
+    v110 = lambda t: re.search(r"\b110\s?v", t) is not None
+    v240 = lambda t: re.search(r"\b2[34]0\s?v", t) is not None
+    if (v110(low) and not v110(ours)) or (v110(ours) and v240(low) and not v110(low)):
+        return False
     want = {norm(c) for c in product["codes"] if len(norm(c)) >= 4}
     # drop spec values picked up from names ("18/54V", "5.0Ah", "125mm"): not model codes
     want = {w for w in want if not re.fullmatch(r"\d+(V|AH|MM|W|NM|L|KG)", w)}
