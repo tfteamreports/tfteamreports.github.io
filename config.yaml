@@ -137,11 +137,6 @@ competitors:
     base_url: https://www.micksgarage.com
     prices_include_vat: true
 
-  - name: Howden Tools
-    type: howden_search               # Co. Cavan; howdentools.com (.ie redirects), custom PHP shop, EUR default, inc VAT price + shop SKU on search cards (added 1 Dec 2026)
-    base_url: https://www.howdentools.com
-    prices_include_vat: true
-
   - name: Ray Grahams
     type: raygrahams_search           # Newtownards, Co. Down (NI); nopCommerce, ships free to UK & Ireland. Euro + Ireland delivery set once per run so prices are EUR with Irish VAT as an ROI buyer sees them; search-box API + product page JSON-LD (added 2 Dec 2026)
     base_url: https://www.raygrahams.com
