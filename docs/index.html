@@ -1064,6 +1064,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <div class="trc"><h3>Average price, Toolforce vs cheapest rival</h3><div class="trbig" id="tr2n">–</div><div id="tr2"></div></div>
       <div class="trc"><h3 id="tr3h">Rival price cuts per day</h3><div class="trbig" id="tr3n">–</div><div id="tr3"></div></div>
       <div class="trc"><h3>Biggest price moves</h3><div class="trbig" id="tr4n">–</div><div id="tr4"></div></div>
+      <div class="trc" style="grid-column:1/-1"><h3>Toolforce price changes</h3><div class="trbig" id="tr5n">–</div><div id="tr5"></div></div>
     </div>
   </section>
 
@@ -1757,6 +1758,12 @@ document.getElementById("csv").onclick = () => {
       document.getElementById("tr3h").textContent="Rival price cuts per "+(hr?"hour":"day");
       document.getElementById("tr3n").innerHTML=tot+'<small>rival price cuts '+(RANGE==="all"?"since the first check":"in the last "+(hr?"24 hours":"7 days"))+'</small>';
       if(dp.length>1)draw(document.getElementById("tr3"),[{pts:dp,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Price drops"}],{zero:true,fmt:function(v){return Math.round(v)},fmt2:function(v){return v+" drops"}});else document.getElementById("tr3").innerHTML='<p class="trnone">Not enough checks yet.</p>';
+      (function(){var ch=[];Object.keys(t).forEach(function(sku){var q=(t[sku]||[]).map(function(p){return[Date.parse(p[0]),p[1],p[2]]}).filter(function(p){return!isNaN(p[0])&&p[1]!=null}).sort(function(a,b){return a[0]-b[0]});
+          for(var i=1;i<q.length;i++){if(q[i][0]<cut)continue;var a=q[i-1][1],b=q[i][1];if(Math.abs(b-a)<0.5)continue;var r0=q[i-1][2],r1=q[i][2];
+            var res=r1==null?'No rival price':b<=r1+0.005?(r0!=null&&a>r0+0.005?'Won cheapest spot':'Still cheapest'):'Still €'+(b-r1).toFixed(2)+' dearer';ch.push({sku:sku,ts:q[i][0],a:a,b:b,res:res,won:res==='Won cheapest spot'})}});
+        ch.sort(function(x,y){return y.ts-x.ts});var w=ch.filter(function(c){return c.won}).length;
+        document.getElementById("tr5n").innerHTML=ch.length+'<small>Toolforce price changes'+(ch.length?' · '+w+' won the cheapest spot':'')+'</small>';
+        document.getElementById("tr5").innerHTML=ch.length?'<ol class="trmv">'+ch.slice(0,10).map(function(c){return'<li><div class="mvn">'+esc(nm[c.sku]||c.sku)+'<span>'+esc(c.sku)+' · '+fT(c.ts,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+' · '+esc(c.res)+'</span></div><div class="mvp '+(c.b<c.a?'dn':'up')+'">€'+c.a.toFixed(2)+' → €'+c.b.toFixed(2)+'<b>'+(c.b<c.a?'▼ ':'▲ ')+'€'+Math.abs(c.b-c.a).toFixed(2)+'</b></div></li>'}).join("")+'</ol>':'<p class="trnone">No Toolforce price changes in this period.</p>'})();
       mv.sort(function(a,b){return Math.abs(b.d)-Math.abs(a.d)});var top=mv.slice(0,5);
       document.getElementById("tr4n").innerHTML=mv.length+'<small>products where the cheapest rival price moved</small>';
       document.getElementById("tr4").innerHTML=top.length?'<ol class="trmv">'+top.map(function(m){var pc=m.d/m.a*100;return'<li><div class="mvn">'+esc(nm[m.sku]||m.sku)+'<span>'+esc(m.sku)+(m.o!=null?' · Toolforce €'+m.o.toFixed(2):'')+'</span></div><div class="mvp '+(m.d<0?'dn':'up')+'">€'+m.a.toFixed(2)+' → €'+m.z.toFixed(2)+'<b>'+(m.d<0?'▼ ':'▲ ')+'€'+Math.abs(m.d).toFixed(2)+' ('+Math.abs(pc).toFixed(0)+'%)</b></div></li>'}).join("")+'</ol>':'<p class="trnone">No rival price moves in this period.</p>';
