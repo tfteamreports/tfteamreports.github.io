@@ -838,7 +838,10 @@ html.dark #products .bar .tab .ndot{border-color:#15171b}
 #products .bar .tab .c{border-radius:0!important;margin-left:6px;padding:0 6px;font:800 11px/18px Montserrat,Arial,sans-serif;background:#333;color:#fff}
 #products .bar .tab[data-v="under"] .c{background:var(--red)}
 #products .bar .tab.on .c{background:#fff!important;color:var(--red)!important}
-#products .usortw{display:inline-flex!important;margin-left:8px}
+#products .usortw{display:inline-flex!important;margin-left:0}
+#products .bar .tabs{flex-basis:100%}
+#products #csv,#products #prt{padding:6px 10px;font-size:12px}
+#products #csv{margin-left:auto}
 .utags{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
 html.dark #products .bar .tab{background:#202329;color:#ececec;border-color:#3a3f47}
 @media print{#products .usortw{display:none!important}}
@@ -971,12 +974,12 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <button class="tab" data-v="drops">Rival price drops<span class="c" id="c-drops"></span></button>
       <button class="tab" data-v="raise">Room to raise<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
-      <span class="tabsrt"></span>
     </div>
-    <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
-    <select id="setf" class="bsel" aria-label="Product set"><option value="">Top sellers + always tracked</option><option value="top">Top sellers</option><option value="pin">Always tracked</option></select>
-    <span class="cfil" id="cfil" hidden></span>
     <input type="search" id="q" placeholder="Search product or part number">
+    <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
+    <select id="setf" class="bsel" aria-label="Products"><option value="">Top sellers + always tracked</option><option value="top">Top sellers</option><option value="pin">Always tracked</option></select>
+    <span class="tabsrt"></span>
+    <span class="cfil" id="cfil" hidden></span>
     <button class="btn" id="csv" title="Spreadsheet of the rows shown, opens in Excel">Download spreadsheet</button>
     <button class="btn red" id="prt">Print / PDF report</button>
     <div class="bsum" id="bsum" hidden></div>
@@ -1403,8 +1406,7 @@ function buildBrands(P){
 let LIM = 20, LKEY = "";
 function render(){
   const bs = document.getElementById("brandf");
-  if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; const st = BSTAT[b]; bs.add(new Option(st ? `${b} · ${st.u} of ${st.m} undercut` : `${b} (${n})`, b)); });
-    if (BSTAT[""]) bs.options[0].text = `All brands · ${BSTAT[""].u} of ${BSTAT[""].m} undercut`;
+  if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; const st = BSTAT[b]; bs.add(new Option(b, b)); });
     bs.onchange = () => { brandF = bs.value; render(); goArea("#products"); }; }
   const sf = document.getElementById("setf");
   if (sf && !sf.dataset.w) { sf.dataset.w = 1; sf.onchange = () => { setF = sf.value; render(); goArea("#products"); }; }
