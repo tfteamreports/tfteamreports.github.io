@@ -429,3 +429,7 @@ bad_matches:
   - {competitor: Keans, sku: "4932472222", why: "listing is DeWalt sanding sheets"}
   - {competitor: Mallow Tools, sku: "4932472222", why: "listing is a Triton sanding sleeve set"}
   - {competitor: Triace, sku: "4932472222", why: "listing is sanding belts"}
+
+# Rolling checks: top N best sellers checked at rivals every run, the rest one run in N (fewer requests, fewer blocks)
+rolling_every: 3
+rolling_always_top: 50
