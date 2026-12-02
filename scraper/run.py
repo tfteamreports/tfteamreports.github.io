@@ -443,12 +443,18 @@ def url_map(comp: dict, product: dict):
             break
     if not url:
         return None
-    try:
-        price, title, stock = product_page_price(get(url).text)
-    except Exception as e:  # noqa: BLE001
-        print(f"  {comp['name']}: {e}")
-        return None
+    price = title = stock = None
+    for attempt in range(2):  # busy sites (Caulfield) sometimes send a page with no price: wait and try once more
+        if attempt:
+            time.sleep(5)
+        try:
+            price, title, stock = product_page_price(get(url).text)
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+        if price is not None:
+            break
     if price is None:
+        print(f"  {comp['name']}: no price on saved page {url}")
         return None
     return {"price": inc_vat(price, comp["prices_include_vat"]), "url": url,
             "title": title, "in_stock": stock}
@@ -895,7 +901,11 @@ def check_products(products: list[dict]) -> list[dict]:
             try:
                 if comp["type"] == "howden_search" and HOWDEN_CACHE is not None:
                     return comp, HOWDEN_CACHE.get(p["sku"])  # Howden blocks GitHub's servers: prices come from howden.json
-                res = ADAPTERS[comp["type"]](comp, p)
+                try:
+                    res = ADAPTERS[comp["type"]](comp, p)
+                except Exception as e:  # noqa: BLE001  (search failed: still try the saved page)
+                    print(f"  {comp['name']}: {e}")
+                    res = None
                 if not res and comp["type"] != "url_map":
                     # hand-checked page in competitor_urls.csv for titles with no code
                     res = url_map(comp, p)
