@@ -832,7 +832,31 @@ def collect_products(k: int = 0, n: int = 1) -> list[dict]:
     return mine_top + pinned_products(mine_top, mine_pins)
 
 
+def _howden_cache():
+    """docs/data/howden.json, written from outside GitHub (scraper/howden.sh) because
+    howdentools.com drops connections from GitHub's servers. Used when under 36 h old."""
+    if os.environ.get("HOWDEN_LIVE"):
+        return None
+    f = DATA / "howden.json"
+    try:
+        j = json.loads(f.read_text())
+        from datetime import datetime, timezone
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(j["checked_utc"])).total_seconds()
+        if age < 36 * 3600:
+            print(f"Howden Tools: using howden.json from {j['checked_utc']} ({len(j['items'])} items)")
+            return j["items"]
+        print(f"Howden Tools: howden.json is {age / 3600:.0f} h old, ignoring it")
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+HOWDEN_CACHE = None
+
+
 def check_products(products: list[dict]) -> list[dict]:
+    global HOWDEN_CACHE
+    HOWDEN_CACHE = _howden_cache()
     comps = CFG["competitors"]
     min_gap = float(CFG.get("min_undercut_eur", 0.5))
 
@@ -869,6 +893,8 @@ def check_products(products: list[dict]) -> list[dict]:
                     print(f"  slow: {comp['name']} took {time.time() - t1:.0f}s")
         def _look(comp):
             try:
+                if comp["type"] == "howden_search" and HOWDEN_CACHE is not None:
+                    return comp, HOWDEN_CACHE.get(p["sku"])  # Howden blocks GitHub's servers: prices come from howden.json
                 res = ADAPTERS[comp["type"]](comp, p)
                 if not res and comp["type"] != "url_map":
                     # hand-checked page in competitor_urls.csv for titles with no code
@@ -1049,7 +1075,34 @@ def main():
     ap.add_argument("--shard", help="K/N: check only shard K of N (0-based) and write --part")
     ap.add_argument("--part", help="shard output file (with --shard)")
     ap.add_argument("--merge", nargs="+", metavar="PART", help="combine shard part files and write the dashboard data")
+    ap.add_argument("--howden", metavar="PART", help="check Howden Tools only (shard via --shard) and write PART")
+    ap.add_argument("--howden-merge", nargs="+", metavar="PART", help="combine --howden parts into docs/data/howden.json")
     a = ap.parse_args()
+    if a.howden_merge:
+        from datetime import datetime, timezone
+        items = {}
+        for f in a.howden_merge:
+            items.update(json.loads(Path(f).read_text()))
+        (DATA / "howden.json").write_text(json.dumps({"checked_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                                      "items": items}, ensure_ascii=False))
+        print(f"howden.json: {sum(1 for v in items.values() if v)} of {len(items)} products found at Howden")
+        return
+    if a.howden:
+        # Howden bans an address that asks quickly: one request every 6 s, and wait out a refusal
+        global DEAD_AFTER
+        DEAD_AFTER = 10**9
+        HOST_DELAY["howdentools.com"] = float(os.environ.get("HOWDEN_DELAY", 6))
+        os.environ["HOWDEN_LIVE"] = "1"
+        CFG["competitors"] = [c for c in CFG["competitors"] if c["type"] == "howden_search"]
+        k, n = shard_spec(a.shard)
+        rows = check_products(collect_products(k, n))
+        out = {}
+        for r in rows:
+            c = next((c for c in r["competitors"] if c["competitor"] == CFG["competitors"][0]["name"]), None)
+            out[r["sku"]] = c and {"price": c["price"], "url": c.get("url"), "title": c.get("title", ""),
+                                   "in_stock": c.get("in_stock")}
+        Path(a.howden).write_text(json.dumps(out, ensure_ascii=False))
+        return
     if a.merge:
         write_outputs(*merge_parts(a.merge))
         return
