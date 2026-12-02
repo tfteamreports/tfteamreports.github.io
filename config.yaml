@@ -142,6 +142,11 @@ competitors:
     base_url: https://www.howdentools.com
     prices_include_vat: true
 
+  - name: Ray Grahams
+    type: raygrahams_search           # Newtownards, Co. Down (NI); nopCommerce, ships free to UK & Ireland. Euro + Ireland delivery set once per run so prices are EUR with Irish VAT as an ROI buyer sees them; search-box API + product page JSON-LD (added 2 Dec 2026)
+    base_url: https://www.raygrahams.com
+    prices_include_vat: true
+
 # Always checked, whatever their bestseller rank, price or brand (warehouse stock, 2 Dec 2026).
 # Toolforce SKUs as on toolforce.ie. Box codes not sold on toolforce.ie, so not checkable:
 # DTD158Z, DLX2554STJ, GA4530R 110V (only the 240V GA4530R/2 is listed).
@@ -164,8 +169,71 @@ pinned_skus:
   - "DLX2549TJ"
   - "DTD156Z"
 
+  # Similar Makita tools (same families as the warehouse list), added 2 Dec 2026.
+  # Combi/drill drivers
+  - "DHP492Z"
+  - "HP002GZ"
+  - "DHP484RTJ"
+  - "DHP482Z"  # out of stock on toolforce.ie when added; sibling of a pinned tool
+  - "DHP458RTJ"
+  # Impact drivers
+  - "DTD173Z"
+  - "DTD173ZJX2"
+  - "DTD152Z"
+  - "DTD154Z"  # out of stock on toolforce.ie when added; sibling of a pinned tool
+  - "DTD153Z"
+  - "TD001GZ"
+  # Impact wrenches
+  - "DTW700RT"
+  - "DTW700Z"
+  - "DTW1002Z"
+  - "DTW1001Z"
+  - "TW001GZ"
+  - "DTW190Z"
+  # Angle grinders
+  - "GA9020S/2"
+  - "GA9020S/1"
+  - "GA005GZ"
+  - "DGA452STJ"
+  - "DGA513Z"  # out of stock on toolforce.ie when added; sibling of a pinned tool
+  - "DGA463Z"
+  # Recip saws
+  - "DJR186RTE"
+  # Hedge trimmers
+  - "DUH606Z"
+  - "DUH607Z"
+  - "DUH601Z"
+  - "DUH751Z"
+  - "DUN461WRT"
+  - "DUN500WZ"
+  # Plunge/circular saws
+  - "SP6000J/2"
+  - "SP6000J/1"
+  - "DSS611Z"
+  - "DHS680Z"
+  # SDS hammers
+  - "HM0871C/1"
+  - "DHR171Z"
+  - "DHR242RTJ"
+  - "DHR202ZKX6"
+  # Twin/combo kits
+  - "DLX2580TJ"
+  - "DLX2555TX1"
+  - "DLX2697TX1"
+  - "DLX2145TJ"
+  - "DLX2336S"  # out of stock on toolforce.ie when added; sibling of a pinned tool
+
 # Extra codes rivals use for the same Toolforce item
 aliases:
   DUN461W: [DUN461WZ]
   CLL-C: ["4933478753"]          # Milwaukee EU article no. some rivals list it under
   GA4530R/2: [GA4530R]           # rivals drop Makita's /2 (240V) suffix
+  GA9020S/2: [GA9020S]           # same: 240V 230mm grinder
+  SP6000J/2: [SP6000J]           # same: 240V plunge saw
+
+# Codes in a Toolforce title that belong to a different item, so never searched for that SKU
+drop_codes:
+  DTW700Z: [DTW700RT]            # body-only listing titled "DTW700RT ... (Body Only)"; DTW700RT is the kit
+  DHR202ZKX6: [DHR202Z]          # bit-set bundle titled "DHR202Z ..."; DHR202Z is the body-only tool
+  DUN461WRT: [DUN461]            # kit titled "DUN461 ..."; DUN461W is the body-only tool
+  SP6000J/1: [SP6000]            # 110V saw titled "SP6000"; rivals' plain SP6000 is usually the 240V one

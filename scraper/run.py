@@ -685,8 +685,82 @@ def micksgarage_search(comp: dict, product: dict):
                 return {"price": round(float(price), 2), "url": url, "title": title, "in_stock": stock}
     return None
 
+RG_READY = {"done": False}
+
+
+def _raygrahams_setup(base: str) -> None:
+    """Ray Grahams shows GBP to a new visitor. Its own currency (Euro, id 7) and
+    delivery-country (Ireland, id 43) drop-downs are ASP.NET postbacks; the choice
+    sticks to the anonymous-customer cookie, and Ireland switches prices to Irish
+    VAT (23%) as an ROI buyer sees them. Done once per run."""
+    html = get(base + "/").text
+    for target, field, value in (("CurrencySelector1$ddlCurrencies", "CurrencySelector1$ddlCurrencies", "7"),
+                                 ("CountrySelector1$countryOrigin", "CountrySelector1$countryOrigin", "43")):
+        form = BeautifulSoup(html, "html.parser").find("form", id="aspnetForm")
+        if form is None:
+            raise RuntimeError("Ray Grahams: page form not found")
+        data = {i["name"]: i.get("value", "") for i in form.find_all("input")
+                if i.get("name") and i.get("type") in ("hidden", "text", None)}
+        for sel in form.find_all("select"):  # keep the other drop-down's current choice
+            opt = sel.find("option", selected=True) or sel.find("option")
+            if sel.get("name") and opt is not None:
+                data[sel["name"]] = opt.get("value", "")
+        data["__EVENTTARGET"] = "ctl00$ctl00$" + target
+        data["ctl00$ctl00$" + field] = value
+        html = get(base + "/", method="POST", data=data).text
+    RG_READY["done"] = True
+
+
+def raygrahams_search(comp: dict, product: dict):
+    """raygrahams.com (Ray Grahams Ltd, Newtownards, NI; nopCommerce on ASP.NET,
+    ships free to UK & Ireland). Its search-box API ProductAutoComplete.asmx/MultiMatch
+    (POST searchQuery=CODE) returns products with label, sku (the maker's code) and
+    link; the product page's JSON-LD Product gives price, priceCurrency and
+    schema.org availability. Euro + Ireland delivery set once per run (Irish VAT)."""
+    base = comp["base_url"].rstrip("/")
+    if not RG_READY["done"]:
+        _raygrahams_setup(base)
+    for code in product["codes"]:
+        try:
+            items = get(f"{base}/ProductAutoComplete.asmx/MultiMatch", method="POST",
+                        data={"searchQuery": code}).json()
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        for it in (items or [])[:10]:
+            if not it.get("sku") or not it.get("link"):
+                continue  # a department / brand suggestion
+            title = it.get("label") or ""
+            if not matches(product, title, it["sku"]):
+                continue
+            html = get(it["link"]).text
+            offer, name = None, title  # search-box label: the clean product title
+            for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                try:
+                    d = json.loads(blk)
+                except ValueError:
+                    continue
+                # a page with variants (e.g. 230V / 110V) lists one Product per variant:
+                # take the one whose sku is the code the search box gave
+                for o in (d if isinstance(d, list) else [d]):
+                    if isinstance(o, dict) and o.get("@type") == "Product" and o.get("offers"):
+                        if offer is not None and norm(o.get("sku")) != norm(it["sku"]):
+                            continue
+                        offer = o["offers"]
+                        offer = offer[0] if isinstance(offer, list) else offer
+                        if norm(o.get("sku")) == norm(it["sku"]):
+                            break
+            if not offer or offer.get("priceCurrency") != "EUR" or not offer.get("price"):
+                continue  # not a EUR price (shop defaults to GBP)
+            av = str(offer.get("availability") or "")
+            stock = True if av.endswith("InStock") else False if av.endswith(("OutOfStock", "SoldOut", "Discontinued")) else None
+            url = (offer.get("url") or it["link"]).split("?")[0]
+            return {"price": round(float(offer["price"]), 2), "url": url, "title": name, "in_stock": stock}
+    return None
+
 
 ADAPTERS = {
+    "raygrahams_search": raygrahams_search,
     "howden_search": howden_search,
     "micksgarage_search": micksgarage_search,
     "mds_search": mds_search,
@@ -721,6 +795,10 @@ def main():
     aliases = {norm(k): v for k, v in (CFG.get("aliases") or {}).items()}
     for p in products:  # other codes rivals use for the same item (e.g. Makita body-only "Z")
         p["codes"] = list(dict.fromkeys([*p["codes"], *aliases.get(norm(p["sku"]), [])]))
+    drop = {norm(k): {norm(c) for c in v} for k, v in (CFG.get("drop_codes") or {}).items()}
+    for p in products:  # codes in a Toolforce title that belong to a different item (e.g. the kit's code on a body-only listing)
+        if norm(p["sku"]) in drop:
+            p["codes"] = [c for c in p["codes"] if norm(c) not in drop[norm(p["sku"])]]
 
     rows = []
     for i, p in enumerate(products, 1):
