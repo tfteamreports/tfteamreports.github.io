@@ -1382,7 +1382,7 @@ function buildNotes(d){
   const KEY = "tfSeen", seen = JSON.parse(localStorage.getItem(KEY) || "null"), notes = [];
   d.products.forEach(p => {
     const old = seen && seen.p[p.sku];
-    if (p.undercut && (!seen || !old || !old.u)) {
+    if (p.undercut && old && !old.u) { // products new to the list don't alert on their first check
       if (seen) notes.push({p, kind: "under", t: `Now undercut by ${p.cheapest}`, s: `${eur(p.cheapest_price)} vs ours ${eur(p.price)} (−${eur(p.gap_eur)})`, url: p.url});
     }
     p.competitors.forEach(c => {
