@@ -488,7 +488,11 @@ html.dark .ttip{background:#2a2e35}html.dark .trbig small.up{color:#ff6b6b}html.
   @media screen and (min-width:1800px){html{zoom:1.18}}
 /* Toolforce-themed table header strip (2 Dec) */
 table th{background:#000!important;color:#fff!important;border-bottom:3px solid #ff0000!important;border-radius:0!important;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.1em;padding:18px 20px!important;line-height:1.3}
-@media (max-width:700px){table th{padding:10px 10px!important;letter-spacing:.06em}}
+table th.rivh{padding-left:36px!important;border-left:1px solid #333}
+table th small{display:block;margin-top:3px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;color:#aaa}
+table th.num{padding-right:24px!important}
+table th+th{border-left:1px solid #2a2a2a}
+@media (max-width:700px){table th{padding:10px 10px!important;letter-spacing:.06em}table th.rivh{padding-left:10px!important}}
 table th:nth-child(2){color:#ff0000!important}
 html.dark table th{background:#000!important}
 </style>
@@ -1027,7 +1031,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <thead><tr>
         <th>Product</th>
         <th class="num">Toolforce</th>
-        <th>Rival prices, cheapest first</th>
+        <th class="rivh">Rival prices <small>cheapest first</small></th>
         <th class="num">Gap</th>
       </tr></thead>
       <tbody id="rows"></tbody>
