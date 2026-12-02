@@ -974,6 +974,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <span class="tabsrt"></span>
     </div>
     <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
+    <select id="setf" class="bsel" aria-label="Product set"><option value="">Top sellers + pinned</option><option value="top">Top sellers</option><option value="pin">Pinned</option></select>
     <span class="cfil" id="cfil" hidden></span>
     <input type="search" id="q" placeholder="Search product or part number">
     <button class="btn" id="csv" title="Spreadsheet of the rows shown, opens in Excel">Download spreadsheet</button>
@@ -1025,7 +1026,7 @@ const bcEdit = p => { const m = String(p.image || "").match(/\/s-(\w+)\/.*\/prod
 const gpct = (g, base) => { const v = base ? Math.abs(g) / base * 100 : null; return v == null ? "" : v > 0 && v < 1 ? "<1%" : Math.round(v) + "%"; };
 const gapTxt = (g, base) => { const pc = gpct(g, base); return (g > 0 ? "−" : "+") + eur(Math.abs(g)) + (pc ? " · " + pc : ""); };
 const thumb = p => p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
-let brandF = "", data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1, thSort = false, USINCE = {};
+let brandF = "", setF = "", data, view = "under", comp = "", sortKey = "gap_eur", sortDir = -1, thSort = false, USINCE = {};
 
 function parseTime(s){
   let t = new Date(s);
@@ -1149,7 +1150,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   });
   // newest first (user's choice 13:17 1 Dec): undercuts that began after tracking, most recent start first; then biggest gap. Toggle keeps "biggest gap".
   let UMODE = localStorage.getItem("tfumode3") || "new"; // Newest first default, then Priority (user 14:39 1 Dec)
-  const pri = u => u.score / Math.sqrt(u.p.rank || 400); // gap weighted by bestseller rank
+  const pri = u => u.score / Math.sqrt(u.p.rank || 100); // gap weighted by bestseller rank
   const usort = () => urg.sort(UMODE === "pri" ? (a,b) => pri(b) - pri(a)
     : UMODE === "gap" ? (a,b) => b.score - a.score || b.rivals - a.rivals
     : (a,b) => ((b.open || b.since == null ? -Infinity : b.since) - (a.open || a.since == null ? -Infinity : a.since)) || b.score - a.score);
@@ -1158,7 +1159,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   const rse = P.map(p => { const cs = p.competitors.filter(c => c.in_stock !== false);
       if (!cs.length) return null; const lo = cs.reduce((a,b) => b.price < a.price ? b : a);
       return {p, lo, n: cs.length, room: lo.price - p.price}; })
-    .filter(x => x && x.room >= 5).sort((a,b) => b.room / Math.sqrt(b.p.rank || 400) - a.room / Math.sqrt(a.p.rank || 400) || b.n - a.n).slice(0, 10); // importance: headroom weighted by sales rank (user 14:29 1 Dec)
+    .filter(x => x && x.room >= 5).sort((a,b) => b.room / Math.sqrt(b.p.rank || 100) - a.room / Math.sqrt(a.p.rank || 100) || b.n - a.n).slice(0, 10); // importance: headroom weighted by sales rank (user 14:29 1 Dec)
   // Only at Toolforce: no rival lists it (and not in the Screwfix snapshot)
   const only = P.filter(p => !p.competitors.length && !(SFX.items && SFX.items[p.sku])).sort((a,b) => (a.rank || 999) - (b.rank || 999));
   // Did our price change work: our last price change in the trend window, rank before vs now
@@ -1200,7 +1201,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
       const lo = ins.length ? Math.min(...ins) : Infinity;
       const oos = p.competitors.filter(c => c.in_stock === false && c.price < p.price - 0.5 && c.price < lo - 0.5).sort((a,b) => a.price - b.price);
-      return oos.length ? {p, c: oos[0], n: oos.length} : null; }).filter(Boolean).sort((a,b) => (b.p.price - b.c.price) / Math.sqrt(b.p.rank || 400) - (a.p.price - a.c.price) / Math.sqrt(a.p.rank || 400)); // importance
+      return oos.length ? {p, c: oos[0], n: oos.length} : null; }).filter(Boolean).sort((a,b) => (b.p.price - b.c.price) / Math.sqrt(b.p.rank || 100) - (a.p.price - a.c.price) / Math.sqrt(a.p.rank || 100)); // importance
   const bis = []; P.forEach(p => p.competitors.forEach(c => { if (c.restocked_utc && c.in_stock !== false && c.price < p.price - 0.5) bis.push({p, c}); }));
   bis.sort((a,b) => Date.parse(b.c.restocked_utc) - Date.parse(a.c.restocked_utc));
   const bisHtml = bis.length ? `<div class="bish">Back in stock and cheaper than Toolforce</div>` + bis.map(({p, c}) =>
@@ -1254,7 +1255,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   document.getElementById("n-only").textContent = only.length;
   document.getElementById("h-rivals").textContent = d.competitors.length;
   document.getElementById("h-checks").textContent = Math.max(0, ...Object.values(trend).map(v => v.length));
-  document.getElementById("hsub").textContent = `Top ${P.length} best sellers · ${matched.length} found at a rival · checked hourly`;
+  document.getElementById("hsub").textContent = `${P.filter(p => p.rank).length} top sellers + ${P.filter(p => !p.rank).length} pinned · ${matched.length} found at a rival · checked hourly`;
   buildNotes(d);
   buildBrands(P);
   buildSince(P);
@@ -1305,12 +1306,12 @@ function rowsFor(){
   let r = data.products.filter(p => inView(p) &&
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
-    (!brandF || p.brand === brandF) &&
+    (!brandF || p.brand === brandF) && (!setF || (setF === "top") === !!p.rank) &&
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
   if (!thSort) { // one list, sorted by the Sort dropdown (user 14:51 1 Dec)
     const M = localStorage.getItem("tfumode3") || "new";
     const amt = p => view === "raise" ? room(p) : view === "drops" ? (RD[p.sku] || 0) : (p.undercut ? p.gap_eur : 0);
-    const key = p => M === "gap" ? amt(p) : M === "new" && view === "under" ? (USINCE[p.sku] || 0) : amt(p) / Math.sqrt(p.rank || 400);
+    const key = p => M === "gap" ? amt(p) : M === "new" && view === "under" ? (USINCE[p.sku] || 0) : amt(p) / Math.sqrt(p.rank || 100);
     return r.sort((a,b) => (key(b) - key(a)) || (M === "new" && view === "under" ? b.gap_eur - a.gap_eur : 0) || (a.rank || 999) - (b.rank || 999)); }
   return r.sort((a,b) => { const x = a[sortKey], y = b[sortKey];
     if (x == null) return 1; if (y == null) return -1;
@@ -1339,7 +1340,7 @@ function buildSince(P){
     if (wasU && !isU) G.fx.push({p, a, b, d: a[1] - a[2]});
     if (a[2] != null && b[2] != null && b[2] < a[2] - 0.5) G.rd.push({p, a, b, d: a[2] - b[2]});
     if (Math.abs(b[1] - a[1]) >= 0.5) G.tf.push({p, a, b, d: Math.abs(b[1] - a[1])}); });
-  Object.values(G).forEach(l => l.sort((x, y) => y.d / Math.sqrt(y.p.rank || 400) - x.d / Math.sqrt(x.p.rank || 400))); // importance: size of change weighted by sales rank
+  Object.values(G).forEach(l => l.sort((x, y) => y.d / Math.sqrt(y.p.rank || 100) - x.d / Math.sqrt(x.p.rank || 100))); // importance: size of change weighted by sales rank
   SINCE = G;
   const when = first ? "in the last 24 hours" : "since your last visit · " + new Date(base).toLocaleString("en-IE", {weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Dublin"});
   const chip = (k, n, lbl, c) => `<button type="button" class="svc ${n ? c : "z"}" data-k="${k}" ${n ? "" : "disabled"}>${lbl}<span class="ic ${c === "bad" ? "" : "k"}">${n}</span></button>`;
@@ -1405,6 +1406,8 @@ function render(){
   if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; const st = BSTAT[b]; bs.add(new Option(st ? `${b} · ${st.u} of ${st.m} undercut` : `${b} (${n})`, b)); });
     if (BSTAT[""]) bs.options[0].text = `All brands · ${BSTAT[""].u} of ${BSTAT[""].m} undercut`;
     bs.onchange = () => { brandF = bs.value; render(); goArea("#products"); }; }
+  const sf = document.getElementById("setf");
+  if (sf && !sf.dataset.w) { sf.dataset.w = 1; sf.onchange = () => { setF = sf.value; render(); goArea("#products"); }; }
   const bsum = document.getElementById("bsum"), st = BSTAT[brandF];
   bsum.hidden = !st;
   if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} undercut (${Math.round(st.u / st.m * 100)}%)` +
@@ -1417,7 +1420,7 @@ function render(){
   const rows = rowsFor();
   ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = VCOUNT[v] ?? ""; }); drawDots();
   document.getElementById("empty").hidden = rows.length > 0;
-  const lk = [view, brandF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
+  const lk = [view, brandF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
   document.getElementById("rows").innerHTML = rows.slice(0, LIM).map(p => {
     const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map((c, i, all) => {
