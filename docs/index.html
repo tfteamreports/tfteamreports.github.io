@@ -336,7 +336,7 @@
     .ipane[data-p="urgent"]::before{content:"Rivals cheaper"}
     .ipane[data-p="raise"]::before{content:"Toolforce cheapest"}
     .ipane[data-p="watch"]::before{content:"Watch: cheaper but out of stock"}
-    .ipane[data-p="drops"]::before{content:"Rivals cut prices"}
+    .ipane[data-p="drops"]::before{content:"Recent price cuts"}
     .drops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:0}
     .drop{flex:none;padding:6px;transform:none!important}
     .drop .thumb{width:32px;height:32px;flex-basis:32px}
@@ -1035,7 +1035,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
         <button class="itab" data-p="raise">Toolforce cheapest<span class="ic g" id="n-raise">0</span></button>
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
-        <button class="itab" data-p="drops">Rivals cut prices<span class="ic k" id="n-drops">0</span></button>
+        <button class="itab" data-p="drops">Recent price cuts<span class="ic k" id="n-drops">0</span></button>
       </div><label class="usortw" id="usortw">Sort <select id="usort"><option value="new">Newest first</option><option value="pri">Priority (best sellers first)</option><option value="gap">Biggest gap</option><option value="price">Toolforce price (high to low)</option><option value="name">Product A to Z</option></select></label></div>
       <div class="since" id="since"></div>
       <div class="ipane" data-p="since"><p class="idesc"><span id="sdesc"></span> Click a row for its price history.<button type="button" class="svx" id="svx">× Clear</button></p><section class="drops" id="sincel"></section></div>
@@ -1072,7 +1072,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="tabs">
       <button class="tab" data-v="all">All products<span class="c" id="c-all"></span></button>
       <button class="tab on" data-v="under">Rivals cheaper<span class="c" id="c-under"></span></button>
-      <button class="tab" data-v="drops">Rivals cut prices<span class="c" id="c-drops"></span></button>
+      <button class="tab" data-v="drops">Recent price cuts<span class="c" id="c-drops"></span></button>
       <button class="tab" data-v="raise">Toolforce cheapest<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
     </div>
@@ -1462,7 +1462,7 @@ function buildSince(P){
   // one row of five (user 14:44 1 Dec): New today + Rival price drops sit in the main button row after "Undercut now"
   const row = document.querySelector(".ipanel .itabs"), raise = row.querySelector('[data-p="raise"]');
   row.querySelectorAll(".svc").forEach(x => x.remove());
-  el.innerHTML = chip("rd", G.rd.length, "Rivals cut prices", "amb"); // "New today" removed (user 14:49 1 Dec: confusing next to Undercut now; Newest first sort covers it)
+  el.innerHTML = chip("rd", G.rd.length, "Recent price cuts", "amb"); // "New today" removed (user 14:49 1 Dec: confusing next to Undercut now; Newest first sort covers it)
   [...el.children].forEach(b => { b.title = "Changes in the last 24 hours"; row.insertBefore(b, raise); });
   el.hidden = true;
   row.querySelectorAll(".svc:not([disabled])").forEach(b => b.onclick = () => b.classList.contains("on") ? clearSince() : openSince(b.dataset.k, when));
@@ -1490,7 +1490,7 @@ function goArea(sel){ const el = document.querySelector(sel); if (!el) return; c
 function clearSince(){ document.querySelectorAll(".svc").forEach(x => x.classList.remove("on")); document.querySelector('.itab[data-p="urgent"]').click(); }
 function openSince(k, when){
   const T = {nu: ["New undercuts", "A rival now beats Toolforce on these"], fx: ["No longer undercut", "Toolforce is cheapest or level again"],
-    rd: ["Rivals cut prices", "The cheapest rival price fell"], tf: ["Toolforce price changes", "Toolforce's own price moved"]}[k];
+    rd: ["Recent price cuts", "The cheapest rival price fell"], tf: ["Toolforce price changes", "Toolforce's own price moved"]}[k];
   const rows = SINCE[k].map(({p, a, b}) => { const tf = k === "tf", o = tf ? a[1] : a[2], n = tf ? b[1] : b[2];
     return `<div class="rvrow svrow" data-sku="${esc(p.sku)}">${thumb(p)}<div class="rvn"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}${p.cheapest ? " · cheapest " + esc(p.cheapest) : ""}</small></div><span class="rvp"><small>${tf ? "Toolforce was" : "Cheapest was"}</small>${eur(o)}</span><span class="rvp"><small>Now</small>${eur(n)}</span><span class="gap ${k === "nu" ? "bad" : k === "fx" ? "good" : ""}">${k === "nu" ? "−" + eur(b[1] - b[2]) : k === "fx" ? "Fixed" : (n > o ? "+" : "−") + eur(Math.abs(n - o))}</span>${k === "nu" ? bcEdit(p) : ""}</div>`; }).join("");
   document.getElementById("sdesc").textContent = T[0] + " " + when + ". " + T[1] + ".";
