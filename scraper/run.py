@@ -11,6 +11,7 @@ Toolforce competitor price undercut checker.
 On GitHub Actions the list is split across parallel jobs:
   run.py --shard 0/2 --part part-0.json   (and 1/2)  check one share each
   run.py --merge part-0.json part-1.json            write the outputs above
+  Rolling: config rolling_every N checks most products at rivals one run in N (top rolling_always_top every run); ROLLING_EVERY=1 forces a full check.
 Plain `run.py` still checks everything in one go.
 
 No AI, no paid services. Runs on GitHub Actions for free.
@@ -24,7 +25,10 @@ import json
 import os
 import re
 import sys
+import random
 import time
+from zoneinfo import ZoneInfo
+import zlib
 from pathlib import Path
 from urllib.parse import quote_plus, urljoin
 
@@ -91,7 +95,7 @@ def get(url: str, method: str = "GET", **kw):
         h[1] += 1
         raise requests.RequestException(f"{host} skipped: not answering this run")
     for attempt in range(2):
-        time.sleep(max(HOST_DELAY.get(host, DELAY), HOST_MIN.get(host, 0)))
+        time.sleep(max(HOST_DELAY.get(host, DELAY), HOST_MIN.get(host, 0)) * random.uniform(1.0, 1.3))  # jitter: no fixed rhythm
         try:
             r = S.request(method, url, timeout=12, **kw)
             if r.status_code in (403, 429, 500, 502, 503) and attempt < 1:
@@ -865,17 +869,46 @@ def _howden_cache():
 HOWDEN_CACHE = None
 
 
+def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: str) -> dict:
+    # Stock watch: only a shop that can actually sell it counts as undercutting us.
+    live = [c for c in found if c.get("in_stock") is not False]
+    cheapest = min(live, key=lambda c: c["price"]) if live else None
+    undercut = bool(cheapest and p["price"] - cheapest["price"] >= min_gap)
+    oos_cheaper = [c for c in found if c.get("in_stock") is False and p["price"] - c["price"] >= min_gap]
+    hold = bool(oos_cheaper) and not undercut
+    row = {
+        **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold")},
+        "pinned": bool(p.get("pinned")),
+        "image": p.get("image") or prev_img.get(p["sku"]),
+        "competitors": sorted(found, key=lambda c: c["price"]),
+        "cheapest": cheapest["competitor"] if cheapest else None,
+        "cheapest_price": cheapest["price"] if cheapest else None,
+        "gap_eur": round(p["price"] - cheapest["price"], 2) if cheapest else None,
+        "gap_pct": round((p["price"] - cheapest["price"]) / p["price"] * 100, 1) if cheapest else None,
+        "undercut": undercut,
+        "hold": hold,
+        "hold_by": min(oos_cheaper, key=lambda c: c["price"])["competitor"] if hold else None,
+        "match_margin_pct": None,
+    }
+    if undercut and p.get("cost_ex_vat"):
+        match_ex = cheapest["price"] / (1 + VAT)
+        row["match_margin_pct"] = round((match_ex - p["cost_ex_vat"]) / match_ex * 100, 1)
+    row["rivals_checked_utc"] = checked
+    return row
+
+
 def check_products(products: list[dict]) -> list[dict]:
     global HOWDEN_CACHE
     HOWDEN_CACHE = _howden_cache()
     comps = CFG["competitors"]
     min_gap = float(CFG.get("min_undercut_eur", 0.5))
 
-    prev, prev_img, prev_stk = {}, {}, {}
+    prev, prev_img, prev_stk, prev_rows = {}, {}, {}, {}
     latest = DATA / "latest.json"
     if latest.exists():
         try:
             for row in json.loads(latest.read_text())["products"]:
+                prev_rows[row["sku"]] = row
                 prev[row["sku"]] = {c["competitor"]: c["price"] for c in row["competitors"]}
                 prev_stk[row["sku"]] = {c["competitor"]: (c.get("in_stock"), c.get("restocked_utc")) for c in row["competitors"]}
                 if row.get("image"):
@@ -892,8 +925,26 @@ def check_products(products: list[dict]) -> list[dict]:
             p["codes"] = [c for c in p["codes"] if norm(c) not in drop[norm(p["sku"])]]
 
     BAD = {(b["competitor"], norm(b["sku"])) for b in (CFG.get("bad_matches") or [])}
+    # Rolling checks (fewer requests, fewer blocks): the top N best sellers are checked at rivals every run;
+    # every other product in one run out of `rolling_every`, picked by a stable hash of its SKU and the
+    # Dublin hour. In between, its last rival prices are carried over against the fresh Toolforce price.
+    roll_n = int(os.environ.get("ROLLING_EVERY", CFG.get("rolling_every", 1)) or 1)
+    hot_n = int(CFG.get("rolling_always_top", 50))
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    slot = dt.datetime.now(ZoneInfo("Europe/Dublin")).hour % roll_n
+    now_s = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = []
     for i, p in enumerate(products, 1):
+        old = prev_rows.get(p["sku"])
+        rk = p.get("rank")
+        due = (roll_n <= 1 or old is None or (rk and rk <= hot_n)
+               or zlib.crc32(norm(p["sku"]).encode()) % roll_n == slot)
+        if not due:
+            found = [{**c, "gap": round(p["price"] - c["price"], 2)}
+                     for c in old.get("competitors", []) if (c["competitor"], norm(p["sku"])) not in BAD]
+            print(f"[{i}/{len(products)}] {p['name']} (rival prices carried from {old.get('rivals_checked_utc') or 'last check'})")
+            rows.append(_row(p, found, min_gap, prev_img, old.get("rivals_checked_utc") or now_s))
+            continue
         print(f"[{i}/{len(products)}] {p['name']}")
         found = []
         def look(comp):
@@ -944,30 +995,7 @@ def check_products(products: list[dict]) -> list[dict]:
                 "gap": round(p["price"] - res["price"], 2),
                 "change": round(res["price"] - before, 2) if before else None,
             })
-        # Stock watch: only a shop that can actually sell it counts as undercutting us.
-        live = [c for c in found if c.get("in_stock") is not False]
-        cheapest = min(live, key=lambda c: c["price"]) if live else None
-        undercut = bool(cheapest and p["price"] - cheapest["price"] >= min_gap)
-        oos_cheaper = [c for c in found if c.get("in_stock") is False and p["price"] - c["price"] >= min_gap]
-        hold = bool(oos_cheaper) and not undercut
-        row = {
-            **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold")},
-            "pinned": bool(p.get("pinned")),
-            "image": p.get("image") or prev_img.get(p["sku"]),
-            "competitors": sorted(found, key=lambda c: c["price"]),
-            "cheapest": cheapest["competitor"] if cheapest else None,
-            "cheapest_price": cheapest["price"] if cheapest else None,
-            "gap_eur": round(p["price"] - cheapest["price"], 2) if cheapest else None,
-            "gap_pct": round((p["price"] - cheapest["price"]) / p["price"] * 100, 1) if cheapest else None,
-            "undercut": undercut,
-            "hold": hold,
-            "hold_by": min(oos_cheaper, key=lambda c: c["price"])["competitor"] if hold else None,
-            "match_margin_pct": None,
-        }
-        if undercut and p.get("cost_ex_vat"):
-            match_ex = cheapest["price"] / (1 + VAT)
-            row["match_margin_pct"] = round((match_ex - p["cost_ex_vat"]) / match_ex * 100, 1)
-        rows.append(row)
+        rows.append(_row(p, found, min_gap, prev_img, now_s))
 
     return rows
 
