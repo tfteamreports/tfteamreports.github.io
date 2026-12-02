@@ -419,3 +419,12 @@ drop_codes:
 # Hand-checked wrong matches: this rival's listing is a different item, never use it.
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
+  - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
+  - {competitor: Toolfix, sku: "MM20", why: "listing is a garden sprinkler"}
+  - {competitor: Triace, sku: "AK7302", why: "listing is a spare knuckle, not the breaker bar"}
+  - {competitor: Ray Grahams, sku: "DHP489Z", why: "listing is DLX2507TJ twin kit"}
+  - {competitor: Toolfix, sku: "AP200", why: "listing is an FSA 90 grass trimmer kit"}
+  - {competitor: DW Tool Shop, sku: "4932472222", why: "listing is a Trend sanding belt"}
+  - {competitor: Keans, sku: "4932472222", why: "listing is DeWalt sanding sheets"}
+  - {competitor: Mallow Tools, sku: "4932472222", why: "listing is a Triton sanding sleeve set"}
+  - {competitor: Triace, sku: "4932472222", why: "listing is sanding belts"}
