@@ -951,6 +951,14 @@ html.dark .stalew.red{background:#3b1717;color:#ff8a8a;border-bottom-color:#5a2a
 @media print{.skel{background:none;animation:none}}
 
 .rnav{position:static!important}table th{position:static!important}
+.trgrid{gap:16px}.trc{border-radius:0!important;box-shadow:none!important;border:1px solid #111;padding:0 0 14px!important}
+.trc h3{background:#111;color:#fff!important;margin:0 0 12px!important;padding:11px 14px;border-bottom:3px solid #ff0000;font:700 13px Montserrat,sans-serif!important;text-transform:uppercase;letter-spacing:.04em}
+.trc>.trbig,.trc>div{padding:0 14px}.trnone{color:#777;font:13px Karla,sans-serif;margin:8px 0}
+.trmv{list-style:none;margin:4px 0 0;padding:0;counter-reset:m}.trmv li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #eee;font:13px Karla,sans-serif;counter-increment:m}
+.trmv li:first-child{border-top:0}.mvn{font-weight:700;color:#111;min-width:0}.mvn:before{content:counter(m)". ";color:#ff0000}.mvn span{display:block;font-weight:400;color:#777;font-size:12px}
+.mvp{text-align:right;white-space:nowrap;color:#5c5c5c}.mvp b{display:block;font-weight:700}.mvp.dn b{color:#137a3b}.mvp.up b{color:#d10000}
+html.dark .trc{border-color:#444}html.dark .trmv li{border-color:#2a2e35}html.dark .mvn{color:#ececec}html.dark .mvp.dn b{color:#4fd383}html.dark .mvp.up b{color:#ff6b6b}
+@media(max-width:700px){.trgrid{grid-template-columns:1fr!important}.mvp{white-space:normal}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -1051,6 +1059,8 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="trgrid">
       <div class="trc"><h3>Items where a rival is cheaper</h3><div class="trbig" id="tr1n">–</div><div id="tr1"></div></div>
       <div class="trc"><h3>Average price, Toolforce vs cheapest rival</h3><div class="trbig" id="tr2n">–</div><div id="tr2"></div></div>
+      <div class="trc"><h3 id="tr3h">Rival price drops per day</h3><div class="trbig" id="tr3n">–</div><div id="tr3"></div></div>
+      <div class="trc"><h3>Biggest price moves</h3><div class="trbig" id="tr4n">–</div><div id="tr4"></div></div>
     </div>
   </section>
 
@@ -1727,6 +1737,20 @@ document.getElementById("csv").onclick = () => {
     if(u.length){var a=u[0][1],z=u[u.length-1][1],d=z-a;document.getElementById("tr1n").innerHTML=z+'<small class="'+(d>0?"up":d<0?"dn":"")+'">'+(d===0?'no change':(d>0?'▲ '+d+' more':'▼ '+(-d)+' fewer'))+' than '+rl+'</small>'}
     if(o.length){var lo=o[o.length-1][1],lc=c[c.length-1][1],pc=(lo-lc)/lc*100;document.getElementById("tr2n").innerHTML='€'+lo.toFixed(2)+'<small>vs €'+lc.toFixed(2)+' cheapest rival · Toolforce '+(Math.abs(pc)<0.1?'level':Math.abs(pc).toFixed(1)+'% '+(pc>0?'dearer':'cheaper'))+' on average</small>'}
     draw(document.getElementById("tr1"),[{pts:u,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Rival cheaper on"}],{zero:true,fmt:function(v){return Math.round(v)},fmt2:function(v){return v+" items"}});
+    (function(){var hr=RANGE==="24h",bs=hr?36e5:864e5,dr={},mv=[],nm={};
+      try{(data&&data.products||[]).forEach(function(p){nm[p.sku]=p.name})}catch(e){}
+      Object.keys(t).forEach(function(sku){var q=(t[sku]||[]).map(function(p){return[Date.parse(p[0]),p[1],p[2]]}).filter(function(p){return!isNaN(p[0])&&p[0]>=cut}).sort(function(a,b){return a[0]-b[0]});
+        var pv=null;q.forEach(function(p){if(p[2]==null)return;if(pv!=null&&p[2]<pv-0.005){var k=Math.floor(p[0]/bs)*bs;dr[k]=(dr[k]||0)+1}pv=p[2]});
+        var r=q.filter(function(p){return p[2]!=null});if(r.length>1){var a=r[0][2],z=r[r.length-1][2];if(Math.abs(z-a)>=0.5)mv.push({sku:sku,a:a,z:z,d:z-a,o:r[r.length-1][1]})}});
+      var ks2=[];if(ks.length){for(var k=Math.floor(ks[0]/bs)*bs;k<=last;k+=bs)ks2.push(k)}
+      var dp=ks2.map(function(k){return[k,dr[k]||0]}),tot=dp.reduce(function(s,p){return s+p[1]},0);
+      document.getElementById("tr3h").textContent="Rival price drops per "+(hr?"hour":"day");
+      document.getElementById("tr3n").innerHTML=tot+'<small>rival price cuts '+(RANGE==="all"?"since the first check":"in the last "+(hr?"24 hours":"7 days"))+'</small>';
+      if(dp.length>1)draw(document.getElementById("tr3"),[{pts:dp,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Price drops"}],{zero:true,fmt:function(v){return Math.round(v)},fmt2:function(v){return v+" drops"}});else document.getElementById("tr3").innerHTML='<p class="trnone">Not enough checks yet.</p>';
+      mv.sort(function(a,b){return Math.abs(b.d)-Math.abs(a.d)});var top=mv.slice(0,5);
+      document.getElementById("tr4n").innerHTML=mv.length+'<small>products where the cheapest rival price moved</small>';
+      document.getElementById("tr4").innerHTML=top.length?'<ol class="trmv">'+top.map(function(m){var pc=m.d/m.a*100;return'<li><div class="mvn">'+esc(nm[m.sku]||m.sku)+'<span>'+esc(m.sku)+(m.o!=null?' · Toolforce €'+m.o.toFixed(2):'')+'</span></div><div class="mvp '+(m.d<0?'dn':'up')+'">€'+m.a.toFixed(2)+' → €'+m.z.toFixed(2)+'<b>'+(m.d<0?'▼ ':'▲ ')+'€'+Math.abs(m.d).toFixed(2)+' ('+Math.abs(pc).toFixed(0)+'%)</b></div></li>'}).join("")+'</ol>':'<p class="trnone">No rival price moves in this period.</p>';
+    })();
     draw(document.getElementById("tr2"),[{pts:o,c:"#111",cls:"tfl",name:"Toolforce"},{pts:c,c:"#ff0000",dash:true,name:"Cheapest rival"}],{fmt:function(v){return"€"+Math.round(v)},fmt2:function(v){return"€"+v.toFixed(2)},leg:'<div class="trleg"><i class="tfl" style="background:#111"></i>Toolforce<i style="background:#ff0000"></i>Cheapest rival</div>'});
   }
   document.querySelectorAll("#trange button").forEach(function(b){b.classList.toggle("on",b.dataset.r===RANGE);b.onclick=function(){RANGE=b.dataset.r;localStorage.setItem("tfrange",RANGE);
