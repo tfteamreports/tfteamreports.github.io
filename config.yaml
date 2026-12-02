@@ -312,6 +312,8 @@ drop_codes:
   DTW700Z: [DTW700RT]            # body-only listing titled "DTW700RT ... (Body Only)"; DTW700RT is the kit
   DHR202ZKX6: [DHR202Z]          # bit-set bundle titled "DHR202Z ..."; DHR202Z is the body-only tool
   DUN461WRT: [DUN461]            # kit titled "DUN461 ..."; DUN461W is the body-only tool
+  DCS7485T2: [DCS7485]            # kit; rivals' plain DCS7485 is the bare table saw
+  DCK266P2T-GB: [DCK266P2]       # TSTAK kit; plain DCK266P2 is the bag kit
   SP6000J/1: [SP6000]            # 110V saw titled "SP6000"; rivals' plain SP6000 is usually the 240V one
   # DeWalt (2 Dec 2026): base codes in kit titles that are the body-only tool, and spec words read as codes
   DCF850E2T: [DCF850]            # kit titled "DCF850 ..."; DCF850N is the body-only tool
