@@ -886,6 +886,7 @@ def check_products(products: list[dict]) -> list[dict]:
         if norm(p["sku"]) in drop:
             p["codes"] = [c for c in p["codes"] if norm(c) not in drop[norm(p["sku"])]]
 
+    BAD = {(b["competitor"], norm(b["sku"])) for b in (CFG.get("bad_matches") or [])}
     rows = []
     for i, p in enumerate(products, 1):
         print(f"[{i}/{len(products)}] {p['name']}")
@@ -918,6 +919,8 @@ def check_products(products: list[dict]) -> list[dict]:
         for comp, res in results:
             if not res or not res.get("price"):
                 continue
+            if (comp["name"], norm(p["sku"])) in BAD:
+                continue  # hand-checked: rival listing is a different item (config bad_matches)
             if res["price"] < 0.4 * p["price"]:
                 continue  # far too cheap: almost certainly a different item
             before = prev.get(p["sku"], {}).get(comp["name"])
@@ -1032,7 +1035,8 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
     for key in set(cands) | set(old_lost):
         sku, name = key
         r = cur.get(sku)
-        if r is None or name not in names or any(c["competitor"] == name for c in r["competitors"]):
+        bad = any(b["competitor"] == name and norm(b["sku"]) == norm(sku) for b in (CFG.get("bad_matches") or []))
+        if bad or r is None or name not in names or any(c["competitor"] == name for c in r["competitors"]):
             continue
         prev = old_lost.get(key)
         if status.get(name) == "down":

@@ -1121,8 +1121,8 @@ const wkDay = w => { const d = w && w.date && new Date(w.date + "T12:00:00Z"); r
 const soldTxt = p => { const o = (p.competitors || []).filter(c => c.in_stock === false && c.price != null && c.price < p.price - 0.5 && (p.cheapest_price == null || c.price < p.cheapest_price));
   if (!o.length) return ""; o.sort((a, b) => a.price - b.price);
   return `<span class="sold" title="${esc(o.map(c => c.competitor + " " + eur(c.price)).join(" · "))}">Sold out at ${esc(o[0].competitor)} (${eur(o[0].price)})${o.length > 1 ? ` +${o.length - 1} more` : ""}</span>`; };
-// possible pricing mistake (user 2 Dec): Toolforce 30%+ below every rival price found
-const chkTxt = p => { const ps = (p.competitors || []).map(c => c.price).filter(v => v != null); if (!ps.length || !(p.price > 0)) return "";
+// possible pricing mistake (user 2 Dec): Toolforce 30%+ below every in-stock rival (sold-out listings often show stale high prices)
+const chkTxt = p => { const ps = (p.competitors || []).filter(c => c.in_stock !== false).map(c => c.price).filter(v => v != null); if (!ps.length || !(p.price > 0)) return "";
   const lo = Math.min(...ps); if (p.price > 0.7 * lo) return "";
   return `<span class="chkp" title="Toolforce ${eur(p.price)} is ${Math.round((1 - p.price / lo) * 100)}% below the cheapest rival (${eur(lo)}). Check it's not a typo or an old price.">Check price: ${Math.round((1 - p.price / lo) * 100)}% below every rival</span>`; };
 const suggP = p => p.undercut && p.cheapest_price > 1 ? Math.floor(p.cheapest_price) - 0.01 : null;
