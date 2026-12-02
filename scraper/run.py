@@ -978,7 +978,9 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
 
     now = dt.datetime.now(dt.timezone.utc)
     add_week_ago(rows, now.date())
+    lost = lost_matches(rows, health, now)
     out = {
+        "lost_matches": lost,
         "rival_health": health,
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "competitors": [c["name"] for c in comps],
@@ -997,6 +999,45 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     (HIST / f"{now:%Y-%m-%d}.json").write_text(json.dumps(out, ensure_ascii=False))
     update_trend(out)
     print(f"Done: {out['summary']}")
+
+
+def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list[dict]:
+    """Rival prices a product had on the last check but not on this one,
+    carried forward until the rival price comes back. Rivals that didn't
+    respond this check are not counted. misses = checks in a row missing."""
+    status = {h["name"]: h["status"] for h in health}
+    names = set(status)
+    old_rows, old_lost = {}, {}
+    latest = DATA / "latest.json"
+    if latest.exists():
+        try:
+            o = json.loads(latest.read_text())
+            old_rows = {r["sku"]: {c["competitor"]: c for c in r["competitors"]} for r in o.get("products", [])}
+            old_lost = {(x["sku"], x["competitor"]): x for x in o.get("lost_matches", [])}
+        except Exception as e:  # noqa: BLE001
+            print(f"lost_matches: {e}")
+    cur = {r["sku"]: r for r in rows}
+    out = {}
+    cands = {(sku, n): c for sku, cs in old_rows.items() for n, c in cs.items()}
+    for key in set(cands) | set(old_lost):
+        sku, name = key
+        r = cur.get(sku)
+        if r is None or name not in names or any(c["competitor"] == name for c in r["competitors"]):
+            continue
+        prev = old_lost.get(key)
+        if status.get(name) == "down":
+            if prev:
+                out[key] = prev
+            continue
+        c = cands.get(key) or {}
+        out[key] = {"sku": sku, "name": r.get("name"), "competitor": name,
+                    "last_price": c.get("price", prev and prev.get("last_price")),
+                    "url": c.get("url") or (prev and prev.get("url")),
+                    "since_utc": prev["since_utc"] if prev else now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+                    "misses": (prev["misses"] if prev else 0) + 1}
+    res = sorted(out.values(), key=lambda x: x["since_utc"], reverse=True)
+    print(f"lost_matches: {len(res)} ({sum(1 for x in res if x['misses'] >= 2)} for 2+ checks)")
+    return res
 
 
 def load_history(day: dt.date) -> dict | None:
