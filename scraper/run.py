@@ -930,6 +930,7 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
         health.append({"name": c["name"], "requests": req, "errors": err, "found": found_n, "status": status})
 
     now = dt.datetime.now(dt.timezone.utc)
+    add_week_ago(rows, now.date())
     out = {
         "rival_health": health,
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -949,6 +950,57 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     (HIST / f"{now:%Y-%m-%d}.json").write_text(json.dumps(out, ensure_ascii=False))
     update_trend(out)
     print(f"Done: {out['summary']}")
+
+
+def load_history(day: dt.date) -> dict | None:
+    """One daily snapshot: plaintext history/DAY.json if decrypted, else the
+    .json.enc decrypted in memory (needs DATA_PASS). None if unreadable."""
+    plain = HIST / f"{day:%Y-%m-%d}.json"
+    try:
+        if plain.exists():
+            return json.loads(plain.read_text())
+        enc = plain.with_name(plain.name + ".enc")
+        if enc.exists() and os.environ.get("DATA_PASS"):
+            import importlib.util  # noqa: PLC0415  (scraper/crypt.py, not the stdlib crypt)
+            spec = importlib.util.spec_from_file_location("tf_crypt", Path(__file__).resolve().parent / "crypt.py")
+            tf_crypt = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(tf_crypt)
+            return json.loads(tf_crypt.open_(enc.read_bytes()))
+    except Exception as e:  # noqa: BLE001
+        print(f"history {day}: {e}")
+    return None
+
+
+def add_week_ago(rows: list[dict], today: dt.date) -> None:
+    """row["week_ago"] = our price and the cheapest rival from the daily
+    snapshot 7 days before today, or the oldest one before today when none is
+    that old yet. Products not in that snapshot get no field."""
+    days = set()
+    for f in list(HIST.glob("*.json")) + list(HIST.glob("*.json.enc")):
+        try:
+            days.add(dt.date.fromisoformat(f.name[:10]))
+        except ValueError:
+            pass
+    days = sorted(d for d in days if d < today)
+    if not days:
+        return
+    target = today - dt.timedelta(days=7)
+    older = [d for d in days if d <= target]
+    day = older[-1] if older else days[0]
+    snap = load_history(day)
+    if not snap:
+        return
+    old = {r["sku"]: r for r in snap.get("products", [])}
+    n = 0
+    for r in rows:
+        o = old.get(r["sku"])
+        if not o or o.get("price") is None:
+            r.pop("week_ago", None)
+            continue
+        r["week_ago"] = {"date": f"{day:%Y-%m-%d}", "price": o["price"],
+                         "cheapest": o.get("cheapest"), "cheapest_price": o.get("cheapest_price")}
+        n += 1
+    print(f"week_ago: {n} of {len(rows)} products from {day}")
 
 
 def merge_parts(paths: list[str]) -> tuple[list[dict], dict[str, list[int]]]:
