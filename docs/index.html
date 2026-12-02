@@ -992,7 +992,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best"><span class="skel" aria-label="Loading"></span></b><em id="k-bestsub"><span class="skel w"></span></em></button>
   </section>
   <section class="sec" id="insights">
-    <div class="sech"><h2>Price check</h2><p id="isub"></p><button class="ltog" id="ltog" type="button">Hide list ▲</button></div>
+    <div class="sech"><h2>Price check</h2><p id="isub"></p></div>
     <div class="tophl" id="tophl"></div>
     <div class="ipanel">
       <div class="ifbar"><div class="itabs" role="tablist">
@@ -1060,7 +1060,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <tbody id="rows"></tbody>
     </table>
     <div class="empty" id="empty" hidden>Nothing here. Nice.</div>
-    <div class="lend"><button class="tab more" type="button" id="lmore" hidden></button><button class="tab" type="button" id="lclose">Close list ▲</button><button class="tab" type="button" id="lnext">Go to Rivals ↓</button></div>
+    <div class="lend"><button class="tab more" type="button" id="lmore" hidden></button><button class="tab" type="button" id="lnext">Go to Rivals ↓</button></div>
   </div>
   </section>
 
@@ -1163,7 +1163,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   document.getElementById("k-avgpct").textContent = ug.length ? `Toolforce ${avgPct.toFixed(1)}% dearer on those ${ug.length}` : "";
-  const goTab = v => { const PP=document.getElementById("products"); if(PP.classList.contains("lshut")) document.getElementById("ltog").click(); view = v; markSeen(v); comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
+  const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
   document.getElementById("kp-best").onclick = () => goTab("all");
   document.getElementById("kp-avg").onclick = () => goTab("under");
@@ -1849,13 +1849,9 @@ function start(){
 start(); addEventListener("tfname", start);
 })();
 
-(function(){const P=document.getElementById("products"),T=document.getElementById("ltog");
-function set(shut,go){P.classList.toggle("lshut",shut);T.textContent=shut?"Show list ▼":"Hide list ▲";try{localStorage.setItem("tflshut",shut?"1":"")}catch(e){}if(go)goArea(go)}
-T.onclick=()=>set(!P.classList.contains("lshut"),P.classList.contains("lshut")?null:"#products");
-document.getElementById("lclose").onclick=()=>set(true,"#products");
-document.getElementById("lnext").onclick=()=>goArea("#comps");
-document.querySelectorAll("#products .bar .tab[data-v]").forEach(b=>b.addEventListener("click",()=>set(false)));
-if(localStorage.getItem("tflshut"))set(true);})();
+// Hide list / Close list removed (user 2 Dec): list always shown
+(function(){document.getElementById("products").classList.remove("lshut");try{localStorage.removeItem("tflshut")}catch(e){}
+document.getElementById("lnext").onclick=()=>goArea("#comps");})();
 
 document.getElementById("lmore").onclick = () => { LIM += 20; render(); };
 addEventListener("beforeprint", () => { LIM = 1e9; render(); });
