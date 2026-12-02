@@ -1167,7 +1167,7 @@ function tfFresh(u){
   up.innerHTML = "Last checked <b>" + day + hm + "</b><span class=\"upx\"> · " + ago(t) + " · checks hourly</span>";
   { const is = document.getElementById("isub"); if (is && typeof data !== "undefined" && data && data.products) is.textContent = data.products.length + " products · checked " + day + hm; }
   const stale = age > 2 * 3600e3; dot.classList.toggle("stale", stale);
-  if (st) { st.hidden = !stale; if (stale) { const h = Math.floor(age / 3600e3), a = h < 48 ? h + "h" : Math.floor(h / 24) + " days";
+  if (st) { st.hidden = true; } if (false) { st.hidden = !stale; if (stale) { const h = Math.floor(age / 3600e3), a = h < 48 ? h + "h" : Math.floor(h / 24) + " days";
     st.className = "stalew" + (age > 6 * 3600e3 ? " red" : "");
     st.innerHTML = "Prices last checked <b>" + a + " ago</b> (" + day + hm + "), the hourly check may be stuck."; } }
 }
