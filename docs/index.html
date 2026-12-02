@@ -524,6 +524,12 @@ html.dark .sech{background:#000!important}
 .upd .rfr:hover{background:#fff!important;color:#ff0000!important}
 /* hero slimmed + themed (2 Dec) */
 .hero{border-bottom:4px solid #ff0000!important}
+/* KPI tiles squared, no icons (2 Dec) */
+.kpi{border-radius:0!important;box-shadow:none!important;border:1px solid var(--line)!important}
+.kpi.hot{border-top:4px solid var(--red)!important}
+.kpi:hover{border-color:var(--red)!important}
+.kpi .kd{display:none!important}
+html.dark .kpi{border-color:#333!important}
 </style>
 </head>
 <body>
@@ -992,9 +998,9 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 </div></header>
 <main>
   <section class="kpis" id="overview">
-    <button class="kpi hot" id="kp-under" title="Show every undercut product"><small>Being undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></i><b><span id="k-under"><span class="skel" aria-label="Loading"></span></span><span class="kd" id="k-underd"></span></b><em id="k-underpct"><span class="skel w"></span></em></button>
-    <button class="kpi" id="kp-avg" title="See the most urgent items"><small>Average undercut</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9"/></svg></i><b id="k-avg"><span class="skel" aria-label="Loading"></span></b><em id="k-avgpct"><span class="skel w"></span></em></button>
-    <button class="kpi good" id="kp-best" title="Show all matched products"><small>Toolforce cheapest or level</small><i class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b id="k-best"><span class="skel" aria-label="Loading"></span></b><em id="k-bestsub"><span class="skel w"></span></em></button>
+    <button class="kpi hot" id="kp-under" title="Open Rivals cheaper"><small>Rivals cheaper</small><b><span id="k-under"><span class="skel" aria-label="Loading"></span></span><span class="kd" id="k-underd"></span></b><em id="k-underpct"><span class="skel w"></span></em></button>
+    <button class="kpi" id="kp-avg" title="Open Rivals cheaper, biggest gap first"><small>Average undercut</small><b id="k-avg"><span class="skel" aria-label="Loading"></span></b><em id="k-avgpct"><span class="skel w"></span></em></button>
+    <button class="kpi good" id="kp-best" title="Open Toolforce cheapest"><small>Toolforce cheapest</small><b id="k-best"><span class="skel" aria-label="Loading"></span></b><em id="k-bestsub"><span class="skel w"></span></em></button>
   </section>
   <section class="sec" id="insights">
     <div class="sech"><h2>Price check</h2><p id="isub"></p></div>
@@ -1152,25 +1158,17 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   const best = matched.filter(p => p.gap_eur != null && p.gap_eur <= 0).length;
   const top = under.slice().sort((a,b) => b.gap_eur - a.gap_eur)[0];
   document.getElementById("k-under").textContent = under.length;
-  (() => { const by = {}; Object.values(trend || {}).forEach(a => a.forEach(q => { const ts = Math.round(parseTime(q[0]) / 600e3) * 600e3; if (isNaN(ts)) return;
-      const b = by[ts] || (by[ts] = {n: 0, u: 0}); b.n++; if (q[1] != null && q[2] != null && q[2] < q[1] - 0.005) b.u++; }));
-    const ks = Object.keys(by).map(Number).filter(k => by[k].n >= 80).sort((a,b) => a - b); if (ks.length < 2) return;
-    const last = ks[ks.length - 1], ref = ks.find(k => k >= last - 24 * 3600e3) ?? ks[0], dd = by[last].u - by[ref].u;
-    const lbl = ref > ks[0] ? "vs 24h ago" : "since tracking began";
-    document.getElementById("k-underd").className = "kd " + (dd > 0 ? "up" : dd < 0 ? "dn" : "");
-    document.getElementById("k-underd").textContent = dd ? (dd > 0 ? "▲" : "▼") + Math.abs(dd) + " " + lbl : "no change " + lbl; })();
   document.getElementById("k-underpct").textContent = matched.length ? Math.round(under.length / matched.length * 100) + "% of matched" : "";
   const holds = P.filter(p => p.hold).length;
   if (holds) document.getElementById("k-underpct").textContent += " · " + holds + " more where rival is out of stock";
-  document.getElementById("k-best").textContent = best;
-  document.getElementById("k-bestsub").textContent = `of ${matched.length} matched · ${P.length - matched.length} only at Toolforce`;
+  document.getElementById("k-bestsub").textContent = `€5+ below every rival · ${P.length - matched.length} only at Toolforce`;
   const ug = under.filter(p => p.gap_eur > 0), avg = ug.length ? ug.reduce((a,p) => a + p.gap_eur, 0) / ug.length : 0;
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   document.getElementById("k-avgpct").textContent = ug.length ? `Toolforce ${avgPct.toFixed(1)}% dearer on those ${ug.length}` : "";
   const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
-  document.getElementById("kp-best").onclick = () => goTab("all");
+  document.getElementById("kp-best").onclick = () => goTab("raise");
   document.getElementById("kp-avg").onclick = () => goTab("under");
   document.getElementById("c-under").textContent = under.length;
   document.getElementById("c-all").textContent = P.length;
@@ -1393,7 +1391,7 @@ function rowsFor(){
   const room = p => { const cs = p.competitors.filter(c => c.in_stock !== false); return cs.length ? Math.min(...cs.map(c => c.price)) - p.price : 0; };
   const inView = p => view === "all" ? true : view === "under" ? p.undercut : view === "drops" ? RD[p.sku] != null
     : view === "raise" ? room(p) >= 5 : view === "only" ? !p.competitors.length && !(SFX.items && SFX.items[p.sku]) : view === "matched" ? p.competitors.length : true;
-  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; { const f = data.products.filter(inView); VCOUNT[v] = f.length; VSKU[v] = f.map(p => p.sku); } view = keep; });
+  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; { const f = data.products.filter(inView); VCOUNT[v] = f.length; VSKU[v] = f.map(p => p.sku); } view = keep; }); { const kb = document.getElementById("k-best"); if (kb) kb.textContent = VCOUNT.raise; }
   let r = data.products.filter(p => inView(p) &&
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
