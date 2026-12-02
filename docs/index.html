@@ -861,6 +861,23 @@ html.dark #products .bar .tab:hover{color:#fff!important}
 html.dark #products .bar .tab.on{color:#ff4d4d!important}
 @media (max-width:760px){#products .bar .tab{padding:10px 12px 9px!important}#products .bar .tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}}
 @media print{#products .usortw{display:none!important}}
+/* one strip: list filter buttons + Brand + Sort (user 2 Dec 12:17) */
+#products .bar .lstrip{display:flex;align-items:center;gap:14px;flex-basis:100%;min-width:0;border-bottom:1px solid #d6d6d6}
+#products .bar .lstrip .tabs{flex:1 1 auto!important;min-width:0;border-bottom:0!important}
+#products .bar .lctl{display:flex;align-items:center;gap:12px;flex:0 0 auto;padding:6px 0 4px}
+#products .bar .lctl .bsel{width:auto;height:auto;border:1px solid #d6d6d6;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;padding:8px 28px 8px 10px;cursor:pointer}
+#products .bar .lctl .bsel:hover,#products .bar .lctl .bsel:focus{border-color:#111;outline:0}
+html.dark #products .bar .lstrip{border-bottom-color:#3a3f47}
+html.dark #products .bar .lctl .bsel{background:#202329;color:#ececec;border-color:#3a3f47}
+@media (max-width:1380px){#products .bar .lstrip{flex-wrap:wrap;gap:0;border-bottom:0}
+  #products .bar .lstrip .tabs{flex:1 1 100%!important;border-bottom:1px solid #d6d6d6!important}
+  html.dark #products .bar .lstrip .tabs{border-bottom-color:#3a3f47!important}
+  #products .bar .lctl{flex:1 1 100%;padding:10px 0 0}
+  #products .bar .lctl{justify-content:flex-end}
+  #products .bar .lctl .bsel{flex:0 1 220px;min-width:0}#products .bar .lctl .usortw{flex:0 1 240px;min-width:0}}
+@media (max-width:760px){#products .bar .lctl .bsel{flex:1 1 0}#products .bar .lctl .usortw{flex:1.5 1 0}
+  #products .bar .lctl .usortw select{flex:1;min-width:0}}
+@media print{#products .bar .lctl{display:none!important}}
 
 /* skeleton placeholders before data loads, stale-data strip, signed gap pills (user 1 Dec) */
 .skel{display:inline-block;width:1.6em;height:.72em;border-radius:3px;vertical-align:middle;background:linear-gradient(90deg,#e9e9e9 25%,#f5f5f5 50%,#e9e9e9 75%);background-size:200% 100%;animation:skel 1.3s linear infinite}
@@ -984,6 +1001,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="sech"><h2>Product price check</h2><p>Toolforce top sellers against every rival, all prices inc VAT</p></div>
 
   <div class="bar">
+    <div class="lstrip">
     <div class="tabs">
       <button class="tab" data-v="all">All products<span class="c" id="c-all"></span></button>
       <button class="tab on" data-v="under">Rivals cheaper<span class="c" id="c-under"></span></button>
@@ -991,9 +1009,9 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <button class="tab" data-v="raise">Toolforce cheapest<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
     </div>
+    <div class="lctl"><select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select><span class="tabsrt"></span></div>
+    </div>
     <input type="search" id="q" placeholder="Search product or part number">
-    <select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select>
-    <span class="tabsrt"></span>
     <span class="cfil" id="cfil" hidden></span>
     <button class="btn" id="csv" title="Spreadsheet of the rows shown, opens in Excel">Download spreadsheet</button>
     <button class="btn red" id="prt">Print / PDF report</button>
