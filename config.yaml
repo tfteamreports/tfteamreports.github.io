@@ -415,3 +415,7 @@ drop_codes:
   M12FCIWF12G3-0: [M12FCIWF12G3] # body-only titled "... M12FCIWF12G3"
   M18FH-0: [4-Mode]              # "4-Mode" would match any 4-mode SDS drill
   M18FH-502X: [4-Mode]
+
+# Hand-checked wrong matches: this rival's listing is a different item, never use it.
+bad_matches:
+  - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
