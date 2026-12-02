@@ -844,6 +844,19 @@ html.dark #products .bar .tab .ndot{border-color:#15171b}
 #products #csv{margin-left:auto}
 .utags{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
 html.dark #products .bar .tab{background:#202329;color:#ececec;border-color:#3a3f47}
+/* filter strip (user 10:24 2 Dec): one line, scrolls sideways on phones, red underline on the active one */
+#products .bar .tabs{flex-wrap:nowrap!important;gap:0!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid #d6d6d6!important;padding-top:6px}
+#products .bar .tabs::-webkit-scrollbar{display:none}
+#products .bar .tab{flex:0 0 auto!important;white-space:nowrap;border:0!important;border-bottom:3px solid transparent!important;background:none!important;color:#555!important;padding:10px 16px 9px!important;margin-bottom:-1px!important}
+#products .bar .tab:hover{color:#111!important;background:none!important}
+#products .bar .tab.on{background:none!important;color:var(--red)!important;border-bottom-color:var(--red)!important}
+#products .bar .tab.on .c{background:var(--red)!important;color:#fff!important}
+#products .bar .tab .ndot{top:2px;right:4px}
+html.dark #products .bar .tabs{border-bottom-color:#3a3f47!important}
+html.dark #products .bar .tab{background:none!important;color:#b8bcc4!important}
+html.dark #products .bar .tab:hover{color:#fff!important}
+html.dark #products .bar .tab.on{color:#ff4d4d!important}
+@media (max-width:760px){#products .bar .tab{padding:10px 12px 9px!important}#products .bar .tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}}
 @media print{#products .usortw{display:none!important}}
 
 /* skeleton placeholders before data loads, stale-data strip, signed gap pills (user 1 Dec) */
