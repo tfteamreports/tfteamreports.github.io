@@ -1540,9 +1540,9 @@ function render(){
     const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map((c, i, all) => {
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
-      const more = all.length > 7 && i >= 6 ? " xtra" : "";
-      return (i === 6 && more ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
-    }).join("") || '<span class="oos">Not found at competitors</span>';
+      const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
+      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
+    }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button">Show all ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
     const sf = SFX.items && SFX.items[p.sku];
     const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">Screwfix</a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
       : (SFX.missing || []).includes(p.sku) ? `<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span>`
@@ -1896,5 +1896,34 @@ start(); addEventListener("tfname", start);
 document.getElementById("lmore").onclick = () => { LIM += 20; render(); };
 addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 </script>
+<style id="mobcards">
+/* phone: each product is a compact card, no sideways scroll */
+.cpmore.mob{display:none}
+@media (max-width:760px){
+  .card{overflow:visible}
+  #rows tr{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;row-gap:8px;padding:12px;margin:0 0 10px;background:#fff;border:1px solid var(--line);box-shadow:none}
+  #rows tr.under{box-shadow:inset 4px 0 0 var(--red)}
+  #rows td{padding:0;min-width:0}
+  #rows td.pname{grid-column:1/-1}
+  #rows .thumb{width:44px;height:44px;flex-basis:44px}
+  #rows .pinfo a{font-size:14px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #rows .hline{margin-top:4px}#rows .spark{display:none}
+  #rows td[data-l]{background:#f5f5f5;padding:8px 10px;border-top:3px solid #111}
+  #rows td[data-l="Gap"]{border-top-color:var(--red)}
+  #rows td[data-l]::before{display:block;width:auto;margin-bottom:2px;font-size:12px}
+  #rows td[data-l] .ours{font-size:18px;font-weight:800}
+  #rows td[data-l="Gap"] .gap{font-size:16px}
+  #rows td[data-l="Gap"] .pct{display:block;margin:2px 0 0;font-size:12px}
+  #rows .tomatch{font-size:12px;margin-top:4px}
+  #rows td.comps{grid-column:1/-1;order:5;padding:0}
+  #rows .cplist{grid-template-columns:1fr;row-gap:0}
+  #rows .cplist .cp{font-size:13.5px;padding:6px 0}
+  #rows .cplist .cp.m3,#rows .cplist .cpmore:not(.mob){display:none}
+  #rows .cplist .cpmore.mob{display:block;width:100%;margin-top:6px;padding:9px;background:#111;color:#fff;border:0;border-radius:0;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+  #rows .cplist.open .cp.m3{display:flex}#rows .cplist.open .cpmore.mob{display:none}
+  html.dark #rows tr{background:#151515}html.dark #rows td[data-l]{background:#1d1d1d;border-top-color:#eee}
+  html.dark #rows td[data-l="Gap"]{border-top-color:var(--red)}
+}
+</style>
 </body>
 </html>
