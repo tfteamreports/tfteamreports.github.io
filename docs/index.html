@@ -464,6 +464,18 @@ html.dark .ttip{background:#2a2e35}html.dark .trbig small.up{color:#ff6b6b}html.
   .sd{width:7px;height:7px;border-radius:50%;flex:0 0 7px;background:#1a9e4b}.sd.partial{background:var(--amber)}.sd.down{background:var(--red)}
   .cb{display:flex;align-items:center;gap:10px}.cb .meter{flex:1;margin:0;height:6px}.cb b{color:var(--red);min-width:22px;text-align:right;font-family:Montserrat,sans-serif}
   html.dark #comps{background:#1a1d22}
+  /* rivals search (2 Dec) */
+  .rsr{position:relative;display:flex;align-items:center;width:220px;max-width:100%;margin-left:auto}
+  .rsr svg{position:absolute;left:9px;width:14px;height:14px;color:var(--mut);pointer-events:none}
+  .rsr input{width:100%;padding:7px 28px 7px 29px;border:1px solid var(--line);border-radius:0;background:#fff;font:500 13px Montserrat,sans-serif;color:var(--ink)}
+  .rsr input:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:transparent}
+  .rsr input::placeholder{color:var(--mut)}
+  .rsr button{position:absolute;right:2px;width:24px;height:24px;border:0;border-radius:0;background:none;color:var(--mut);font:700 16px/1 Montserrat,sans-serif;cursor:pointer;padding:0}
+  .rsr button:hover{color:var(--red)}
+  .rsnone{grid-column:1/-1;padding:16px 20px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
+  html.dark .rsr input{background:#1a1d22;border-color:#2c3037;color:#ececec}
+  @media (max-width:760px){.rsr{width:100%;margin-left:0}.rsr input{font-size:14px;padding-top:9px;padding-bottom:9px}}
+  @media print{.rsr{display:none}}
   @media (max-width:1100px){#comps{grid-template-columns:1fr!important}.lbcol+.lbcol{border-left:0}.lbcol+.lbcol .lbh{display:none}}
   @media (max-width:760px){#comps .lbh{display:none}#comps .crow{grid-template-columns:24px 1fr 1.2fr 60px;padding:9px 12px}#comps .crow>span:nth-child(4){display:none}}
   @media print{#comps{grid-template-columns:1fr 1fr!important;box-shadow:none;border:1px solid #ddd}}
@@ -937,7 +949,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 
 
   <section class="sec" id="rivals">
-    <div class="sech"><h2>Who's undercutting Toolforce</h2><p>Click a rival to see where they beat Toolforce</p></div>
+    <div class="sech"><h2>Who's undercutting Toolforce</h2><p>Click a rival to see where they beat Toolforce</p><div class="rsr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rq" type="text" placeholder="Search rivals" autocomplete="off" spellcheck="false" aria-label="Search rivals"><button type="button" id="rqx" aria-label="Clear search" title="Clear" hidden>×</button></div></div>
     <div class="rivwarn" id="rivwarn" hidden></div>
     <section class="comps" id="comps"></section>
   </section>
@@ -1101,9 +1113,23 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
     </div>`; });
-  const half = Math.ceil(rowsH.length / 2);
-  document.getElementById("comps").innerHTML = `<div class="lbcol">${lbh}${rowsH.slice(0, half).join("")}</div><div class="lbcol">${lbh}${rowsH.slice(half).join("")}</div>`;
-  document.querySelectorAll(".comp").forEach(el => el.onclick = () => openRival(el.dataset.c));
+  // rivals search (user 2 Dec): filter leaderboard by name as you type
+  const drawComps = () => {
+    const rq = document.getElementById("rq"), q = rq ? rq.value.trim().toLowerCase() : "";
+    const vis = rowsH.filter((r, i) => !q || stats[i].name.toLowerCase().includes(q)), half = Math.ceil(vis.length / 2);
+    const el = document.getElementById("comps");
+    el.innerHTML = !vis.length ? '<div class="rsnone">No rivals match</div>'
+      : vis.length < 2 && q ? `<div class="lbcol">${lbh}${vis.join("")}</div>`
+      : `<div class="lbcol">${lbh}${vis.slice(0, half).join("")}</div><div class="lbcol">${lbh}${vis.slice(half).join("")}</div>`;
+    el.querySelectorAll(".comp").forEach(c => { c.onclick = () => openRival(c.dataset.c); if (typeof comp !== "undefined" && comp && c.dataset.c === comp) c.classList.add("on"); });
+  };
+  window._drawComps = drawComps; drawComps();
+  { const rq = document.getElementById("rq"), rqx = document.getElementById("rqx");
+    if (rq && !rq.dataset.w) { rq.dataset.w = 1;
+      const go = () => { rqx.hidden = !rq.value; window._drawComps(); };
+      rq.addEventListener("input", go);
+      rq.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); rq.value = ""; go(); rq.blur(); } });
+      rqx.onclick = () => { rq.value = ""; go(); rq.focus(); }; } }
   // Urgent: in-stock undercuts, worst first (biggest euro gap), user's choice 1 Dec
   // when rivals were first tracked, so their first appearance isn't read as a price cut
   const RIVAL_ADDS = [
