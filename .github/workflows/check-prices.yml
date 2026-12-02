@@ -57,6 +57,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # build on the newest data, not the commit the run started from
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -89,5 +91,10 @@ jobs:
           # plaintext price data must never be committed
           if git diff --cached --name-only | grep -E '\.json$' | grep -v '^docs/data/salt\.json$'; then echo "plaintext staged, refusing"; exit 1; fi
           git diff --cached --quiet || git commit -m "Price check $(date -u +%F)"
-          git pull --rebase --autostash || true
-          git push
+          # another check may have saved data meanwhile: this run's files are newer, so keep them on conflict
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash || { git checkout --theirs docs/data; git add docs/data/*.enc docs/data/history/*.enc; GIT_EDITOR=true git rebase --continue || true; }
+            git push && exit 0
+            sleep 5
+          done
+          exit 1
