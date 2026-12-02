@@ -522,6 +522,8 @@ html.dark .sech{background:#000!important}
 .upd{border-radius:0!important;border:1px solid #333!important;border-left:4px solid #ff0000!important;font-family:Montserrat,Arial,sans-serif!important;font-size:13px!important}
 .upd .rfr{border-radius:0!important;font:800 12px Montserrat,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.06em}
 .upd .rfr:hover{background:#fff!important;color:#ff0000!important}
+/* hero slimmed + themed (2 Dec) */
+.hero{border-bottom:4px solid #ff0000!important}
 </style>
 </head>
 <body>
@@ -987,7 +989,6 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 <header class="hero"><div class="in"><div class="prdate" id="prdate"></div>
   <div><div class="eyebrow">Competitor price report</div><h1>Price Monitor</h1>
   <div class="hsub" id="hsub">Top 100 best sellers · checked hourly</div></div>
-  <div class="hside"><button class="btn red hprt" onclick="printReport()">Print report</button><div class="hstat"><b id="h-rivals"><span class="skel" aria-label="Loading"></span></b><span>rivals tracked</span></div><div class="hstat"><b id="h-checks"><span class="skel" aria-label="Loading"></span></b><span>price checks so far</span></div></div>
 </div></header>
 <main>
   <section class="kpis" id="overview">
@@ -1345,9 +1346,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   document.getElementById("n-ours").textContent = ocN;
   document.getElementById("n-watch").textContent = wat.length + bis.length;
   document.getElementById("n-only").textContent = only.length;
-  document.getElementById("h-rivals").textContent = d.competitors.length;
-  document.getElementById("h-checks").textContent = Math.max(0, ...Object.values(trend).map(v => v.length));
-  document.getElementById("hsub").textContent = `${P.length} products · ${matched.length} found at a rival · checked hourly`;
+  document.getElementById("hsub").textContent = `${P.length} products · ${matched.length} found at a rival · ${d.competitors.length} rivals`;
   buildNotes(d);
   buildBrands(P);
   buildSince(P);
