@@ -150,6 +150,66 @@ def code_variants(codes: list[str]) -> list[str]:
     return list(dict.fromkeys(o for o in out if ok(o)))
 
 
+SEEN_RANK: dict[str, int] = {}  # every SKU's bestseller position seen while scanning, filters or not
+
+
+def _storefront_items(url: str) -> list[dict]:
+    """BigCommerce embeds the product list (sku, name, url, live price inc VAT) as JSON in the page."""
+    html = get(url).text
+    m = re.search(r'var BODL = JSON\.parse\("((?:[^"\\]|\\.)*)"\)', html)
+    if not m:
+        sys.exit("Could not read toolforce.ie product list (page layout changed?)")
+    data = json.loads(json.loads('"' + m.group(1) + '"'))
+    return (data.get("search") or {}).get("products") or data.get("products") or []
+
+
+def _product_row(p: dict, rank) -> dict:
+    price = ((p.get("price") or {}).get("with_tax") or {}).get("value")
+    sku = (p.get("sku") or "").strip()
+    return {
+        "name": p["name"].strip(),
+        "brand": ((p.get("brand") or {}).get("name") or "").strip(),
+        "rank": rank,
+        "image": ((p.get("image") or {}).get("data") or "").replace("{:size}", "160x160"),
+        "sku": sku,
+        "codes": code_variants([sku, *name_codes(p["name"])]),
+        "price": round(float(price), 2),
+        "cost_ex_vat": None,
+        "total_sold": None,
+        "url": p.get("url", "").split("?")[0],
+    }
+
+
+def pinned_products(have: list[dict]) -> list[dict]:
+    """config.yaml pinned_skus: always checked, whatever their bestseller rank,
+    price or brand. Each is looked up by SKU in the toolforce.ie search."""
+    pins = [str(s).strip() for s in (CFG.get("pinned_skus") or []) if str(s).strip()]
+    by_norm = {norm(p["sku"]): p for p in have}
+    base = CFG["toolforce"]["base_url"].rstrip("/")
+    out, missing = [], []
+    for sku in pins:
+        hit = by_norm.get(norm(sku))
+        if hit:  # already a top seller: just mark it
+            hit["pinned"] = True
+            continue
+        try:
+            items = _storefront_items(f"{base}/search.php?search_query={quote_plus(sku)}&section=product&limit=100")
+        except SystemExit:
+            items = []
+        p = next((i for i in items if norm(i.get("sku")) == norm(sku)
+                  and ((i.get("price") or {}).get("with_tax") or {}).get("value") is not None), None)
+        if not p:
+            missing.append(sku)
+            continue
+        row = _product_row(p, SEEN_RANK.get(p["sku"].strip()))
+        row["pinned"] = True
+        by_norm[norm(sku)] = row
+        out.append(row)
+    print(f"Pinned SKUs: {len(pins)} listed, {len(out)} added beyond the best sellers"
+          + (f", not found on toolforce.ie: {', '.join(missing)}" if missing else ""))
+    return out
+
+
 def storefront_top_sellers() -> list[dict]:
     """toolforce.ie search sorted by best selling; BigCommerce embeds the
     product list (sku, name, url, live price inc VAT) as JSON in the page."""
@@ -172,6 +232,8 @@ def storefront_top_sellers() -> list[dict]:
             break
         for p in items:
             rank += 1
+            if p.get("sku"):
+                SEEN_RANK.setdefault(p["sku"].strip(), rank)
             price = ((p.get("price") or {}).get("with_tax") or {}).get("value")
             if price is None:
                 continue
@@ -640,6 +702,7 @@ ADAPTERS = {
 # ------------------------------------------------------------------- main
 def main():
     products = toolforce_products()
+    products += pinned_products(products)
     comps = CFG["competitors"]
     min_gap = float(CFG.get("min_undercut_eur", 0.5))
 
@@ -704,6 +767,7 @@ def main():
         hold = bool(oos_cheaper) and not undercut
         row = {
             **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold")},
+            "pinned": bool(p.get("pinned")),
             "image": p.get("image") or prev_img.get(p["sku"]),
             "competitors": sorted(found, key=lambda c: c["price"]),
             "cheapest": cheapest["competitor"] if cheapest else None,

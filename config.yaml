@@ -142,7 +142,30 @@ competitors:
     base_url: https://www.howdentools.com
     prices_include_vat: true
 
+# Always checked, whatever their bestseller rank, price or brand (warehouse stock, 2 Dec 2026).
+# Toolforce SKUs as on toolforce.ie. Box codes not sold on toolforce.ie, so not checkable:
+# DTD158Z, DLX2554STJ, GA4530R 110V (only the 240V GA4530R/2 is listed).
+pinned_skus:
+  - "DSP600ZJ"
+  - "DLX2180TJ"
+  - "DLX2507TJ"
+  - "GA4550/2"
+  - "DJR186Z"
+  - "DUH506Z"
+  - "DGA452Z"
+  - "GA4530R/2"
+  - "DTM50Z"
+  - "DTM51Z"
+  - "DUH502Z"
+  - "DHP484Z"
+  - "DHP489Z"
+  - "DGA504Z"
+  - "DHR202Z"
+  - "DLX2549TJ"
+  - "DTD156Z"
+
 # Extra codes rivals use for the same Toolforce item
 aliases:
   DUN461W: [DUN461WZ]
   CLL-C: ["4933478753"]          # Milwaukee EU article no. some rivals list it under
+  GA4530R/2: [GA4530R]           # rivals drop Makita's /2 (240V) suffix
