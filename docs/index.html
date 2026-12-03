@@ -1088,6 +1088,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <button class="btn" id="csv" title="Spreadsheet of the rows shown, opens in Excel">Download spreadsheet</button>
     <button class="btn red" id="prt">Print / PDF report</button>
     <div class="bsum" id="bsum" hidden></div>
+    <div class="qres" id="qres" hidden></div>
   </div>
 
   <div class="card">
@@ -1449,6 +1450,8 @@ function rowsFor(){
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
     (!brandF || p.brand === brandF) &&
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
+  { const qr = document.getElementById("qres"); if (qr) { qr.hidden = !q; if (q) qr.innerHTML = `<b>${r.length}</b> result${r.length === 1 ? "" : "s"} for “${esc(q)}”${brandF ? " in " + esc(brandF) : ""} · <button type="button" id="qclr">Clear search</button>`;
+    const b = document.getElementById("qclr"); if (b) b.onclick = () => { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } }; } }
   { // one list, sorted only by the Sort dropdown (user 14:51 1 Dec; headings no longer sort, 2 Dec)
     const M = effSort();
     if (M === "rank") return r.sort((a,b) => (a.rank || 1e9) - (b.rank || 1e9) || String(a.name).localeCompare(String(b.name)));
@@ -1836,7 +1839,13 @@ document.getElementById("csv").onclick = () => {
     render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"});
   }
   function mark(){ gres.querySelectorAll(".gitem").forEach((el, i) => el.classList.toggle("sel", i === sel)); }
-  let t; gq.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { show(); const q = document.getElementById("q"); if (q) { q.value = gq.value.trim(); render(); } }, 150); });
+  let t, preV = null; gq.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { show(); const q = document.getElementById("q"); if (!q) return;
+    const v = gq.value.trim(); q.value = v;
+    // search covers all products (user 3 Dec): jump to All products while searching, back to the previous tab when cleared
+    if (v && preV === null) { preV = view; view = "all"; }
+    else if (!v && preV !== null) { view = preV; preV = null; }
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === view));
+    render(); }, 150); });
   gq.addEventListener("focus", () => { if (gq.value.trim()) show(); });
   gq.addEventListener("keydown", e => {
     const n = Math.min(hits.length, 8);
@@ -1973,5 +1982,6 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 <style id="chkcss">.chkp{display:inline-block;margin-top:5px;padding:3px 7px;border:1px solid #ff0000;color:#c00000;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em}html.dark .chkp{color:#ff6b6b}</style>
 <style id="agocss">.agotxt{display:block;font-size:12px;color:#666;margin-top:3px}html.dark .agotxt{color:#aaa}</style>
 <style id="lbcss">.crow .cb small.pc{font-size:12px;color:var(--mut,#777);margin-left:6px;min-width:34px;display:inline-block;text-align:right}.crow.zero{opacity:.5}</style>
+<style id="qrcss">.qres{flex-basis:100%;font-size:13px;color:var(--mut,#666);padding:4px 2px 0}.qres b{color:var(--ink,#111)}.qres button{border:0;background:none;color:#ff0000;font:600 13px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:0}</style>
 </body>
 </html>
