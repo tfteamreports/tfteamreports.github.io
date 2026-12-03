@@ -433,3 +433,17 @@ bad_matches:
 # Rolling checks: top N best sellers checked at rivals every run, the rest one run in N (fewer requests, fewer blocks)
 rolling_every: 3
 rolling_always_top: 50
+
+# Range gaps (scraper/gaps.py, weekly workflow range-gaps.yml): rival products in our brands that
+# toolforce.ie does not list. Rivals are read from their catalogue/brand listing pages.
+gaps:
+  keep: 300                # rows kept in docs/data/gaps.json (top by rivals selling)
+  per_brand: 25            # plus each brand's top 25, so every brand shows in the filter
+  rival_minutes: 75        # stop reading one rival after this long (marked partial)
+  skip:                    # rivals left out of the gaps scan, and why (3 Dec 2026)
+    - name: Carey Tools
+      reason: "brand pages show Toolbank codes, not model codes, and an ex-VAT figure; would need one product page per item"
+    - name: MicksGarage
+      reason: "its search API has no brand filter or paging (keyword search is fuzzy)"
+    - name: Ray Grahams
+      reason: "listing pages show GBP until a per-session Euro/Ireland postback; not read in bulk"

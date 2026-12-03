@@ -1014,7 +1014,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
   </div>
 </div></div>
-  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Price check</a><a href="#rivals">Rivals</a><a href="#trends">Trends</a></div></nav>
+  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Price check</a><a href="#rivals">Rivals</a><a href="#gaps" id="navgaps" hidden>Range gaps</a><a href="#trends">Trends</a></div></nav>
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
 <div class="stalew" id="stalew" role="status" hidden></div>
@@ -1057,6 +1057,17 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="rivwarn" id="rivwarn" hidden></div>
     <section class="comps" id="comps"></section>
     <details class="lostm" id="lostm" hidden style="margin-top:14px"></details>
+  </section>
+  <section class="sec" id="gaps" hidden>
+    <div class="sech"><h2>Range gaps</h2><p id="gapsub"></p></div>
+    <div class="rgbar"><select id="gapbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select></div>
+    <div class="card rgcard">
+      <table>
+        <thead><tr><th>Product</th><th>Brand</th><th>Rivals selling</th><th class="num">Cheapest rival price</th></tr></thead>
+        <tbody id="gaprows"></tbody>
+      </table>
+      <div class="lend"><button class="tab more" type="button" id="gapmore" hidden></button></div>
+    </div>
   </section>
   <section class="sec" id="trends">
     <div class="sech"><h2>Price movements over time</h2><div class="trange" id="trange"><button data-r="24h">24 hours</button><button data-r="7d">7 days</button><button data-r="all">All</button></div></div>
@@ -1904,7 +1915,7 @@ let started = false; const S = {};
 function start(){
   const name = localStorage.getItem("tfName"); if (!name || started) return; started = true;
   const sid = sessionStorage.getItem("tfSid") || (Math.random().toString(36).slice(2) + Date.now().toString(36)); sessionStorage.setItem("tfSid", sid);
-  const SECS = [["overview","Overview"],["insights","Price check"],["rivals","Rivals"],["trends","Trends"],["products","Products"]];
+  const SECS = [["overview","Overview"],["insights","Price check"],["rivals","Rivals"],["gaps","Range gaps"],["trends","Trends"],["products","Products"]];
   const where = () => { let w = "Overview"; const y = innerHeight * 0.35; SECS.forEach(([id, l]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) w = l; }); return w; };
   let lastW = where();
   const beat = a => { const body = JSON.stringify({n: name, s: sid, a, w: lastW}); try { if (a === "off" && navigator.sendBeacon) navigator.sendBeacon(TOPIC, body); else fetch(TOPIC, {method: "POST", body, keepalive: true}).catch(() => {}); } catch(e){} };
@@ -2032,5 +2043,75 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 html.dark .gres{background:#14171b}html.dark .gchip{background:#23272e;color:#eee}html.dark .gchip:hover{background:#2e333b}html.dark .gres h5{border-color:#555}
 @media (max-width:900px){.gcols{grid-template-columns:minmax(0,1fr)}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard img,.gcard .ph{height:110px}}
 </style>
+<style id="gapcss">
+/* Range gaps (3 Dec): products rivals sell that toolforce.ie does not list */
+#gaps[hidden],#navgaps[hidden]{display:none!important}
+#gaps .rgbar{display:flex;justify-content:flex-end;margin:0 0 12px}
+#gaps .rgsel{border:1px solid #d6d6d6;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;padding:8px 28px 8px 10px;cursor:pointer;min-width:200px}
+#gaps .rgsel:hover,#gaps .rgsel:focus{border-color:#111;outline:0}
+#gaps table th{color:#fff!important}
+#gaps .rgcard{border-radius:0!important;box-shadow:none!important;border:1px solid var(--line)!important;overflow:visible}
+#gaps td{font-family:Montserrat,Arial,sans-serif;font-size:13px;vertical-align:top}
+#gaps .rgp{display:flex;gap:12px;align-items:flex-start}
+#gaps .rgp .thumb{width:48px;height:48px;flex:0 0 48px;border-radius:0;background:#fff;object-fit:contain}
+#gaps .rgt{font-weight:700;color:var(--ink);line-height:1.35}
+#gaps .rgc{display:block;font-size:12px;color:var(--mut);margin-top:3px;font-weight:600}
+#gaps .rgv{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid var(--mut);font:700 12px Montserrat,sans-serif;color:var(--mut)}
+#gaps .rgn b{font-size:15px;color:var(--ink);margin-right:6px}
+#gaps .rgn a{color:var(--ink);text-decoration:none;border-bottom:1px solid #ff0000;font-weight:600;font-size:13px;line-height:1.9}
+#gaps .rgn a:hover{color:#ff0000}
+#gaps .rgn .rgo{font-size:12px;color:var(--mut);font-weight:500}
+#gaps td.num{text-align:right;white-space:nowrap}
+#gaps .rgpr{font-weight:800;font-size:15px;color:var(--ink)}
+#gaps .rgpr small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:3px}
+#gaps .lend{display:flex;justify-content:center;padding:14px}
+#gaps .lend .tab{border-radius:0;border:1px solid var(--red);background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer}
+#gaps .lend .tab:hover{background:#111;color:#fff;border-color:#111}
+#gaps .lend .tab[hidden]{display:none}
+#gaps .rgnone{padding:30px 20px;text-align:center;color:var(--mut);font:600 13px Montserrat,sans-serif}
+html.dark #gaps .rgsel{background:#202329;color:#ececec;border-color:#3a3f47}
+html.dark #gaps .rgcard{border-color:#333!important}
+html.dark #gaps .rgp .thumb{background:#fff}
+html.dark #gaps .rgn a{color:#ececec}
+html.dark #gaps .rgn a:hover{color:#ff6b6b}
+@media (max-width:760px){#gaps td.num{text-align:left}#gaps .rgsel{flex:1 1 auto;width:100%}}
+@media print{#gaps .rgbar,#gaps .lend{display:none!important}}
+</style>
+<script>
+/* Range gaps: data/gaps.json(.enc) written weekly by scraper/gaps.py */
+(function(){
+  var sec=document.getElementById("gaps"); if(!sec||!window.tfGet) return;
+  var body=document.getElementById("gaprows"), sel=document.getElementById("gapbrand"), more=document.getElementById("gapmore"), sub=document.getElementById("gapsub");
+  var D=null, LIM=20;
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function eur(v){return "\u20ac"+Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(e){return ""}}
+  function rows(){var b=sel.value;return D.items.filter(function(i){return !b||i.brand===b})}
+  function render(){
+    var R=rows(), shown=R.slice(0,LIM);
+    body.innerHTML=shown.length?shown.map(function(i){
+      var cheap=i.rivals.filter(function(r){return r.in_stock!==false}); cheap=(cheap.length?cheap:i.rivals)[0];
+      var names=i.rivals.map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" title="'+esc(r.name)+': '+eur(r.price)+(r.in_stock===false?' (out of stock)':'')+'">'+esc(r.name)+'</a>'+(r.in_stock===false?' <span class="rgo">(out of stock)</span>':'')}).join(", ");
+      return '<tr><td data-l="Product"><div class="rgp">'+(i.image?'<img class="thumb" loading="lazy" src="'+esc(i.image)+'" alt="" onerror="this.remove()">':'')+'<div><span class="rgt">'+esc(i.title)+'</span><span class="rgc">'+esc(i.code)+(i.volt110?'<span class="rgv">110V</span>':'')+'</span></div></div></td>'+
+        '<td data-l="Brand">'+esc(i.brand)+'</td>'+
+        '<td data-l="Rivals" class="rgn"><b>'+i.rival_count+'</b>'+names+'</td>'+
+        '<td data-l="Cheapest" class="num"><span class="rgpr">'+eur(cheap.price)+'<small>'+esc(cheap.name)+'</small></span></td></tr>';
+    }).join(""):'<tr><td colspan="4" class="rgnone">No range gaps for this brand.</td></tr>';
+    var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" in all)";
+  }
+  tfGet("data/gaps.json",{cache:"no-cache"}).then(function(d){
+    if(!d||!d.items||!d.items.length) return;
+    D=d;
+    var bs={}; d.items.forEach(function(i){bs[i.brand]=(bs[i.brand]||0)+1});
+    Object.keys(bs).sort().forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b+" ("+bs[b]+")";sel.appendChild(o)});
+    var n=d.total_gaps||d.items.length;
+    sub.textContent=n.toLocaleString("en-IE")+" products rivals sell that Toolforce doesn't"+(n>d.items.length?" (top "+d.items.length+" listed)":"")+" \u00b7 checked "+day(d.updated_utc);
+    sec.hidden=false; document.getElementById("navgaps").hidden=false;
+    render();
+  }).catch(function(){});
+  sel.onchange=function(){LIM=20;render()};
+  more.onclick=function(){LIM+=20;render()};
+})();
+</script>
 </body>
 </html>
