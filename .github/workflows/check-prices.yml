@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 * * * *"   # every hour, on the hour (UTC). Re-registered 30 Nov 18:35
   workflow_dispatch:          # "Run workflow" button for an on-demand check
+    inputs:
+      recheck_skus:
+        description: "SKUs (comma separated) to check at rivals this run whatever the rolling slot"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -39,7 +44,11 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     steps:
+      # newest committed data + config when this shard starts, not the commit the run was queued on:
+      # a run queued behind another must not start from the data that run has since replaced (3 Dec fix)
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,6 +62,7 @@ jobs:
         env:
           BC_STORE_HASH: ${{ secrets.BC_STORE_HASH }}
           BC_ACCESS_TOKEN: ${{ secrets.BC_ACCESS_TOKEN }}
+          RECHECK_SKUS: ${{ github.event.inputs.recheck_skus }}
         run: python scraper/run.py --shard ${{ matrix.shard }}/4 --part part/part-${{ matrix.shard }}.json
       - name: Encrypt shard result
         env:
@@ -84,32 +94,29 @@ jobs:
           pattern: part-*
           path: part
           merge-multiple: true
-      - name: Decrypt data
+      - name: Merge onto the newest data and save (encrypted files only)
         env:
           DATA_PASS: ${{ secrets.DATA_PASS }}
-        run: |
-          python scraper/crypt.py decrypt-all
-          for f in part/*.json.enc; do python scraper/crypt.py decrypt "$f"; done
-      - name: Merge shards
-        run: python scraper/run.py --merge part/part-*.json
-      - name: Encrypt data
-        env:
-          DATA_PASS: ${{ secrets.DATA_PASS }}
-        run: |
-          rm -rf part
-          python scraper/crypt.py encrypt-all
-      - name: Save results (encrypted files only)
         run: |
           git config user.name  "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add docs/data/*.enc docs/data/history/*.enc
-          # plaintext price data must never be committed
-          if git diff --cached --name-only | grep -E '\.json$' | grep -v '^docs/data/salt\.json$'; then echo "plaintext staged, refusing"; exit 1; fi
-          git diff --cached --quiet || git commit -m "Price check $(date -u +%F)"
-          # another check may have saved data meanwhile: this run's files are newer, so keep them on conflict
+          for f in part/*.json.enc; do python scraper/crypt.py decrypt "$f"; done
+          # Each try starts from the newest main, decrypted just before the merge: run.py keeps, per product
+          # and per rival, whichever read is newer (this run's or the committed one) and applies the newest
+          # config. If someone pushed meanwhile, the push fails and the merge is redone on top of that push.
+          # Never "keep ours" on a conflict: that is what overwrote newer data before (3 Dec).
           for i in 1 2 3; do
-            git pull --rebase -X theirs --autostash || { git checkout --theirs docs/data; git add docs/data/*.enc docs/data/history/*.enc; GIT_EDITOR=true git rebase --continue || true; }
-            git push && exit 0
-            sleep 5
+            git fetch -q origin main && git reset -q --hard origin/main
+            find docs/data -name '*.json' ! -name salt.json -delete   # stale plaintext from a previous try
+            python scraper/crypt.py decrypt-all
+            python scraper/run.py --merge part/part-*.json
+            python scraper/crypt.py encrypt-all
+            git add docs/data/*.enc docs/data/history/*.enc
+            # plaintext price data must never be committed
+            if git diff --cached --name-only | grep -E '\.json$' | grep -v '^docs/data/salt\.json$'; then echo "plaintext staged, refusing"; exit 1; fi
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Price check $(date -u +%F)"
+            git push -q origin HEAD:main && exit 0
+            echo "push rejected (main moved), redoing the merge on the newest data"; sleep 5
           done
           exit 1

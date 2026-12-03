@@ -1446,20 +1446,25 @@ def check_products(products: list[dict]) -> list[dict]:
     hot_n = int(CFG.get("rolling_always_top", 50))
     now_utc = dt.datetime.now(dt.timezone.utc)
     slot = dt.datetime.now(ZoneInfo("Europe/Dublin")).hour % roll_n
+    # RECHECK_SKUS (comma list, workflow_dispatch input): these are checked at rivals this run whatever the rolling slot
+    recheck = {norm(x) for x in os.environ.get("RECHECK_SKUS", "").split(",") if x.strip()}
     now_s = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = []
     for i, p in enumerate(products, 1):
         old = prev_rows.get(p["sku"])
         rk = p.get("rank")
         due = (roll_n <= 1 or old is None or (rk and rk <= hot_n)
-               or zlib.crc32(norm(p["sku"]).encode()) % roll_n == slot)
+               or zlib.crc32(norm(p["sku"]).encode()) % roll_n == slot or norm(p["sku"]) in recheck)
         if not due:
             print(f"[{i}/{len(products)}] {p['name']} (rival prices carried from {old.get('rivals_checked_utc') or 'last check'})")
             keep = [c for c in old.get("competitors", []) if not is_bad(c["competitor"], p["sku"], c.get("url"))
                     and not stale_expired(c.get("stale_since_utc"), now_utc)]
             odd = [c["competitor"] for c in keep if implausible(c["competitor"], p["sku"], c["price"], p["price"], c.get("url"))]
-            found = [{**c, "gap": round(p["price"] - c["price"], 2)} for c in keep if c["competitor"] not in odd]
+            found = [{**c, "gap": round(p["price"] - c["price"], 2),
+                      "checked_utc": c.get("checked_utc") or old.get("rivals_checked_utc") or now_s}
+                     for c in keep if c["competitor"] not in odd]
             row = _row(p, found, min_gap, prev_img, old.get("rivals_checked_utc") or now_s)
+            row["_fresh"] = False  # rival prices not read this run (dropped before the data is written)
             if odd:
                 row["rivals_implausible"] = odd
             if old.get("rivals_blocked"):
@@ -1508,7 +1513,8 @@ def check_products(products: list[dict]) -> list[dict]:
                 if oc and since and implausible(comp["name"], p["sku"], oc.get("price"), p["price"], oc.get("url")):
                     odd.append(comp["name"])
                 elif oc and since and not stale_expired(since, now_utc) and not is_bad(comp["name"], p["sku"], oc.get("url")):
-                    found.append({**oc, "gap": round(p["price"] - oc["price"], 2), "change": None, "stale_since_utc": since})
+                    found.append({**oc, "gap": round(p["price"] - oc["price"], 2), "change": None, "stale_since_utc": since,
+                                  "checked_utc": since})
                     CARRIED[comp["name"]] = CARRIED.get(comp["name"], 0) + 1
                     print(f"  {comp['name']}: blocked, carrying last price {oc['price']} from {since}")
                 else:
@@ -1536,8 +1542,10 @@ def check_products(products: list[dict]) -> list[dict]:
                 "competitor": comp["name"], **res,
                 "gap": round(p["price"] - res["price"], 2),
                 "change": round(res["price"] - before, 2) if before else None,
+                "checked_utc": now_s,  # per-listing read time: the merge keeps whichever read is newest
             })
         row = _row(p, found, min_gap, prev_img, now_s)
+        row["_fresh"] = True
         if blocked:
             row["rivals_blocked"] = blocked
         if odd:
@@ -1564,8 +1572,120 @@ def comp_requests() -> dict[str, list[int]]:
     return out
 
 
+def _entry_time(c: dict, row: dict) -> str:
+    """When this rival listing was really read: a carried (bot-check) price counts from its last real read."""
+    return c.get("stale_since_utc") or c.get("checked_utc") or row.get("rivals_checked_utc") or ""
+
+
+def _verdict(row: dict | None, name: str) -> tuple[str, dict | None]:
+    """(time, entry) of a row's verdict on one rival: its listing, or 'not found' at the row's check time.
+    A rival that was blocked with nothing to carry gives no verdict (time "")."""
+    if not row:
+        return "", None
+    c = next((x for x in row.get("competitors") or [] if x["competitor"] == name), None)
+    if c:
+        return _entry_time(c, row), c
+    if name in (row.get("rivals_blocked") or []):
+        return "", None
+    return row.get("rivals_checked_utc") or "", None
+
+
+def reconcile_with_committed(rows: list[dict]) -> list[dict]:
+    """Merge this run's rows with the newest committed latest.json (3 Dec 2026 overwrite fix).
+
+    A run queued behind another starts from older data, so its rolling-carried (and bot-check-carried)
+    rival prices can be older than what the run before it committed. Per product and per rival the newer
+    read wins: a listing or a 'not found' read this run beats the committed one only when it is newer.
+    Then the newest config (bad_matches, competitor_urls.csv for the price guard) is applied to every
+    listing, price change / back-in-stock are recomputed against the committed listing (no double drops or
+    restock alerts), and row["_now"] names the rivals whose verdict was read this run (lost_matches only
+    counts those)."""
+    try:
+        committed = {r["sku"]: r for r in json.loads((DATA / "latest.json").read_text()).get("products", [])}
+    except Exception:  # noqa: BLE001
+        committed = {}
+    min_gap = float(CFG.get("min_undercut_eur", 0.5))
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    names_cfg = [c["name"] for c in CFG["competitors"]]
+    taken = 0
+    out = []
+    for r in rows:
+        com = committed.get(r["sku"])
+        fresh = r.get("_fresh", True)
+        t_r = r.get("rivals_checked_utc") or ""
+        if r.get("tf_price_cached") and com and com.get("price") is not None:
+            # Toolforce page not read this run: the committed price is at least as new as the run's base
+            r = {**r, "price": com["price"], "tf_in_stock": com.get("tf_in_stock")}
+        names = list(dict.fromkeys(names_cfg + [c["competitor"] for c in r.get("competitors") or []]
+                                   + [c["competitor"] for c in (com or {}).get("competitors") or []]))
+        found, now_names, blocked, odd = [], [], [], []
+        for n in names:
+            st, se = _verdict(r, n)
+            ct, ce = _verdict(com, n)
+            if com and ct > st:  # committed read is newer than this run's (carried / stale-base) one
+                src, e = com, ce
+                if e is not None and n in (com.get("rivals_blocked") or []):
+                    blocked.append(n)
+                if n in (com.get("rivals_implausible") or []):
+                    odd.append(n)
+            else:
+                src, e = r, se
+                if fresh and (st == t_r if se is None else
+                              (not se.get("stale_since_utc") and se.get("checked_utc", t_r) == t_r)):
+                    now_names.append(n)  # listing (or 'not found') read this run
+                if n in (r.get("rivals_blocked") or []):
+                    blocked.append(n)
+                if n in (r.get("rivals_implausible") or []):
+                    odd.append(n)
+            if e is None:
+                continue
+            e = {**e, "checked_utc": e.get("checked_utc") or _entry_time(e, src)}
+            if is_bad(n, r["sku"], e.get("url")) or stale_expired(e.get("stale_since_utc"), now_utc):
+                continue  # blocked since (newest config) or carried too long
+            if implausible(n, r["sku"], e.get("price"), r["price"], e.get("url")):
+                odd.append(n)
+                continue
+            e["gap"] = round(r["price"] - e["price"], 2)
+            if src is r and n in now_names and e.get("price") is not None and com is not None:
+                # read this run: price change and back-in-stock against the newest committed listing
+                _, ce2 = _verdict(com, n)
+                if ce2 is not None and ce2.get("price"):
+                    e["change"] = round(e["price"] - ce2["price"], 2)
+                else:
+                    e["change"] = None
+                e.pop("restocked_utc", None)
+                if e.get("in_stock") is not False and ce2 is not None:
+                    was_rs = ce2.get("restocked_utc")
+                    if ce2.get("in_stock") is False:
+                        e["restocked_utc"] = e["checked_utc"]
+                    elif was_rs and now_utc - dt.datetime.strptime(was_rs, "%Y-%m-%dT%H:%M:%SZ").replace(
+                            tzinfo=dt.timezone.utc) < dt.timedelta(hours=48):
+                        e["restocked_utc"] = was_rs
+            if src is com:
+                taken += 1
+            found.append(e)
+        p = {**r, "cost_ex_vat": None}
+        t_row = max(t_r, (com or {}).get("rivals_checked_utc") or "")
+        nr = _row(p, found, min_gap, {}, t_row or t_r)
+        if r.get("match_margin_pct") is not None and nr["cheapest"] == r.get("cheapest") and nr["cheapest_price"] == r.get("cheapest_price"):
+            nr["match_margin_pct"] = r["match_margin_pct"]
+        for k, v in r.items():  # anything else the run put on the row
+            if k not in nr and k not in ("rivals_blocked", "rivals_implausible"):
+                nr[k] = v
+        if blocked:
+            nr["rivals_blocked"] = list(dict.fromkeys(blocked))
+        if odd:
+            nr["rivals_implausible"] = list(dict.fromkeys(odd))
+        nr["_now"] = now_names
+        out.append(nr)
+    print(f"reconcile: {len(out)} rows against committed latest.json ({len(committed)} rows); "
+          f"{taken} rival listings kept from a newer committed read")
+    return out
+
+
 def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     comps = CFG["competitors"]
+    rows = reconcile_with_committed(rows)
     health = []
     for c in comps:
         req, err = reqs.get(c["name"], [0, 0])
@@ -1580,6 +1700,9 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     add_week_ago(rows, now.date())
     lost = lost_matches(rows, health, now)
     tf_oos_since(rows, now)
+    for r in rows:
+        r.pop("_fresh", None)
+        r.pop("_now", None)
     out = {
         "lost_matches": lost,
         "rival_health": health,
@@ -1647,6 +1770,12 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
         if bad or r is None or name not in names or any(c["competitor"] == name for c in r["competitors"]):
             continue
         prev = old_lost.get(key)
+        if "_now" in r and name not in r["_now"]:
+            # this rival's newest verdict for the product was not read this run (rolling carry, or a newer
+            # committed check won the merge): no new evidence, so no new or bumped lost match
+            if prev:
+                out[key] = prev
+            continue
         if status.get(name) == "down" or name in (r.get("rivals_blocked") or []) or name in (r.get("rivals_implausible") or []):
             # site down, this product's read hit a bot check, or its price was dropped as implausible:
             # not evidence the listing went
