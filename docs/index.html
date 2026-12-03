@@ -2437,7 +2437,7 @@ html.dark #descs .dsi.same_as_title{color:#f0a24a}
     Object.keys(bs).sort(function(a,b){return bs[b]-bs[a]||a.localeCompare(b)}).forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b+" ("+bs[b]+")";sel.appendChild(o)});
     var n=d.items.length, m=d.total_products||d.checked_products||0, c=d.counts||{}, f=function(x){return Number(x||0).toLocaleString("en-IE")};
     sub.textContent=f(n)+" of "+f(m)+" products have thin descriptions ("+f(c.missing)+" missing"+(c.same_as_title?", "+f(c.same_as_title)+" same as title":"")+")"+
-      (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words \u00b7 best sellers first \u00b7 checked "+day(d.updated_utc);
+      (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words of product copy (the name and Toolforce\u2019s standard delivery text aren\u2019t counted) \u00b7 best sellers first \u00b7 checked "+day(d.updated_utc);
     sec.hidden=false; document.getElementById("navdescs").hidden=false;
     render();
   }).catch(function(){});

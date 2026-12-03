@@ -104,32 +104,63 @@ def html_text(h: str) -> str:
     s = BeautifulSoup(h, "html.parser")
     for x in s(["script", "style", "noscript"]):
         x.decompose()
-    return re.sub(r"\s+", " ", s.get_text(" ", strip=True)).strip()
+    # keep line breaks between blocks (bullets, paragraphs) so sentences split there
+    lines = (re.sub(r"[ \t\r\f\v\xa0]+", " ", x).strip() for x in s.get_text("\n").split("\n"))
+    return "\n".join(x for x in lines if x)
 
 
 def _norm(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
 
 
-def same_as_title(desc: str, name: str) -> bool:
-    d, n = _norm(desc), _norm(name)
-    if not d:
-        return False
-    if d == n or d in n:
-        return True
-    dw, nw = d.split(), set(n.split())
-    # the name, maybe repeated, plus at most 3 other words
-    return len(dw) <= 2 * len(nw) + 3 and sum(w not in nw for w in dw) <= 3
+# Toolforce's standard shop paragraph sits inside most descriptions ("Here at Toolforce ...
+# Order today for Fast Dispatch ... Leading Brands Milwaukee, DeWalt ... info@toolforce.ie").
+# It is not product copy, so it is cut before counting, as is the product name itself.
+BLOCK_START = re.compile(r"(?:\b(?:toolforce)\s+)?(?:here at toolforce|place your order today|order today for fast dispatch|"
+                         r"we deliver to you using|when you shop with toolforce)", re.I)
+BLOCK_END = re.compile(r"info@toolforce\.ie\.?", re.I)
+SHOP = re.compile(r"toolforce|check out our (?:wide )?range|free delivery|days for delivery|fast dispatch|"
+                  r"shipping partner|leading outlet|100% secure|customer service|in good hands|direct shipment|"
+                  r"sep[ae]rate warehouse|allow up to \d+|leading brands|browse through thousands|any further assistance", re.I)
+SENT = re.compile(r"(?<=[.!?])\s+|\s*\n\s*")
+INLINE = re.compile(r"check out our (?:wide |full )?range of[^.]{0,300}(?:\.|$)|extend the guarantee[^.\n]*(?:\.|$)|please allow up to \d+ (?:working )?days for delivery[^.\n]*\.?|"
+                    r"part (?:number|no\.?)\s*:?\s*\S+", re.I)
 
 
-def issue_of(w: int, desc: str, name: str, thin: int) -> str | None:
+def cut_block(t: str) -> str:
+    """Remove the shop paragraph(s): from a start phrase through info@toolforce.ie (or the end)."""
+    while True:
+        m = BLOCK_START.search(t)
+        if not m:
+            return t
+        e = BLOCK_END.search(t, m.end())
+        t = (t[:m.start()] + " " + (t[e.end():] if e else "")).strip()
+
+
+def sentences(t: str, name: str) -> list[str]:
+    """Description split into sentences, shop boilerplate dropped, product name as {N}."""
+    t = INLINE.sub("\n", cut_block(t))
+    if name:
+        t = re.sub(re.escape(name.strip()), " {N} ", t, flags=re.I)
+    return [x.strip() for x in SENT.split(t) if x.strip() and not SHOP.search(x)]
+
+
+def content_text(sents: list[str], common: set[str]) -> str:
+    keep = [x for x in sents if x not in common]
+    return re.sub(r"\s+", " ", " ".join(keep).replace("{N}", " ")).strip()
+
+
+def issue_of(raw: str, content: str, name: str, thin: int) -> tuple[int, str | None]:
+    """(content words, issue). missing = no product copy at all (empty, or only the shop
+    paragraph); same_as_title = only the product name (+ at most 3 words); thin = < thin words."""
+    w = words(content)
     if w == 0:
-        return "missing"
-    if same_as_title(desc, name):
-        return "same_as_title"
-    if w < thin:
-        return "thin"
-    return None
+        rest = _norm(cut_block(raw))
+        return 0, ("same_as_title" if rest and set(rest.split()) <= set(_norm(name).split()) | {"toolforce"} else "missing")
+    nw = set(_norm(name).split())
+    if w <= 3 or (sum(x not in nw for x in _norm(content).split()) <= 3 and _norm(name)[:30] in _norm(raw)):
+        return w, "same_as_title"
+    return w, ("thin" if w < thin else None)
 
 
 def path_of(url: str) -> str:
@@ -200,7 +231,7 @@ def graphql_products(urls: list[str], cursor: str | None, deadline: float,
                         "sku": (p.get("sku") or "").strip(),
                         "brand": ((p.get("brand") or {}).get("name") or "").strip(),
                         "price": ((p.get("prices") or {}).get("price") or {}).get("value"),
-                        "url": SITE + (p.get("path") or "/"), "desc": desc, "words": words(desc)})
+                        "url": SITE + (p.get("path") or "/"), "desc": desc})
         n += 1
         if n % 20 == 0:
             print(f"  GraphQL {n} pages, {len(out)} products, {STATS['retries']} retries")
@@ -282,7 +313,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     prev = load_json(Path(a.out).name) or {}
-    cache = {path_of(c["url"]): c for c in prev.get("cache", [])}   # url path -> product record
+    cache = {path_of(c["url"]): c for c in prev.get("cache", []) if "issue" in c}   # url path -> product record
 
     print("Reading the product sitemap")
     urls = sitemap_urls()
@@ -312,7 +343,6 @@ def main():
         for u, p in pages_batch(todo, budget).items():
             if p:
                 p["checked"] = now
-                p["words"] = words(p["desc"])
                 cache[path_of(u)] = p
 
     live = {path_of(u) for u in urls}
@@ -330,17 +360,35 @@ def main():
             rank[(p.get("sku") or "").strip().upper()] = p["rank"]
             rank_url[path_of(p.get("url") or "")] = p["rank"]
 
+    # sentences that repeat across the catalogue (other templated shop text) are not product copy
+    fresh = [p for p in recs if "issue" not in p]
+    for p in fresh:
+        p["_s"] = sentences(p["desc"], p["name"])
+    common: set[str] = set()
+    if len(fresh) >= 1000:
+        cnt: dict[str, int] = {}
+        for p in fresh:
+            for x in set(p["_s"]):
+                cnt[x] = cnt.get(x, 0) + 1
+        lim = max(50, int(len(fresh) * 0.015))
+        common = {x for x, n in cnt.items() if n >= lim}
+        print(f"  {len(common)} sentences repeat on {lim}+ products, not counted")
+    for p in fresh:
+        c = content_text(p.pop("_s"), common)
+        p["words"], p["issue"] = issue_of(p["desc"], c, p["name"], a.thin)
+        p["raw_words"] = words(p["desc"])
+        p["excerpt"] = re.sub(r"\s+", " ", c)[:160]
+
     items, counts = [], {"missing": 0, "thin": 0, "same_as_title": 0}
     for p in recs:
-        w = p["words"] if "words" in p else words(p["desc"])
-        iss = issue_of(w, p["desc"], p["name"], a.thin)
+        iss = p["issue"]
         if not iss:
             continue
         counts[iss] += 1
         rk = rank.get(p["sku"].upper()) or rank_url.get(path_of(p["url"]))
         items.append({"name": p["name"], "sku": p["sku"], "brand": p["brand"], "price": p["price"],
-                      "url": p["url"], "words": w, "issue": iss, "rank": rk,
-                      "excerpt": p["desc"][:160]})
+                      "url": p["url"], "words": p["words"], "raw_words": p.get("raw_words"),
+                      "issue": iss, "rank": rk, "excerpt": p.get("excerpt", "")})
     items.sort(key=lambda i: (i["rank"] is None, i["rank"] or 0, i["words"], i["name"].lower()))
     cov = len(recs)
     out = {
@@ -349,6 +397,7 @@ def main():
         "gql_cursor": next_cursor if source == "graphql" else None,
         "complete": source == "graphql" and next_cursor is None,
         "thin_words": a.thin,
+        "counting": "description words, not counting the product name or Toolforce's standard delivery/brands paragraph",
         "total_products": len(urls) or cov,
         "checked_products": cov,
         "thin_total": len(items),
@@ -358,8 +407,8 @@ def main():
         # compact cache so the page fallback can work in batches across runs
         "cache": [] if (source == "graphql" and next_cursor is None) else [{"id": c.get("id"), "name": c["name"], "sku": c["sku"], "brand": c["brand"],
                    "price": c["price"], "url": c["url"],
-                   "words": c["words"] if "words" in c else words(c["desc"]),
-                   "desc": c["desc"] if words(c["desc"]) < a.thin else "",   # long ones: count only
+                   "words": c["words"], "raw_words": c.get("raw_words"), "issue": c["issue"],
+                   "excerpt": c.get("excerpt", ""), "desc": "",
                    "checked": c.get("checked", now)} for c in recs],
         "stats": {**STATS, "seconds": round(time.time() - t0)},
     }
