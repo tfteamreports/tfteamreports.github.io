@@ -73,7 +73,7 @@ SLUGS = {  # how shops name brand pages / categories
     "Ring": ["ring", "ring-automotive"],
 }
 JUNK = re.compile(r"gift\s*(card|voucher)|e-?voucher", re.I)
-FOR_SPLIT = re.compile(r"\b(?:for|fits?|suits?|to suit|use with|replaces?)\b", re.I)
+FOR_SPLIT = re.compile(r"\b(?:for|fits?|suits?|to suit|use with|replaces?|compatible)\b", re.I)
 THIRD_PARTY = re.compile(r"\b(to fit|suitable for|compatible with|for use with)\b", re.I)
 
 
@@ -104,15 +104,17 @@ def ok_code(c: str) -> bool:
         return False
     if re.fullmatch(r"\d{1,2}W\d{2}", n) or re.search(r"\dX\d+(\.\d+)?AH", c.upper()):
         return False
-    if re.fullmatch(r"(SET|KIT|PACK|PK|PCS|NO|SIZE|TYPE|GEN|MK)-?\d{1,3}", n):
-        return False  # "Set-13"
+    if re.fullmatch(r"(SET|KIT|PACK|PK|PCS|NO|SIZE|TYPE|GEN|MK)-?\d{1,3}(PC|PCS|PCE|PIECE)?", n):
+        return False  # "Set-13", "Set-40pc"
+    if re.fullmatch(r"T\d{3}[A-Z]{1,3}|S\d{3,4}(AF|BF|DF|EF|HF|PF|VF|BEF|CHF|EHM|HM|VFR)", n):
+        return False  # jigsaw / sabre blade shank types (T118A, S922EF): every brand uses them
     if re.fullmatch(r"\d+\.\d+", c) or re.fullmatch(r"(P-)?[A-Z]\d{4,6}", c.upper()):
         return False  # "1139.83" (a size); Caulfield's own page ids "g14938"
     if n.isdigit() and len(n) < 5:
         return False
     if re.match(r"^\d+(PCE|PCS?|PIECE|MMX?|CM|FT|LB|NM|IN|TPI|G|MTR?)\b", c.upper()) or "FT/LB" in c.upper():
         return False  # sizes and counts: "11pce", "184mmx", "50-300ft/lb"
-    if re.search(r"VOLT|INCH|TEETH|TRADE|ATB|TPI|PIECE|PACK|METRIC|LITRE|WATT|CORDLESS|BRUSHLESS", n):
+    if n[0].isdigit() and re.search(r"VOLT|INCH|TEETH|TRADE|ATB|TPI|PIECE|PACK|METRIC|LITRE|WATT|CORDLESS|BRUSHLESS", n):
         return False  # spec words glued to numbers: "18volt", "24ATB", "1/4inch"
     if re.match(r"^\d+V?X\d", n) or re.fullmatch(r"\d{1,3}[A-Z]+", n):
         return False  # dimensions "210x30x24T", "5pc"-like counts
@@ -124,7 +126,8 @@ def ok_code(c: str) -> bool:
 def key(c: str) -> str:
     """Normalised model code: no -XJ/-GB/-QW/-GB1/-XE region suffix, no DRA/SIP shop prefix."""
     # -0 / -0X: Milwaukee body only, without / with a case (M18VC2-0 = M18VC-2; M18FID3-0X ~ M18FID3-0)
-    c = re.sub(r"-(XJ|GB|QW|QZ|GB1|XE|0X?)$", "", (c or "").strip(), flags=re.I)
+    c = re.sub(r"\+0(X?)$", r"+-0\1", (c or "").strip())  # M18PRCDAB+0 = M18PRCDAB+-0
+    c = re.sub(r"-(XJ|GB|QW|QZ|GB1|XE|0X?)$", "", c, flags=re.I)
     c = re.sub(r"(?<=\d)(XJ|XE|QW|QZ)$", "", c, flags=re.I) if re.match(r"D[A-Z]{1,3}\d", c, re.I) else c  # DeWalt DCB183XJ
     n = norm(c)
     n = re.sub(r"^MIL(?=M1[28]|\d{7,})", "", n)  # Munster/Mallow put MIL before Milwaukee codes
@@ -453,7 +456,7 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
                     per.setdefault((rival, norm(c)), set()).add(re.sub(r"\W", "", it["title"].lower())[:60])
     common = {k for (r, k), ts in per.items() if len(ts) >= 3}
 
-    listings = []
+    listings, linked = [], {}
     for rival, items, _ in scans:
         for it in items:
             t = it["title"]
@@ -476,9 +479,16 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
             words = re.split(r"[\s,()|]+", t)
             glued = {key(w + c) for i, w in enumerate(words[:-1]) for c in main
                      if re.fullmatch(r"[A-Za-z0-9]{1,3}", w) and words[i + 1].strip(".-").upper() == c.upper()}
-            if (ks | glued) & tf_keys:
-                continue  # Toolforce lists it
+            hit = (ks | glued) & tf_keys
+            if hit:  # Toolforce lists it; its other codes here (article no.) are Toolforce's too
+                for k in ks - hit:
+                    linked.setdefault(k, set()).add(rival)
+                continue
             listings.append((rival, it, sorted(ks), main))
+    # an article no. that rivals print beside a code Toolforce lists (ToolGuy "4933478777 M18FPS55-0P")
+    # names the same product when at least two rivals pair them
+    tf_linked = {k for k, rs in linked.items() if len(rs) >= 2}
+    listings = [x for x in listings if not set(x[2]) & tf_linked]
     # group listings of the same product across rivals. Two codes are the same product
     # (model code + article no.) only when at least two rivals list them together, so a
     # one-off "M18CBS125 Bandsaw Blades 48390521" title doesn't merge blade and saw.
@@ -582,8 +592,20 @@ def pack_base(c: str) -> str | None:
     for pat, tag in ((MIL_PACK, "MIL"), (DW_PACK, "DW"), (MK_PACK, "MK")):
         m = pat.match(c)
         if m:
-            return f"{tag}:{m.group(1)}"
+            return f"{tag}:{norm(m.group(1))}"
+    m = re.fullmatch(r"([A-Z]{2,5}\d{2,5}[A-Z]?)BP", c)  # Sealey ...BP: blister / multi pack of the same part
+    if m:
+        return f"RAW:{m.group(1)}"
     return None
+
+
+def bare_bases(c: str) -> set[str]:
+    """Bases a Toolforce code with no pack part stands for (C18PCG/310C, ACX01)."""
+    c = re.sub(r"-(XJ|GB|QW|QZ|GB1|XE)$", "", (c or "").strip().upper())
+    out = {f"RAW:{norm(c)}"} if re.fullmatch(r"[A-Z]{2,5}\d{2,5}[A-Z]?", c) else set()
+    if re.match(r"(M12|M18|M28|M4|MX|L4|C12|C18|HD18|HD28)[A-Z]", c) and "-" not in c:
+        out.add(f"MIL:{norm(c)}")
+    return out
 
 
 def tf_families(products: list[dict]) -> dict[str, list[str]]:
@@ -591,9 +613,11 @@ def tf_families(products: list[dict]) -> dict[str, list[str]]:
     fam: dict[str, list[str]] = {}
     for p in products:
         sku = (p.get("sku") or "").strip()
-        for c in {sku, *name_codes(p.get("name") or "")}:
-            b = pack_base(c)
-            if b and sku not in fam.setdefault(b, []):
+        head = FOR_SPLIT.split(p.get("name") or "", maxsplit=1)[0]  # not "Sleeve for M12FCIWG3"
+        bases = {pack_base(c) for c in {sku, *name_codes(head)}} - {None}
+        bases |= bare_bases(sku) if re.search(r"[A-Za-z]", sku) else {b for c in name_codes(head) for b in bare_bases(c)}
+        for b in bases:
+            if sku not in fam.setdefault(b, []):
                 fam[b].append(sku)
     return fam
 
