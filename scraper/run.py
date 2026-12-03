@@ -191,6 +191,19 @@ def _storefront_items(url: str) -> list[dict]:
     return (data.get("search") or {}).get("products") or data.get("products") or []
 
 
+def tf_stock(p: dict):
+    """Toolforce's own stock from the storefront JSON already read: stock_level 0 =
+    'Out of Stock' on the product page, a number above 0 = in stock, null = stock
+    not tracked (sellable) unless the product has options (stock sits on variants: unknown)."""
+    lvl = p.get("stock_level")
+    if lvl is None:
+        return None if p.get("has_options") else True
+    try:
+        return float(lvl) > 0
+    except (TypeError, ValueError):
+        return None
+
+
 def _product_row(p: dict, rank) -> dict:
     price = ((p.get("price") or {}).get("with_tax") or {}).get("value")
     sku = (p.get("sku") or "").strip()
@@ -205,6 +218,7 @@ def _product_row(p: dict, rank) -> dict:
         "cost_ex_vat": None,
         "total_sold": None,
         "url": p.get("url", "").split("?")[0],
+        "tf_in_stock": tf_stock(p),
     }
 
 
@@ -288,6 +302,7 @@ def storefront_top_sellers() -> list[dict]:
                 "cost_ex_vat": None,
                 "total_sold": None,
                 "url": p.get("url", "").split("?")[0],
+                "tf_in_stock": tf_stock(p),
             })
             if len(out) >= n:
                 break
@@ -880,7 +895,7 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
     oos_cheaper = [c for c in found if c.get("in_stock") is False and p["price"] - c["price"] >= min_gap]
     hold = bool(oos_cheaper) and not undercut
     row = {
-        **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold")},
+        **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold", "tf_in_stock")},
         "pinned": bool(p.get("pinned")),
         "image": p.get("image") or prev_img.get(p["sku"]),
         "competitors": sorted(found, key=lambda c: c["price"]),
@@ -1028,6 +1043,7 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     now = dt.datetime.now(dt.timezone.utc)
     add_week_ago(rows, now.date())
     lost = lost_matches(rows, health, now)
+    tf_oos_since(rows, now)
     out = {
         "lost_matches": lost,
         "rival_health": health,
@@ -1048,6 +1064,23 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     (HIST / f"{now:%Y-%m-%d}.json").write_text(json.dumps(out, ensure_ascii=False))
     update_trend(out)
     print(f"Done: {out['summary']}")
+
+
+def tf_oos_since(rows: list[dict], now: dt.datetime) -> None:
+    """tf_oos_since_utc: when Toolforce first showed the product out of stock,
+    carried across checks from the last latest.json while it stays out."""
+    old = {}
+    latest = DATA / "latest.json"
+    if latest.exists():
+        try:
+            old = {r["sku"]: r.get("tf_oos_since_utc") for r in json.loads(latest.read_text()).get("products", [])}
+        except Exception as e:  # noqa: BLE001
+            print(f"tf_oos_since: {e}")
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    for r in rows:
+        r["tf_oos_since_utc"] = (old.get(r["sku"]) or stamp) if r.get("tf_in_stock") is False else None
+    n = sum(1 for r in rows if r.get("tf_in_stock") is False)
+    print(f"Toolforce stock: {n} out of stock, {sum(1 for r in rows if r.get('tf_in_stock') is None)} unknown, of {len(rows)}")
 
 
 def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list[dict]:
