@@ -12,6 +12,10 @@ toolforce.ie does not list at all.
    run.py matches: case, spaces, -XJ/-GB/-QW/-XE suffixes, DRA/SIP prefixes,
    config aliases) is a Toolforce SKU or appears in a Toolforce title.
    110V listings are keyed apart from 230/240V ones.
+   Same tool in another pack (body-only vs kit: M18FFN-0 / -502C, DHR242Z / DHR242RTJ,
+   DCD996N / DCD996P2) is not a gap: such rows are counted apart (pack_total) and listed
+   last with tf_pack = the Toolforce SKUs. Every row that would be listed is also looked
+   up in toolforce.ie's own search (the brand pages miss a few products) and dropped if found.
 4. Writes docs/data/gaps.json (encrypt with scraper/crypt.py before committing).
 
   python scraper/gaps.py                    all rivals
@@ -492,9 +496,10 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
     groups: dict[str, dict] = {}
     for rival, it, ks, main in listings:
         k = max(ks, key=lambda k: (len(support[k]), -ks.index(k)))  # the code most rivals use
-        g = groups.setdefault(find(k), {"listings": [], "codes": []})
+        g = groups.setdefault(find(k), {"listings": [], "codes": [], "first": []})
         g["listings"].append((rival, it))
         g["codes"] += main
+        g["first"].append(main[0])
     items = []
     for g in groups.values():
         best = {}  # one row per rival: in stock first, then cheapest
@@ -541,6 +546,8 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
             "min_price": round(min_price, 2),
             "avg_price": round(sum(r["price"] for r in rivals) / len(rivals), 2),
             "image": next((i["image"] for _, i in g["listings"] if i.get("image")), None),
+            "_codes": list(dict.fromkeys([code, *g["first"], *g["codes"]])),  # for the pack / site checks, not written out
+            "_first": list(dict.fromkeys(g["first"])),
         })
     items.sort(key=lambda x: (-x["rival_count"], -x["avg_price"]))  # most rivals, then dearest on average
     return items
@@ -559,12 +566,122 @@ def keep_items(items: list[dict]) -> list[dict]:
     return [items[n] for n in sorted(top)]
 
 
+# ------------------------------------------------ same tool, different pack
+# Body-only vs kit (Milwaukee M18FFN-0 / -502C, Makita DHR242Z / DHR242RTJ, DeWalt
+# DCD996N / DCD996P2) is the same tool in another pack: not a range gap. Those rows
+# are kept apart and flagged "Toolforce sells a different pack".
+MIL_PACK = re.compile(r"^((?:M12|M18|M28|M4|MX|L4|C12|C18|HD18|HD28)[A-Z0-9/]*?[A-Z0-9])-(\d{1,3}[A-Z]{0,3})$")
+DW_PACK = re.compile(r"^(DC[A-Z]{1,3}\d{3,4}[A-Z]?)(N|NT|NX|NJ|[PDMEHLTXY]\d|[PDMEHLTXY]\dT)$")
+MK_PACK = re.compile(r"^([DGB][A-Z]{1,4}\d{3,4}[A-Z]?)(Z|ZJ|ZK|ZX|ZU|[RS][A-Z]{1,2}[JEKX]?|PT2|PG2|RT2|J)$")
+
+
+def pack_base(c: str) -> str | None:
+    """The tool's model without its pack suffix, or None if the code has no pack part."""
+    c = re.sub(r"-(XJ|GB|QW|QZ|GB1|XE)$", "", (c or "").strip().upper())
+    c = re.sub(r"^MIL(?=M1[28])", "", re.sub(r"\s+", "", c))
+    for pat, tag in ((MIL_PACK, "MIL"), (DW_PACK, "DW"), (MK_PACK, "MK")):
+        m = pat.match(c)
+        if m:
+            return f"{tag}:{m.group(1)}"
+    return None
+
+
+def tf_families(products: list[dict]) -> dict[str, list[str]]:
+    """pack_base -> Toolforce SKUs of that tool (any pack)."""
+    fam: dict[str, list[str]] = {}
+    for p in products:
+        sku = (p.get("sku") or "").strip()
+        for c in {sku, *name_codes(p.get("name") or "")}:
+            b = pack_base(c)
+            if b and sku not in fam.setdefault(b, []):
+                fam[b].append(sku)
+    return fam
+
+
+def mark_pack(it: dict, fam: dict[str, list[str]]) -> None:
+    if v110(it["title"]):
+        return  # 110V is its own product
+    for c in [it["code"], *it["_first"]]:
+        b = pack_base(c)
+        if b and b in fam:
+            it["tf_pack"] = fam[b][:3]
+            return
+
+
+# ------------------------------------------------ toolforce.ie search check
+# The brand pages miss a few products (e.g. SIP09593 Fireball XD100 is on the site but not
+# on /brands/sip-industrial/), so every row that would be listed is also looked up in
+# toolforce.ie's own search before it is called a gap.
+def _same(code: str, brand: str, volt110: bool, sku: str, name: str) -> bool:
+    if v110(name) != volt110 and not (v110(name) and v240(name)):
+        return False
+    if key(sku) == key(code):
+        return True
+    head = FOR_SPLIT.split(name, maxsplit=1)[0]  # "Sleeve for M12FCIWG3" is not the M12FCIWG3
+    if not re.search(BRANDS[brand], name, re.I) and brand_of(title=name) not in (None, brand):
+        return False
+    nc = key(code)
+    return len(nc) >= 5 and nc in {key(t) for t in tokens(head)} | {key(t) for t in name_codes(head)}
+
+
+def site_check(it: dict) -> str:
+    """'listed', 'pack' (sets tf_pack) or 'gap', from toolforce.ie search for the row's codes."""
+    base = CFG["toolforce"]["base_url"].rstrip("/")
+    alt = [c for c in it["_first"] if re.search(r"[A-Z]", c.upper())]
+    qs = alt[:1] if it["code"].isdigit() and alt else [it["code"]]  # one search per row: the model code
+    for q in qs:
+        try:
+            h = get(f"{base}/search.php?search_query={quote(q)}").text
+        except Exception:  # noqa: BLE001
+            return "gap"
+        m = re.search(r'var BODL = JSON\.parse\("((?:[^"\\]|\\.)*)"\)', h)
+        if not m:
+            continue
+        found = ((json.loads(json.loads('"' + m.group(1) + '"')).get("search") or {}).get("products") or [])[:12]
+        for f in found:
+            sku, name = f.get("sku") or "", f.get("name") or ""
+            if any(_same(c, it["brand"], it["volt110"], sku, name) for c in {q, it["code"]}):
+                it["tf_listed"] = sku
+                return "listed"
+        if "tf_pack" not in it:
+            mark_pack(it, tf_families([{"sku": f.get("sku"), "name": f.get("name")} for f in found]))
+    return "pack" if it.get("tf_pack") else "gap"
+
+
+def select(items: list[dict], fam: dict[str, list[str]], check: bool = True) -> tuple[list, list, dict]:
+    """Rows to list: real gaps (top KEEP + each brand's top), each confirmed missing on
+    toolforce.ie search; then up to pack_keep 'different pack' rows."""
+    for it in items:
+        mark_pack(it, fam)
+    stats = {"site_checked": 0, "site_listed": 0, "site_pack": 0}
+    run.HOST_DELAY[run._host(CFG["toolforce"]["base_url"])] = 0.6  # our own site: shorter pause between searches
+    done: set[int] = set()
+    for _ in range(6):
+        real = [i for i in items if not i.get("tf_pack") and not i.get("tf_listed")]
+        kept = keep_items(real)
+        todo = [i for i in kept if id(i) not in done]
+        if not check or not todo:
+            break
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            res = list(ex.map(site_check, todo))
+        for i, r in zip(todo, res):
+            done.add(id(i))
+            stats["site_checked"] += 1
+            stats["site_listed"] += r == "listed"
+            stats["site_pack"] += r == "pack"
+        print(f"  toolforce.ie search: {len(todo)} rows checked, {res.count('listed')} listed, {res.count('pack')} other pack", flush=True)
+    real = [i for i in items if not i.get("tf_pack") and not i.get("tf_listed")]
+    packs = [i for i in items if i.get("tf_pack") and not i.get("tf_listed")]
+    return real, packs, stats
+
+
 def main():
     ap = argparse.ArgumentParser(description="Toolforce range gaps")
     ap.add_argument("--only", help="comma-separated rival names (test)")
     ap.add_argument("--max-pages", type=int, help="page cap per brand/rival (test)")
     ap.add_argument("--out", default=str(DATA / "gaps.json"))
     ap.add_argument("--scan-cache", help="(test) save/reuse the rival listings here")
+    ap.add_argument("--no-site-check", action="store_true", help="(test) skip the toolforce.ie search check")
     ap.add_argument("--tf-cache", help="(test) read/write the toolforce.ie code keys here instead of re-reading the site")
     a = ap.parse_args()
     t0 = time.time()
@@ -594,21 +711,28 @@ def main():
             cache.write_text(json.dumps(tf_products))
     tf_keys, tf_count = toolforce_keys(tf_products), len(tf_products)
     items = find_gaps(tf_keys, scans)
+    real, packs, stats = select(items, tf_families(tf_products), check=not a.no_site_check)
+    rows = keep_items(real) + packs[:int(GCFG.get("pack_keep", 60))]
+    for r in rows:
+        r.pop("_codes", None), r.pop("_first", None), r.pop("tf_listed", None)
     scanned = [{"name": n, "products": len(it), "status": st} for n, it, st in scans]
     scanned += [{"name": n, "products": 0, "status": "skipped: " + (r or "no catalogue reader")} for n, r in skip.items()]
     scanned += [{"name": n, "products": 0, "status": "skipped: no catalogue reader"} for n in unsupported]
     out = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "toolforce_products": tf_count,
-        "total_gaps": len(items),
+        "total_gaps": len(real),
+        "pack_total": len(packs),       # same tool, Toolforce sells another pack (body vs kit): not counted as gaps
+        "before_checks": len(items),
+        **stats,
         "minutes": round((time.time() - t0) / 60, 1),
-        "items": keep_items(items),
+        "items": rows,
         "rivals_scanned": scanned,
     }
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print(f"{len(items)} gaps ({len(out['items'])} kept) from {sum(len(i) for _, i, _ in scans)} rival listings "
+    print(f"{len(real)} gaps + {len(packs)} other-pack ({len(out['items'])} rows kept, {stats}) of {len(items)} from {sum(len(i) for _, i, _ in scans)} rival listings "
           f"in {(time.time() - t0) / 60:.1f} min -> {a.out}")
-    for it in items[:10]:
+    for it in real[:10]:
         print(f"  {it['rival_count']}  {it['code']:<20} €{it['min_price']:<9} {it['title'][:70]}")
 
 

@@ -439,6 +439,7 @@ rolling_always_top: 50
 gaps:
   keep: 300                # rows kept in docs/data/gaps.json (top by rivals selling)
   per_brand: 25            # plus each brand's top 25, so every brand shows in the filter
+  pack_keep: 60            # plus up to 60 "Toolforce sells a different pack" rows (body vs kit), listed last, not counted as gaps
   rival_minutes: 75        # stop reading one rival after this long (marked partial)
   skip:                    # rivals left out of the gaps scan, and why (3 Dec 2026)
     - name: Carey Tools
