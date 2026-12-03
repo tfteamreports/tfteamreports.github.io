@@ -487,7 +487,12 @@ bad_matches:
   - {competitor: Triace, sku: "DRA23722", url: "https://www.triace.ie/p/automotive-servicing/roadstart-12v-jump-starter-tyre-inflator-1200a/", why: "listing is a Sealey RoadStart RS1200TI, not Draper 23722"}
   - {competitor: The Tool Shed, sku: "DCS727N-XJ", url: "https://www.thetoolshed.ie/products/dewalt-dcs727t2-54v-xr-brushless-flexvolt-mitre-saw-kit-250mm-free-de7033-mitre-saw-workstation-copy", why: "listing is the saw bundled with a DE7033 mitre saw workstation"}
   - {competitor: Powertools Ireland, sku: "DWE7485-GB", url: "https://powertoolsireland.ie/products/dewalt-dwe7485-210mm-compact-table-saw-240v-de7400-rolling-stand", why: "listing includes the DE7400 rolling stand"}
-  - {competitor: Tool Source, sku: "DUN461WRT", url: "https://www.toolsource.ie/products/makita-dun461wrt-18v-lxt-460mm-pole-hedge-trimmer-kit", why: "scraped EUR 195 is the page's 'Bare Tool (DUN461W)' option; the kit option is EUR 330"}
+  - {competitor: Brooks, sku: "DHR171Z", url: "https://brooksonline.ie/makita-dhr171z-18v-brushless-17mm-hammer-drill-sds-bit-set", why: "listing is the drill bundled with an SDS bit set"}
+  - {competitor: THMP, sku: "MM20", url: "https://thmp.ie/products/sealey-mm20hv-8-function-digital-multimeter-with-thermocouple-hi-vis-green", why: "listing is MM20HV, the hi-vis version"}
+  - {competitor: DW Tool Shop, sku: "MM20", url: "https://www.dwtoolshop.com/en-ie/products/sealey-mm20hv-8-function-hi-vis-digital-multimeter-with-thermocouple", why: "listing is MM20HV, the hi-vis version"}
+  - {competitor: Tool Source, sku: "MM20", url: "https://www.toolsource.ie/products/sealey-mm20hv-8-function-digital-multimeter-thermocouple-hi-vis-green", why: "listing is MM20HV, the hi-vis version"}
+  - {competitor: Munster Auto, sku: "48223170", url: "https://munsterauto.ie/inkzall-fine-point-red-marker-5-pack-48223170/", why: "listing says 5 pack, ours is a single marker"}
+  - {competitor: Ray Grahams, sku: "DRA25832", url: "https://www.raygrahams.com/products/3131-draper-25832-14-standard-vertex-coupling-adaptors.aspx", why: "price is the page's pack-of-5 option (single option also on the page)"}
 
 # Rolling checks: top N best sellers checked at rivals every run, the rest one run in N (fewer requests, fewer blocks)
 rolling_every: 3
