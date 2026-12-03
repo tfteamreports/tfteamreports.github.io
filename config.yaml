@@ -461,6 +461,7 @@ drop_codes:
   M18FH-502X: [4-Mode]
 
 # Hand-checked wrong matches: this rival's listing is a different item, never use it.
+# Optional url: block only that listing (the rival's correct listing for the SKU still counts).
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
@@ -472,6 +473,7 @@ bad_matches:
   - {competitor: Keans, sku: "4932472222", why: "listing is DeWalt sanding sheets"}
   - {competitor: Mallow Tools, sku: "4932472222", why: "listing is a Triton sanding sleeve set"}
   - {competitor: Triace, sku: "4932472222", why: "listing is sanding belts"}
+  - {competitor: Munster Auto, sku: "M18FOPH-CSA", url: "https://munsterauto.ie/4932471329-3-8x254x1-1-replacement-saw-chain-to-fit-the-m18foph-csa-1pc/", why: "listing is a 4932471329 replacement saw chain (EUR 22.08, 30 Nov), not the chainsaw attachment"}
 
 # Rolling checks: top N best sellers checked at rivals every run, the rest one run in N (fewer requests, fewer blocks)
 rolling_every: 3
