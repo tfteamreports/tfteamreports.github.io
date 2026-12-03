@@ -1083,7 +1083,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     </div>
     <div class="lctl"><select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select><span class="tabsrt"></span></div>
     </div>
-    <input type="search" id="q" placeholder="Search this list: product or part number">
+    <input type="search" id="q" placeholder="Search this list: product or part number" hidden style="display:none">
     <span class="cfil" id="cfil" hidden></span>
     <button class="btn" id="csv" title="Spreadsheet of the rows shown, opens in Excel">Download spreadsheet</button>
     <button class="btn red" id="prt">Print / PDF report</button>
@@ -1822,7 +1822,7 @@ document.getElementById("csv").onclick = () => {
     if (!q) { gres.hidden = true; return; }
     hits = find(q); sel = -1;
     const list = hits.slice(0, 8).map((p, i) => `<div class="gitem" data-i="${i}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="gt"><div class="gn">${esc(p.name)}</div><div class="gk">${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</div></div><div class="gp"><b>${eur(p.price)}</b>${tag(p)}</div></div>`).join("");
-    gres.innerHTML = hits.length ? list + `<button class="gall" id="gall">Show all ${hits.length} in the product table ›</button>` : `<div class="gnone">Nothing in the top 100 matches "${esc(q)}".</div>`;
+    gres.innerHTML = hits.length ? list + `<button class="gall" id="gall">Show all ${hits.length} in the product table ›</button>` : `<div class="gnone">Nothing matches "${esc(q)}".</div>`;
     gres.hidden = false;
     const all = document.getElementById("gall"); if (all) all.onclick = toTable;
     gres.querySelectorAll(".gitem").forEach(el => el.onclick = () => pick(+el.dataset.i));
@@ -1836,7 +1836,7 @@ document.getElementById("csv").onclick = () => {
     render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"});
   }
   function mark(){ gres.querySelectorAll(".gitem").forEach((el, i) => el.classList.toggle("sel", i === sel)); }
-  let t; gq.addEventListener("input", () => { clearTimeout(t); t = setTimeout(show, 120); });
+  let t; gq.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { show(); const q = document.getElementById("q"); if (q) { q.value = gq.value.trim(); render(); } }, 150); });
   gq.addEventListener("focus", () => { if (gq.value.trim()) show(); });
   gq.addEventListener("keydown", e => {
     const n = Math.min(hits.length, 8);
