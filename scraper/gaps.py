@@ -110,6 +110,8 @@ def ok_code(c: str) -> bool:
         return False  # jigsaw / sabre blade shank types (T118A, S922EF): every brand uses them
     if re.fullmatch(r"\d+\.\d+", c) or re.fullmatch(r"(P-)?[A-Z]\d{4,6}", c.upper()):
         return False  # "1139.83" (a size); Caulfield's own page ids "g14938"
+    if re.match(r"(DIN|ISO|EN|BS|IP|DN|PN)\d+$", n) or re.fullmatch(r"(\d+(\.\d+)?(V|W|AH|MM|KG|NM|BAR|L|A)){2,}", n):
+        return False  # standards (DIN338) and ratings (750W/230V)
     if n.isdigit() and len(n) < 5:
         return False
     if re.match(r"^\d+(PCE|PCS?|PIECE|MMX?|CM|FT|LB|NM|IN|TPI|G|MTR?)\b", c.upper()) or "FT/LB" in c.upper():
@@ -131,6 +133,7 @@ def key(c: str) -> str:
     c = re.sub(r"(?<=\d)(XJ|XE|QW|QZ)$", "", c, flags=re.I) if re.match(r"D[A-Z]{1,3}\d", c, re.I) else c  # DeWalt DCB183XJ
     n = norm(c)
     n = re.sub(r"^MIL(?=M1[28]|\d{7,})", "", n)  # Munster/Mallow put MIL before Milwaukee codes
+    n = re.sub(r"^SEA(?=[A-Z]{1,4}\d)", "", n)  # and SEA before Sealey ones (SEABS101)
     return re.sub(r"^(DRA|SIP)(?=\d{4,}$)", "", n)  # MIL: Munster's prefix on Milwaukee article nos
 
 
@@ -199,14 +202,22 @@ def toolforce_keys(products: list[dict]) -> set[str]:
         # every code-like word in the title too ("exclude if Toolforce title contains the code")
         words = [norm(w) for w in re.split(r"[\s,/()|]+", name.replace("-", " ")) if norm(w)]
         ks |= {key(t) for t in tokens(name)} | {a + b for a, b in zip(words, words[1:])}
+        mine: set[str] = set()
         for k in ks:
             if len(k) >= 4:
-                keys |= vkeys(k, name)
+                mine |= vkeys(k, name)
                 if not v110(name):
-                    keys.add(k)
+                    mine.add(k)
                 if re.search(r"110V?$", k):  # the code itself says 110V (PC200SD110V) even if the title doesn't
-                    keys |= {k, k + "@110"}
+                    mine |= {k, k + "@110"}
+        b = brand_of(title=name) or next((b for b, pat in BRANDS.items() if re.search(rf"\b{pat}\b", name, re.I)), None)
+        keys |= {bk for k in mine for bk in ([bkey(k, b)] if b else [bkey(k, x) for x in BRANDS])}
     return keys
+
+
+def bkey(k: str, brand: str) -> str:
+    """Short all-digit codes (Draper 05781, SIP 05781) belong to one brand: key them with it."""
+    return f"{brand}#{k}" if re.fullmatch(r"\d{4,6}(@110)?", k) else k
 
 
 # ------------------------------------------------------------- rival readers
@@ -454,7 +465,9 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
             for c in it["codes"]:
                 if c and ok_code(c):
                     per.setdefault((rival, norm(c)), set()).add(re.sub(r"\W", "", it["title"].lower())[:60])
-    common = {k for (r, k), ts in per.items() if len(ts) >= 3}
+    # (but a code Toolforce lists is kept: Toolfix puts M18FPS55-0P on the saw and two rail bundles)
+    common = {k for (r, k), ts in per.items() if len(ts) >= 3
+              and not (re.fullmatch(r"[A-Z]+\d[A-Z0-9]{3,}", k) and key(k) in tf_keys)}
 
     listings, linked = [], {}
     for rival, items, _ in scans:
@@ -465,7 +478,8 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
             # codes after "for"/"fits" name the tool an accessory goes with ("Filter for M18VC2")
             parts = FOR_SPLIT.split(t, maxsplit=1)
             after = {norm(c) for c in name_codes(parts[-1])} - {norm(c) for c in name_codes(parts[0])} if len(parts) > 1 else set()
-            codes = [c for c in it["codes"] if c and ok_code(c) and norm(c) not in common and norm(c) not in after]
+            plus = re.findall(r"\b[A-Z][A-Z0-9]*\d[A-Z0-9]*\+-?0X?\b", t, re.I)  # M18PRCDAB+0 (name_codes skips the +)
+            codes = [c for c in [*it["codes"], *plus] if c and ok_code(c) and norm(c) not in common and norm(c) not in after]
             if not codes:
                 continue
             # main codes: the first two distinct ones (title codes later in a kit title are
@@ -479,7 +493,8 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
             words = re.split(r"[\s,()|]+", t)
             glued = {key(w + c) for i, w in enumerate(words[:-1]) for c in main
                      if re.fullmatch(r"[A-Za-z0-9]{1,3}", w) and words[i + 1].strip(".-").upper() == c.upper()}
-            hit = (ks | glued) & tf_keys
+            ks = {bkey(k, it["brand"]) for k in ks}
+            hit = (ks | {bkey(k, it["brand"]) for k in glued}) & tf_keys
             if hit:  # Toolforce lists it; its other codes here (article no.) are Toolforce's too
                 for k in ks - hit:
                     linked.setdefault(k, set()).add(rival)
