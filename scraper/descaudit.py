@@ -52,7 +52,7 @@ UA = ("Mozilla/5.0 (compatible; ToolforceDescAudit/1.0; "
       "+https://tfteamreports.github.io)")
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "en-IE,en;q=0.9"})
-STATS = {"requests": 0, "retries": 0, "failed": 0}
+STATS = {"requests": 0, "retries": 0, "failed": 0, "consec_failed": 0}
 
 
 def _crypt():
@@ -82,12 +82,14 @@ def fetch(url: str, method: str = "GET", tries: int = 10, timeout: int = 60, **k
             if r.status_code == 404:
                 return r
             if r.status_code < 400:
+                STATS["consec_failed"] = 0
                 return r
         except requests.RequestException:
             pass
         STATS["retries"] += 1
-        time.sleep(min(1.5 * (i + 1), 10) * random.uniform(0.8, 1.3))
+        time.sleep(min(3 * 2 ** i, 60) * random.uniform(1.0, 1.3))   # back off on 5xx: 3, 6, 12, 24, 48, 60 s
     STATS["failed"] += 1
+    STATS["consec_failed"] += 1
     return None
 
 
@@ -159,7 +161,7 @@ Q = """query($a:String){ site { products(first: 50, after: $a) {
 def storefront_token(urls: list[str]) -> str | None:
     """Product pages embed it (the home page does not)."""
     for u in (urls[:5] or []) + [f"{SITE}/"]:
-        r = fetch(u, tries=6)
+        r = fetch(u, tries=4)
         m = re.search(r"storefrontApiToken:\s*'([^']+)'", r.text) if r else None
         if m:
             return m.group(1)
@@ -182,7 +184,7 @@ def graphql_products(urls: list[str], cursor: str | None, deadline: float,
         if time.time() > deadline:
             print(f"  time budget reached after {n} GraphQL pages; next run carries on")
             return out, cur
-        r = fetch(GQL, "POST", tries=20, json={"query": Q, "variables": {"a": cur}}, headers=h)
+        r = fetch(GQL, "POST", tries=7, json={"query": Q, "variables": {"a": cur}}, headers=h)
         if r is None:
             print(f"  !! GraphQL page {n + 1} failed after retries; next run carries on")
             return (out or None), cur
@@ -207,7 +209,7 @@ def graphql_products(urls: list[str], cursor: str | None, deadline: float,
         cur = d["pageInfo"]["endCursor"]
         if limit_pages and n >= limit_pages:
             return out, cur
-        time.sleep(random.uniform(0.6, 1.2))
+        time.sleep(random.uniform(1.0, 1.5))   # >=1 s between requests
 
 
 # ------------------------------------------------------------- product page fallback
@@ -251,9 +253,9 @@ def pages_batch(urls: list[str], budget_s: float, workers: int = 2) -> dict[str,
     got, t0 = {}, time.time()
 
     def one(u):
-        if time.time() - t0 > budget_s:
+        if time.time() - t0 > budget_s or STATS["consec_failed"] >= 5:   # site keeps failing: stop, don't hammer
             return u, None, False
-        time.sleep(random.uniform(0.3, 0.8))
+        time.sleep(random.uniform(1.0, 1.5))
         return u, page_product(u), True
 
     with ThreadPoolExecutor(workers) as ex:
@@ -354,7 +356,7 @@ def main():
         "ranked_thin": sum(i["rank"] is not None for i in items),
         "items": items,
         # compact cache so the page fallback can work in batches across runs
-        "cache": [{"id": c.get("id"), "name": c["name"], "sku": c["sku"], "brand": c["brand"],
+        "cache": [] if (source == "graphql" and next_cursor is None) else [{"id": c.get("id"), "name": c["name"], "sku": c["sku"], "brand": c["brand"],
                    "price": c["price"], "url": c["url"],
                    "words": c["words"] if "words" in c else words(c["desc"]),
                    "desc": c["desc"] if words(c["desc"]) < a.thin else "",   # long ones: count only
