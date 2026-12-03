@@ -2495,7 +2495,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   function editLink(i){var u=editUrl(i);return u?'<a class="dsed" href="'+esc(u)+'" target="_blank" rel="noopener" title="Open in BigCommerce admin to edit the description">Edit</a>':""}
   function detail(i){
     var t=i.text!=null?i.text:(i.excerpt||""), f=function(x){return Number(x||0).toLocaleString("en-IE")};
-    var body2=i.issue==="missing"||!t?'<p class="none">No product copy: the description is empty or only Toolforce\u2019s standard delivery text.</p>':'<p>'+esc(t)+'</p>';
+    var body2=!t&&i.issue==="same_as_title"?'<p class="none">The description is just the product name: \u201c'+esc(i.name)+'\u201d.</p>':i.issue==="missing"||!t?'<p class="none">No product copy: the description is empty or only Toolforce\u2019s standard delivery text.</p>':'<p>'+esc(t)+'</p>';
     return '<tr class="dsxp" data-x="'+esc(key(i))+'"><td colspan="6"><div class="dspv"><h4>Current description (own copy, standard delivery text removed)</h4>'+body2+
       '<div class="dsmeta"><span><b>'+f(i.words)+'</b> word'+(i.words===1?'':'s')+' of own copy'+(i.raw_words!=null&&i.raw_words!==i.words?' \u00b7 '+f(i.raw_words)+' with the standard text':'')+'</span>'+
       '<a class="dslv" href="'+esc(i.url)+'" target="_blank" rel="noopener">View live page \u2197</a>'+editLink(i)+'</div></div></td></tr>';
