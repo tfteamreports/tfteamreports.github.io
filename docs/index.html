@@ -1613,8 +1613,8 @@ function render(){
 }
 
 function fmtT(t){ return t.toLocaleString("en-IE",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}); }
-function bigChart(pts){
-  const W = 640, H = 230, L = 56, R = 14, T = 14, B = 30;
+function bigChart(pts, W = 640){
+  const H = 230, L = 56, R = 14, T = 14, B = 30;
   const vals = pts.flatMap(p => [p[1], p[2]]).filter(v => v != null);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max((hi - lo) * .12, 2); lo -= pad; hi += pad;
   const ts = pts.map(p => parseTime(p[0]).getTime()), t0 = ts[0], t1 = ts[ts.length - 1] === t0 ? t0 + 1 : ts[ts.length - 1];
@@ -1622,68 +1622,118 @@ function bigChart(pts){
   const path = k => { let d = "", pen = false; pts.forEach((p,i) => { if (p[k] == null) { pen = false; return; } d += (pen ? "L" : "M") + x(ts[i]) + " " + y(p[k]); pen = true; }); return d; };
   let g = "";
   for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4;
-    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${+y(v) + 4}" text-anchor="end" font-size="11" fill="#777">€${v.toFixed(0)}</text>`; }
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${+y(v) + 4}" text-anchor="end" font-size="12" fill="#777">€${v.toFixed(0)}</text>`; }
   const lab = t => new Date(t).toLocaleString("en-IE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
-  g += `<text x="${L}" y="${H - 8}" font-size="11" fill="#777">${lab(t0)}</text><text x="${W - R}" y="${H - 8}" font-size="11" fill="#777" text-anchor="end">${lab(ts[ts.length - 1])}</text>`;
+  g += `<text x="${L}" y="${H - 8}" font-size="12" fill="#777">${lab(t0)}</text><text x="${W - R}" y="${H - 8}" font-size="12" fill="#777" text-anchor="end">${lab(ts[ts.length - 1])}</text>`;
   const last = pts[pts.length - 1], lx = x(ts[ts.length - 1]);
   const dots = (last[1] != null ? `<circle cx="${lx}" cy="${y(last[1])}" r="4" fill="#111"/>` : "") + (last[2] != null ? `<circle cx="${lx}" cy="${y(last[2])}" r="4" fill="#ff0000"/>` : "");
   return `<svg class="hchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}<path d="${path(2)}" fill="none" stroke="#ff0000" stroke-width="2.2" stroke-dasharray="5 3"/><path d="${path(1)}" fill="none" stroke="#111" stroke-width="2.4"/>${dots}</svg>`;
 }
-function openHistory(sku){
+// product popup in toolforce.ie product-page style (user 3 Dec): photo left, price + status right, rival table, history
+let PPBACK = "";
+function openHistory(sku, back){
   const p = data.products.find(x => x.sku === sku); if (!p) return;
+  PPBACK = back || "";
   const pts = (trend[sku] || []).filter(q => q[1] != null && !isNaN(parseTime(q[0])));
   const riv = pts.map(q => q[2]).filter(v => v != null), ours = pts.map(q => q[1]);
   const changes = ours.filter((v,i) => i && v !== ours[i - 1]).length;
   const ranks = pts.map(q => q[3]).filter(v => v != null);
-  const chip = (k, v, c="") => `<div class="hchip ${c}"><small>${k}</small><b>${v}</b></div>`;
-  const cs = p.competitors.slice().sort((a,b) => a.price - b.price).map(c => `<a class="hrow ${c.gap > 0.5 && c.in_stock !== false ? "cheaper" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener"><span>${esc(c.competitor)}${c.in_stock === false ? ' <em>out of stock</em>' : ''}</span><b>${eur(c.price)}</b></a>`).join("") || '<div class="hnone">Not found at any rival we check.</div>';
-  document.getElementById("hbody").innerHTML = `
-    <div class="hhead">${thumb(p)}<div><div class="eyebrow">${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</div><h3>${esc(p.name)}</h3></div></div>
-    <div class="hchips">
-      ${chip("Toolforce now", eur(p.price))}
-      ${chip("Cheapest rival", p.cheapest_price != null ? eur(p.cheapest_price) : "–", p.undercut ? "bad" : "")}
-      ${chip("Gap", p.gap_eur != null ? (p.gap_eur > 0 ? "−" + eur(p.gap_eur) : "+" + eur(-p.gap_eur)) : "–", p.undercut ? "bad" : "good")}
-      ${p.week_ago && p.week_ago.price != null ? chip("Toolforce " + wkDay(p.week_ago), eur(p.week_ago.price)) : ""}
-      ${p.week_ago && p.week_ago.cheapest_price != null ? chip("Cheapest rival " + wkDay(p.week_ago), eur(p.week_ago.cheapest_price)) : ""}
-      ${chip("Lowest seen", riv.length ? eur(Math.min(...riv)) : "–")}
-      ${chip("Our changes", changes)}
-      ${ranks.length > 1 ? chip("Rank", "#" + ranks[0] + " → #" + ranks[ranks.length - 1]) : ""}
+  const big = v => v == null ? "–" : "€ " + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const comps = (p.competitors || []).slice().sort((a,b) => a.price - b.price);
+  const inst = comps.filter(c => c.in_stock !== false && c.price != null);
+  const nCheaper = inst.filter(c => c.price < p.price - 0.5).length;
+  let stat;
+  if (!comps.length) stat = `<div class="ppst na">Only at Toolforce: not found at any rival we check</div>`;
+  else if (p.undercut) stat = `<div class="ppst bad"><b>Undercut:</b> ${nCheaper || 1} rival${(nCheaper || 1) === 1 ? "" : "s"} cheaper, cheapest ${esc(p.cheapest)} ${eur(p.cheapest_price)} (−${eur(p.gap_eur)})</div>`;
+  else if (p.hold) stat = `<div class="ppst na"><b>Hold price:</b> ${esc(p.hold_by)} is cheaper but out of stock</div>`;
+  else if (!inst.length) stat = `<div class="ppst na">Every rival is out of stock</div>`;
+  else if (p.gap_eur != null && p.gap_eur < -0.005) stat = `<div class="ppst good"><b>Toolforce cheapest</b> by ${eur(-p.gap_eur)}${p.cheapest ? ` (next: ${esc(p.cheapest)} ${eur(p.cheapest_price)})` : ""}</div>`;
+  else stat = `<div class="ppst na"><b>Level</b> with the cheapest rival${p.cheapest ? ` (${esc(p.cheapest)} ${eur(p.cheapest_price)})` : ""}</div>`;
+  const sg = suggP(p);
+  const w = p.week_ago, wk = w && w.price != null ? (() => { const d = p.price - w.price;
+    return `<div class="ppwk">Week ago (${esc(wkDay(w))}): Toolforce <b>${eur(w.price)}</b>${Math.abs(d) > 0.005 ? ` <span class="${d < 0 ? "dn" : "up"}">${d < 0 ? "▼" : "▲"} ${eur(Math.abs(d))}</span>` : " (same)"}${w.cheapest_price != null ? ` · cheapest rival <b>${eur(w.cheapest_price)}</b>` : ""}</div>`; })() : "";
+  const ed = bcEdit(p).replace('class="bced"', 'class="ppbtn ghost"').replace("Edit price ↗", "Edit price");
+  const diff = c => { const g = c.gap != null ? c.gap : p.price - c.price;
+    return g > 0.005 ? `<span class="ppd bad">−${eur(g)} cheaper</span>` : g < -0.005 ? `<span class="ppd">+${eur(-g)} dearer</span>` : `<span class="ppd">Same price</span>`; };
+  const rrow = (c, extra) => `<div class="pprr${c.in_stock === false ? " oos" : ""}"><span class="ppn">${rlogo(c.competitor)}<span>${esc(c.competitor)}${extra || ""}</span></span><b class="ppp">${eur(c.price)}</b>${diff(c)}<span class="pps ${c.in_stock === true ? "in" : ""}">${c.in_stock === false ? "Out of stock" : c.in_stock == null ? "Stock unknown" : "In stock"}</span>${c.url ? `<a class="ppv" href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>` : "<span></span>"}</div>`;
+  const sf = SFX.items && SFX.items[p.sku];
+  const sfr = sf ? rrow({competitor: "Screwfix", price: sf.price, url: sf.url, in_stock: null}, ` <small>checked weekly${SFX.checked ? " (" + esc(SFX.checked) + ")" : ""}</small>`) : "";
+  const rtab = comps.length || sf ? `<div class="pptab"><div class="pprr pphd"><span>Rival</span><span>Price</span><span>vs Toolforce</span><span>Stock</span><span></span></div>${comps.map(c => rrow(c)).join("")}${sfr}</div>` : '<div class="hnone">Not found at any rival we check.</div>';
+  const stt = (k, v) => `<div><small>${k}</small><b>${v}</b></div>`;
+  document.getElementById("hbody").innerHTML = `<div class="pp">
+    ${PPBACK ? `<button class="ppback" type="button">‹ Back to ${esc(PPBACK)}</button>` : ""}
+    <div class="pptop">
+      <div class="ppimg">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : ""}</div>
+      <div class="ppinfo">
+        ${p.brand ? `<div class="ppbrand">${esc(p.brand)}</div>` : ""}
+        <h3 class="ppname">${esc(p.name)}</h3>
+        <div class="ppmeta">Part number: <b>${esc(p.sku)}</b>${p.rank ? ` · <span class="pprk">#${p.rank} seller</span>` : p.pinned ? ` · <span class="pprk">Added by you</span>` : ""}</div>
+        <div class="ppprice">${big(p.price)}<small>Toolforce price</small></div>
+        ${stat}
+        ${sg != null ? `<div class="ppsug">Suggested: <b>${eur(sg)}</b> <small>just under ${esc(p.cheapest)}</small></div>` : ""}
+        ${wk}
+        <div class="ppnote">${chkTxt(p)}${soldTxt(p)}${ageTxt(p)}</div>
+        <div class="ppbtns"><a class="ppbtn" href="${esc(p.url)}" target="_blank" rel="noopener">View on toolforce.ie</a>${ed}</div>
+      </div>
     </div>
-    ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span><span class="hspan">${pts.length} checks since ${fmtT(parseTime(pts[0][0]))}</span></div>${bigChart(pts)}` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}
-    <h4>Rival prices now</h4><div class="hlist">${cs}</div>
-    <a class="hopen" href="${esc(p.url)}" target="_blank" rel="noopener">Open on toolforce.ie ↗</a>`;
+    <h4 class="pph">Rival prices <small>${comps.length} rival${comps.length === 1 ? "" : "s"}${sf ? " + Screwfix" : ""}, cheapest first</small></h4>
+    ${rtab}
+    <h4 class="pph">Price history${pts.length > 1 ? ` <small>${pts.length} checks since ${fmtT(parseTime(pts[0][0]))}</small>` : ""}</h4>
+    ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span></div>${bigChart(pts, innerWidth < 760 ? Math.max(300, innerWidth - 32) : 640)}` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}
+    <div class="ppstats">
+      ${stt("Lowest rival price seen", riv.length ? eur(Math.min(...riv)) : "–")}
+      ${stt("Toolforce price changes", changes)}
+      ${ranks.length > 1 ? stt("Best-seller rank", "#" + ranks[0] + " → #" + ranks[ranks.length - 1]) : stt("Best-seller rank", p.rank ? "#" + p.rank : "–")}
+    </div></div>`;
+  const bb = document.querySelector("#hbody .ppback"); if (bb) bb.onclick = () => openRival(PPBACK);
+  const hc = document.querySelector("#hmodal .hcard"); hc.classList.add("ppc"); hc.scrollTop = 0;
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
 }
 function openRival(name){
   const P = data.products, h = (data.rival_health || []).find(x => x.name === name);
-  const isSF = name === "Screwfix";
+  const isSF = name === "Screwfix", logo = rlogo(name);
   const rows = isSF ? sfRows() : P.map(p => ({p, c: p.competitors.find(c => c.competitor === name)})).filter(x => x.c);
   const cheaper = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock !== false).sort((a,b) => b.c.gap - a.c.gap);
-  const oos = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock === false).length;
-  const ours = rows.length - cheaper.length - oos;
+  const oosL = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock === false).sort((a,b) => b.c.gap - a.c.gap), oos = oosL.length;
+  const oursL = rows.filter(x => !(x.c.gap > 0.5)).sort((a,b) => a.c.gap - b.c.gap), ours = oursL.length;
   const tot = cheaper.reduce((s,x) => s + x.c.gap, 0);
-  const chip = (k, v, c="") => `<div class="hchip ${c}"><small>${k}</small><b>${v}</b></div>`;
-  const st = isSF ? "checked weekly (" + (SFX.checked || "") + ")" : h ? (h.status === "ok" ? "checked OK" : h.status === "partial" ? "partly checked" : "didn't respond") : "not checked";
-  const list = cheaper.map(({p, c}) => `<div class="rvrow">${thumb(p)}<div class="rvn"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</small></div><span class="rvp"><small>Toolforce</small>${eur(p.price)}</span><a class="rvp them" href="${esc(c.url)}" target="_blank" rel="noopener"><small>${rlogo(name)}${esc(name)} ↗</small>${eur(c.price)}</a><span class="gap bad">−${eur(c.gap)}</span></div>`).join("")
-    || `<div class="hnone">${esc(name)} isn't cheaper than Toolforce on anything right now.</div>`;
-  document.getElementById("hbody").innerHTML = `
-    <div class="hhead"><div><div class="eyebrow">Rival · ${isSF ? st : "site " + st.toLowerCase() + " on last check"}</div><h3 class="rvh">${rlogo(name).replace('class="rlogo"', 'class="rlogo big"')}${esc(name)}</h3></div></div>
-    <div class="hchips">
-      ${chip("Products shared", rows.length)}
-      ${chip("Cheaper than Toolforce", cheaper.length, cheaper.length ? "bad" : "good")}
-      ${chip("Toolforce cheaper or level", ours, "good")}
-      ${chip("Avg undercut", cheaper.length ? eur(tot / cheaper.length) : "–")}
-      ${chip("Biggest gap", cheaper.length ? eur(cheaper[0].c.gap) : "–", cheaper.length ? "bad" : "")}
+  const st = isSF ? "Checked weekly" + (SFX.checked ? " (" + SFX.checked + ")" : "") : h ? (h.status === "ok" ? "Site checked OK on last check" : h.status === "partial" ? "Site partly checked on last check" : "Site didn't respond on last check") : "Not checked";
+  const stc = isSF ? "na" : h ? (h.status === "ok" ? "good" : h.status === "partial" ? "warn" : "bad") : "na";
+  const host = (RDOM || {})[name];
+  const stt = (k, v, c="") => `<div class="${c}"><small>${k}</small><b>${v}</b></div>`;
+  const card = ({p, c}) => { const g = c.gap, cls = g > 0.5 ? "bad" : g < -0.005 ? "good" : "";
+    return `<div class="pprv${c.in_stock === false ? " oos" : ""}" data-sku="${esc(p.sku)}" title="Open product details">
+      <span class="pprvi">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}</span>
+      <div class="pprvn">${p.brand ? `<small class="ppbrand">${esc(p.brand)}</small>` : ""}<span class="pprvt">${esc(p.name)}</span><small>${esc(p.sku)}${p.rank ? " · #" + p.rank + " seller" : ""}${c.in_stock === false ? " · out of stock at " + esc(name) : ""}</small></div>
+      <div class="pprvp"><small>Toolforce</small><b>${eur(p.price)}</b><a href="${esc(p.url)}" target="_blank" rel="noopener">toolforce.ie ↗</a></div>
+      <div class="pprvp them ${cls}"><small>${esc(name)}</small><b>${eur(c.price)}</b>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}</div>
+      <span class="ppd ${cls}">${g > 0.005 ? "−" + eur(g) : g < -0.005 ? "+" + eur(-g) : "Level"}<small>${g > 0.5 ? "cheaper there" : g < -0.005 ? "Toolforce cheaper" : ""}</small></span>
+    </div>`; };
+  const SHOW = 12;
+  const sect = (t, L, cap) => L.length ? `<h4 class="pph">${t} <small>${L.length}</small></h4><div class="pprvl">${L.slice(0, cap || L.length).map(card).join("")}</div>${cap && L.length > cap ? `<div class="ppmore">+ ${L.length - cap} more in the list</div>` : ""}` : "";
+  document.getElementById("hbody").innerHTML = `<div class="pp">
+    <div class="pprh">${logo.replace('class="rlogo"', 'class="rlogo pplogo"')}<div><div class="ppbrand">Rival</div><h3 class="ppname">${esc(name)}</h3>
+      <div class="ppmeta"><span class="ppstp ${stc}">${esc(st)}</span>${host ? ` · <a href="https://${esc(host)}" target="_blank" rel="noopener">${esc(host.replace(/^www\./, ""))} ↗</a>` : ""}</div></div></div>
+    <div class="ppstats five">
+      ${stt("Products shared", rows.length)}
+      ${stt("Cheaper than Toolforce", cheaper.length, cheaper.length ? "bad" : "good")}
+      ${stt("Toolforce cheaper or level", ours, "good")}
+      ${stt("Avg undercut", cheaper.length ? eur(tot / cheaper.length) : "–")}
+      ${stt("Biggest gap", cheaper.length ? eur(cheaper[0].c.gap) : "–", cheaper.length ? "bad" : "")}
     </div>
-    ${oos ? `<p class="rvnote">${oos} more ${oos === 1 ? "is" : "are"} cheaper there but out of stock, so not counted.</p>` : ""}
-    <h4>Where ${esc(name)} is cheaper</h4><div class="hlist rvlist">${list}</div>
-    ${isSF ? `<p class="rvnote">Screwfix blocks automatic checks, so its prices are refreshed weekly rather than hourly and aren't counted in the undercut totals.</p>` : `<button class="hopen" id="rvtable">Show all ${rows.length} shared products in the table ›</button>`}`;
+    ${cheaper.length ? sect(`Where ${esc(name)} is cheaper`, cheaper) : `<div class="hnone">${esc(name)} isn't cheaper than Toolforce on anything in stock right now.</div>`}
+    ${sect("Cheaper there but out of stock (not counted)", oosL)}
+    ${sect("Toolforce cheaper or level", oursL, SHOW)}
+    ${isSF ? `<p class="rvnote">Screwfix blocks automatic checks, so its prices are refreshed weekly rather than hourly and aren't counted in the undercut totals.</p>` : `<div class="ppbtns"><button class="ppbtn" type="button" id="rvtable">Show all ${rows.length} in list</button></div>`}
+  </div>`;
+  document.querySelectorAll("#hbody .pprv").forEach(r => r.onclick = e => { if (e.target.closest("a")) return; openHistory(r.dataset.sku, name); });
   if (!isSF) document.getElementById("rvtable").onclick = () => {
     closeHistory(); comp = name;
     view = "all"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === "all"));
     document.querySelectorAll(".comp").forEach(x => x.classList.toggle("on", x.dataset.c === comp));
     render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"});
   };
+  const hc = document.querySelector("#hmodal .hcard"); hc.classList.add("ppc"); hc.scrollTop = 0;
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
 }
 document.addEventListener("click", e => { if (e.target.closest("a")) return; const r = e.target.closest("#insights .irow"); if (r) openHistory(r.dataset.sku); });
@@ -2056,6 +2106,7 @@ html.dark .gres{background:#14171b}html.dark .gchip{background:#23272e;color:#ee
 #gaps .rgp .thumb{width:48px;height:48px;flex:0 0 48px;border-radius:0;background:#fff;object-fit:contain}
 #gaps .rgt{font-weight:700;color:var(--ink);line-height:1.35}
 #gaps .rgc{display:block;font-size:12px;color:var(--mut);margin-top:3px;font-weight:600}
+#gaps .rgk{color:#b25e00}
 #gaps .rgv{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid var(--mut);font:700 12px Montserrat,sans-serif;color:var(--mut)}
 #gaps .rgn b{font-size:15px;color:var(--ink);margin-right:6px}
 #gaps .rgn a{color:var(--ink);text-decoration:none;border-bottom:1px solid #ff0000;font-weight:600;font-size:13px;line-height:1.9}
@@ -2092,7 +2143,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
     body.innerHTML=shown.length?shown.map(function(i){
       var cheap=i.rivals.filter(function(r){return r.in_stock!==false}); cheap=(cheap.length?cheap:i.rivals)[0];
       var names=i.rivals.map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" title="'+esc(r.name)+': '+eur(r.price)+(r.in_stock===false?' (out of stock)':'')+'">'+esc(r.name)+'</a>'+(r.in_stock===false?' <span class="rgo">(out of stock)</span>':'')}).join(", ");
-      return '<tr><td data-l="Product"><div class="rgp">'+(i.image?'<img class="thumb" loading="lazy" src="'+esc(i.image)+'" alt="" onerror="this.remove()">':'')+'<div><span class="rgt">'+esc(i.title)+'</span><span class="rgc">'+esc(i.code)+(i.volt110?'<span class="rgv">110V</span>':'')+'</span></div></div></td>'+
+      return '<tr><td data-l="Product"><div class="rgp">'+(i.image?'<img class="thumb" loading="lazy" src="'+esc(i.image)+'" alt="" onerror="this.remove()">':'')+'<div><span class="rgt">'+esc(i.title)+'</span><span class="rgc">'+esc(i.code)+(i.volt110?'<span class="rgv">110V</span>':'')+'</span>'+(i.tf_pack?'<span class="rgc rgk">Toolforce sells a different pack: '+esc(i.tf_pack.join(", "))+'</span>':'')+'</div></div></td>'+
         '<td data-l="Brand">'+esc(i.brand)+'</td>'+
         '<td data-l="Rivals" class="rgn"><b>'+i.rival_count+'</b>'+names+'</td>'+
         '<td data-l="Cheapest" class="num"><span class="rgpr">'+eur(cheap.price)+'<small>'+esc(cheap.name)+'</small></span></td></tr>';
@@ -2102,10 +2153,10 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
   tfGet("data/gaps.json",{cache:"no-cache"}).then(function(d){
     if(!d||!d.items||!d.items.length) return;
     D=d;
-    var bs={}; d.items.forEach(function(i){bs[i.brand]=(bs[i.brand]||0)+1});
+    var bs={}; d.items.forEach(function(i){if(!i.tf_pack)bs[i.brand]=(bs[i.brand]||0)+1});
     Object.keys(bs).sort().forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b+" ("+bs[b]+")";sel.appendChild(o)});
-    var n=d.total_gaps||d.items.length;
-    sub.textContent=n.toLocaleString("en-IE")+" products rivals sell that Toolforce doesn't"+(n>d.items.length?" (top "+d.items.length+" listed)":"")+" \u00b7 checked "+day(d.updated_utc);
+    var real=d.items.filter(function(i){return !i.tf_pack}).length, n=d.total_gaps||real, pk=d.pack_total||0;
+    sub.textContent=n.toLocaleString("en-IE")+" products rivals sell that Toolforce doesn't"+(n>real?" (top "+real+" listed)":"")+(pk?" \u00b7 "+pk.toLocaleString("en-IE")+" more where Toolforce sells a different pack (listed last)":"")+" \u00b7 checked "+day(d.updated_utc);
     sec.hidden=false; document.getElementById("navgaps").hidden=false;
     render();
   }).catch(function(){});
@@ -2152,6 +2203,100 @@ html.dark .gcard,html.dark .gchip{color:#eee}
 .gchips{gap:12px 16px;padding-left:6px}
 .gchip{height:42px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 10px;border-radius:4px;background:#f1f1f1;font:400 16px Inter,sans-serif}
 .gres .gall{width:calc(100% + 30px);height:43px;margin:21px 0 0;padding:0;border-radius:0;background:#148d44;color:#fff;font:700 16px Inter,sans-serif;text-transform:uppercase}
+</style>
+<style id="ppop">/* product + rival popups in toolforce.ie product-page style (3 Dec) */
+#hmodal .hcard.ppc{max-width:1100px;border-radius:0;border-top:0;padding:34px 36px 30px;font:400 15px/1.45 Inter,Karla,sans-serif;color:#222;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#hmodal .ppc .hx{top:12px;right:14px;font-size:32px;color:#222;z-index:2}
+.pp{font-family:Inter,Karla,sans-serif}
+@media screen and (min-width:1500px){#hmodal .hcard.ppc{max-height:calc(90vh / 1.1)}}
+@media screen and (min-width:1800px){#hmodal .hcard.ppc{max-height:calc(90vh / 1.18)}}
+.ppback{background:none;border:0;padding:0 0 14px;font:600 14px Inter,sans-serif;color:#222;cursor:pointer}.ppback:hover{text-decoration:underline}
+.pptop{display:grid;grid-template-columns:420px minmax(0,1fr);gap:40px;align-items:start}
+.ppimg{width:420px;height:420px;border:1px solid #e6e6e6;background:#fff;display:flex;align-items:center;justify-content:center}
+.ppimg img{width:100%;height:100%;object-fit:contain;padding:18px;box-sizing:border-box}
+.ppinfo{padding-right:30px;min-width:0}
+.ppbrand{font:700 13px/18px Inter,sans-serif;color:#111;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.ppname{margin:0 0 10px;font:600 26px/1.25 Inter,sans-serif;color:#111;letter-spacing:-.01em}
+.ppmeta{font-size:14px;color:#555;margin-bottom:18px}.ppmeta b{color:#111;font-weight:600}.ppmeta a{color:#111}
+.pprk{font-weight:600;color:#111}
+.ppprice{font:700 34px/1.1 Inter,sans-serif;color:#111;margin:0 0 14px;padding-top:16px;border-top:1px dotted #8c8c8c}
+.ppprice small{display:block;font:500 12px Inter,sans-serif;color:#666;margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.ppst{font-size:15px;line-height:1.4;padding:10px 14px;margin:0 0 10px;border-left:4px solid #999;background:#f4f4f4;color:#222}
+.ppst.bad{border-left-color:#ff0000;background:#fff0f0;color:#b00000}.ppst.bad b{color:#ff0000}
+.ppst.good{border-left-color:#148d44;background:#ecf7f0;color:#0f6b34}
+.ppsug{font-size:15px;color:#222;margin:0 0 6px}.ppsug b{font-size:17px}.ppsug small{font-size:13px;color:#666;margin-left:4px}
+.ppwk{font-size:14px;color:#444;margin:0 0 6px}.ppwk .dn{color:#148d44;font-weight:600}.ppwk .up{color:#444;font-weight:600}
+.ppnote{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 0}.ppnote:empty{display:none}.ppnote>span{font-size:12px!important}
+.ppbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ppbtn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;background:#148d44;color:#fff!important;border:0;border-radius:0;font:700 15px Inter,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;letter-spacing:.02em}
+.ppbtn:hover{background:#0f7537}
+.ppbtn.ghost{background:#fff;color:#111!important;border:1px solid #111}.ppbtn.ghost:hover{background:#f1f1f1}
+.pph{margin:34px 0 12px!important;padding-bottom:10px;border-bottom:1px dotted #8c8c8c;font:700 16px/20px Inter,sans-serif!important;text-transform:uppercase;letter-spacing:0!important;color:#111!important}
+.pph small{font:400 13px Inter,sans-serif;text-transform:none;color:#666;margin-left:8px}
+.pptab{border:1px solid #e6e6e6}
+.pprr{display:grid;grid-template-columns:minmax(0,1.6fr) 120px 160px 120px 70px;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #eee;font-size:15px}
+.pprr:last-child{border-bottom:0}
+.pprr.pphd{background:#f6f6f6;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#555;padding:9px 14px}
+.ppn{display:flex;align-items:center;min-width:0;font-weight:500;color:#111}.ppn>span:last-child{min-width:0}.ppn small{font-size:12px;color:#666;font-weight:400}
+.ppp{font-weight:700;color:#111}
+.ppd{font-size:14px;color:#444}.ppd.bad{color:#ff0000;font-weight:600}.ppd.good{color:#148d44;font-weight:600}
+.pps{font-size:13px;color:#777}.pps.in{color:#148d44;font-weight:500}
+.ppv{font-size:14px;font-weight:600;color:#111;text-align:right}
+.pprr.oos{background:#fafafa}.pprr.oos .ppn,.pprr.oos .ppp,.pprr.oos .ppd{color:#999;font-weight:400}
+.pp .hchart{height:250px}
+.pp .hlegend{font-size:13px}
+.ppstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e6e6e6;margin-top:16px}
+.ppstats.five{grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 0}
+.ppstats>div{padding:14px 16px;border-right:1px solid #e6e6e6}.ppstats>div:last-child{border-right:0}
+.ppstats small{display:block;font:500 12px Inter,sans-serif;color:#666;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.ppstats b{font:700 22px Inter,sans-serif;color:#111}
+.ppstats .bad b{color:#ff0000}.ppstats .good b{color:#148d44}
+.pprh{display:flex;align-items:center;gap:22px;padding-right:40px}
+.rlogo.pplogo{width:96px;height:96px;margin:0;font-size:40px}.rlogo.pplogo img{width:64px;height:64px}
+.pprh .ppname{margin-bottom:6px}.pprh .ppmeta{margin:0}
+.ppstp{display:inline-block;padding:3px 10px;font-size:13px;font-weight:600;background:#f1f1f1;color:#444}
+.ppstp.good{background:#ecf7f0;color:#0f6b34}.ppstp.warn{background:#fff6e0;color:#8a5a00}.ppstp.bad{background:#fff0f0;color:#c00000}
+.pprvl{border:1px solid #e6e6e6}
+.pprv{display:grid;grid-template-columns:72px minmax(0,1fr) 130px 150px 130px;gap:16px;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;cursor:pointer}
+.pprv:last-child{border-bottom:0}.pprv:hover{background:#fafafa}
+.pprvi{width:72px;height:72px;border:1px solid #eee;background:#fff;display:flex}.pprvi img{width:100%;height:100%;object-fit:contain}
+.pprvn{min-width:0}.pprvn .ppbrand{display:block;font-size:12px;margin:0 0 2px}
+.pprvt{display:block;font-size:15px;color:#111;line-height:1.35}.pprv:hover .pprvt{text-decoration:underline}
+.pprvn>small:last-child{display:block;font-size:12px;color:#666;margin-top:3px}
+.pprvp small{display:block;font-size:12px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pprvp b{display:block;font-size:17px;color:#111}
+.pprvp a{font-size:12px;color:#111;font-weight:500}
+.pprvp.them.bad b{color:#ff0000}
+.pprv .ppd{text-align:right;font-weight:700;font-size:16px}.pprv .ppd small{display:block;font-size:12px;font-weight:400;color:#666}
+.pprv.oos{opacity:.6}
+.ppmore{padding:10px 14px;font-size:13px;color:#666}
+.pp .rvnote{margin:16px 0 0;font-size:13px}
+.pp .hnone{font-size:15px;padding:16px 0 0}
+@media (max-width:1100px){.pptop{grid-template-columns:300px minmax(0,1fr);gap:26px}.ppimg{width:300px;height:300px}}
+@media (max-width:760px){
+  #hmodal.hmodal{padding:0;align-items:stretch}
+  #hmodal .hcard.ppc{max-width:none;height:100%;max-height:none;border-radius:0;padding:52px 16px 24px}
+  .pptop{grid-template-columns:1fr;gap:18px}.ppimg{width:100%;height:260px}.ppinfo{padding-right:0}
+  .ppname{font-size:21px}.ppprice{font-size:29px}.ppbtn{flex:1 1 100%}
+  .pprr{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;padding:10px 12px}
+  .pprr.pphd{display:none}.pprr .ppd{grid-column:1/2;grid-row:2}.pprr .pps{grid-column:2/3;grid-row:2;text-align:right}.pprr .ppv{grid-row:1/3;grid-column:3}
+  .ppstats,.ppstats.five{grid-template-columns:repeat(2,minmax(0,1fr))}.ppstats>div{border-bottom:1px solid #e6e6e6}.ppstats>div:last-child:nth-child(odd){grid-column:1/-1}.ppstats b{font-size:19px}
+  .pprh{gap:14px;padding-right:30px}.rlogo.pplogo{width:60px;height:60px;font-size:26px}.rlogo.pplogo img{width:40px;height:40px}
+  .pprv{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:start}.pprvi{width:56px;height:56px;grid-row:1/4}
+  .pprv .pprvn{grid-column:2/4}.pprv .pprvp{grid-column:2;grid-row:2}.pprv .pprvp.them{grid-column:3}.pprv .ppd{grid-column:2/4;grid-row:3;text-align:left}.pprv .ppd small{display:inline;margin-left:6px}
+  .pp .hchart{height:230px}
+}
+html.dark #hmodal .hcard.ppc{background:#16181c;color:#e6e6e6}
+html.dark .ppc .hx,html.dark .ppback,html.dark .ppbrand,html.dark .ppname,html.dark .ppmeta b,html.dark .ppmeta a,html.dark .pprk,html.dark .ppprice,html.dark .pph,html.dark .ppn,html.dark .ppp,html.dark .ppv,html.dark .ppstats b,html.dark .pprvt,html.dark .pprvp b,html.dark .pprvp a,html.dark .ppsug{color:#eee!important}
+html.dark .ppmeta,html.dark .ppwk,html.dark .ppd,html.dark .ppprice small,html.dark .pph small,html.dark .ppstats small,html.dark .pprvp small,html.dark .pprvn>small:last-child,html.dark .ppsug small,html.dark .ppmore{color:#aab0b8}
+html.dark .ppimg,html.dark .pprvi{background:#fff;border-color:#2c3037}
+html.dark .pptab,html.dark .pprvl,html.dark .ppstats,html.dark .ppstats>div,html.dark .pprr,html.dark .pprv{border-color:#2c3037}
+html.dark .pprr.pphd{background:#202329;color:#aab0b8}html.dark .pprr.oos{background:#1b1e23}html.dark .pprv:hover{background:#1f2227}
+html.dark .ppst{background:#202329;color:#ddd}html.dark .ppst.bad{background:#3b1717;color:#ffb3b3}html.dark .ppst.bad b{color:#ff6b6b}html.dark .ppst.good{background:#13301f;color:#7fe0a6}
+html.dark .ppd.bad,html.dark .pprvp.them.bad b,html.dark .ppstats .bad b{color:#ff6b6b!important}html.dark .ppd.good,html.dark .pps.in,html.dark .ppstats .good b,html.dark .ppwk .dn{color:#4fd383}
+html.dark .ppbtn.ghost{background:transparent;color:#eee!important;border-color:#888}
+html.dark .ppstp{background:#202329;color:#ccc}html.dark .ppstp.good{background:#13301f;color:#4fd383}html.dark .ppstp.warn{background:#3a2e10;color:#f2c25e}html.dark .ppstp.bad{background:#3b1717;color:#ff6b6b}
+html.dark .pph,html.dark .ppprice{border-color:#555}
+html.dark .pprr.oos .ppn,html.dark .pprr.oos .ppp,html.dark .pprr.oos .ppd{color:#7d838b!important}
 </style>
 </body>
 </html>
