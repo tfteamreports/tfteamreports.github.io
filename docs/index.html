@@ -1193,7 +1193,9 @@ const RLOGO_SQ = {
   "Joe McKenna": "https://abclive1.s3.amazonaws.com/b7886af3-8087-4415-be00-dc3388fdf76d/graphic/fav-ico.png",
   "ToolGuy": "https://abclive1.s3.amazonaws.com/ceb8a464-a675-476d-b54e-2dc2236b80b6/graphic/fav-ico.png",
   "Carey Tools": "https://www.careytools.com/custom/public/images/power-tools-1.png",
-  "Powertools Ireland": "https://powertoolsireland.ie/cdn/shop/files/ellie_logo_1_342x192.jpg?v=1729761635" };
+  "Powertools Ireland": "https://powertoolsireland.ie/cdn/shop/files/ellie_logo_1_342x192.jpg?v=1729761635",
+  "Brooks": "https://brooksonline.ie/media/favicon/stores/1/favicon.png",
+  "McMahons": "https://www.mcmahons.ie/static/version1796041922/frontend/mcmahons/default/en_GB/images/favicon/apple-touch-icon.png" };
 const RLOGO_FIX = Object.assign({}, RLOGO_SQ, {
   "Mallow Tools": "https://mallowtools.ie/cdn/shop/files/MT_full_colour_logo_757x200_7890a77a-5ce4-4b23-9082-187b1026d927_757x200.jpg?v=1719326487",
   "McQuillan Tools": "https://cdn11.bigcommerce.com/s-ezhe8/images/stencil/original/logo_1546614564__53180.original.original.jpg",
@@ -1201,7 +1203,9 @@ const RLOGO_FIX = Object.assign({}, RLOGO_SQ, {
   "Carey Tools": "https://www.careytools.com/custom/public/images/power-tools-hardware.png",
   "Joe McKenna": "https://abclive1.s3.amazonaws.com/b7886af3-8087-4415-be00-dc3388fdf76d/graphic/logo_joe_mckenna_christmas.png",
   "ToolGuy": "https://abclive1.s3.amazonaws.com/ceb8a464-a675-476d-b54e-2dc2236b80b6/graphic/toolguy_logo___6.png",
-  "Ray Grahams": "https://www.raygrahams.com/images/rays-logo.svg" });
+  "Ray Grahams": "https://www.raygrahams.com/images/rays-logo.svg",
+  "Brooks": "https://brooksonline.ie/media/logo/stores/1/brooks_logo.png",
+  "McMahons": "https://www.mcmahons.ie/media/og_image/stores/1/logo-blue.png" });
 // Rival prices cell: widest one-line entry (logo + full name + tag + price) sets the column minimum, so the grid drops to one column rather than cut a name
 function rivFit() { const R = document.getElementById("rows"); if (!R || matchMedia("(max-width:760px)").matches) return; let w = 0;
   R.querySelectorAll(".cplist .cp").forEach(cp => { if (!cp.offsetParent) return; let x = 0; [...cp.children].forEach(ch => { x += ch.classList.contains("pr") ? ch.scrollWidth : ch.tagName === "A" ? [...ch.children].reduce((s, k) => s + (k.classList.contains("cpnm") ? k.scrollWidth : k.offsetWidth + 6), 0) : ch.offsetWidth + 6; }); w = Math.max(w, x + 12); });
@@ -1354,7 +1358,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   // when rivals were first tracked, so their first appearance isn't read as a price cut
   const RIVAL_ADDS = [
     {t: Date.UTC(2026,10,30,20,25), n: ["McQuillan Tools","Triace","Joe McKenna","Caulfield Industrial","Toolequip","Tool Depot Ireland","Mallow Tools","Keans","Powertools Ireland"]},
-    {t: Date.UTC(2026,11,1,10,40), n: ["Tool Source"]}, {t: Date.UTC(2026,11,1,11,0), n: ["DW Tool Shop"]}, {t: Date.UTC(2026,11,1,11,28), n: ["MDS Tools"]}, {t: Date.UTC(2026,11,1,21,40), n: ["MicksGarage","Howden Tools"]}, {t: Date.UTC(2026,11,2,9,20), n: ["Ray Grahams"]}];
+    {t: Date.UTC(2026,11,1,10,40), n: ["Tool Source"]}, {t: Date.UTC(2026,11,1,11,0), n: ["DW Tool Shop"]}, {t: Date.UTC(2026,11,1,11,28), n: ["MDS Tools"]}, {t: Date.UTC(2026,11,1,21,40), n: ["MicksGarage","Howden Tools"]}, {t: Date.UTC(2026,11,2,9,20), n: ["Ray Grahams"]}, {t: Date.UTC(2026,11,3,14,35), n: ["Brooks","McMahons"]}];
   const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
     const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
     // how long it has been undercut: walk back through hourly checks while the cheapest rival stayed below Toolforce
