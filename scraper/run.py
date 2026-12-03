@@ -453,17 +453,20 @@ def url_map(comp: dict, product: dict):
     if not url:
         return None
     price = title = stock = None
+    info = ""
     for attempt in range(2):  # busy sites (Caulfield) sometimes send a page with no price: wait and try once more
         if attempt:
             time.sleep(5)
         try:
-            price, title, stock = product_page_price(get(url).text)
+            r = get(url)
+            price, title, stock = product_page_price(r.text)
+            info = f"(HTTP {r.status_code}, {len(r.text)} chars, final {r.url}, title {title[:60]!r})"
         except Exception as e:  # noqa: BLE001
             print(f"  {comp['name']}: {e}")
         if price is not None:
             break
     if price is None:
-        print(f"  {comp['name']}: no price on saved page {url}")
+        print(f"  {comp['name']}: no price on saved page {url} {info}")
         return None
     return {"price": inc_vat(price, comp["prices_include_vat"]), "url": url,
             "title": title, "in_stock": stock}
