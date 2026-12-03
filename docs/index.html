@@ -1148,13 +1148,42 @@ const wkTxt = p => { const w = p.week_ago; if (!w || w.price == null) return "";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // rival logos (user 3 Dec): site icon from each rival's own domain (taken from its product links), letter fallback
 let RDOM = null;
-const RLOGO_FIX = { // rivals the icon service has no icon for: their own site's logo
+// Sharp logos from each rival's own site (checked 3 Dec 2026, all HTTP 200 images). RLOGO_SQ: square icon for the small chips;
+// RLOGO_FIX: best source for the big popup header (wide logos are fine there). DuckDuckGo favicon is only the fallback.
+const RLOGO_SQ = {
+  "Toolequip": "https://toolequip.ie/wp-content/uploads/2024/05/cropped-favicon-round-v2-180x180.png",
+  "One Stop Motorshop": "https://onestopmotorshop.ie/cdn/shop/files/favicon_180x180.png?v=1743503081",
+  "THMP": "https://thmp.ie/cdn/shop/files/Untitled_design_3_180x180.png?v=1748520087",
+  "Caulfield Industrial": "https://abclive1caulfields.s3.amazonaws.com/32bda22a-2ec4-4965-9cac-b75e246468b0/graphic/fav_caulfield___1.png",
+  "DW Tool Shop": "https://www.dwtoolshop.com/cdn/shop/files/DWTlogo_180x180.png?v=1666108728",
+  "Keans": "https://www.keanscm.ie/cdn/shop/files/favicon_180x180.png?v=1615806757",
+  "MicksGarage": "https://www.micksgarage.com/assets/favicon/apple-touch-icon.png",
+  "Powertool": "https://abclive1.s3.amazonaws.com/b5c790ef-f5ea-4649-9ba0-58c3540439c2/graphic/fav_powertool.png",
+  "Screwfix": "https://www.screwfix.ie/fusionx/apple-touch-icon.png",
+  "The Tool Shed": "https://thetoolshed.ie/cdn/shop/files/White_Logo_1.png?crop=center&height=180&v=1728315761&width=180",
+  "Tool Depot Ireland": "https://www.tooldepotireland.ie/wp-content/uploads/2021/09/cropped-favicon-180x180.png",
+  "Toolfix": "https://abclive1.s3.amazonaws.com/ba4fdc02-95f0-404f-b8a3-89b350e83fa2/graphic/fav-icon.png",
+  "Triace": "https://www.triace.ie/wp-content/themes/triace-starter/img/favicon/favicon-180.png?v=1.10.218",
   "MDS Tools": "https://www.mdstools.ie/site/themes/mauricedoodysales.com/images/favicon.svg",
-  "Powertools Ireland": "https://powertoolsireland.ie/cdn/shop/files/ellie_logo_1_342x192.jpg?v=1729761635",
-  "Tool Depot Ireland": "https://www.tooldepotireland.ie/wp-content/uploads/2021/09/cropped-favicon-32x32.png" };
-const rlogo = n => { if (!RDOM) { RDOM = {Screwfix: "www.screwfix.ie"}; ((typeof data !== "undefined" && data && data.products) || []).forEach(p => (p.competitors || []).forEach(c => { if (!RDOM[c.competitor] && c.url) try { RDOM[c.competitor] = new URL(c.url).hostname; } catch (e) {} })); }
-  const h = RDOM[n], L = esc(String(n || "?").trim()[0] || "?"), src = RLOGO_FIX[n] || (h && `https://icons.duckduckgo.com/ip3/${h}.ico`);
-  return src ? `<span class="rlogo"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${L}'))"></span>` : `<span class="rlogo">${L}</span>`; };
+  "Tool Source": "https://www.toolsource.ie/cdn/shop/files/Untitled_design_38_180x180.png?v=1638296554",
+  "Mallow Tools": "https://mallowtools.ie/cdn/shop/files/favicon_85b6ba1a-00b2-4914-8ee2-abe5f517bea3_180x180.gif?v=1675726357",
+  "Munster Auto": "https://cdn11.bigcommerce.com/s-vket2sokmw/product_images/Untitled%20design%20%287%29.png?t=1728597783",
+  "Joe McKenna": "https://abclive1.s3.amazonaws.com/b7886af3-8087-4415-be00-dc3388fdf76d/graphic/fav-ico.png",
+  "ToolGuy": "https://abclive1.s3.amazonaws.com/ceb8a464-a675-476d-b54e-2dc2236b80b6/graphic/fav-ico.png",
+  "Carey Tools": "https://www.careytools.com/custom/public/images/power-tools-1.png",
+  "Powertools Ireland": "https://powertoolsireland.ie/cdn/shop/files/ellie_logo_1_342x192.jpg?v=1729761635" };
+const RLOGO_FIX = Object.assign({}, RLOGO_SQ, {
+  "Mallow Tools": "https://mallowtools.ie/cdn/shop/files/MT_full_colour_logo_757x200_7890a77a-5ce4-4b23-9082-187b1026d927_757x200.jpg?v=1719326487",
+  "McQuillan Tools": "https://cdn11.bigcommerce.com/s-ezhe8/images/stencil/original/logo_1546614564__53180.original.original.jpg",
+  "Munster Auto": "https://cdn11.bigcommerce.com/s-vket2sokmw/stencil/41becfc0-cbaa-013f-afa7-02220cf724a6/img/tms-logo-dark.png",
+  "Carey Tools": "https://www.careytools.com/custom/public/images/power-tools-hardware.png",
+  "Joe McKenna": "https://abclive1.s3.amazonaws.com/b7886af3-8087-4415-be00-dc3388fdf76d/graphic/logo_joe_mckenna_christmas.png",
+  "ToolGuy": "https://abclive1.s3.amazonaws.com/ceb8a464-a675-476d-b54e-2dc2236b80b6/graphic/toolguy_logo___6.png",
+  "Ray Grahams": "https://www.raygrahams.com/images/rays-logo.svg" });
+// rlogo(name, hide, big): hide = no letter fallback (Price check rows: a missing/broken logo just disappears); big = popup header source
+const rlogo = (n, hide, big) => { if (!RDOM) { RDOM = {Screwfix: "www.screwfix.ie"}; ((typeof data !== "undefined" && data && data.products) || []).forEach(p => (p.competitors || []).forEach(c => { if (!RDOM[c.competitor] && c.url) try { RDOM[c.competitor] = new URL(c.url).hostname; } catch (e) {} })); }
+  const h = RDOM[n], L = esc(String(n || "?").trim()[0] || "?"), src = (big ? RLOGO_FIX[n] : RLOGO_SQ[n]) || (h && `https://icons.duckduckgo.com/ip3/${h}.ico`);
+  return src ? `<span class="rlogo"><img src="${esc(src)}" alt="" loading="lazy" onerror="${hide ? "this.parentNode.remove()" : `this.replaceWith(document.createTextNode('${L}'))`}"></span>` : hide ? "" : `<span class="rlogo">${L}</span>`; };
 let trend = {}, SFX = {};
 const sfxP = tfGet("data/screwfix.json", {cache: "no-cache"}).then(j => { SFX = j || {}; }).catch(() => {});
 const trendP = tfGet("data/trend.json", {cache: "no-cache"}).then(t => { trend = t || {}; }).catch(() => {});
@@ -1593,10 +1622,10 @@ function render(){
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
       const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
-      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.competitor)}</a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
+      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
     }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button">Show all ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
     const sf = SFX.items && SFX.items[p.sku];
-    const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">Screwfix</a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
+    const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">${rlogo("Screwfix", 1)}<span class="cpnm">Screwfix</span></a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
       : (SFX.missing || []).includes(p.sku) ? `<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span>`
       : `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
@@ -1693,7 +1722,7 @@ function openHistory(sku, back){
 }
 function openRival(name){
   const P = data.products, h = (data.rival_health || []).find(x => x.name === name);
-  const isSF = name === "Screwfix", logo = rlogo(name);
+  const isSF = name === "Screwfix", logo = rlogo(name, 0, 1);
   const rows = isSF ? sfRows() : P.map(p => ({p, c: p.competitors.find(c => c.competitor === name)})).filter(x => x.c);
   const cheaper = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock !== false).sort((a,b) => b.c.gap - a.c.gap);
   const oosL = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock === false).sort((a,b) => b.c.gap - a.c.gap), oos = oosL.length;
@@ -2072,7 +2101,7 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 <style id="lbcss">.crow .cb small.pc{font-size:12px;color:var(--mut,#777);margin-left:6px;min-width:34px;display:inline-block;text-align:right}.crow.zero{opacity:.5}</style>
 <style id="qrcss">.qres{flex-basis:100%;font-size:13px;color:var(--mut,#666);padding:4px 2px 0}.qres b{color:var(--ink,#111)}.qres button{border:0;background:none;color:#ff0000;font:600 13px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:0}</style>
 <style id="grivcss">.gitem .ph.rv{display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:700 13px Montserrat,sans-serif}</style>
-<style id="rlogocss">.rlogo{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;vertical-align:middle;background:#fff;border:1px solid #e2e2e2;font:700 11px Montserrat,sans-serif;color:#000;flex:none;overflow:hidden}.rlogo img{width:16px;height:16px;object-fit:contain}.rlogo.big{width:38px;height:38px;margin:0}.rlogo.big img{width:26px;height:26px}html.dark .rlogo{border-color:#444}.rvh{display:flex;align-items:center;gap:12px}.rvp.them small .rlogo{width:16px;height:16px;margin-right:5px}.rvp.them small .rlogo img{width:12px;height:12px}</style>
+<style id="rlogocss">.rlogo{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;vertical-align:middle;background:#fff;border:1px solid #e2e2e2;font:700 11px Montserrat,sans-serif;color:#000;flex:none;overflow:hidden}.rlogo img{width:16px;height:16px;object-fit:contain;image-rendering:auto}.rlogo.big{width:38px;height:38px;margin:0}.rlogo.big img{width:26px;height:26px}html.dark .rlogo{border-color:#444}.cp>a{display:inline-flex;align-items:center;min-width:0}.cp>a .cpnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cp .rlogo{width:18px;height:18px;margin-right:6px;padding:1px;box-sizing:border-box}.cp .rlogo img{width:14px;height:14px}.rvh{display:flex;align-items:center;gap:12px}.rvp.them small .rlogo{width:16px;height:16px;margin-right:5px}.rvp.them small .rlogo img{width:12px;height:12px}</style>
 <style id="gsearch2">
 .gres{max-height:min(78vh,760px);border-radius:0;border:0;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .gcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding:18px 22px 10px}
@@ -2254,7 +2283,7 @@ html.dark .gcard,html.dark .gchip{color:#eee}
 .ppstats b{font:700 22px Inter,sans-serif;color:#111}
 .ppstats .bad b{color:#ff0000}.ppstats .good b{color:#148d44}
 .pprh{display:flex;align-items:center;gap:22px;padding-right:40px}
-.rlogo.pplogo{width:96px;height:96px;margin:0;font-size:40px}.rlogo.pplogo img{width:64px;height:64px}
+.rlogo.pplogo{width:96px;height:96px;margin:0;font-size:40px;padding:6px;box-sizing:border-box}.rlogo.pplogo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 .pprh .ppname{margin-bottom:6px}.pprh .ppmeta{margin:0}
 .ppstp{display:inline-block;padding:3px 10px;font-size:13px;font-weight:600;background:#f1f1f1;color:#444}
 .ppstp.good{background:#ecf7f0;color:#0f6b34}.ppstp.warn{background:#fff6e0;color:#8a5a00}.ppstp.bad{background:#fff0f0;color:#c00000}
@@ -2282,7 +2311,7 @@ html.dark .gcard,html.dark .gchip{color:#eee}
   .pprr{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;padding:10px 12px}
   .pprr.pphd{display:none}.pprr .ppd{grid-column:1/2;grid-row:2}.pprr .pps{grid-column:2/3;grid-row:2;text-align:right}.pprr .ppv{grid-row:1/3;grid-column:3}
   .ppstats,.ppstats.five{grid-template-columns:repeat(2,minmax(0,1fr))}.ppstats>div{border-bottom:1px solid #e6e6e6}.ppstats>div:last-child:nth-child(odd){grid-column:1/-1}.ppstats b{font-size:19px}
-  .pprh{gap:14px;padding-right:30px}.rlogo.pplogo{width:60px;height:60px;font-size:26px}.rlogo.pplogo img{width:40px;height:40px}
+  .pprh{gap:14px;padding-right:30px}.rlogo.pplogo{width:60px;height:60px;font-size:26px;padding:4px}
   .pprv{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:start}.pprvi{width:56px;height:56px;grid-row:1/4}
   .pprv .pprvn{grid-column:2/4}.pprv .pprvp{grid-column:2;grid-row:2}.pprv .pprvp.them{grid-column:3}.pprv .ppd{grid-column:2/4;grid-row:3;text-align:left}.pprv .ppd small{display:inline;margin-left:6px}
   .pp .hchart{height:230px}
