@@ -1014,7 +1014,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
   </div>
 </div></div>
-  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Price check</a><a href="#rivals">Rivals</a><a href="#gaps" id="navgaps" hidden>Range gaps</a><a href="#descs" id="navdescs" hidden>Thin descriptions</a><a href="#trends">Trends</a></div></nav>
+  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Price check</a><a href="#rivals">Rivals</a><a href="#stockw" id="navstock" hidden>Stock watch</a><a href="#gaps" id="navgaps" hidden>Range gaps</a><a href="#descs" id="navdescs" hidden>Thin descriptions</a><a href="#trends">Trends</a></div></nav>
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
 <div class="stalew" id="stalew" role="status" hidden></div>
@@ -1057,6 +1057,17 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <div class="rivwarn" id="rivwarn" hidden></div>
     <section class="comps" id="comps"></section>
     <details class="lostm" id="lostm" hidden style="margin-top:14px"></details>
+  </section>
+  <section class="sec" id="stockw" hidden>
+    <div class="sech"><h2>Stock watch</h2><p id="stocksub"></p></div>
+    <div class="card rgcard">
+      <table>
+        <thead><tr><th>Product</th><th>SKU</th><th>Out since</th><th>Rivals in stock</th><th class="num">Toolforce price</th></tr></thead>
+        <tbody id="stockrows"></tbody>
+      </table>
+      <div class="lend"><button class="tab more" type="button" id="stockmore" hidden></button></div>
+      <details class="swtail" id="stocktail" hidden><summary></summary><div class="swlist" id="stocktl"></div></details>
+    </div>
   </section>
   <section class="sec" id="gaps" hidden>
     <div class="sech"><h2>Range gaps</h2><p id="gapsub"></p></div>
@@ -2443,6 +2454,99 @@ html.dark #descs .dsi.same_as_title{color:#f0a24a}
   }).catch(function(){});
   sel.onchange=function(){LIM=20;render()};
   more.onclick=function(){LIM+=20;render()};
+})();
+</script>
+<style id="stockcss">
+/* Stock watch (3 Dec): tracked products out of stock at toolforce.ie that a rival has in stock */
+#stockw[hidden],#navstock[hidden]{display:none!important}
+#stockw table th{color:#fff!important}
+#stockw .rgcard{border-radius:0!important;box-shadow:none!important;border:1px solid var(--line)!important;overflow:visible}
+#stockw td{font-family:Montserrat,Arial,sans-serif;font-size:13px;vertical-align:top}
+#stockw tbody tr{cursor:pointer}
+#stockw tbody tr:hover td{background:rgba(255,0,0,.04)}
+#stockw .swp{display:flex;gap:12px;align-items:flex-start}
+#stockw .swp .thumb{width:48px;height:48px;flex:0 0 48px;border-radius:0;background:#fff;object-fit:contain}
+#stockw .swn{color:var(--ink);font-weight:700;text-decoration:none;line-height:1.35;border-bottom:1px solid transparent}
+#stockw .swn:hover{color:#ff0000;border-bottom-color:#ff0000}
+#stockw .dsr{display:inline-block;margin-right:6px;padding:1px 5px;background:#111;color:#fff;font:700 12px Montserrat,sans-serif}
+#stockw .swo{display:inline-block;margin-top:5px;padding:1px 6px;background:#ff0000;color:#fff;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+#stockw .dsk{font-weight:600;white-space:nowrap}
+#stockw .swd{white-space:nowrap;font-weight:600}
+#stockw .swd small{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-top:2px}
+#stockw .swr b{font-size:15px;color:var(--ink);margin-right:6px}
+#stockw .swr .swc{display:flex;align-items:center;margin-top:4px;font-weight:600;font-size:13px;color:var(--ink);text-decoration:none}
+#stockw .swr a.swc:hover{color:#ff0000}
+#stockw .swr .swc em{font-style:normal;font-weight:800;margin-left:6px}
+#stockw .swr small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+#stockw td.num{text-align:right;white-space:nowrap;font-weight:800;font-size:15px;color:var(--ink)}
+#stockw td.num small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:3px}
+#stockw .lend{display:flex;justify-content:center;padding:14px}
+#stockw .lend .tab{border-radius:0;border:1px solid var(--red);background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer}
+#stockw .lend .tab:hover{background:#111;color:#fff;border-color:#111}
+#stockw .lend .tab[hidden]{display:none}
+#stockw .rgnone{padding:30px 20px;text-align:center;color:var(--mut);font:600 13px Montserrat,sans-serif}
+#stockw .swtail{border-top:1px solid var(--line);padding:0 14px 12px;font-family:Montserrat,Arial,sans-serif}
+#stockw .swtail[hidden]{display:none}
+#stockw .swtail summary{cursor:pointer;padding:12px 0 0;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+#stockw .swlist{opacity:.75;margin-top:8px}
+#stockw .swlist div{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-bottom:1px dotted var(--line);font-size:13px;cursor:pointer}
+#stockw .swlist div span{min-width:0}
+#stockw .swlist div small{font-size:12px;color:var(--mut);white-space:nowrap}
+html.dark #stockw .rgcard{border-color:#333!important}
+html.dark #stockw .swn,html.dark #stockw .swr .swc,html.dark #stockw td.num,html.dark #stockw .swr b{color:#ececec}
+html.dark #stockw .swn:hover,html.dark #stockw .swr a.swc:hover{color:#ff6b6b}
+html.dark #stockw .dsr{background:#ececec;color:#111}
+html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
+@media (max-width:760px){#stockw td.num{text-align:left}#stockw .swp .thumb{width:40px;height:40px;flex-basis:40px}#stockw td[data-l]::before{display:block;width:auto;margin-bottom:3px}#stockw td[data-l="Product"]::before{display:none}#stockw tbody tr{display:block;padding:10px 0;border-bottom:2px solid var(--line)}#stockw td[data-l]{padding:5px 12px}}
+@media print{#stockw .lend,#stockw .swtail{display:none!important}}
+</style>
+<script>
+/* Stock watch: p.tf_in_stock / p.tf_oos_since_utc from latest.json (scraper/run.py, Toolforce storefront stock_level) */
+(function(){
+  var sec=document.getElementById("stockw"); if(!sec) return;
+  var body=document.getElementById("stockrows"), more=document.getElementById("stockmore"), sub=document.getElementById("stocksub"), tail=document.getElementById("stocktail"), tl=document.getElementById("stocktl");
+  var R=[], LIM=20;
+  function e(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function eur(v){return v==null?"\u2013":"\u20ac"+Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(x){return ""}}
+  function ago(u){var h=(Date.now()-new Date(u))/36e5; if(!(h>=0)) return ""; if(h<1) return "under an hour"; if(h<48) return Math.round(h)+" h"; return Math.round(h/24)+" days"}
+  function img(u){return String(u||"").replace("/stencil/160x160/","/stencil/320x320/")}
+  function live(p){return (p.competitors||[]).filter(function(c){return c.in_stock!==false&&c.price!=null}).sort(function(a,b){return a.price-b.price})}
+  function logo(n){try{return rlogo(n,true)}catch(x){return ""}}
+  function render(){
+    var shown=R.slice(0,LIM);
+    body.innerHTML=shown.length?shown.map(function(p){
+      var L=live(p), c=L[0], d=c?p.price-c.price:null;
+      return '<tr data-sku="'+e(p.sku)+'"><td data-l="Product"><div class="swp">'+(p.image?'<img class="thumb" src="'+e(img(p.image))+'" alt="" loading="lazy">':'')+'<div>'+
+        (p.rank?'<span class="dsr" title="Best-seller rank">#'+p.rank+'</span>':'')+'<a class="swn" href="'+e(p.url)+'" target="_blank" rel="noopener">'+e(p.name)+'</a><br><span class="swo">Out of stock</span></div></div></td>'+
+        '<td data-l="SKU" class="dsk">'+e(p.sku)+'</td>'+
+        '<td data-l="Out since" class="swd">'+(p.tf_oos_since_utc?day(p.tf_oos_since_utc)+'<small>for '+ago(p.tf_oos_since_utc)+'</small>':'\u2013')+'</td>'+
+        '<td data-l="Rivals in stock" class="swr"><b>'+L.length+'</b>'+(L.length===1?'rival':'rivals')+
+          (c?'<a class="swc" href="'+e(c.url||"#")+'" target="_blank" rel="noopener">'+logo(c.competitor)+e(c.competitor)+'<em>'+eur(c.price)+'</em></a><small>cheapest in stock'+(d!=null&&Math.abs(d)>=0.01?', '+eur(Math.abs(d))+(d>0?' below':' above')+' Toolforce':'')+'</small>':'')+'</td>'+
+        '<td data-l="Toolforce price" class="num">'+eur(p.price)+'</td></tr>';
+    }).join(""):'<tr><td colspan="5" class="rgnone">No tracked best seller is out of stock at Toolforce while a rival has it.</td></tr>';
+    var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" in all)";
+  }
+  function build(d){
+    var P=(d&&d.products)||[]; if(!P.some(function(p){return "tf_in_stock" in p})) return; /* field not in this data yet */
+    var oos=P.filter(function(p){return p.tf_in_stock===false});
+    var rk=function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))};
+    R=oos.filter(function(p){return live(p).length}).sort(function(a,b){return rk(a,b)||(live(b).length-live(a).length)||String(a.name).localeCompare(String(b.name))});
+    var T=oos.filter(function(p){return !live(p).length}).sort(rk);
+    sub.textContent=oos.length+" best seller"+(oos.length===1?"":"s")+" out of stock at Toolforce, "+R.length+" of them in stock at a rival \u00b7 of "+P.length+" tracked \u00b7 best sellers first \u00b7 click a row for its prices";
+    tail.hidden=!T.length;
+    tail.querySelector("summary").textContent=T.length+" more out of stock, no rival has them in stock";
+    tl.innerHTML=T.map(function(p){return '<div data-sku="'+e(p.sku)+'"><span>'+(p.rank?'#'+p.rank+' ':'')+e(p.name)+'</span><small>'+e(p.sku)+(p.tf_oos_since_utc?' \u00b7 since '+day(p.tf_oos_since_utc):'')+'</small></div>'}).join("");
+    sec.hidden=false; document.getElementById("navstock").hidden=false;
+    render();
+  }
+  function open(ev){if(ev.target.closest("a"))return;var r=ev.target.closest("[data-sku]");if(r&&typeof openHistory==="function")openHistory(r.dataset.sku)}
+  body.addEventListener("click",open); tl.addEventListener("click",open);
+  more.onclick=function(){LIM+=20;render()};
+  var n=0,t=setInterval(function(){ /* wait for the Price check data (global `data`) instead of decrypting latest.json twice */
+    var d=null; try{d=(typeof data!=="undefined")?data:null}catch(x){}
+    if(d&&d.products){clearInterval(t);build(d)} else if(++n>240) clearInterval(t);
+  },500);
 })();
 </script>
 </body>
