@@ -1144,7 +1144,7 @@ const ageTxt = p => { const t = p.rivals_checked_utc && Date.parse(p.rivals_chec
   const m = Math.round((Date.now() - t) / 60000); if (m < 50) return "";
   return `<span class="agotxt" title="Rival prices are re-checked every few hours">Rival prices from ${m < 90 ? "1h" : Math.round(m / 60) + "h"} ago</span>`; };
 const wkTxt = p => { const w = p.week_ago; if (!w || w.price == null) return "";
-  return `<span class="wkago" title="Prices at the last check on ${esc(wkDay(w))}${w.cheapest ? " · cheapest in-stock rival then: " + esc(w.cheapest) : ""}">Week ago (${esc(wkDay(w))}): <b>${eur(w.price)}</b>${w.cheapest_price != null ? ` · rival <b>${eur(w.cheapest_price)}</b>` : ""}</span>`; };
+  return `<span class="wkago" title="Prices at the last check on ${esc(wkDay(w))}${w.cheapest ? " · cheapest in-stock rival then: " + esc(w.cheapest) : ""}"><span class="nw">Week ago (${esc(wkDay(w))}): <b>${eur(w.price)}</b></span>${w.cheapest_price != null ? ` <span class="nw">· rival <b>${eur(w.cheapest_price)}</b></span>` : ""}</span>`; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // rival logos (user 3 Dec): site icon from each rival's own domain (taken from its product links), letter fallback
 let RDOM = null;
@@ -1180,6 +1180,11 @@ const RLOGO_FIX = Object.assign({}, RLOGO_SQ, {
   "Joe McKenna": "https://abclive1.s3.amazonaws.com/b7886af3-8087-4415-be00-dc3388fdf76d/graphic/logo_joe_mckenna_christmas.png",
   "ToolGuy": "https://abclive1.s3.amazonaws.com/ceb8a464-a675-476d-b54e-2dc2236b80b6/graphic/toolguy_logo___6.png",
   "Ray Grahams": "https://www.raygrahams.com/images/rays-logo.svg" });
+// Rival prices cell: widest one-line entry (logo + full name + tag + price) sets the column minimum, so the grid drops to one column rather than cut a name
+function rivFit() { const R = document.getElementById("rows"); if (!R || matchMedia("(max-width:760px)").matches) return; let w = 0;
+  R.querySelectorAll(".cplist .cp").forEach(cp => { if (!cp.offsetParent) return; let x = 0; [...cp.children].forEach(ch => { x += ch.classList.contains("pr") ? ch.scrollWidth : ch.tagName === "A" ? [...ch.children].reduce((s, k) => s + (k.classList.contains("cpnm") ? k.scrollWidth : k.offsetWidth + 6), 0) : ch.offsetWidth + 6; }); w = Math.max(w, x + 12); });
+  if (w) R.style.setProperty("--rivmin", Math.ceil(w) + "px"); }
+addEventListener("resize", () => { clearTimeout(rivFit.t); rivFit.t = setTimeout(rivFit, 150); });
 // rlogo(name, hide, big): hide = no letter fallback (Price check rows: a missing/broken logo just disappears); big = popup header source
 const rlogo = (n, hide, big) => { if (!RDOM) { RDOM = {Screwfix: "www.screwfix.ie"}; ((typeof data !== "undefined" && data && data.products) || []).forEach(p => (p.competitors || []).forEach(c => { if (!RDOM[c.competitor] && c.url) try { RDOM[c.competitor] = new URL(c.url).hostname; } catch (e) {} })); }
   const h = RDOM[n], L = esc(String(n || "?").trim()[0] || "?"), src = (big ? RLOGO_FIX[n] : RLOGO_SQ[n]) || (h && `https://icons.duckduckgo.com/ip3/${h}.ico`);
@@ -1622,12 +1627,12 @@ function render(){
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
       const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
-      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${eur(c.price)}${ch}${c.in_stock === false ? ' <span class="oos">out of stock</span>' : ''}</span></div>`;
+      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag">Out of stock</span>' : ''}${ch}<span class="pv">${eur(c.price)}</span></span></div>`;
     }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button">Show all ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
     const sf = SFX.items && SFX.items[p.sku];
-    const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">${rlogo("Screwfix", 1)}<span class="cpnm">Screwfix</span></a><span class="pr">${eur(sf.price)} <small class="sfd">checked ${esc(SFX.checked)}</small></span></div>`
-      : (SFX.missing || []).includes(p.sku) ? `<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span>`
-      : `<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a>`;
+    const sfx = sf ? `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">${rlogo("Screwfix", 1)}<span class="cpnm">Screwfix</span></a><span class="pr"><small class="sfd">checked ${esc(SFX.checked)}</small><span class="pv">${eur(sf.price)}</span></span></div>`
+      : (SFX.missing || []).includes(p.sku) ? `<div class="cp sfrow">${rlogo("Screwfix", 1)}<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span></div>`
+      : `<div class="cp sfrow">${rlogo("Screwfix", 1)}<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a></div>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
       : p.undercut ? `<span class="gap bad" title="Toolforce is dearer than ${esc(p.cheapest)}">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce dearer</span><span class="tomatch">Match at <b>${eur(p.cheapest_price)}</b></span>${bcEdit(p)}`
@@ -1641,6 +1646,7 @@ function render(){
       <td class="num" data-l="Gap">${gap}</td>
     </tr>`;
   }).join("");
+  rivFit();
 }
 
 function fmtT(t){ return t.toLocaleString("en-IE",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}); }
@@ -1769,7 +1775,7 @@ function openRival(name){
 }
 document.addEventListener("click", e => { if (e.target.closest("a")) return; const r = e.target.closest("#insights .irow"); if (r) openHistory(r.dataset.sku); });
 function closeHistory(){ document.getElementById("hmodal").hidden = true; document.body.style.overflow = ""; }
-document.getElementById("rows").addEventListener("click", e => { const m = e.target.closest(".cpmore"); if (m) { m.closest(".cplist").classList.add("open"); return; } const b = e.target.closest(".hbtn, .spark"); if (!b) return;
+document.getElementById("rows").addEventListener("click", e => { const m = e.target.closest(".cpmore"); if (m) { m.closest(".cplist").classList.add("open"); rivFit(); return; } const b = e.target.closest(".hbtn, .spark"); if (!b) return;
   const sku = b.dataset.sku || b.closest("td").querySelector(".hbtn")?.dataset.sku; if (sku) openHistory(sku); });
 document.getElementById("hx").onclick = closeHistory;
 document.getElementById("hmodal").addEventListener("click", e => { if (e.target.id === "hmodal") closeHistory(); });
@@ -2083,6 +2089,30 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
   html.dark #rows tr{background:#151515}html.dark #rows td[data-l]{background:#1d1d1d;border-top-color:#eee}
   html.dark #rows td[data-l="Gap"]{border-top-color:var(--red)}
 }
+</style>
+<style id="rivcells">
+/* Rival prices cell: one line per rival - [logo] name ...... [tag] price; full names, aligned prices */
+.cplist .cp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;min-height:30px;padding:4px 0;box-sizing:border-box;line-height:1.25}
+.cplist .cp>a{min-width:0}
+.cplist .cp>a .cpnm{white-space:nowrap}
+.cplist .cp .pr{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+.cplist .cp .pv{font-variant-numeric:tabular-nums;text-align:right;min-width:4.6em}
+.cplist .cp .dn,.cplist .cp .up{font-variant-numeric:tabular-nums}
+.cplist .otag{display:inline-block;font-size:12px;line-height:1;font-weight:600;color:#666;background:#f0f0f0;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.cplist .cp:has(.otag) .pv{color:#8a8a8a}
+.cplist .sfd{font-size:12px;color:var(--mut);white-space:nowrap}
+.cplist .cp.sfrow{display:flex;justify-content:flex-start;gap:0}
+.cplist .cp.sfrow .sfx{margin:0;font-size:12px;line-height:1.3;padding:2px 8px;white-space:nowrap}
+#products .cplist{grid-template-columns:repeat(auto-fit,minmax(max(var(--rivmin,310px),calc((100% - 22px)/2)),1fr));column-gap:22px;row-gap:0;align-items:start}
+@media (min-width:761px){#products td.comps{width:60%;min-width:340px}#products td.num .wkago{display:inline-block;white-space:normal;max-width:190px}}
+html.dark .cplist .otag{background:#2a2e35;color:#aab0b8}
+html.dark .cplist .cp:has(.otag) .pv{color:#7d838b}
+@media print{.cplist .cp.sfrow{display:none}}
+.cplist .cp.xtra{display:none}.cplist.open .cp.xtra{display:grid}
+@media print{.cplist .cp.xtra{display:grid}}
+.cplist .cpmore{align-self:center}
+@media (max-width:760px){#rows .cplist.open .cp.m3{display:grid}#rows .cplist.open .cp.m3.sfrow{display:flex}#rows td.pname{width:auto;min-width:0}}
+#products td.num .wkago .nw{white-space:nowrap}
 </style>
 <style id="lostcss">
 .lostm{border:1px solid #000;margin-bottom:12px;background:var(--card,#fff);font-size:13px}
