@@ -145,9 +145,22 @@ def sentences(t: str, name: str) -> list[str]:
     return [x.strip() for x in SENT.split(t) if x.strip() and not SHOP.search(x)]
 
 
-def content_text(sents: list[str], common: set[str]) -> str:
+def content_text(sents: list[str], common: set[str], name: str = "") -> str:
+    """Own copy (boilerplate dropped). The product name counts as no words ({N} -> space),
+    unless `name` is given (the dashboard preview shows it back in place)."""
     keep = [x for x in sents if x not in common]
-    return re.sub(r"\s+", " ", " ".join(keep).replace("{N}", " ")).strip()
+    return re.sub(r"\s+", " ", " ".join(keep).replace("{N}", f" {name} " if name else " ")).strip()
+
+
+TEXT_CAP = 600   # chars of own copy kept per flagged product for the dashboard preview
+
+
+def preview(t: str) -> str:
+    t = re.sub(r"\s+", " ", t or "").strip()
+    if len(t) <= TEXT_CAP:
+        return t
+    cut = t[:TEXT_CAP].rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:-") + "\u2026"
 
 
 def issue_of(raw: str, content: str, name: str, thin: int) -> tuple[int, str | None]:
@@ -189,10 +202,16 @@ Q = """query($a:String){ site { products(first: 50, after: $a) {
   edges { node { entityId name sku path brand { name } prices { price { value } } description } } } } }"""
 
 
+STORE = {"hash": None}   # BigCommerce store hash (cdn11.bigcommerce.com/s-<hash>/), for admin edit links
+
+
 def storefront_token(urls: list[str]) -> str | None:
     """Product pages embed it (the home page does not)."""
     for u in (urls[:5] or []) + [f"{SITE}/"]:
         r = fetch(u, tries=4)
+        h = re.search(r"bigcommerce\.com/s-(\w+)/", r.text) if r else None
+        if h and not STORE["hash"]:
+            STORE["hash"] = h.group(1)
         m = re.search(r"storefrontApiToken:\s*'([^']+)'", r.text) if r else None
         if m:
             return m.group(1)
@@ -260,6 +279,10 @@ def page_product(url: str) -> dict | None:
                 ld = x
     if not ld:
         return None
+    if not STORE["hash"]:
+        h = re.search(r"bigcommerce\.com/s-(\w+)/", r.text)
+        STORE["hash"] = h.group(1) if h else None
+    pid = s.select_one('input[name="product_id"]')
     art = s.select_one("article.productView-description--old .ac-panel") or \
         s.select_one("article.productView-description--old") or s.select_one("#tab-description")
     if art is not None:
@@ -274,7 +297,7 @@ def page_product(url: str) -> dict | None:
         price = float(offers.get("price"))
     except (TypeError, ValueError):
         price = None
-    return {"id": None, "name": (ld.get("name") or "").strip(), "sku": str(ld.get("sku") or "").strip(),
+    return {"id": int(pid["value"]) if pid and str(pid.get("value", "")).isdigit() else None, "name": (ld.get("name") or "").strip(), "sku": str(ld.get("sku") or "").strip(),
             "brand": ((ld.get("brand") or {}).get("name") or "").strip(), "price": price,
             "url": url, "desc": desc}
 
@@ -378,6 +401,7 @@ def main():
         p["words"], p["issue"] = issue_of(p["desc"], c, p["name"], a.thin)
         p["raw_words"] = words(p["desc"])
         p["excerpt"] = re.sub(r"\s+", " ", c)[:160]
+        p["text"] = preview(content_text(sentences(p["desc"], p["name"]), common, p["name"]))
 
     items, counts = [], {"missing": 0, "thin": 0, "same_as_title": 0}
     for p in recs:
@@ -386,9 +410,10 @@ def main():
             continue
         counts[iss] += 1
         rk = rank.get(p["sku"].upper()) or rank_url.get(path_of(p["url"]))
-        items.append({"name": p["name"], "sku": p["sku"], "brand": p["brand"], "price": p["price"],
+        items.append({"id": p.get("id"), "name": p["name"], "sku": p["sku"], "brand": p["brand"], "price": p["price"],
                       "url": p["url"], "words": p["words"], "raw_words": p.get("raw_words"),
-                      "issue": iss, "rank": rk, "excerpt": p.get("excerpt", "")})
+                      "issue": iss, "rank": rk, "excerpt": p.get("excerpt", ""),
+                      "text": p.get("text", p.get("excerpt", ""))})
     items.sort(key=lambda i: (i["rank"] is None, i["rank"] or 0, i["words"], i["name"].lower()))
     cov = len(recs)
     out = {
@@ -397,6 +422,8 @@ def main():
         "gql_cursor": next_cursor if source == "graphql" else None,
         "complete": source == "graphql" and next_cursor is None,
         "thin_words": a.thin,
+        "store_hash": STORE["hash"] or prev.get("store_hash"),   # admin edit link: store-<hash>.mybigcommerce.com/manage/products/edit/<id>
+        "text_chars": TEXT_CAP,
         "counting": "description words, not counting the product name or Toolforce's standard delivery/brands paragraph",
         "total_products": len(urls) or cov,
         "checked_products": cov,
@@ -408,7 +435,7 @@ def main():
         "cache": [] if (source == "graphql" and next_cursor is None) else [{"id": c.get("id"), "name": c["name"], "sku": c["sku"], "brand": c["brand"],
                    "price": c["price"], "url": c["url"],
                    "words": c["words"], "raw_words": c.get("raw_words"), "issue": c["issue"],
-                   "excerpt": c.get("excerpt", ""), "desc": "",
+                   "excerpt": c.get("excerpt", ""), "text": c.get("text", ""), "desc": "",
                    "checked": c.get("checked", now)} for c in recs],
         "stats": {**STATS, "seconds": round(time.time() - t0)},
     }
