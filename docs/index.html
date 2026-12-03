@@ -1082,10 +1082,10 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   </section>
   <section class="sec" id="descs" hidden>
     <div class="sech"><h2>Thin descriptions</h2><p id="descsub"></p></div>
-    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select></div>
+    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
     <div class="card rgcard">
       <table>
-        <thead><tr><th>Product</th><th>SKU</th><th>Brand</th><th class="num">Words</th><th>Issue</th></tr></thead>
+        <thead><tr><th>Product</th><th>SKU</th><th>Brand</th><th class="num">Words</th><th>Issue</th><th class="dsdh">Done</th></tr></thead>
         <tbody id="descrows"></tbody>
       </table>
       <div class="lend"><button class="tab more" type="button" id="descmore" hidden></button></div>
@@ -2392,8 +2392,22 @@ html.dark .pprr.oos .ppn,html.dark .pprr.oos .ppp,html.dark .pprr.oos .ppd{color
 <style id="desccss">
 /* Thin descriptions (3 Dec): toolforce.ie products with missing / short descriptions */
 #descs[hidden],#navdescs[hidden]{display:none!important}
-#descs .rgbar{display:flex;justify-content:flex-end;margin:0 0 12px}
-#descs .rgsel{border:1px solid #d6d6d6;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;padding:8px 28px 8px 10px;cursor:pointer;min-width:200px}
+#descs .rgbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+#descs .rgsel{border:1px solid #d6d6d6;border-radius:0;background:#fff;color:#111;font:700 13px Montserrat,Arial,sans-serif;padding:10px 30px 10px 12px;cursor:pointer;min-width:200px}
+#descs .dshd{display:inline-flex;align-items:center;gap:6px;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);cursor:pointer;user-select:none}
+#descs .dshd input,#descs .dsc{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1px solid #111;border-radius:0;background:#fff;cursor:pointer;display:inline-grid;place-content:center;flex:0 0 18px}
+#descs .dshd input:checked,#descs .dsc:checked{background:#111}
+#descs .dshd input:checked::after,#descs .dsc:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#descs .dsc:focus-visible,#descs .dshd input:focus-visible{outline:2px solid #111;outline-offset:2px}
+#descs .dsdl{border:1px solid #111;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;cursor:pointer}
+#descs .dsdl:hover{background:#111;color:#fff}
+#descs th.dsdh,#descs td.dsdc{text-align:center;width:56px}
+#descs tr.done td{background:#f4f4f4;color:#8a8a8a}
+#descs tr.done .dsn{color:#8a8a8a;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35)}
+#descs tr.done td.num,#descs tr.done .dsi{color:#8a8a8a!important}
+#descs tr.done .dsi.missing{background:transparent;border-color:#bbb}
+#descs tr.done .dsr{background:#8a8a8a}
+#descs .dsok{display:block;font:700 12px Montserrat,sans-serif;color:#8a8a8a;margin-top:3px;text-transform:uppercase;letter-spacing:.03em}
 #descs .rgsel:hover,#descs .rgsel:focus{border-color:#111;outline:0}
 #descs table th{color:#fff!important}
 #descs .rgcard{border-radius:0!important;box-shadow:none!important;border:1px solid var(--line)!important;overflow:visible}
@@ -2420,44 +2434,83 @@ html.dark #descs .dsn:hover{color:#ff6b6b}
 html.dark #descs td.num{color:#ececec}
 html.dark #descs .dsr{background:#ececec;color:#111}
 html.dark #descs .dsi.same_as_title{color:#f0a24a}
-@media (max-width:760px){#descs td.num{text-align:left}#descs .rgsel{flex:1 1 auto;width:100%}}
-@media print{#descs .rgbar,#descs .lend{display:none!important}}
+html.dark #descs tbody tr:hover{background:rgba(255,255,255,.04)}
+html.dark #descs .dshd{color:#ececec}
+html.dark #descs .dshd input,html.dark #descs .dsc{background:#202329;border-color:#8a8f98}
+html.dark #descs .dshd input:checked,html.dark #descs .dsc:checked{background:#ececec;border-color:#ececec}
+html.dark #descs .dshd input:checked::after,html.dark #descs .dsc:checked::after{border-color:#111}
+html.dark #descs .dsdl{background:#202329;color:#ececec;border-color:#8a8f98}
+html.dark #descs .dsdl:hover{background:#ececec;color:#111;border-color:#ececec}
+html.dark #descs tr.done td{background:#1b1d21;color:#6f747c}
+html.dark #descs tr.done .dsn,html.dark #descs tr.done td.num,html.dark #descs tr.done .dsi{color:#6f747c!important}
+html.dark #descs tr.done .dsn{text-decoration-color:rgba(255,255,255,.3)}
+html.dark #descs tr.done .dsr{background:#555;color:#ddd}
+@media (max-width:760px){#descs td.num{text-align:left}#descs .rgsel{flex:1 1 100%;width:100%}#descs .dshd{margin-right:auto}#descs th.dsdh,#descs td.dsdc{text-align:left;width:auto}}
+@media print{#descs .rgbar,#descs .lend,#descs .dsdh,#descs .dsdc{display:none!important}}
 </style>
 <script>
 /* Thin descriptions: data/descaudit.json(.enc) written weekly by scraper/descaudit.py */
 (function(){
   var sec=document.getElementById("descs"); if(!sec||!window.tfGet) return;
   var body=document.getElementById("descrows"), sel=document.getElementById("descbrand"), more=document.getElementById("descmore"), sub=document.getElementById("descsub");
-  var D=null, LIM=20, ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"};
+  var hide=document.getElementById("deschide"), dl=document.getElementById("descdl");
+  var D=null, LIM=20, ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"}, SUB="";
+  /* Done ticks: per browser only (no backend), localStorage tfDescDone = {SKU: ISO time ticked}; tfDescHide = "1" hides done rows */
+  var DK="tfDescDone", DONE={};
+  try{DONE=JSON.parse(localStorage.getItem(DK)||"{}")||{}}catch(e){DONE={}}
+  try{hide.checked=localStorage.getItem("tfDescHide")==="1"}catch(e){}
+  function saveDone(){try{localStorage.setItem(DK,JSON.stringify(DONE))}catch(e){}}
+  function key(i){return String(i.sku||i.url||"")}
+  function isDone(i){return Object.prototype.hasOwnProperty.call(DONE,key(i))}
   function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(e){return ""}}
-  function rows(){var b=sel.value;return D.items.filter(function(i){return !b||(i.brand||"No brand")===b})}
+  function brandRows(){var b=sel.value;return D.items.filter(function(i){return !b||(i.brand||"No brand")===b})}
+  function rows(){var B=brandRows(),a=[],d=[];B.forEach(function(i){(isDone(i)?d:a).push(i)});return hide.checked?a:a.concat(d)} /* done rows go to the bottom */
+  function setSub(){
+    var B=brandRows(), n=B.filter(isDone).length, f=function(x){return Number(x||0).toLocaleString("en-IE")};
+    sub.textContent=f(n)+" of "+f(B.length)+(sel.value?" "+sel.value:"")+" done \u00b7 "+SUB;
+  }
   function render(){
+    setSub();
     var R=rows(), shown=R.slice(0,LIM);
     body.innerHTML=shown.length?shown.map(function(i){
       var ex=i.issue!=="missing"&&i.excerpt?'<span class="dsx">\u201c'+esc(i.excerpt.length>110?i.excerpt.slice(0,110)+"\u2026":i.excerpt)+'\u201d</span>':"";
-      return '<tr><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+'</td>'+
+      var dn=isDone(i), k=esc(key(i));
+      return '<tr'+(dn?' class="done"':'')+'><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+(dn?'<span class="dsok">\u2713 Done</span>':'')+'</td>'+
         '<td data-l="SKU" class="dsk">'+esc(i.sku||"\u2013")+'</td>'+
         '<td data-l="Brand">'+esc(i.brand||"\u2013")+'</td>'+
         '<td data-l="Words" class="num">'+i.words+'</td>'+
-        '<td data-l="Issue"><span class="dsi '+esc(i.issue)+'">'+(ISS[i.issue]||esc(i.issue))+'</span></td></tr>';
-    }).join(""):'<tr><td colspan="5" class="rgnone">No thin descriptions for this brand.</td></tr>';
+        '<td data-l="Issue"><span class="dsi '+esc(i.issue)+'">'+(ISS[i.issue]||esc(i.issue))+'</span></td>'+
+        '<td data-l="Done" class="dsdc"><input type="checkbox" class="dsc" data-k="'+k+'"'+(dn?' checked':'')+' aria-label="Mark '+esc(i.sku||i.name)+' as fixed" title="Tick when the description is fixed (saved in this browser only)"></td></tr>';
+    }).join(""):'<tr><td colspan="6" class="rgnone">'+(hide.checked&&brandRows().length?"All done for this brand.":"No thin descriptions for this brand.")+'</td></tr>';
     var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" in all)";
   }
   tfGet("data/descaudit.json",{cache:"no-cache"}).then(function(d){
     if(!d||!d.items) return;
     D=d;
     d.items.sort(function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))||(a.words-b.words)||String(a.name).localeCompare(String(b.name))}); /* best sellers first, then fewest words */
-    var bs={}; d.items.forEach(function(i){var b=i.brand||"No brand";bs[b]=(bs[b]||0)+1});
-    Object.keys(bs).sort(function(a,b){return bs[b]-bs[a]||a.localeCompare(b)}).forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b+" ("+bs[b]+")";sel.appendChild(o)});
+    var bs={}; d.items.forEach(function(i){var b=i.brand||"No brand";bs[b]=1});
+    Object.keys(bs).sort(function(a,b){return (a==="No brand")-(b==="No brand")||a.localeCompare(b,"en",{sensitivity:"base"})}).forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b;sel.appendChild(o)});
+    if(d.complete){var fl={},ch=false;d.items.forEach(function(i){fl[key(i)]=1});Object.keys(DONE).forEach(function(k){if(!fl[k]){delete DONE[k];ch=true}});if(ch)saveDone()} /* the latest full audit no longer flags it: drop the tick */
     var n=d.items.length, m=d.total_products||d.checked_products||0, c=d.counts||{}, f=function(x){return Number(x||0).toLocaleString("en-IE")};
-    sub.textContent=f(n)+" of "+f(m)+" products have thin descriptions ("+f(c.missing)+" missing"+(c.same_as_title?", "+f(c.same_as_title)+" same as title":"")+")"+
+    SUB=f(n)+" of "+f(m)+" products have thin descriptions ("+f(c.missing)+" missing"+(c.same_as_title?", "+f(c.same_as_title)+" same as title":"")+")"+
       (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words of product copy (the name and Toolforce\u2019s standard delivery text aren\u2019t counted) \u00b7 best sellers first \u00b7 checked "+day(d.updated_utc);
     sec.hidden=false; document.getElementById("navdescs").hidden=false;
     render();
   }).catch(function(){});
   sel.onchange=function(){LIM=20;render()};
   more.onclick=function(){LIM+=20;render()};
+  hide.onchange=function(){try{localStorage.setItem("tfDescHide",hide.checked?"1":"0")}catch(e){}render()};
+  body.addEventListener("change",function(e){var c=e.target;if(!c.classList||!c.classList.contains("dsc"))return;
+    var k=c.getAttribute("data-k");if(c.checked)DONE[k]=new Date().toISOString();else delete DONE[k];saveDone();render()});
+  dl.onclick=function(){if(!D)return;
+    var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
+    var head=["Rank","SKU","Product","Brand","Words (own copy)","Issue","Toolforce URL","Done"];
+    var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",i.words,ISS[i.issue]||i.issue||"",i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
+    var blob=new Blob(["\ufeff"+[head.map(q).join(",")].concat(L).join("\r\n")],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="toolforce-thin-descriptions"+(sel.value?"-"+sel.value.toLowerCase().replace(/\W+/g,"-"):"")+"-"+new Date().toISOString().slice(0,10)+".csv";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)};
 })();
 </script>
 <style id="stockcss">
