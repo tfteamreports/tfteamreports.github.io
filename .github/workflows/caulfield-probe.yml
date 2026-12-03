@@ -1,0 +1,41 @@
+name: Caulfield route probe (temporary test)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe candidate routes (gentle, 6 s apart)
+        run: |
+          python3 - <<'PY'
+          import urllib.request, time, ssl
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          B = "https://www.caulfieldindustrial.com"
+          urls = [
+            "/robots.txt", "/sitemap.xml", "/product_sitemap.xml",
+            "/p/sip-05714-3-tier-welding-cart/p-g15568",
+            "/search/keywords/?keywords=SIP05714",
+            "/p/sip-07970-20m-compressor-air-reel-20m-hose/g15162",
+            "/search/keywords/?keywords=DCD796N",
+            "/p/sip-05714-3-tier-welding-cart/p-g15568",
+            "/sitemap.xml",
+            "/search/keywords/?keywords=SIP07970",
+          ]
+          for u in urls:
+            req = urllib.request.Request(B + u, headers={"User-Agent": UA, "Accept-Language": "en-IE,en;q=0.9",
+                                                       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
+            try:
+              r = urllib.request.urlopen(req, timeout=15); body = r.read(); st = r.status; hd = dict(r.headers)
+            except urllib.error.HTTPError as e:
+              body = e.read(); st = e.code; hd = dict(e.headers)
+            except Exception as e:
+              print(u, "ERR", e); time.sleep(6); continue
+            keys = {k: v for k, v in hd.items() if k.lower() in ("server", "content-type", "x-amzn-waf-action", "x-cache", "via", "set-cookie", "cf-ray", "x-powered-by", "x-aspnet-version")}
+            has_price = b'itemprop="price"' in body or b"mz_det_price" in body or b"mz_list_priInfo" in body
+            print(f"{u} -> HTTP {st}, {len(body)} bytes, price markup {has_price}, {str(keys)[:300]}")
+            if len(body) < 3000: print("   body:", body[:400])
+            time.sleep(6)
+          PY
