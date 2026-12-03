@@ -1860,7 +1860,7 @@ document.getElementById("csv").onclick = () => {
       : `<div class="gnone">Nothing matches "${esc(q)}".</div>`;
     gres.hidden = false;
     // wide panel like toolforce.ie: span the page, not just the search box
-    { const gpos = () => { if (gres.hidden) return; const W = Math.min(1318, window.innerWidth - 40); gres.style.setProperty("right", "auto", "important"); for (let k = 0; k < 3; k++) { const r = gres.getBoundingClientRect(), cw = parseFloat(gres.style.width) || r.width, cl = parseFloat(gres.style.left) || 0; const sc = r.width ? cw / r.width : 1; if (Math.abs(r.width - W) > 0.5) gres.style.width = (W * sc) + "px"; if (Math.abs(r.left - 20) > 0.5) gres.style.setProperty("left", (cl + (20 - r.left) * sc) + "px", "important"); } }; gpos(); requestAnimationFrame(gpos); setTimeout(gpos, 150); if (!window.__gposR) { window.__gposR = 1; addEventListener("resize", gpos); } }
+    { const gpos = () => { if (gres.hidden) return; const W = Math.min(1198, window.innerWidth - 36); gres.style.setProperty("right", "auto", "important"); for (let k = 0; k < 3; k++) { const r = gres.getBoundingClientRect(), cw = parseFloat(gres.style.width) || r.width, cl = parseFloat(gres.style.left) || 0; const sc = r.width ? cw / r.width : 1; if (Math.abs(r.width - W) > 0.5) gres.style.width = (W * sc) + "px"; if (Math.abs(r.left - 18) > 0.5) gres.style.setProperty("left", (cl + (18 - r.left) * sc) + "px", "important"); } }; gpos(); requestAnimationFrame(gpos); setTimeout(gpos, 150); if (!window.__gposR) { window.__gposR = 1; addEventListener("resize", gpos); } }
     gres.querySelectorAll(".griv").forEach(el => el.onclick = () => { gres.hidden = true; openRival(el.dataset.r); });
     gres.querySelectorAll(".gbr").forEach(el => el.onclick = () => { gq.value = el.dataset.b; gq.dispatchEvent(new Event("input")); gq.focus(); });
     const all = document.getElementById("gall"); if (all) all.onclick = toTable;
@@ -2136,9 +2136,10 @@ html.dark .gcard,html.dark .gchip{color:#eee}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style id="gsearch4">/* exact sizes measured from toolforce.ie search panel (1920px screen) */
-.gres{width:1318px}
-@media screen and (min-width:1500px){.gres{zoom:.90909}}
-@media screen and (min-width:1800px){.gres{zoom:.84746}}
+.gres{width:1318px;max-height:none!important;overflow:visible!important}
+.gres{zoom:.90909}
+@media screen and (min-width:1500px){.gres{zoom:.82645}}
+@media screen and (min-width:1800px){.gres{zoom:.77042}}
 .gcols{grid-template-columns:minmax(0,819fr) minmax(0,426fr);column-gap:30px;padding:26px 21px 16px 22px}
 .gres h5{font:700 16px/20px Inter,sans-serif;text-transform:uppercase;padding:0 0 16px;margin:0 0 12px;border-bottom:1px dotted #525252}
 .gright .gchips+h5{margin-top:34px}
