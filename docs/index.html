@@ -269,7 +269,7 @@
   .ftlogo{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
   .ftlogo img{height:22px}.ftlogo span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#666}
   .comp .n{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .hp{display:inline-flex;align-items:center;gap:5px;font:700 11px Karla,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:10px;white-space:nowrap}
+  .hp{display:inline-flex;align-items:center;gap:5px;font:700 12px Karla,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:10px;white-space:nowrap}
   .hp i{width:7px;height:7px;border-radius:50%;display:block}
   .hp.ok{background:#e8f5ed;color:#137a3b}.hp.ok i{background:#1a9e4b}
   .hp.partial{background:#fff4d6;color:#8a5a00}.hp.partial i{background:var(--amber)}
@@ -376,8 +376,8 @@
 .trange{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
 .trange button{border:0;background:none;font:700 13px Montserrat,sans-serif;color:#5c5c5c;padding:6px 12px;cursor:pointer}
 .trange button+button{border-left:1px solid var(--line)}.trange button.on{background:#111;color:#fff}
-.trw{position:relative}.trc svg .tg{stroke:#eee}.trc svg .tt{font:11px Karla,sans-serif;fill:#777}
-.trc svg .tm{stroke:#999;stroke-dasharray:3 3}.trc svg .tml{font:600 11px Karla,sans-serif;fill:#999}
+.trw{position:relative}.trc svg .tg{stroke:#eee}.trc svg .tt{font:12px Karla,sans-serif;fill:#777}
+.trc svg .tm{stroke:#999;stroke-dasharray:3 3}.trc svg .tml{font:600 12px Karla,sans-serif;fill:#999}
 .trc svg .hx{stroke:#bbb;stroke-width:1}
 .ttip{position:absolute;top:0;transform:translateX(-50%);background:#111;color:#fff;border-radius:6px;padding:7px 10px;font:12px Karla,sans-serif;pointer-events:none;white-space:nowrap;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .ttip[hidden]{display:none}.ttip i.tfl{background:#fff!important}.ttip b{font:700 12px Montserrat,sans-serif;color:#bbb}.ttip i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:middle}
@@ -496,7 +496,7 @@ table th{background:#000!important;color:#fff!important;border-bottom:3px solid 
 table th .thlogo{height:20px;width:auto;vertical-align:middle;display:inline-block}
 @media (max-width:700px){table th .thlogo{height:13px}}
 table th.rivh{padding-left:36px!important;border-left:1px solid #333}
-table th small{display:block;margin-top:3px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;color:#aaa}
+table th small{display:block;margin-top:3px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:none;color:#aaa}
 table th.num{padding-right:24px!important}
 table th+th{border-left:1px solid #2a2a2a}
 @media (max-width:700px){table th{padding:10px 10px!important;letter-spacing:.06em}table th.rivh{padding-left:10px!important}}
@@ -652,7 +652,7 @@ html.dark .kpi .kic{background:#2a2e35;color:#ececec}html.dark .kpi.hot .kic{bac
 .thm:hover{border-color:#ff0000}.thm svg{width:17px;height:17px}.thm .sun{display:none}html.dark .thm .sun{display:block}html.dark .thm .moon{display:none}
 @media print{.thm{display:none!important}html.dark{--ink:#1a1a1a;--txt:#333;--mut:#4a4a4a;--line:#e5e5e5;--bg:#fff}}
 
-.sd.wk{background:#f0a500}.wkp{margin-left:8px;font:700 10.5px Karla,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a6100;background:#fff4d6;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.sd.wk{background:#f0a500}.wkp{margin-left:8px;font:700 12px Karla,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a6100;background:#fff4d6;border-radius:999px;padding:2px 8px;white-space:nowrap}
 html.dark .wkp{background:#3a2e10;color:#f0c15a}
 .who{display:flex;align-items:center}.who:empty{display:none}
 .who .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 13px Montserrat,sans-serif;color:#fff;border:2px solid #000;margin-left:-8px;cursor:default;position:relative}
@@ -670,7 +670,7 @@ html.dark .wkp{background:#3a2e10;color:#f0c15a}
 @media (max-width:760px){
   .upx{display:none}#upd{white-space:nowrap}
   #comps .crow{grid-template-columns:22px minmax(0,1.5fr) minmax(0,1fr) 62px;gap:8px}
-  #comps .cn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #comps .cn{min-width:0}
   #comps .cn .wkp{display:none}
   #comps .lbcol+.lbcol{margin-top:0;padding-top:0}
 }
@@ -898,7 +898,7 @@ html.dark #products .lend .tab{background:#202329;color:#ececec;border-color:#3a
 #products .bar .tab .ndot[hidden]{display:none}
 #products .bar .tab.on .ndot{background:#111}
 html.dark #products .bar .tab .ndot{border-color:#15171b}
-#products .bar .tab .c{border-radius:0!important;margin-left:6px;padding:0 6px;font:800 11px/18px Montserrat,Arial,sans-serif;background:#333;color:#fff}
+#products .bar .tab .c{border-radius:0!important;margin-left:6px;padding:0 6px;font:800 12px/18px Montserrat,Arial,sans-serif;background:#333;color:#fff}
 #products .bar .tab[data-v="under"] .c{background:var(--red)}
 #products .bar .tab.on .c{background:#fff!important;color:var(--red)!important}
 #products .usortw{display:inline-flex!important;margin-left:0}
@@ -1351,7 +1351,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
     const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
     return `<div class="comp crow${s.cheaper ? "" : " zero"}" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
-      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}${esc(s.name)}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
+      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}<span class="cnm">${esc(s.name)}</span>${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
       <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b><small class="pc" title="${s.cheaper} of ${s.listed} products in common">${Math.round(pct)}%</small></span>
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
@@ -1897,7 +1897,7 @@ document.getElementById("csv").onclick = () => {
     var g='';tk.forEach(function(v){g+='<line class="tg" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="tt" x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+opt.fmt(v)+'</text>'});
     var xt=xticks(x0,x1,W<600?4:8);xt.t.forEach(function(t){var lab=xt.day?fT(t,{weekday:"short",day:"numeric"}):(fT(t,{hour:"2-digit",minute:"2-digit"})==="00:00"?fT(t,{weekday:"short"}):fT(t,{hour:"2-digit",minute:"2-digit"}));
       g+='<text class="tt" x="'+X(t)+'" y="'+(H-8)+'" text-anchor="middle">'+lab+'</text>'});
-    MARKS.forEach(function(m){if(m.t>x0&&m.t<x1)g+='<line class="tm" x1="'+X(m.t)+'" x2="'+X(m.t)+'" y1="'+T+'" y2="'+(H-B)+'"/><text class="tml" x="'+(X(m.t)+5)+'" y="'+(T+10)+'">'+m.label+'</text>'});
+    var mEnd=-1e9,mRow=0;MARKS.forEach(function(m){if(m.t>x0&&m.t<x1){var mx=X(m.t);mRow=mx<mEnd+6?mRow+1:0;mEnd=mx+5+m.label.length*6.4;g+='<line class="tm" x1="'+mx+'" x2="'+mx+'" y1="'+T+'" y2="'+(H-B)+'"/><text class="tml" x="'+(mx+5)+'" y="'+(T+10+mRow*14)+'">'+m.label+'</text>'}});
     series.forEach(function(se){var d=se.pts.map(function(p,i){return(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join(' ');
       if(se.fill)g+='<path d="'+d+' L'+X(se.pts[se.pts.length-1][0])+' '+Y(y0)+' L'+X(se.pts[0][0])+' '+Y(y0)+'Z" fill="'+se.fill+'"/>';
       g+='<path d="'+d+'" fill="none" stroke="'+se.c+'" class="'+(se.cls||'')+'" stroke-width="2.5" stroke-linejoin="round"'+(se.dash?' stroke-dasharray="6 4"':'')+'/>';
@@ -2162,6 +2162,9 @@ html.dark .cplist .cp:has(.otag) .pv{color:#7d838b}
 .cplist .cpmore{align-self:center}
 @media (max-width:760px){#rows .cplist.open .cp.m3{display:grid}#rows .cplist.open .cp.m3.sfrow{display:flex}#rows td.pname{width:auto;min-width:0}}
 #products td.num .wkago .nw{white-space:nowrap}
+/* QA 3 Dec: rival names in the leaderboard wrap rather than get cut mid-word; phone card "Week ago" line wraps inside its box */
+#comps .cn{white-space:normal;overflow:visible;flex-wrap:wrap;row-gap:3px;line-height:1.25}#comps .cn .cnm{flex:1 1 0;min-width:72px}#comps .cn>*:not(.cnm){flex:0 0 auto}
+@media (max-width:760px){#products td.num .wkago,#products td.num .wkago .nw{white-space:normal}}
 </style>
 <style id="lostcss">
 .lostm{border:1px solid #000;margin-bottom:12px;background:var(--card,#fff);font-size:13px}
