@@ -143,6 +143,19 @@ competitors:
     base_url: https://www.raygrahams.com
     prices_include_vat: true
 
+  - name: Brooks
+    type: kick_magento_search         # Brooks Timber & Building Supplies (10 branches); Magento by We Are Kick. Real domain brooksonline.ie (brooks.ie doesn't resolve). Page price inc VAT; Abracs names carry no code, found via page title/keywords for extra_top_sellers (added 3 Dec 2026)
+    base_url: https://brooksonline.ie
+    prices_include_vat: true
+
+  - name: McMahons
+    type: kick_magento_search         # McMahons Builders Providers, Limerick (same Kick Magento platform as Brooks); price inc VAT, stock from product page (added 3 Dec 2026)
+    base_url: https://www.mcmahons.ie
+    prices_include_vat: true
+
+# Not added (3 Dec 2026): Lenehans (lenehans.ie) - every page incl. search and /graphql is behind a Cloudflare
+# "Just a moment" challenge (403) for scripts; only robots.txt answers.
+
 # Always checked, whatever their bestseller rank, price or brand (warehouse stock, 2 Dec 2026).
 # Toolforce SKUs as on toolforce.ie. Box codes not sold on toolforce.ie, so not checkable:
 # DTD158Z, DLX2554STJ, GA4530R 110V (only the 240V GA4530R/2 is listed).

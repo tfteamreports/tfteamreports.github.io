@@ -838,7 +838,81 @@ def raygrahams_search(comp: dict, product: dict):
     return None
 
 
+def _kick_page(url: str):
+    """Product page on a Kick-built Magento shop (brooksonline.ie, mcmahons.ie): the
+    page's own schema.org Offer (EUR inc VAT, as shown) + availability, and the page
+    title/meta keywords, which carry the maker's code when the product name doesn't."""
+    html = get(url).text
+    m = re.search(r'"@type":"http:\\/\\/schema\.org\\/Offer","price":([\d.]+)[^}]*?"availability":"http:\\/\\/schema\.org\\/(\w+)"', html)
+    if not m:
+        return None
+    soup = BeautifulSoup(html, "html.parser")
+    h1 = soup.select_one("h1.page-title, h1")
+    kw = soup.select_one('meta[name="keywords"]')
+    t = soup.title.get_text(" ", strip=True) if soup.title else ""
+    return {"price": round(float(m.group(1)), 2), "in_stock": m.group(2) == "InStock",
+            "name": h1.get_text(" ", strip=True) if h1 else t,
+            "meta": f"{t} {kw.get('content', '') if kw else ''}"}
+
+
+def _kick_list(html: str, base: str) -> list[tuple[str, str]]:
+    """(title, url) of the products on a search page: the product grid when the
+    page renders it (McMahons), else the GTM view_item_list (Brooks loads its grid by script)."""
+    soup = BeautifulSoup(html, "html.parser")
+    out = [(a.get_text(" ", strip=True), urljoin(base, a["href"]))
+           for a in soup.select("li.product-item a.product-name, li.product-item a.product-item-link") if a.get("href")]
+    if not out:
+        for m in re.finditer(r'"item_name":"((?:[^"\\]|\\.)*)","item_url":"((?:[^"\\]|\\.)*)"', html):
+            out.append((json.loads(f'"{m.group(1)}"'), json.loads(f'"{m.group(2)}"')))
+    return list(dict.fromkeys(out))
+
+
+def kick_magento_search(comp: dict, product: dict):
+    """Magento 2 shops built by We Are Kick (Brooks = brooksonline.ie, McMahons =
+    mcmahons.ie). Search /catalogsearch/result/?q=CODE; a title match is confirmed on
+    its product page (price inc VAT + InStock/OutOfStock from the page's schema.org Offer).
+    Brooks names Abracs items without the code (it is only in the page title/keywords),
+    so for extra_top_sellers a second search by the product's first words checks up to
+    3 listings' pages for the code."""
+    base = comp["base_url"].rstrip("/")
+    def found(title, url, page):
+        return {"price": page["price"], "url": url.split("?")[0], "title": title, "in_stock": page["in_stock"]}
+    for code in product["codes"]:
+        try:
+            html = get(f"{base}/catalogsearch/result/?q={quote_plus(code)}").text
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            continue
+        for title, url in _kick_list(html, base)[:15]:
+            if not matches(product, title, url.rsplit("/", 1)[-1].replace("-", " ")):
+                continue
+            page = _kick_page(url)
+            if page:
+                return found(title, url, page)
+    if product.get("extra_top"):
+        words = [w for w in re.split(r"\s+", product["name"]) if w and not any(norm(w) == norm(c) for c in product["codes"])]
+        q = " ".join(words[:3])
+        try:
+            html = get(f"{base}/catalogsearch/result/?q={quote_plus(q)}").text
+        except Exception as e:  # noqa: BLE001
+            print(f"  {comp['name']}: {e}")
+            return None
+        want = {norm(c) for c in product["codes"]}
+        tried = 0
+        for title, url in _kick_list(html, base)[:15]:
+            if tried >= 3:
+                break
+            if pack_count(product["name"]) != pack_count(title):
+                continue
+            tried += 1
+            page = _kick_page(url)
+            if page and want & tokens(page["meta"]) and matches(product, title, page["meta"]):
+                return found(title, url, page)
+    return None
+
+
 ADAPTERS = {
+    "kick_magento_search": kick_magento_search,
     "raygrahams_search": raygrahams_search,
     "howden_search": howden_search,
     "micksgarage_search": micksgarage_search,
