@@ -384,8 +384,38 @@ pinned_skus:
   - "M12FIR38G2-0"
   - "M12FCIWF12G3-0"
 
+# Best sellers from brands not in toolforce.brands above, kept as ranked top sellers with their real
+# toolforce.ie best-seller rank (search.php sort=bestselling, same scan). Not counted toward top_sellers,
+# so no tracked product drops out. Rivals must state the same pack size (single vs 10/100 pack). 3 Dec 2026.
+extra_top_sellers:
+  - "PFET11510FI"     # Abracs Proflex extra thin 115mm INOX (#4 when added)
+  - "1508"            # SWP ski-style safety goggles
+  - "PF23030DM"
+  - "PH07510FI"
+  - "PFET12510FI"
+  - "PH05010FI"
+  - "TET11510FI"      # 10 pack
+  - "ABWBSCRATCHPK"   # 3 pack
+  - "PF11530DM"
+  - "ABWBSCRATCH"
+  - "PHB11510FI"
+  - "ABFHPMAROON"
+  - "A27"             # Energizer A27 12V battery, 2 pack
+  - "ABSB010330040Z"
+  - "PF12530DM"
+  - "PFET11510FI100"  # 100 pack
+  - "ABFHPGREY"
+  - "PH11560DM"
+
 # Extra codes rivals use for the same Toolforce item
 aliases:
+  A27: ["Energizer A27"]         # A27 alone is too short to search; brand + code
+  "1508": ["SWP 1508"]           # bare number needs the brand
+  ABWBSCRATCHPK: [ABWBSCRATCHPK] # Abracs codes with no digit are not picked up as codes otherwise
+  ABWBSCRATCH: [ABWBSCRATCH]
+  ABFHPMAROON: [ABFHPMAROON]
+  ABFHPGREY: [ABFHPGREY]
+  PFET11510FI100: [PFET11510FI]  # rivals may list the 100 pack under the disc code (pack size must say 100)
   DUN461W: [DUN461WZ]
   CLL-C: ["4933478753"]          # Milwaukee EU article no. some rivals list it under
   GA4530R/2: [GA4530R]           # rivals drop Makita's /2 (240V) suffix
