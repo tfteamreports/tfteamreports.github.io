@@ -1358,7 +1358,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   // when rivals were first tracked, so their first appearance isn't read as a price cut
   const RIVAL_ADDS = [
     {t: Date.UTC(2026,10,30,20,25), n: ["McQuillan Tools","Triace","Joe McKenna","Caulfield Industrial","Toolequip","Tool Depot Ireland","Mallow Tools","Keans","Powertools Ireland"]},
-    {t: Date.UTC(2026,11,1,10,40), n: ["Tool Source"]}, {t: Date.UTC(2026,11,1,11,0), n: ["DW Tool Shop"]}, {t: Date.UTC(2026,11,1,11,28), n: ["MDS Tools"]}, {t: Date.UTC(2026,11,1,21,40), n: ["MicksGarage","Howden Tools"]}, {t: Date.UTC(2026,11,2,9,20), n: ["Ray Grahams"]}, {t: Date.UTC(2026,11,3,14,35), n: ["Brooks","McMahons"]}];
+    {t: Date.UTC(2026,11,1,10,40), n: ["Tool Source"]}, {t: Date.UTC(2026,11,1,11,0), n: ["DW Tool Shop"]}, {t: Date.UTC(2026,11,1,11,28), n: ["MDS Tools"]}, {t: Date.UTC(2026,11,1,21,40), n: ["MicksGarage","Howden Tools"]}, {t: Date.UTC(2026,11,2,9,20), n: ["Ray Grahams"]}, {t: Date.UTC(2026,11,3,14,25), n: ["Brooks","McMahons"]}];
   const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
     const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
     // how long it has been undercut: walk back through hourly checks while the cheapest rival stayed below Toolforce
