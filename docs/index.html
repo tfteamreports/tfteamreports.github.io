@@ -1055,8 +1055,8 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   <section class="sec" id="rivals">
     <div class="sech"><h2>Who's undercutting Toolforce</h2><p>Click a rival to see where they beat Toolforce</p><div class="rsr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rq" type="text" placeholder="Search rivals" autocomplete="off" spellcheck="false" aria-label="Search rivals"><button type="button" id="rqx" aria-label="Clear search" title="Clear" hidden>×</button></div></div>
     <div class="rivwarn" id="rivwarn" hidden></div>
-    <details class="lostm" id="lostm" hidden></details>
     <section class="comps" id="comps"></section>
+    <details class="lostm" id="lostm" hidden style="margin-top:14px"></details>
   </section>
   <section class="sec" id="trends">
     <div class="sech"><h2>Price movements over time</h2><div class="trange" id="trange"><button data-r="24h">24 hours</button><button data-r="7d">7 days</button><button data-r="all">All</button></div></div>
@@ -1243,14 +1243,14 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   const sfr = sfRows();
   if (sfr.length) { const ch = sfr.filter(x => x.c.gap > 0.5); stats.push({name: "Screwfix", listed: sfr.length, cheaper: ch.length, total: ch.reduce((t,x) => t + x.c.gap, 0), weekly: true}); }
   stats.sort((a,b) => b.cheaper - a.cheaper);
-  const lbh = `<div class="lbh"><span>#</span><span>Rival</span><span>Cheaper than Toolforce</span><span class="r">Shared</span><span class="r">Avg under</span></div>`;
+  const lbh = `<div class="lbh"><span>#</span><span>Rival</span><span>Cheaper than Toolforce on</span><span class="r">Products in common</span><span class="r">Avg € cheaper</span></div>`;
   const rowsH = stats.map((s, i) => {
     const h = HL[s.name], st = s.weekly ? "wk" : h ? h.status : "ok", pct = s.listed ? s.cheaper / s.listed * 100 : 0;
     const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
-    return `<div class="comp crow" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
+    return `<div class="comp crow${s.cheaper ? "" : " zero"}" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
       <span class="cn"><i class="sd ${st}" title="${tip}"></i>${esc(s.name)}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
-      <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b></span>
+      <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b><small class="pc" title="${s.cheaper} of ${s.listed} products in common">${Math.round(pct)}%</small></span>
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
     </div>`; });
@@ -1972,5 +1972,6 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 </style>
 <style id="chkcss">.chkp{display:inline-block;margin-top:5px;padding:3px 7px;border:1px solid #ff0000;color:#c00000;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em}html.dark .chkp{color:#ff6b6b}</style>
 <style id="agocss">.agotxt{display:block;font-size:12px;color:#666;margin-top:3px}html.dark .agotxt{color:#aaa}</style>
+<style id="lbcss">.crow .cb small.pc{font-size:12px;color:var(--mut,#777);margin-left:6px;min-width:34px;display:inline-block;text-align:right}.crow.zero{opacity:.5}</style>
 </body>
 </html>
