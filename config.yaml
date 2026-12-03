@@ -474,6 +474,20 @@ bad_matches:
   - {competitor: Mallow Tools, sku: "4932472222", why: "listing is a Triton sanding sleeve set"}
   - {competitor: Triace, sku: "4932472222", why: "listing is sanding belts"}
   - {competitor: Munster Auto, sku: "M18FOPH-CSA", url: "https://munsterauto.ie/4932471329-3-8x254x1-1-replacement-saw-chain-to-fit-the-m18foph-csa-1pc/", why: "listing is a 4932471329 replacement saw chain (EUR 22.08, 30 Nov), not the chainsaw attachment"}
+  # 3 Dec 2026 match accuracy sweep: each listing page checked by hand, url = only that listing blocked
+  - {competitor: Toolfix, sku: "DHP482Z", url: "https://www.toolfix.ie/p/makita-18v-kit-dhs710-circ-saw-dhp482z-combi-drill-and-3-x-makpac-cases-4x5ah/dlx2140ptj", why: "listing is the DLX2140PTJ kit (DHS710 saw + DHP482 drill, 4x5Ah, 3 Makpacs), not the bare drill"}
+  - {competitor: Tool Source, sku: "4932472222", url: "https://www.toolsource.ie/products/copy-of-abracs-abfz115b120-pro-zirconium-flap-disc-115mm-120-grit-1", why: "listing is an Abracs ABFA115B080 flap disc, not Milwaukee"}
+  - {competitor: MicksGarage, sku: "4932472222", url: "https://www.micksgarage.com/d/sanding-discs/products/526577/draper-115mm-80grit-aluminium-oxide-sanding-disc-pack-of-5", why: "listing is Draper 58618 fibre sanding discs (5 pack)"}
+  - {competitor: THMP, sku: "4932472222", url: "https://thmp.ie/products/sealey-sa35-b80g-10-x-330mm-sanding-belt-80grit-pack-of-5", why: "listing is Sealey SA35/B80G sanding belts (5 pack)"}
+  - {competitor: Powertools Ireland, sku: "4932472222", url: "https://powertoolsireland.ie/products/makita-p-43555-sanding-discs-80-grit-125mm-10-pack", why: "listing is Makita P-43555 velcro sanding discs (10 pack)"}
+  - {competitor: McMahons, sku: "4932472222", url: "https://www.mcmahons.ie/sanding-belts-110x620mm-80-grit-3pcs-12722", why: "listing is 110x620mm sanding belts (3 pack)"}
+  - {competitor: Caulfield Industrial, sku: "4932472222", url: "https://www.caulfieldindustrial.com/p/milwaukee-4932492875-80-grit-sanding-belts-10mm-x-330mm-pack-of-10/h14842", why: "listing is Milwaukee 4932492875 sanding belts (10 pack)"}
+  - {competitor: Tool Depot Ireland, sku: "HS105", url: "https://www.tooldepotireland.ie/product/scheppach-hs105-2000w-10-250mm-bench-table-saw-legstand-blade-240v/", why: "listing is a Scheppach HS105 table saw, not the Sealey heat gun"}
+  - {competitor: The Tool Shed, sku: "DRA23722", url: "https://www.thetoolshed.ie/products/sealey-rs1200-12v-lithium-ion-jump-starter-power-pack-1200a", why: "listing is a Sealey RS1200 jump starter, not Draper 23722"}
+  - {competitor: Triace, sku: "DRA23722", url: "https://www.triace.ie/p/automotive-servicing/roadstart-12v-jump-starter-tyre-inflator-1200a/", why: "listing is a Sealey RoadStart RS1200TI, not Draper 23722"}
+  - {competitor: The Tool Shed, sku: "DCS727N-XJ", url: "https://www.thetoolshed.ie/products/dewalt-dcs727t2-54v-xr-brushless-flexvolt-mitre-saw-kit-250mm-free-de7033-mitre-saw-workstation-copy", why: "listing is the saw bundled with a DE7033 mitre saw workstation"}
+  - {competitor: Powertools Ireland, sku: "DWE7485-GB", url: "https://powertoolsireland.ie/products/dewalt-dwe7485-210mm-compact-table-saw-240v-de7400-rolling-stand", why: "listing includes the DE7400 rolling stand"}
+  - {competitor: Tool Source, sku: "DUN461WRT", url: "https://www.toolsource.ie/products/makita-dun461wrt-18v-lxt-460mm-pole-hedge-trimmer-kit", why: "scraped EUR 195 is the page's 'Bare Tool (DUN461W)' option; the kit option is EUR 330"}
 
 # Rolling checks: top N best sellers checked at rivals every run, the rest one run in N (fewer requests, fewer blocks)
 rolling_every: 3
