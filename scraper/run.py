@@ -851,7 +851,13 @@ def product_page_price(html: str):
         if el:
             v = el.get("content") or el.get_text()
             if money(v):
-                return money(v), title, True
+                # stock from the page's schema.org availability meta when it has one (Powertool-platform
+                # pages: meta itemprop=availability OutOfStock); no meta = assume in stock as before
+                av = soup.select_one('meta[itemprop="availability"], link[itemprop="availability"], '
+                                     'meta[property="product:availability"], meta[property="og:availability"]')
+                av = (av.get("content") or av.get("href") or "") if av else ""
+                stock = not re.search(r"out ?of ?stock|oos|discontinued|soldout|sold out", av, re.I)
+                return money(v), title, stock
     return None, title, True
 
 
