@@ -1915,7 +1915,7 @@ document.getElementById("csv").onclick = () => {
   function paint(){
     var t=RAW,by={};if(!t)return;
     Object.keys(t).forEach(function(sku){(t[sku]||[]).forEach(function(p){var ts=Date.parse(p[0]);if(isNaN(ts))return;ts=Math.round(ts/600e3)*600e3;
-      var b=by[ts]||(by[ts]={n:0,u:0,o:0,c:0,m:0});b.n++;if(p[1]!=null&&p[2]!=null){b.m++;b.o+=p[1];b.c+=p[2];if(p[2]<p[1]-0.005)b.u++}})});
+      var b=by[ts]||(by[ts]={n:0,u:0,o:0,c:0,m:0});b.n++;if(p[1]!=null&&p[2]!=null){b.m++;b.o+=p[1];b.c+=p[2];if(p[1]-p[2]>=0.495)b.u++ /* same rule as the Rivals cheaper tab: in-stock rival at least €0.50 cheaper (config min_undercut_eur) */}})});
     var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b}).filter(function(k){return by[k].n>=80});
     var last=ks[ks.length-1],cut=RANGE==="24h"?last-24*36e5:RANGE==="7d"?last-7*24*36e5:-Infinity;ks=ks.filter(function(k){return k>=cut});
     var u=ks.map(function(k){return[k,by[k].u]}),o=ks.map(function(k){return[k,by[k].o/Math.max(by[k].m,1)]}),c=ks.map(function(k){return[k,by[k].c/Math.max(by[k].m,1)]});
@@ -1925,9 +1925,9 @@ document.getElementById("csv").onclick = () => {
     draw(document.getElementById("tr1"),[{pts:u,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Rival cheaper on"}],{zero:true,fmt:function(v){return Math.round(v)},fmt2:function(v){return v+" items"}});
     (function(){var hr=RANGE==="24h",bs=hr?36e5:864e5,dr={},mv=[],nm={};
       try{(data&&data.products||[]).forEach(function(p){nm[p.sku]=p.name})}catch(e){}
-      Object.keys(t).forEach(function(sku){var q=(t[sku]||[]).map(function(p){return[Date.parse(p[0]),p[1],p[2]]}).filter(function(p){return!isNaN(p[0])&&p[0]>=cut}).sort(function(a,b){return a[0]-b[0]});
+      Object.keys(t).forEach(function(sku){var q=(t[sku]||[]).map(function(p){return[Date.parse(p[0]),p[1],p[2],p[4]]}).filter(function(p){return!isNaN(p[0])&&p[0]>=cut}).sort(function(a,b){return a[0]-b[0]});
         var pv=null;q.forEach(function(p){if(p[2]==null)return;if(pv!=null&&p[2]<pv-0.005){var k=Math.floor(p[0]/bs)*bs;dr[k]=(dr[k]||0)+1}pv=p[2]});
-        var r=q.filter(function(p){return p[2]!=null});if(r.length>1){var a=r[0][2],z=r[r.length-1][2];if(Math.abs(z-a)>=0.5)mv.push({sku:sku,a:a,z:z,d:z-a,o:r[r.length-1][1]})}});
+        var r=q.filter(function(p){return p[2]!=null});if(r.length>1){var a=r[0][2],z=r[r.length-1][2],ka=r[0][3],kz=r[r.length-1][3];/* same rival, different listing = a match change, not a price move */if(ka&&kz&&ka!==kz&&ka.split("|")[0]===kz.split("|")[0])return;if(Math.abs(z-a)>=0.5)mv.push({sku:sku,a:a,z:z,d:z-a,o:r[r.length-1][1]})}});
       var ks2=[];if(ks.length){for(var k=Math.floor(ks[0]/bs)*bs;k<=last;k+=bs)ks2.push(k)}
       var dp=ks2.map(function(k){return[k,dr[k]||0]}),tot=dp.reduce(function(s,p){return s+p[1]},0);
       document.getElementById("tr3h").textContent="Rival price cuts per "+(hr?"hour":"day");
@@ -2165,6 +2165,9 @@ html.dark .cplist .cp:has(.otag) .pv{color:#7d838b}
 /* QA 3 Dec: rival names in the leaderboard wrap rather than get cut mid-word; phone card "Week ago" line wraps inside its box */
 #comps .cn{white-space:normal;overflow:visible;flex-wrap:wrap;row-gap:3px;line-height:1.25}#comps .cn .cnm{flex:1 1 0;min-width:72px}#comps .cn>*:not(.cnm){flex:0 0 auto}
 @media (max-width:760px){#products td.num .wkago,#products td.num .wkago .nw{white-space:normal}}
+/* 3 Dec: selected Trends range is red in dark mode too; phone leaderboard drops the tiny bars (count + % stay) */
+html.dark .sech .trange button.on{background:#ff0000;color:#fff}
+@media (max-width:600px){#comps .cb .meter{display:none}}
 </style>
 <style id="lostcss">
 .lostm{border:1px solid #000;margin-bottom:12px;background:var(--card,#fff);font-size:13px}
@@ -2262,17 +2265,18 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
         '<td data-l="Rivals" class="rgn"><b>'+i.rival_count+'</b>'+names+'</td>'+
         '<td data-l="Cheapest" class="num"><span class="rgpr">'+eur(cheap.price)+'<small>'+esc(cheap.name)+'</small></span></td></tr>';
     }).join(""):'<tr><td colspan="4" class="rgnone">No range gaps for this brand.</td></tr>';
-    var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" in all)";
+    var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" listed)";
   }
   tfGet("data/gaps.json",{cache:"no-cache"}).then(function(d){
     if(!d||!d.items||!d.items.length) return;
     D=d;
     var pr=function(i){var c=i.rivals.filter(function(r){return r.in_stock!==false});return (c.length?c:i.rivals)[0].price};
     d.items.sort(function(a,b){return (!!a.tf_pack-!!b.tf_pack)||(b.rival_count-a.rival_count)||(pr(a)-pr(b))}); /* most rivals, then cheapest rival price; other-pack rows last */
-    var bs={}; d.items.forEach(function(i){if(!i.tf_pack)bs[i.brand]=(bs[i.brand]||0)+1});
+    var bs={}; d.items.forEach(function(i){bs[i.brand]=(bs[i.brand]||0)+1}); /* rows listed per brand, same count the Show more button gives */
     Object.keys(bs).sort().forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b+" ("+bs[b]+")";sel.appendChild(o)});
-    var real=d.items.filter(function(i){return !i.tf_pack}).length, n=d.total_gaps||real, pk=d.pack_total||0;
-    sub.textContent=n.toLocaleString("en-IE")+" products rivals sell that Toolforce doesn't"+(n>real?" (top "+real+" listed)":"")+(pk?" \u00b7 "+pk.toLocaleString("en-IE")+" more where Toolforce sells a different pack (listed last)":"")+" \u00b7 checked "+day(d.updated_utc);
+    var real=d.items.filter(function(i){return !i.tf_pack}).length, pl=d.items.length-real, n=Math.max(d.total_gaps||real,real), pk=Math.max(d.pack_total||0,pl), f=function(v){return v.toLocaleString("en-IE")};
+    /* one set of numbers: found (gaps + different pack), then what the list holds (= the Show more button's "N listed") */
+    sub.textContent=f(n)+" products rivals sell that Toolforce doesn't"+(pk?", plus "+f(pk)+" where Toolforce sells a different pack":"")+" \u00b7 "+f(d.items.length)+" listed: "+(n>real?"top "+f(real):f(real))+" gaps"+(pl?", then "+(pk>pl?f(pl)+" of the different-pack ones":"the different-pack ones"):"")+" \u00b7 checked "+day(d.updated_utc);
     sec.hidden=false; document.getElementById("navgaps").hidden=false;
     render();
   }).catch(function(){});

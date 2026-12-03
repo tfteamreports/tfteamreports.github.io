@@ -1209,6 +1209,23 @@ def _howden_cache():
 HOWDEN_CACHE = None
 
 
+def _url_key(u: str | None) -> str:
+    """Listing URL without scheme, www., query or trailing slash (for bad_matches url compare)."""
+    u = (u or "").split("?")[0].split("#")[0].strip().lower()
+    return re.sub(r"^https?://(www\.)?", "", u).rstrip("/")
+
+
+def is_bad(competitor: str, sku: str, url: str | None = None) -> bool:
+    """config bad_matches: a hand-checked wrong rival listing. An entry with a `url` blocks only that
+    listing (the rival's other, correct listing for the SKU still counts); without one, the rival's
+    every listing for the SKU."""
+    for b in CFG.get("bad_matches") or []:
+        if b["competitor"] == competitor and norm(b["sku"]) == norm(sku):
+            if not b.get("url") or url is None or _url_key(b["url"]) == _url_key(url):
+                return True
+    return False
+
+
 def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: str) -> dict:
     # Stock watch: only a shop that can actually sell it counts as undercutting us.
     live = [c for c in found if c.get("in_stock") is not False]
@@ -1280,7 +1297,6 @@ def check_products(products: list[dict]) -> list[dict]:
         if norm(p["sku"]) in drop:
             p["codes"] = [c for c in p["codes"] if norm(c) not in drop[norm(p["sku"])]]
 
-    BAD = {(b["competitor"], norm(b["sku"])) for b in (CFG.get("bad_matches") or [])}
     # Rolling checks (fewer requests, fewer blocks): the top N best sellers are checked at rivals every run;
     # every other product in one run out of `rolling_every`, picked by a stable hash of its SKU and the
     # Dublin hour. In between, its last rival prices are carried over against the fresh Toolforce price.
@@ -1297,7 +1313,7 @@ def check_products(products: list[dict]) -> list[dict]:
                or zlib.crc32(norm(p["sku"]).encode()) % roll_n == slot)
         if not due:
             found = [{**c, "gap": round(p["price"] - c["price"], 2)}
-                     for c in old.get("competitors", []) if (c["competitor"], norm(p["sku"])) not in BAD
+                     for c in old.get("competitors", []) if not is_bad(c["competitor"], p["sku"], c.get("url"))
                      and not stale_expired(c.get("stale_since_utc"), now_utc)]
             print(f"[{i}/{len(products)}] {p['name']} (rival prices carried from {old.get('rivals_checked_utc') or 'last check'})")
             row = _row(p, found, min_gap, prev_img, old.get("rivals_checked_utc") or now_s)
@@ -1344,7 +1360,7 @@ def check_products(products: list[dict]) -> list[dict]:
                 blocked.append(comp["name"])
                 oc = prev_c.get(p["sku"], {}).get(comp["name"])
                 since = oc and (oc.get("stale_since_utc") or (prev_rows.get(p["sku"]) or {}).get("rivals_checked_utc"))
-                if oc and since and not stale_expired(since, now_utc) and (comp["name"], norm(p["sku"])) not in BAD:
+                if oc and since and not stale_expired(since, now_utc) and not is_bad(comp["name"], p["sku"], oc.get("url")):
                     found.append({**oc, "gap": round(p["price"] - oc["price"], 2), "change": None, "stale_since_utc": since})
                     CARRIED[comp["name"]] = CARRIED.get(comp["name"], 0) + 1
                     print(f"  {comp['name']}: blocked, carrying last price {oc['price']} from {since}")
@@ -1353,7 +1369,7 @@ def check_products(products: list[dict]) -> list[dict]:
                 continue
             if not res or not res.get("price"):
                 continue
-            if (comp["name"], norm(p["sku"])) in BAD:
+            if is_bad(comp["name"], p["sku"], res.get("url")):
                 continue  # hand-checked: rival listing is a different item (config bad_matches)
             if res["price"] < 0.4 * p["price"]:
                 continue  # far too cheap: almost certainly a different item
@@ -1474,7 +1490,7 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
     for key in set(cands) | set(old_lost):
         sku, name = key
         r = cur.get(sku)
-        bad = any(b["competitor"] == name and norm(b["sku"]) == norm(sku) for b in (CFG.get("bad_matches") or []))
+        bad = is_bad(name, sku, cands.get(key, old_lost.get(key, {})).get("url"))
         if bad or r is None or name not in names or any(c["competitor"] == name for c in r["competitors"]):
             continue
         prev = old_lost.get(key)
@@ -1622,7 +1638,11 @@ def main():
 
 def update_trend(out: dict, keep: int = 168) -> None:
     """docs/data/trend.json: per SKU, the last `keep` checks (about a week at
-    hourly) of [time, our price, cheapest competitor price, bestseller rank]."""
+    hourly) of [time, our price, cheapest in-stock rival price, bestseller rank, cheapest listing].
+    The cheapest listing is "<rival>|<crc32 of its URL>", so the dashboard can tell a real price move
+    from a match change (same rival, different listing). Cheapest prices from a listing since put in
+    config bad_matches, or under 40% of our price (the scraper's own "different item" guard), are
+    blanked, so an old wrong match never shows as a price move."""
     path = DATA / "trend.json"
     try:
         trend = json.loads(path.read_text())
@@ -1633,12 +1653,26 @@ def update_trend(out: dict, keep: int = 168) -> None:
         pts = trend.setdefault(r["sku"], [])
         if pts and pts[-1][0] == t:
             continue
-        pts.append([t, r["price"], r["cheapest_price"], r.get("rank")])
+        cc = next((c for c in r["competitors"] if c["competitor"] == r.get("cheapest")), None)
+        pts.append([t, r["price"], r["cheapest_price"], r.get("rank"),
+                    f'{cc["competitor"]}|{zlib.crc32(_url_key(cc.get("url")).encode()):08x}' if cc else None])
         del pts[:-keep]
+    bad = [(b["competitor"], norm(b["sku"]), b.get("url")) for b in CFG.get("bad_matches") or []]
+    for sku, pts in trend.items():
+        for q in pts:
+            if q[2] is None:
+                continue
+            ck = q[4] if len(q) > 4 else None
+            if (q[1] and q[2] < 0.4 * q[1]) or (ck and any(
+                    n == norm(sku) and ck.split("|")[0] == c
+                    and (not u or ck.split("|")[1] == f"{zlib.crc32(_url_key(u).encode()):08x}")
+                    for c, n, u in bad)):
+                q[2] = None
+                if len(q) > 4:
+                    q[4] = None
     live = {r["sku"] for r in out["products"]}
     trend = {k: v for k, v in trend.items() if k in live}
     path.write_text(json.dumps(trend, separators=(",", ":")))
-
 
 if __name__ == "__main__":
     main()
