@@ -1173,7 +1173,9 @@ const bcEdit = p => { const m = String(p.image || "").match(/\/s-(\w+)\/.*\/prod
 // signed gap: negative/red = Toolforce dearer, positive/green = Toolforce cheaper. g = Toolforce minus rival, base = rival price
 const gpct = (g, base) => { const v = base ? Math.abs(g) / base * 100 : null; return v == null ? "" : v > 0 && v < 1 ? "<1%" : Math.round(v) + "%"; };
 const gapTxt = (g, base) => { const pc = gpct(g, base); return (g > 0 ? "−" : "+") + eur(Math.abs(g)) + (pc ? " · " + pc : ""); };
-const thumb = p => p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
+const imgSz = (u, n) => String(u || "").replace(/\/stencil\/\d+x\d+\//, "/stencil/" + n + "x" + n + "/");
+window.imgSz = imgSz;
+const thumb = p => p.image ? `<img class="thumb" src="${esc(imgSz(p.image, 160))}" srcset="${esc(imgSz(p.image, 320))} 2x" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
 let brandF = "", setF = "", data, view = "under", comp = "", USINCE = {};
 // the Sort dropdown is the only way to sort the list (user 2 Dec 12:22); an unknown saved value falls back to Newest first
 // unranked products (added by you) count as just below the lowest-ranked top seller
@@ -1663,7 +1665,7 @@ function openHistory(sku, back){
   document.getElementById("hbody").innerHTML = `<div class="pp">
     ${PPBACK ? `<button class="ppback" type="button">‹ Back to ${esc(PPBACK)}</button>` : ""}
     <div class="pptop">
-      <div class="ppimg">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : ""}</div>
+      <div class="ppimg">${p.image ? `<img src="${esc(imgSz(p.image, 1280))}" alt="${esc(p.name)}">` : ""}</div>
       <div class="ppinfo">
         ${p.brand ? `<div class="ppbrand">${esc(p.brand)}</div>` : ""}
         <h3 class="ppname">${esc(p.name)}</h3>
@@ -1703,7 +1705,7 @@ function openRival(name){
   const stt = (k, v, c="") => `<div class="${c}"><small>${k}</small><b>${v}</b></div>`;
   const card = ({p, c}) => { const g = c.gap, cls = g > 0.5 ? "bad" : g < -0.005 ? "good" : "";
     return `<div class="pprv${c.in_stock === false ? " oos" : ""}" data-sku="${esc(p.sku)}" title="Open product details">
-      <span class="pprvi">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}</span>
+      <span class="pprvi">${p.image ? `<img src="${esc(imgSz(p.image, 320))}" alt="" loading="lazy">` : ""}</span>
       <div class="pprvn">${p.brand ? `<small class="ppbrand">${esc(p.brand)}</small>` : ""}<span class="pprvt">${esc(p.name)}</span><small>${esc(p.sku)}${p.rank ? " · #" + p.rank + " seller" : ""}${c.in_stock === false ? " · out of stock at " + esc(name) : ""}</small></div>
       <div class="pprvp"><small>Toolforce</small><b>${eur(p.price)}</b><a href="${esc(p.url)}" target="_blank" rel="noopener">toolforce.ie ↗</a></div>
       <div class="pprvp them ${cls}"><small>${esc(name)}</small><b>${eur(c.price)}</b>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}</div>
@@ -1896,7 +1898,7 @@ document.getElementById("csv").onclick = () => {
     hits = find(q); sel = -1;
     // dropdown laid out like toolforce.ie's own search (user 3 Dec): product grid left, rivals + brands right, big See more results bar
     const hl = t => { let h = esc(t); norm(q).split(" ").filter(w => w.length >= 2).forEach(w => { h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<b>$1</b>"); }); return h; };
-    const cards = hits.slice(0, 8).map((p, i) => `<div class="gcard" data-i="${i}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="gb">${esc(p.brand || "")}</div><div class="gn">${hl(p.name)}</div><div class="gpr">€ ${Number(p.price).toFixed(2)}</div><div class="gst">${tag(p)}</div></div>`).join("");
+    const cards = hits.slice(0, 8).map((p, i) => `<div class="gcard" data-i="${i}">${p.image ? `<img src="${esc(imgSz(p.image, 500))}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="gb">${esc(p.brand || "")}</div><div class="gn">${hl(p.name)}</div><div class="gpr">€ ${Number(p.price).toFixed(2)}</div><div class="gst">${tag(p)}</div></div>`).join("");
     const nq = norm(q), RN = {}; if (nq.length >= 2) data.products.forEach(p => p.competitors.forEach(c => { if (norm(c.competitor).includes(nq)) { const o = RN[c.competitor] = RN[c.competitor] || {n: 0, ch: 0}; o.n++; if (c.gap > 0.5 && c.in_stock !== false) o.ch++; } }));
     // Screwfix lives in its own weekly file, not in each product's rival list (user 3 Dec: it was missing here)
     if (nq.length >= 2 && norm("Screwfix").includes(nq) && window.sfRows) { const sr = window.sfRows(); if (sr.length) RN.Screwfix = {n: sr.length, ch: sr.filter(x => x.c.gap > 0.5).length}; }
@@ -2143,7 +2145,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
     body.innerHTML=shown.length?shown.map(function(i){
       var cheap=i.rivals.filter(function(r){return r.in_stock!==false}); cheap=(cheap.length?cheap:i.rivals)[0];
       var names=i.rivals.map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" title="'+esc(r.name)+': '+eur(r.price)+(r.in_stock===false?' (out of stock)':'')+'">'+esc(r.name)+'</a>'+(r.in_stock===false?' <span class="rgo">(out of stock)</span>':'')}).join(", ");
-      return '<tr><td data-l="Product"><div class="rgp">'+(i.image?'<img class="thumb" loading="lazy" src="'+esc(i.image)+'" alt="" onerror="this.remove()">':'')+'<div><span class="rgt">'+esc(i.title)+'</span><span class="rgc">'+esc(i.code)+(i.volt110?'<span class="rgv">110V</span>':'')+'</span>'+(i.tf_pack?'<span class="rgc rgk">Toolforce sells a different pack: '+esc(i.tf_pack.join(", "))+'</span>':'')+'</div></div></td>'+
+      return '<tr><td data-l="Product"><div class="rgp">'+(i.image?'<img class="thumb" loading="lazy" src="'+esc((window.imgSz||String)(i.image,320))+'" alt="" onerror="this.remove()">':'')+'<div><span class="rgt">'+esc(i.title)+'</span><span class="rgc">'+esc(i.code)+(i.volt110?'<span class="rgv">110V</span>':'')+'</span>'+(i.tf_pack?'<span class="rgc rgk">Toolforce sells a different pack: '+esc(i.tf_pack.join(", "))+'</span>':'')+'</div></div></td>'+
         '<td data-l="Brand">'+esc(i.brand)+'</td>'+
         '<td data-l="Rivals" class="rgn"><b>'+i.rival_count+'</b>'+names+'</td>'+
         '<td data-l="Cheapest" class="num"><span class="rgpr">'+eur(cheap.price)+'<small>'+esc(cheap.name)+'</small></span></td></tr>';
