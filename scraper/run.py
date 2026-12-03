@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import random
+import threading
 import time
 from zoneinfo import ZoneInfo
 import zlib
@@ -87,17 +88,66 @@ HOST_MIN: dict[str, float] = {
 }
 
 
+# Bot checks: some sites (Caulfield, 3 Dec) intermittently answer GitHub's servers with an empty
+# "checking you're not a bot" page (HTTP 202, no body) instead of the product. Such a read is
+# "blocked", not "not listed": the rival's last good price is carried (check_products) and the
+# miss isn't counted as a lost match. _TL.blocked is set per rival lookup (one thread per rival).
+_TL = threading.local()
+BLOCKED: dict[str, int] = {}   # host -> blocked answers this run
+BOT_MARKS = ("not a bot", "just a moment", "verify you are human", "are you a robot", "challenge-platform",
+             "awswaf", "aws-waf-token", "cf-chl", "_incapsula_", "please enable javascript and cookies")
+
+
+class Blocked(requests.RequestException):
+    """The site answered with a bot check / refusal instead of the page."""
+
+
+def bot_page(r) -> bool:
+    if r.status_code in (202, 401, 403, 429) and len(r.content) < 5000:
+        return True  # empty 202 = JS challenge (Caulfield); short 401/403/429 = refusal
+    if r.headers.get("x-amzn-waf-action") or r.headers.get("cf-mitigated"):
+        return True
+    if len(r.content) < 20000:
+        t = r.text[:20000].lower()
+        return any(m in t for m in BOT_MARKS)
+    return False
+
+
+def _mark_blocked(host: str, r=None) -> None:
+    _TL.blocked = True
+    BLOCKED[host] = BLOCKED.get(host, 0) + 1
+    if r is not None and BLOCKED[host] <= 3:  # a few samples per run for the logs
+        hd = {k: v for k, v in r.headers.items() if k.lower() in ("server", "content-type", "x-amzn-waf-action",
+              "cf-mitigated", "via", "x-cache", "retry-after")}
+        print(f"  !! bot check from {host}: HTTP {r.status_code}, {len(r.content)} bytes, {r.url} {hd}")
+
+
 def get(url: str, method: str = "GET", **kw):
     host = _host(url)
     h = HEALTH.setdefault(host, [0, 0])
     h[0] += 1
+    if getattr(_TL, "blocked", False) and BLOCKED.get(host):
+        h[1] += 1  # this lookup already hit the bot check: don't keep knocking, its last price is carried
+        raise Blocked(f"{host}: bot check earlier in this lookup, not retrying")
     if HOST_FAILS.get(host, 0) >= DEAD_AFTER:
         h[1] += 1
+        if BLOCKED.get(host):
+            _TL.blocked = True
         raise requests.RequestException(f"{host} skipped: not answering this run")
     for attempt in range(2):
         time.sleep(max(HOST_DELAY.get(host, DELAY), HOST_MIN.get(host, 0)) * random.uniform(1.0, 1.3))  # jitter: no fixed rhythm
         try:
             r = S.request(method, url, timeout=12, **kw)
+            if r.status_code != 404 and bot_page(r):
+                if attempt < 1:
+                    time.sleep(6)  # one gentle retry, then give up on this lookup
+                    continue
+                _mark_blocked(host, r)
+                h[1] += 1
+                HOST_FAILS[host] = HOST_FAILS.get(host, 0) + 1
+                if HOST_FAILS[host] == DEAD_AFTER:
+                    print(f"  !! {host} failed {DEAD_AFTER} times in a row, skipping it for the rest of this run")
+                raise Blocked(f"{host}: bot check (HTTP {r.status_code}, {len(r.content)} bytes)")
             if r.status_code in (403, 429, 500, 502, 503) and attempt < 1:
                 HOST_DELAY[host] = min(HOST_DELAY.get(host, DELAY) * 2, 4.0)  # slow down for this site
                 time.sleep(3)
@@ -105,12 +155,16 @@ def get(url: str, method: str = "GET", **kw):
             r.raise_for_status()
             HOST_FAILS[host] = 0
             return r
+        except Blocked:
+            raise
         except requests.HTTPError as e:
             if e.response is not None and e.response.status_code == 404:
                 raise  # a missing page is an answer, not a slow site
             if attempt < 1:
                 time.sleep(2)
                 continue
+            if e.response is not None and e.response.status_code in (403, 429):
+                _mark_blocked(host)  # refused (rate limit / firewall): same as a bot check for carrying prices
             break
         except requests.RequestException:
             if attempt < 1:
@@ -1008,19 +1062,34 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
     return row
 
 
+STALE_MAX_DAYS = 7          # a carried (blocked) rival price is dropped after this long
+CARRIED: dict[str, int] = {}  # rival -> prices carried this run because its site sent a bot check
+
+
+def stale_expired(since: str | None, now: dt.datetime) -> bool:
+    if not since:
+        return False
+    try:
+        t = dt.datetime.strptime(since, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return True
+    return now - t > dt.timedelta(days=STALE_MAX_DAYS)
+
+
 def check_products(products: list[dict]) -> list[dict]:
     global HOWDEN_CACHE
     HOWDEN_CACHE = _howden_cache()
     comps = CFG["competitors"]
     min_gap = float(CFG.get("min_undercut_eur", 0.5))
 
-    prev, prev_img, prev_stk, prev_rows = {}, {}, {}, {}
+    prev, prev_img, prev_stk, prev_rows, prev_c = {}, {}, {}, {}, {}
     latest = DATA / "latest.json"
     if latest.exists():
         try:
             for row in json.loads(latest.read_text())["products"]:
                 prev_rows[row["sku"]] = row
                 prev[row["sku"]] = {c["competitor"]: c["price"] for c in row["competitors"]}
+                prev_c[row["sku"]] = {c["competitor"]: c for c in row["competitors"]}
                 prev_stk[row["sku"]] = {c["competitor"]: (c.get("in_stock"), c.get("restocked_utc")) for c in row["competitors"]}
                 if row.get("image"):
                     prev_img[row["sku"]] = row["image"]
@@ -1052,9 +1121,13 @@ def check_products(products: list[dict]) -> list[dict]:
                or zlib.crc32(norm(p["sku"]).encode()) % roll_n == slot)
         if not due:
             found = [{**c, "gap": round(p["price"] - c["price"], 2)}
-                     for c in old.get("competitors", []) if (c["competitor"], norm(p["sku"])) not in BAD]
+                     for c in old.get("competitors", []) if (c["competitor"], norm(p["sku"])) not in BAD
+                     and not stale_expired(c.get("stale_since_utc"), now_utc)]
             print(f"[{i}/{len(products)}] {p['name']} (rival prices carried from {old.get('rivals_checked_utc') or 'last check'})")
-            rows.append(_row(p, found, min_gap, prev_img, old.get("rivals_checked_utc") or now_s))
+            row = _row(p, found, min_gap, prev_img, old.get("rivals_checked_utc") or now_s)
+            if old.get("rivals_blocked"):
+                row["rivals_blocked"] = [n for n in old["rivals_blocked"] if any(c["competitor"] == n for c in found)]
+            rows.append(row)
             continue
         print(f"[{i}/{len(products)}] {p['name']}")
         found = []
@@ -1066,6 +1139,10 @@ def check_products(products: list[dict]) -> list[dict]:
                 if time.time() - t1 > 20:
                     print(f"  slow: {comp['name']} took {time.time() - t1:.0f}s")
         def _look(comp):
+            _TL.blocked = False
+            comp, res = _look2(comp)
+            return comp, res, bool(getattr(_TL, "blocked", False))
+        def _look2(comp):
             try:
                 if comp["type"] == "howden_search" and HOWDEN_CACHE is not None:
                     return comp, HOWDEN_CACHE.get(p["sku"])  # Howden blocks GitHub's servers: prices come from howden.json
@@ -1083,7 +1160,21 @@ def check_products(products: list[dict]) -> list[dict]:
                 return comp, None
         with ThreadPoolExecutor(max_workers=len(comps)) as pool:
             results = list(pool.map(look, comps))  # one request at a time per site, sites in parallel
-        for comp, res in results:
+        blocked = []
+        for comp, res, was_blocked in results:
+            if (not res or not res.get("price")) and was_blocked:
+                # bot check / refusal, not "not listed": keep the last good price (and stock) for up to
+                # STALE_MAX_DAYS, marked with when it was really read. change=None: never a new price cut.
+                blocked.append(comp["name"])
+                oc = prev_c.get(p["sku"], {}).get(comp["name"])
+                since = oc and (oc.get("stale_since_utc") or (prev_rows.get(p["sku"]) or {}).get("rivals_checked_utc"))
+                if oc and since and not stale_expired(since, now_utc) and (comp["name"], norm(p["sku"])) not in BAD:
+                    found.append({**oc, "gap": round(p["price"] - oc["price"], 2), "change": None, "stale_since_utc": since})
+                    CARRIED[comp["name"]] = CARRIED.get(comp["name"], 0) + 1
+                    print(f"  {comp['name']}: blocked, carrying last price {oc['price']} from {since}")
+                else:
+                    print(f"  {comp['name']}: blocked, no recent price to carry")
+                continue
             if not res or not res.get("price"):
                 continue
             if (comp["name"], norm(p["sku"])) in BAD:
@@ -1106,8 +1197,13 @@ def check_products(products: list[dict]) -> list[dict]:
                 "gap": round(p["price"] - res["price"], 2),
                 "change": round(res["price"] - before, 2) if before else None,
             })
-        rows.append(_row(p, found, min_gap, prev_img, now_s))
+        row = _row(p, found, min_gap, prev_img, now_s)
+        if blocked:
+            row["rivals_blocked"] = blocked
+        rows.append(row)
 
+    if BLOCKED or CARRIED:
+        print(f"Bot checks this run: {BLOCKED}; last prices carried: {CARRIED}")
     return rows
 
 
@@ -1131,7 +1227,9 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
         found_n = sum(1 for r in rows if any(x["competitor"] == c["name"] for x in r["competitors"]))
         rate = err / req if req else 1
         status = "down" if (req == 0 or rate >= 0.8) else ("partial" if rate >= 0.2 else "ok")
-        health.append({"name": c["name"], "requests": req, "errors": err, "found": found_n, "status": status})
+        carried = sum(1 for r in rows for x in r["competitors"] if x["competitor"] == c["name"] and x.get("stale_since_utc"))
+        health.append({"name": c["name"], "requests": req, "errors": err, "found": found_n, "status": status,
+                       "carried": carried})  # carried = last good prices kept because the site sent a bot check
 
     now = dt.datetime.now(dt.timezone.utc)
     add_week_ago(rows, now.date())
@@ -1201,7 +1299,8 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
         if bad or r is None or name not in names or any(c["competitor"] == name for c in r["competitors"]):
             continue
         prev = old_lost.get(key)
-        if status.get(name) == "down":
+        if status.get(name) == "down" or name in (r.get("rivals_blocked") or []):
+            # site down, or this product's read hit a bot check: not evidence the listing went
             if prev:
                 out[key] = prev
             continue
