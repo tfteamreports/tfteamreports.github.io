@@ -1082,7 +1082,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   </section>
   <section class="sec" id="descs" hidden>
     <div class="sech"><h2>Thin descriptions</h2><p id="descsub"></p></div>
-    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
+    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><select id="descissue" class="rgsel" aria-label="Problem"><option value="">All problems</option><option value="thin">Thin (&lt;50 words)</option><option value="missing">Missing</option><option value="same_as_title">Same as title</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
     <div class="card rgcard">
       <table>
         <thead><tr><th>Product</th><th>SKU</th><th>Brand</th><th class="num">Words</th><th>Issue</th><th class="dsdh">Done</th></tr></thead>
@@ -2445,15 +2445,39 @@ html.dark #descs tr.done td{background:#1b1d21;color:#6f747c}
 html.dark #descs tr.done .dsn,html.dark #descs tr.done td.num,html.dark #descs tr.done .dsi{color:#6f747c!important}
 html.dark #descs tr.done .dsn{text-decoration-color:rgba(255,255,255,.3)}
 html.dark #descs tr.done .dsr{background:#555;color:#ddd}
+/* 3 Dec: click a row to see its current description inline; Edit = BigCommerce admin */
+#descs tbody tr.dsrow{cursor:pointer}
+#descs tbody tr.dsrow.open td{background:#f7f7f7}
+#descs .dsed{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid #111;border-radius:0;color:#111;background:#fff;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+#descs .dsed:hover{background:#111;color:#fff}
+#descs .dstg{display:inline-block;margin:6px 0 0 8px;font:600 12px Montserrat,Arial,sans-serif;color:var(--mut);user-select:none}
+#descs tr.dsxp td{background:#f7f7f7;border-top:0;padding:4px 16px 16px}
+#descs .dspv{border-left:3px solid #111;padding:10px 14px;background:#fff;max-width:820px}
+#descs .dspv h4{margin:0 0 6px;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+#descs .dspv p{margin:0;font:500 13px/1.55 Montserrat,Arial,sans-serif;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+#descs .dspv p.none{color:var(--mut);font-style:italic}
+#descs .dspv .dsmeta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font:600 12px Montserrat,Arial,sans-serif;color:var(--mut)}
+#descs .dspv .dsmeta b{color:var(--ink);font-size:13px}
+#descs .dspv .dslv{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+#descs .dspv .dslv:hover{color:#ff0000}
+#descs .dspv .dsed{margin-top:0}
+html.dark #descs tbody tr.dsrow.open td,html.dark #descs tr.dsxp td{background:#1b1d21}
+html.dark #descs .dspv{background:#202329;border-left-color:#ececec}
+html.dark #descs .dspv p,html.dark #descs .dspv .dsmeta b,html.dark #descs .dspv .dslv{color:#ececec}
+html.dark #descs .dspv .dslv:hover{color:#ff6b6b}
+html.dark #descs .dsed{background:#202329;color:#ececec;border-color:#8a8f98}
+html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
+@media (max-width:760px){#descs tr.dsxp{padding:0 0 12px;border-top:0}#descs tr.dsxp td{padding:0 14px}#descs tr.dsrow.open{border-bottom:0}#descs tr.dsrow.open td{background:transparent}#descs tr.dsxp td{background:transparent}html.dark #descs tr.dsxp td,html.dark #descs tbody tr.dsrow.open td{background:transparent}}
 @media (max-width:760px){#descs td.num{text-align:left}#descs .rgsel{flex:1 1 100%;width:100%}#descs .dshd{margin-right:auto}#descs th.dsdh,#descs td.dsdc{text-align:left;width:auto}}
-@media print{#descs .rgbar,#descs .lend,#descs .dsdh,#descs .dsdc{display:none!important}}
+@media print{#descs .rgbar,#descs .lend,#descs .dsdh,#descs .dsdc,#descs .dsed,#descs .dstg{display:none!important}}
 </style>
 <script>
 /* Thin descriptions: data/descaudit.json(.enc) written weekly by scraper/descaudit.py */
 (function(){
   var sec=document.getElementById("descs"); if(!sec||!window.tfGet) return;
   var body=document.getElementById("descrows"), sel=document.getElementById("descbrand"), more=document.getElementById("descmore"), sub=document.getElementById("descsub");
-  var hide=document.getElementById("deschide"), dl=document.getElementById("descdl");
+  var hide=document.getElementById("deschide"), dl=document.getElementById("descdl"), isel=document.getElementById("descissue");
+  var OPEN="", HASH=""; /* OPEN = key of the row whose description is expanded; HASH = BigCommerce store hash */
   var D=null, LIM=20, ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"}, SUB="";
   /* Done ticks: per browser only (no backend), localStorage tfDescDone = {SKU: ISO time ticked}; tfDescHide = "1" hides done rows */
   var DK="tfDescDone", DONE={};
@@ -2464,11 +2488,22 @@ html.dark #descs tr.done .dsr{background:#555;color:#ddd}
   function isDone(i){return Object.prototype.hasOwnProperty.call(DONE,key(i))}
   function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(e){return ""}}
-  function brandRows(){var b=sel.value;return D.items.filter(function(i){return !b||(i.brand||"No brand")===b})}
+  function brandRows(){var b=sel.value,q=isel.value;return D.items.filter(function(i){return (!b||(i.brand||"No brand")===b)&&(!q||i.issue===q)})} /* brand + problem filters (list, subtitle and CSV) */
+  var ISL={thin:"thin",missing:"missing",same_as_title:"same as title"};
+  /* BigCommerce admin edit page, same pattern as Price check's bcEdit(): store-<hash>.mybigcommerce.com/manage/products/edit/<product id> */
+  function editUrl(i){return HASH&&i.id?"https://store-"+HASH+".mybigcommerce.com/manage/products/edit/"+encodeURIComponent(i.id):""}
+  function editLink(i){var u=editUrl(i);return u?'<a class="dsed" href="'+esc(u)+'" target="_blank" rel="noopener" title="Open in BigCommerce admin to edit the description">Edit</a>':""}
+  function detail(i){
+    var t=i.text!=null?i.text:(i.excerpt||""), f=function(x){return Number(x||0).toLocaleString("en-IE")};
+    var body2=i.issue==="missing"||!t?'<p class="none">No product copy: the description is empty or only Toolforce\u2019s standard delivery text.</p>':'<p>'+esc(t)+'</p>';
+    return '<tr class="dsxp" data-x="'+esc(key(i))+'"><td colspan="6"><div class="dspv"><h4>Current description (own copy, standard delivery text removed)</h4>'+body2+
+      '<div class="dsmeta"><span><b>'+f(i.words)+'</b> word'+(i.words===1?'':'s')+' of own copy'+(i.raw_words!=null&&i.raw_words!==i.words?' \u00b7 '+f(i.raw_words)+' with the standard text':'')+'</span>'+
+      '<a class="dslv" href="'+esc(i.url)+'" target="_blank" rel="noopener">View live page \u2197</a>'+editLink(i)+'</div></div></td></tr>';
+  }
   function rows(){var B=brandRows(),a=[],d=[];B.forEach(function(i){(isDone(i)?d:a).push(i)});return hide.checked?a:a.concat(d)} /* done rows go to the bottom */
   function setSub(){
     var B=brandRows(), n=B.filter(isDone).length, f=function(x){return Number(x||0).toLocaleString("en-IE")};
-    sub.textContent=f(n)+" of "+f(B.length)+(sel.value?" "+sel.value:"")+" done \u00b7 "+SUB;
+    sub.textContent=f(n)+" of "+f(B.length)+(sel.value?" "+sel.value:"")+(isel.value?" "+ISL[isel.value]:"")+" done \u00b7 "+SUB;
   }
   function render(){
     setSub();
@@ -2476,18 +2511,22 @@ html.dark #descs tr.done .dsr{background:#555;color:#ddd}
     body.innerHTML=shown.length?shown.map(function(i){
       var ex=i.issue!=="missing"&&i.excerpt?'<span class="dsx">\u201c'+esc(i.excerpt.length>110?i.excerpt.slice(0,110)+"\u2026":i.excerpt)+'\u201d</span>':"";
       var dn=isDone(i), k=esc(key(i));
-      return '<tr'+(dn?' class="done"':'')+'><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+(dn?'<span class="dsok">\u2713 Done</span>':'')+'</td>'+
+      var op=OPEN===key(i);
+      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'<span class="dstg">'+(op?'\u25b4 Hide text':'\u25be Show text')+'</span></td>'+
         '<td data-l="SKU" class="dsk">'+esc(i.sku||"\u2013")+'</td>'+
         '<td data-l="Brand">'+esc(i.brand||"\u2013")+'</td>'+
         '<td data-l="Words" class="num">'+i.words+'</td>'+
         '<td data-l="Issue"><span class="dsi '+esc(i.issue)+'">'+(ISS[i.issue]||esc(i.issue))+'</span></td>'+
-        '<td data-l="Done" class="dsdc"><input type="checkbox" class="dsc" data-k="'+k+'"'+(dn?' checked':'')+' aria-label="Mark '+esc(i.sku||i.name)+' as fixed" title="Tick when the description is fixed (saved in this browser only)"></td></tr>';
-    }).join(""):'<tr><td colspan="6" class="rgnone">'+(hide.checked&&brandRows().length?"All done for this brand.":"No thin descriptions for this brand.")+'</td></tr>';
+        '<td data-l="Done" class="dsdc"><input type="checkbox" class="dsc" data-k="'+k+'"'+(dn?' checked':'')+' aria-label="Mark '+esc(i.sku||i.name)+' as fixed" title="Tick when the description is fixed (saved in this browser only)"></td></tr>'+(op?detail(i):'');
+    }).join(""):'<tr><td colspan="6" class="rgnone">'+(hide.checked&&brandRows().length?"All done for this brand.":isel.value?"Nothing with this problem"+(sel.value?" for this brand.":"."):"No thin descriptions for this brand.")+'</td></tr>';
     var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" in all)";
   }
   tfGet("data/descaudit.json",{cache:"no-cache"}).then(function(d){
     if(!d||!d.items) return;
     D=d;
+    HASH=d.store_hash||"";
+    if(!HASH){try{var im=(typeof data!=="undefined"&&data&&data.products||[]).map(function(p){return p.image||""}).join(" ").match(/\/s-(\w+)\//);if(im)HASH=im[1]}catch(e){}} /* older audit data: hash from the Price check images */
+    if(d.thin_words&&d.thin_words!==50)isel.options[1].textContent="Thin (<"+d.thin_words+" words)";
     d.items.sort(function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))||(a.words-b.words)||String(a.name).localeCompare(String(b.name))}); /* best sellers first, then fewest words */
     var bs={}; d.items.forEach(function(i){var b=i.brand||"No brand";bs[b]=1});
     Object.keys(bs).sort(function(a,b){return (a==="No brand")-(b==="No brand")||a.localeCompare(b,"en",{sensitivity:"base"})}).forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b;sel.appendChild(o)});
@@ -2500,6 +2539,10 @@ html.dark #descs tr.done .dsr{background:#555;color:#ddd}
   }).catch(function(){});
   sel.onchange=function(){LIM=20;render()};
   more.onclick=function(){LIM+=20;render()};
+  isel.onchange=function(){LIM=20;render()};
+  function toggle(tr){var k=tr.getAttribute("data-k");OPEN=OPEN===k?"":k;render()}
+  body.addEventListener("click",function(e){var t=e.target;if(t.closest("a,input,label,button"))return;var tr=t.closest("tr.dsrow");if(tr)toggle(tr)});
+  body.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("dsrow")){e.preventDefault();toggle(e.target)}});
   hide.onchange=function(){try{localStorage.setItem("tfDescHide",hide.checked?"1":"0")}catch(e){}render()};
   body.addEventListener("change",function(e){var c=e.target;if(!c.classList||!c.classList.contains("dsc"))return;
     var k=c.getAttribute("data-k");if(c.checked)DONE[k]=new Date().toISOString();else delete DONE[k];saveDone();render()});
@@ -2509,7 +2552,7 @@ html.dark #descs tr.done .dsr{background:#555;color:#ddd}
     var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",i.words,ISS[i.issue]||i.issue||"",i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
     var blob=new Blob(["\ufeff"+[head.map(q).join(",")].concat(L).join("\r\n")],{type:"text/csv;charset=utf-8"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download="toolforce-thin-descriptions"+(sel.value?"-"+sel.value.toLowerCase().replace(/\W+/g,"-"):"")+"-"+new Date().toISOString().slice(0,10)+".csv";
+    a.download="toolforce-thin-descriptions"+(sel.value?"-"+sel.value.toLowerCase().replace(/\W+/g,"-"):"")+(isel.value?"-"+isel.value.replace(/_/g,"-"):"")+"-"+new Date().toISOString().slice(0,10)+".csv";
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)};
 })();
 </script>
