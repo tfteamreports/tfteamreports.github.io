@@ -1836,6 +1836,8 @@ document.getElementById("csv").onclick = () => {
     const list = hits.slice(0, 8).map((p, i) => `<div class="gitem" data-i="${i}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="gt"><div class="gn">${esc(p.name)}</div><div class="gk">${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</div></div><div class="gp"><b>${eur(p.price)}</b>${tag(p)}</div></div>`).join("");
     // rivals in the top search too (user 3 Dec): matching rival names first, open that rival's undercut list
     const nq = norm(q), RN = {}; if (nq.length >= 2) data.products.forEach(p => p.competitors.forEach(c => { if (norm(c.competitor).includes(nq)) { const o = RN[c.competitor] = RN[c.competitor] || {n: 0, ch: 0}; o.n++; if (c.gap > 0.5 && c.in_stock !== false) o.ch++; } }));
+    // Screwfix lives in its own weekly file, not in each product's rival list (user 3 Dec: it was missing here)
+    if (nq.length >= 2 && norm("Screwfix").includes(nq) && window.sfRows) { const sr = window.sfRows(); if (sr.length) RN.Screwfix = {n: sr.length, ch: sr.filter(x => x.c.gap > 0.5).length}; }
     const rl = Object.keys(RN).slice(0, 3).map(n => `<div class="gitem griv" data-r="${esc(n)}">${rlogo(n).replace('class="rlogo"', 'class="rlogo big"')}<div class="gt"><div class="gn">${esc(n)}</div><div class="gk">Rival · ${RN[n].n} products in common</div></div><div class="gp"><span class="gtag ${RN[n].ch ? "bad" : "ok"}">Cheaper on ${RN[n].ch}</span></div></div>`).join("");
     gres.innerHTML = (hits.length || rl) ? rl + list + (hits.length ? `<button class="gall" id="gall">Show all ${hits.length} in the product table ›</button>` : "") : `<div class="gnone">Nothing matches "${esc(q)}".</div>`;
     gres.hidden = false;
