@@ -1135,6 +1135,11 @@ const ageTxt = p => { const t = p.rivals_checked_utc && Date.parse(p.rivals_chec
 const wkTxt = p => { const w = p.week_ago; if (!w || w.price == null) return "";
   return `<span class="wkago" title="Prices at the last check on ${esc(wkDay(w))}${w.cheapest ? " · cheapest in-stock rival then: " + esc(w.cheapest) : ""}">Week ago (${esc(wkDay(w))}): <b>${eur(w.price)}</b>${w.cheapest_price != null ? ` · rival <b>${eur(w.cheapest_price)}</b>` : ""}</span>`; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// rival logos (user 3 Dec): site icon from each rival's own domain (taken from its product links), letter fallback
+let RDOM = null;
+const rlogo = n => { if (!RDOM) { RDOM = {Screwfix: "www.screwfix.ie"}; ((typeof data !== "undefined" && data && data.products) || []).forEach(p => (p.competitors || []).forEach(c => { if (!RDOM[c.competitor] && c.url) try { RDOM[c.competitor] = new URL(c.url).hostname; } catch (e) {} })); }
+  const h = RDOM[n], L = esc(String(n || "?").trim()[0] || "?");
+  return h ? `<span class="rlogo"><img src="https://icons.duckduckgo.com/ip3/${esc(h)}.ico" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${L}'))"></span>` : `<span class="rlogo">${L}</span>`; };
 let trend = {}, SFX = {};
 const sfxP = tfGet("data/screwfix.json", {cache: "no-cache"}).then(j => { SFX = j || {}; }).catch(() => {});
 const trendP = tfGet("data/trend.json", {cache: "no-cache"}).then(t => { trend = t || {}; }).catch(() => {});
@@ -1250,7 +1255,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
     const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
     return `<div class="comp crow${s.cheaper ? "" : " zero"}" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
-      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${esc(s.name)}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
+      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}${esc(s.name)}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
       <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b><small class="pc" title="${s.cheaper} of ${s.listed} products in common">${Math.round(pct)}%</small></span>
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
@@ -1827,7 +1832,7 @@ document.getElementById("csv").onclick = () => {
     const list = hits.slice(0, 8).map((p, i) => `<div class="gitem" data-i="${i}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="gt"><div class="gn">${esc(p.name)}</div><div class="gk">${p.rank ? "#" + p.rank + " seller · " : ""}${esc(p.sku)}</div></div><div class="gp"><b>${eur(p.price)}</b>${tag(p)}</div></div>`).join("");
     // rivals in the top search too (user 3 Dec): matching rival names first, open that rival's undercut list
     const nq = norm(q), RN = {}; if (nq.length >= 2) data.products.forEach(p => p.competitors.forEach(c => { if (norm(c.competitor).includes(nq)) { const o = RN[c.competitor] = RN[c.competitor] || {n: 0, ch: 0}; o.n++; if (c.gap > 0.5 && c.in_stock !== false) o.ch++; } }));
-    const rl = Object.keys(RN).slice(0, 3).map(n => `<div class="gitem griv" data-r="${esc(n)}"><span class="ph rv">R</span><div class="gt"><div class="gn">${esc(n)}</div><div class="gk">Rival · ${RN[n].n} products in common</div></div><div class="gp"><span class="gtag ${RN[n].ch ? "bad" : "ok"}">Cheaper on ${RN[n].ch}</span></div></div>`).join("");
+    const rl = Object.keys(RN).slice(0, 3).map(n => `<div class="gitem griv" data-r="${esc(n)}">${rlogo(n).replace('class="rlogo"', 'class="rlogo big"')}<div class="gt"><div class="gn">${esc(n)}</div><div class="gk">Rival · ${RN[n].n} products in common</div></div><div class="gp"><span class="gtag ${RN[n].ch ? "bad" : "ok"}">Cheaper on ${RN[n].ch}</span></div></div>`).join("");
     gres.innerHTML = (hits.length || rl) ? rl + list + (hits.length ? `<button class="gall" id="gall">Show all ${hits.length} in the product table ›</button>` : "") : `<div class="gnone">Nothing matches "${esc(q)}".</div>`;
     gres.hidden = false;
     gres.querySelectorAll(".griv").forEach(el => el.onclick = () => { gres.hidden = true; openRival(el.dataset.r); });
@@ -1988,5 +1993,6 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 <style id="lbcss">.crow .cb small.pc{font-size:12px;color:var(--mut,#777);margin-left:6px;min-width:34px;display:inline-block;text-align:right}.crow.zero{opacity:.5}</style>
 <style id="qrcss">.qres{flex-basis:100%;font-size:13px;color:var(--mut,#666);padding:4px 2px 0}.qres b{color:var(--ink,#111)}.qres button{border:0;background:none;color:#ff0000;font:600 13px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:0}</style>
 <style id="grivcss">.gitem .ph.rv{display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:700 13px Montserrat,sans-serif}</style>
+<style id="rlogocss">.rlogo{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;vertical-align:middle;background:#fff;border:1px solid #e2e2e2;font:700 11px Montserrat,sans-serif;color:#000;flex:none;overflow:hidden}.rlogo img{width:16px;height:16px;object-fit:contain}.rlogo.big{width:38px;height:38px;margin:0}.rlogo.big img{width:26px;height:26px}html.dark .rlogo{border-color:#444}</style>
 </body>
 </html>
