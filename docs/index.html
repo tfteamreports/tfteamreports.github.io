@@ -1915,7 +1915,7 @@ document.getElementById("csv").onclick = () => {
   function paint(){
     var t=RAW,by={};if(!t)return;
     Object.keys(t).forEach(function(sku){(t[sku]||[]).forEach(function(p){var ts=Date.parse(p[0]);if(isNaN(ts))return;ts=Math.round(ts/600e3)*600e3;
-      var b=by[ts]||(by[ts]={n:0,u:0,o:0,c:0,m:0});b.n++;if(p[1]!=null&&p[2]!=null){b.m++;b.o+=p[1];b.c+=p[2];if(p[1]-p[2]>=0.495)b.u++ /* same rule as the Rivals cheaper tab: in-stock rival at least €0.50 cheaper (config min_undercut_eur) */}})});
+      var b=by[ts]||(by[ts]={n:0,u:0,o:0,c:0,m:0});b.n++;if(p[1]!=null&&p[2]!=null){b.m++;b.o+=p[1];b.c+=p[2];if(Math.round((p[1]-p[2])*100)/100>0.5)b.u++ /* same rule as the Rivals cheaper tab: cheapest in-stock rival more than €0.50 below (gap_eur > 0.5) */}})});
     var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b}).filter(function(k){return by[k].n>=80});
     var last=ks[ks.length-1],cut=RANGE==="24h"?last-24*36e5:RANGE==="7d"?last-7*24*36e5:-Infinity;ks=ks.filter(function(k){return k>=cut});
     var u=ks.map(function(k){return[k,by[k].u]}),o=ks.map(function(k){return[k,by[k].o/Math.max(by[k].m,1)]}),c=ks.map(function(k){return[k,by[k].c/Math.max(by[k].m,1)]});
