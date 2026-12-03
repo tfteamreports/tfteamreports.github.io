@@ -1,6 +1,6 @@
 name: Hourly timer
 
-# GitHub's own schedule is unreliable on new repos. This timer waits an hour,
+# GitHub's own schedule is unreliable on new repos. This timer waits until the next :00,
 # starts a price check, then restarts itself, so checks keep coming hourly.
 # To stop it: Actions > Hourly timer > cancel the running one.
 on:
@@ -18,10 +18,14 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 80
     steps:
-      - name: Wait an hour
-        run: sleep 3540
+      - name: Wait until the next hour, on the hour
+        # sleeps to the top of the next hour (plus a few seconds) so checks start at :00 and never drift
+        run: |
+          now=$(date +%s); next=$(( (now/3600 + 1) * 3600 + 20 ))
+          wait=$(( next - now )); [ "$wait" -lt 300 ] && wait=$(( wait + 3600 ))
+          echo "sleeping $wait s"; sleep "$wait"
       - name: Start a price check, then restart this timer
         env:
           GH_TOKEN: ${{ github.token }}
