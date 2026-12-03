@@ -1137,9 +1137,13 @@ const wkTxt = p => { const w = p.week_ago; if (!w || w.price == null) return "";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // rival logos (user 3 Dec): site icon from each rival's own domain (taken from its product links), letter fallback
 let RDOM = null;
+const RLOGO_FIX = { // rivals the icon service has no icon for: their own site's logo
+  "MDS Tools": "https://www.mdstools.ie/site/themes/mauricedoodysales.com/images/favicon.svg",
+  "Powertools Ireland": "https://powertoolsireland.ie/cdn/shop/files/ellie_logo_1_342x192.jpg?v=1729761635",
+  "Tool Depot Ireland": "https://www.tooldepotireland.ie/wp-content/uploads/2021/09/cropped-favicon-32x32.png" };
 const rlogo = n => { if (!RDOM) { RDOM = {Screwfix: "www.screwfix.ie"}; ((typeof data !== "undefined" && data && data.products) || []).forEach(p => (p.competitors || []).forEach(c => { if (!RDOM[c.competitor] && c.url) try { RDOM[c.competitor] = new URL(c.url).hostname; } catch (e) {} })); }
-  const h = RDOM[n], L = esc(String(n || "?").trim()[0] || "?");
-  return h ? `<span class="rlogo"><img src="https://icons.duckduckgo.com/ip3/${esc(h)}.ico" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${L}'))"></span>` : `<span class="rlogo">${L}</span>`; };
+  const h = RDOM[n], L = esc(String(n || "?").trim()[0] || "?"), src = RLOGO_FIX[n] || (h && `https://icons.duckduckgo.com/ip3/${h}.ico`);
+  return src ? `<span class="rlogo"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${L}'))"></span>` : `<span class="rlogo">${L}</span>`; };
 let trend = {}, SFX = {};
 const sfxP = tfGet("data/screwfix.json", {cache: "no-cache"}).then(j => { SFX = j || {}; }).catch(() => {});
 const trendP = tfGet("data/trend.json", {cache: "no-cache"}).then(t => { trend = t || {}; }).catch(() => {});
