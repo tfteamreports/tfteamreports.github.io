@@ -693,7 +693,6 @@ def select(items: list[dict], fam: dict[str, list[str]], check: bool = True) -> 
     for it in items:
         mark_pack(it, fam)
     stats = {"site_checked": 0, "site_listed": 0, "site_pack": 0}
-    run.HOST_DELAY[run._host(CFG["toolforce"]["base_url"])] = 0.6  # our own site: shorter pause between searches
     done: set[int] = set()
     for _ in range(6):
         real = [i for i in items if not i.get("tf_pack") and not i.get("tf_listed")]
@@ -701,7 +700,7 @@ def select(items: list[dict], fam: dict[str, list[str]], check: bool = True) -> 
         todo = [i for i in kept if id(i) not in done]
         if not check or not todo:
             break
-        with ThreadPoolExecutor(max_workers=5) as ex:
+        with ThreadPoolExecutor(max_workers=2) as ex:  # gentle on toolforce.ie (502s seen 3 Dec at 5 threads)
             res = list(ex.map(site_check, todo))
         for i, r in zip(todo, res):
             done.add(id(i))
