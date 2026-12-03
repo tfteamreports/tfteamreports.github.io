@@ -574,7 +574,7 @@ def find_gaps(tf_keys: set[str], scans: list[tuple[str, list[dict], str]]) -> li
             "_codes": list(dict.fromkeys([code, *g["first"], *g["codes"]])),  # for the pack / site checks, not written out
             "_first": list(dict.fromkeys(g["first"])),
         })
-    items.sort(key=lambda x: (-x["rival_count"], -x["avg_price"]))  # most rivals, then dearest on average
+    items.sort(key=lambda x: (-x["rival_count"], x["min_price"]))  # most rivals, then cheapest rival price (user 3 Dec)
     return items
 
 

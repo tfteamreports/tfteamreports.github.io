@@ -2184,6 +2184,8 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
   tfGet("data/gaps.json",{cache:"no-cache"}).then(function(d){
     if(!d||!d.items||!d.items.length) return;
     D=d;
+    var pr=function(i){var c=i.rivals.filter(function(r){return r.in_stock!==false});return (c.length?c:i.rivals)[0].price};
+    d.items.sort(function(a,b){return (!!a.tf_pack-!!b.tf_pack)||(b.rival_count-a.rival_count)||(pr(a)-pr(b))}); /* most rivals, then cheapest rival price; other-pack rows last */
     var bs={}; d.items.forEach(function(i){if(!i.tf_pack)bs[i.brand]=(bs[i.brand]||0)+1});
     Object.keys(bs).sort().forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b+" ("+bs[b]+")";sel.appendChild(o)});
     var real=d.items.filter(function(i){return !i.tf_pack}).length, n=d.total_gaps||real, pk=d.pack_total||0;
