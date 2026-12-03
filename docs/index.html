@@ -1014,7 +1014,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
     <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bc" id="bc" hidden></span></button>
   </div>
 </div></div>
-  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Price check</a><a href="#rivals">Rivals</a><a href="#gaps" id="navgaps" hidden>Range gaps</a><a href="#trends">Trends</a></div></nav>
+  <nav class="snav rnav"><div class="in"><a href="#overview" class="on">Overview</a><a href="#insights">Price check</a><a href="#rivals">Rivals</a><a href="#gaps" id="navgaps" hidden>Range gaps</a><a href="#descs" id="navdescs" hidden>Thin descriptions</a><a href="#trends">Trends</a></div></nav>
 
 <div class="npanel" id="npanel" hidden><div class="nh">Since your last visit<button id="nclear">Mark all read</button></div><div id="nlist"></div></div>
 <div class="stalew" id="stalew" role="status" hidden></div>
@@ -1067,6 +1067,17 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
         <tbody id="gaprows"></tbody>
       </table>
       <div class="lend"><button class="tab more" type="button" id="gapmore" hidden></button></div>
+    </div>
+  </section>
+  <section class="sec" id="descs" hidden>
+    <div class="sech"><h2>Thin descriptions</h2><p id="descsub"></p></div>
+    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select></div>
+    <div class="card rgcard">
+      <table>
+        <thead><tr><th>Product</th><th>SKU</th><th>Brand</th><th class="num">Words</th><th>Issue</th></tr></thead>
+        <tbody id="descrows"></tbody>
+      </table>
+      <div class="lend"><button class="tab more" type="button" id="descmore" hidden></button></div>
     </div>
   </section>
   <section class="sec" id="trends">
@@ -2004,7 +2015,7 @@ let started = false; const S = {};
 function start(){
   const name = localStorage.getItem("tfName"); if (!name || started) return; started = true;
   const sid = sessionStorage.getItem("tfSid") || (Math.random().toString(36).slice(2) + Date.now().toString(36)); sessionStorage.setItem("tfSid", sid);
-  const SECS = [["overview","Overview"],["insights","Price check"],["rivals","Rivals"],["gaps","Range gaps"],["trends","Trends"],["products","Products"]];
+  const SECS = [["overview","Overview"],["insights","Price check"],["rivals","Rivals"],["gaps","Range gaps"],["descs","Thin descriptions"],["trends","Trends"],["products","Products"]];
   const where = () => { let w = "Overview"; const y = innerHeight * 0.35; SECS.forEach(([id, l]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) w = l; }); return w; };
   let lastW = where();
   const beat = a => { const body = JSON.stringify({n: name, s: sid, a, w: lastW}); try { if (a === "off" && navigator.sendBeacon) navigator.sendBeacon(TOPIC, body); else fetch(TOPIC, {method: "POST", body, keepalive: true}).catch(() => {}); } catch(e){} };
@@ -2363,5 +2374,76 @@ html.dark .ppstp{background:#202329;color:#ccc}html.dark .ppstp.good{background:
 html.dark .pph,html.dark .ppprice{border-color:#555}
 html.dark .pprr.oos .ppn,html.dark .pprr.oos .ppp,html.dark .pprr.oos .ppd{color:#7d838b!important}
 </style>
+<style id="desccss">
+/* Thin descriptions (3 Dec): toolforce.ie products with missing / short descriptions */
+#descs[hidden],#navdescs[hidden]{display:none!important}
+#descs .rgbar{display:flex;justify-content:flex-end;margin:0 0 12px}
+#descs .rgsel{border:1px solid #d6d6d6;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;padding:8px 28px 8px 10px;cursor:pointer;min-width:200px}
+#descs .rgsel:hover,#descs .rgsel:focus{border-color:#111;outline:0}
+#descs table th{color:#fff!important}
+#descs .rgcard{border-radius:0!important;box-shadow:none!important;border:1px solid var(--line)!important;overflow:visible}
+#descs td{font-family:Montserrat,Arial,sans-serif;font-size:13px;vertical-align:top}
+#descs .dsn{color:var(--ink);font-weight:700;text-decoration:none;line-height:1.35;border-bottom:1px solid transparent}
+#descs .dsn:hover{color:#ff0000;border-bottom-color:#ff0000}
+#descs .dsx{display:block;font-size:12px;color:var(--mut);margin-top:3px;font-weight:500;line-height:1.4}
+#descs .dsr{display:inline-block;margin-right:6px;padding:1px 5px;background:#111;color:#fff;font:700 12px Montserrat,sans-serif}
+#descs .dsk{font-weight:600;white-space:nowrap}
+#descs td.num{text-align:right;white-space:nowrap;font-weight:800;font-size:15px;color:var(--ink)}
+#descs .dsi{display:inline-block;padding:2px 7px;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;border:1px solid currentColor;white-space:nowrap}
+#descs .dsi.missing{background:#ff0000;border-color:#ff0000;color:#fff}
+#descs .dsi.same_as_title{color:#b25e00}
+#descs .dsi.thin{color:var(--mut)}
+#descs .lend{display:flex;justify-content:center;padding:14px}
+#descs .lend .tab{border-radius:0;border:1px solid var(--red);background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer}
+#descs .lend .tab:hover{background:#111;color:#fff;border-color:#111}
+#descs .lend .tab[hidden]{display:none}
+#descs .rgnone{padding:30px 20px;text-align:center;color:var(--mut);font:600 13px Montserrat,sans-serif}
+html.dark #descs .rgsel{background:#202329;color:#ececec;border-color:#3a3f47}
+html.dark #descs .rgcard{border-color:#333!important}
+html.dark #descs .dsn{color:#ececec}
+html.dark #descs .dsn:hover{color:#ff6b6b}
+html.dark #descs td.num{color:#ececec}
+html.dark #descs .dsr{background:#ececec;color:#111}
+html.dark #descs .dsi.same_as_title{color:#f0a24a}
+@media (max-width:760px){#descs td.num{text-align:left}#descs .rgsel{flex:1 1 auto;width:100%}}
+@media print{#descs .rgbar,#descs .lend{display:none!important}}
+</style>
+<script>
+/* Thin descriptions: data/descaudit.json(.enc) written weekly by scraper/descaudit.py */
+(function(){
+  var sec=document.getElementById("descs"); if(!sec||!window.tfGet) return;
+  var body=document.getElementById("descrows"), sel=document.getElementById("descbrand"), more=document.getElementById("descmore"), sub=document.getElementById("descsub");
+  var D=null, LIM=20, ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"};
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(e){return ""}}
+  function rows(){var b=sel.value;return D.items.filter(function(i){return !b||(i.brand||"No brand")===b})}
+  function render(){
+    var R=rows(), shown=R.slice(0,LIM);
+    body.innerHTML=shown.length?shown.map(function(i){
+      var ex=i.issue!=="missing"&&i.excerpt?'<span class="dsx">\u201c'+esc(i.excerpt.length>110?i.excerpt.slice(0,110)+"\u2026":i.excerpt)+'\u201d</span>':"";
+      return '<tr><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+'</td>'+
+        '<td data-l="SKU" class="dsk">'+esc(i.sku||"\u2013")+'</td>'+
+        '<td data-l="Brand">'+esc(i.brand||"\u2013")+'</td>'+
+        '<td data-l="Words" class="num">'+i.words+'</td>'+
+        '<td data-l="Issue"><span class="dsi '+esc(i.issue)+'">'+(ISS[i.issue]||esc(i.issue))+'</span></td></tr>';
+    }).join(""):'<tr><td colspan="5" class="rgnone">No thin descriptions for this brand.</td></tr>';
+    var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" in all)";
+  }
+  tfGet("data/descaudit.json",{cache:"no-cache"}).then(function(d){
+    if(!d||!d.items) return;
+    D=d;
+    d.items.sort(function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))||(a.words-b.words)||String(a.name).localeCompare(String(b.name))}); /* best sellers first, then fewest words */
+    var bs={}; d.items.forEach(function(i){var b=i.brand||"No brand";bs[b]=(bs[b]||0)+1});
+    Object.keys(bs).sort(function(a,b){return bs[b]-bs[a]||a.localeCompare(b)}).forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b+" ("+bs[b]+")";sel.appendChild(o)});
+    var n=d.items.length, m=d.total_products||d.checked_products||0, c=d.counts||{}, f=function(x){return Number(x||0).toLocaleString("en-IE")};
+    sub.textContent=f(n)+" of "+f(m)+" products have thin descriptions ("+f(c.missing)+" missing"+(c.same_as_title?", "+f(c.same_as_title)+" same as title":"")+")"+
+      (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words \u00b7 best sellers first \u00b7 checked "+day(d.updated_utc);
+    sec.hidden=false; document.getElementById("navdescs").hidden=false;
+    render();
+  }).catch(function(){});
+  sel.onchange=function(){LIM=20;render()};
+  more.onclick=function(){LIM+=20;render()};
+})();
+</script>
 </body>
 </html>
