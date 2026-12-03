@@ -1860,7 +1860,7 @@ document.getElementById("csv").onclick = () => {
       : `<div class="gnone">Nothing matches "${esc(q)}".</div>`;
     gres.hidden = false;
     // wide panel like toolforce.ie: span the page, not just the search box
-    { const W = Math.min(1320, document.documentElement.clientWidth - 40), L = (gres.offsetParent || gs).getBoundingClientRect().left; const x = 20; gres.style.setProperty("left", (x - L) + "px", "important"); gres.style.setProperty("right", "auto", "important"); gres.style.width = W + "px"; }
+    { const gpos = () => { if (gres.hidden) return; const W = Math.min(1318, window.innerWidth - 40); gres.style.setProperty("right", "auto", "important"); for (let k = 0; k < 3; k++) { const r = gres.getBoundingClientRect(), cw = parseFloat(gres.style.width) || r.width, cl = parseFloat(gres.style.left) || 0; const sc = r.width ? cw / r.width : 1; if (Math.abs(r.width - W) > 0.5) gres.style.width = (W * sc) + "px"; if (Math.abs(r.left - 20) > 0.5) gres.style.setProperty("left", (cl + (20 - r.left) * sc) + "px", "important"); } }; gpos(); requestAnimationFrame(gpos); setTimeout(gpos, 150); if (!window.__gposR) { window.__gposR = 1; addEventListener("resize", gpos); } }
     gres.querySelectorAll(".griv").forEach(el => el.onclick = () => { gres.hidden = true; openRival(el.dataset.r); });
     gres.querySelectorAll(".gbr").forEach(el => el.onclick = () => { gq.value = el.dataset.b; gq.dispatchEvent(new Event("input")); gq.focus(); });
     const all = document.getElementById("gall"); if (all) all.onclick = toTable;
@@ -2135,5 +2135,22 @@ html.dark .gcard,html.dark .gchip{color:#eee}
 @media (max-width:900px){.gcols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style id="gsearch4">/* exact sizes measured from toolforce.ie search panel (1920px screen) */
+.gres{width:1318px}
+@media screen and (min-width:1500px){.gres{zoom:.90909}}
+@media screen and (min-width:1800px){.gres{zoom:.84746}}
+.gcols{grid-template-columns:minmax(0,819fr) minmax(0,426fr);column-gap:30px;padding:26px 21px 16px 22px}
+.gres h5{font:700 16px/20px Inter,sans-serif;text-transform:uppercase;padding:0 0 16px;margin:0 0 12px;border-bottom:1px dotted #525252}
+.gright .gchips+h5{margin-top:34px}
+.ggrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 0}
+.gcard{padding:3px;font:400 16px/23px Inter,sans-serif}
+.gcard img,.gcard .ph{width:100%;height:145px;object-fit:contain;margin:0 0 8px}
+.gcard .gb{font:700 13px/18px Inter,sans-serif;margin:0 0 2px}
+.gcard .gn{margin:0 0 8px}
+.gcard .gpr{font:700 16px/23px Inter,sans-serif}
+.gchips{gap:12px 16px;padding-left:6px}
+.gchip{height:42px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 10px;border-radius:4px;background:#f1f1f1;font:400 16px Inter,sans-serif}
+.gres .gall{width:calc(100% + 30px);height:43px;margin:21px 0 0;padding:0;border-radius:0;background:#148d44;color:#fff;font:700 16px Inter,sans-serif;text-transform:uppercase}
+</style>
 </body>
 </html>
