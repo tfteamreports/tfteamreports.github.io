@@ -235,9 +235,39 @@ def code_variants(codes: list[str]) -> list[str]:
 SEEN_RANK: dict[str, int] = {}  # every SKU's bestseller position seen while scanning, filters or not
 
 
+class TFListBlocked(Exception):
+    """toolforce.ie's own Cloudflare challenged search.php (seen 3 Dec 13:00 and 15:00 UTC on GitHub's runners)."""
+
+
+def _tf_search(url: str):
+    """get() for toolforce.ie search.php: a bot check / refusal (403, cf-mitigated: challenge) becomes
+    TFListBlocked, so the run falls back to the last good best seller list + product pages."""
+    host = _host(url)
+    try:
+        return get(url)
+    except Blocked as e:
+        _tf_unblock(host)
+        raise TFListBlocked(str(e)) from e
+    except requests.HTTPError:
+        raise
+    except requests.RequestException as e:
+        if BLOCKED.get(host):  # final 403/429 refusal
+            _tf_unblock(host)
+            raise TFListBlocked(str(e)) from e
+        raise
+
+
+def _tf_unblock(host: str) -> None:
+    """After a search.php challenge, product pages may still pass: clear the per-lookup block and the
+    fail count so get() doesn't refuse them, but keep a slower pace for toolforce.ie (it 502s when hammered)."""
+    _TL.blocked = False
+    HOST_FAILS[host] = 0
+    HOST_MIN[host] = max(HOST_MIN.get(host, 0), TF_PAGE_GAP)
+
+
 def _storefront_items(url: str) -> list[dict]:
     """BigCommerce embeds the product list (sku, name, url, live price inc VAT) as JSON in the page."""
-    html = get(url).text
+    html = _tf_search(url).text
     m = re.search(r'var BODL = JSON\.parse\("((?:[^"\\]|\\.)*)"\)', html)
     if not m:
         sys.exit("Could not read toolforce.ie product list (page layout changed?)")
@@ -284,16 +314,25 @@ def pinned_products(have: list[dict], pins: list[str] | None = None) -> list[dic
         pins = [str(s).strip() for s in (CFG.get("pinned_skus") or []) if str(s).strip()]
     by_norm = {norm(p["sku"]): p for p in have}
     base = CFG["toolforce"]["base_url"].rstrip("/")
-    out, missing = [], []
+    out, missing, cached_pins = [], [], []
     for sku in pins:
         hit = by_norm.get(norm(sku))
         if hit:  # already a top seller: just mark it
             hit["pinned"] = True
             continue
+        if TF_SEARCH_BLOCKED:
+            cached_pins.append(sku)
+            continue
         try:
             items = _storefront_items(f"{base}/search.php?search_query={quote_plus(sku)}&section=product&limit=100")
         except SystemExit:
             items = []
+        except TFListBlocked as e:
+            print(f"  !! toolforce.ie search.php challenged during pinned SKUs ({e}): "
+                  f"the rest come from the last check + their product pages")
+            _set_tf_blocked(list_cached=False)
+            cached_pins.append(sku)
+            continue
         p = next((i for i in items if norm(i.get("sku")) == norm(sku)
                   and ((i.get("price") or {}).get("with_tax") or {}).get("value") is not None), None)
         if not p:
@@ -303,6 +342,10 @@ def pinned_products(have: list[dict], pins: list[str] | None = None) -> list[dic
         row["pinned"] = True
         by_norm[norm(sku)] = row
         out.append(row)
+    if cached_pins:
+        rows = cached_rows(cached_pins)
+        out += rows
+        print(f"  pinned SKUs from the last check: {len(rows)} of {len(cached_pins)}")
     print(f"Pinned SKUs: {len(pins)} listed, {len(out)} added beyond the best sellers"
           + (f", not found on toolforce.ie: {', '.join(missing)}" if missing else ""))
     return out
@@ -323,7 +366,7 @@ def storefront_top_sellers() -> list[dict]:
     while tracked() < n and page <= 10:
         url = (f"{base}/search.php?search_query={quote_plus(query)}"
                f"&sort=bestselling&limit=100&section=product&page={page}")
-        html = get(url).text
+        html = _tf_search(url).text
         m = re.search(r'var BODL = JSON\.parse\("((?:[^"\\]|\\.)*)"\)', html)
         if not m:
             sys.exit("Could not read toolforce.ie product list (page layout changed?)")
@@ -370,6 +413,123 @@ def storefront_top_sellers() -> list[dict]:
     got = {norm(o["sku"]) for o in out if o.get("extra_top")}
     print(f"Read {len(out)} best sellers from toolforce.ie (skipped {skipped} off-brand, cheap or duplicate; "
           f"{len(got)} of {len(extra)} extra_top_sellers" + (f", not in the scanned pages: {sorted(extra - got)}" if extra - got else "") + ")")
+    return out
+
+
+# ------------------------------------------ fallback: search.php challenged
+# toolforce.ie's Cloudflare sometimes challenges GitHub's runners on search.php (HTTP 403, cf-mitigated:
+# challenge) while product pages still pass. Then the run reuses the best seller list and ranks from the
+# last latest.json (pinned SKUs too) and reads each product's live price + stock from its own page.
+TF_PAGE_GAP = 3.0                  # seconds between toolforce.ie requests in fallback (4 shards in parallel)
+TF_SEARCH_BLOCKED = False          # search.php challenged this run
+TF_LIST_CACHED_SINCE: str | None = None  # when the reused best seller list was really read (UTC)
+_PREV: dict | None = None
+
+
+def _prev_latest() -> dict:
+    global _PREV
+    if _PREV is None:
+        try:
+            _PREV = json.loads((DATA / "latest.json").read_text())
+        except Exception:  # noqa: BLE001
+            _PREV = {}
+    return _PREV
+
+
+def _set_tf_blocked(list_cached: bool = True) -> None:
+    """list_cached=False: only the pinned SKU lookups were challenged, the best seller list itself is fresh."""
+    global TF_SEARCH_BLOCKED, TF_LIST_CACHED_SINCE
+    TF_SEARCH_BLOCKED = True
+    if not list_cached:
+        return
+    prev = _prev_latest()
+    TF_LIST_CACHED_SINCE = prev.get("toolforce_list_cached_since_utc") or prev.get("updated_utc")
+
+
+def _cached_product(r: dict) -> dict:
+    """A previous latest.json row back in the shape storefront_top_sellers() returns."""
+    return {
+        "name": r["name"], "brand": r.get("brand") or "", "rank": r.get("rank"), "image": r.get("image") or "",
+        "sku": r["sku"], "codes": code_variants([r["sku"], *name_codes(r["name"])]),
+        "price": r["price"], "cost_ex_vat": None, "total_sold": r.get("total_sold"), "url": r.get("url") or "",
+        "tf_in_stock": r.get("tf_in_stock"), "_prev_stock": r.get("tf_in_stock"),
+    }
+
+
+def cached_rows(skus: list[str]) -> list[dict]:
+    """Previous rows for these SKUs (config order); a SKU never seen before can't be found without search."""
+    by = {norm(r["sku"]): r for r in _prev_latest().get("products", [])}
+    out = []
+    for s in skus:
+        r = by.get(norm(s))
+        if r:
+            p = _cached_product(r)
+            p["pinned"] = True
+            out.append(p)
+    return out
+
+
+def cached_top_sellers() -> list[dict]:
+    """The best sellers of the last check, in their rank order (rows with a rank, pinned or not)."""
+    rows = [r for r in _prev_latest().get("products", []) if r.get("rank")]
+    if not rows:
+        sys.exit("toolforce.ie search.php is challenged and there is no earlier best seller list to reuse")
+    rows.sort(key=lambda r: r["rank"])
+    print(f"Reusing {len(rows)} best sellers + ranks from the last check (list read {TF_LIST_CACHED_SINCE})")
+    return [_cached_product(r) for r in rows]
+
+
+def refresh_from_pages(products: list[dict]) -> list[dict]:
+    """Live Toolforce price + stock from each product page (BODL productPriceWithTax, schema.org
+    availability), one request every TF_PAGE_GAP s or more. A 404 drops the product (gone or moved);
+    any other failure keeps the last price, flagged tf_price_cached. Too many failures: stop the run."""
+    HOST_MIN[_host(CFG["toolforce"]["base_url"])] = max(HOST_MIN.get(_host(CFG["toolforce"]["base_url"]), 0), TF_PAGE_GAP)
+    out, ok, kept, gone = [], 0, 0, 0
+    for p in products:
+        prev_stock = p.pop("_prev_stock", p.get("tf_in_stock"))
+        if not p.get("url"):
+            p["tf_price_cached"] = True
+            kept += 1
+            out.append(p)
+            continue
+        try:
+            html = get(p["url"]).text
+            _TL.blocked = False
+            m = re.search(r'var BODL = JSON\.parse\("((?:[^"\\]|\\.)*)"\)', html)
+            d = json.loads(json.loads('"' + m.group(1) + '"')) if m else {}
+            price = d.get("productPriceWithTax")
+            if price is None:
+                raise ValueError("no productPriceWithTax on the page")
+            p["price"] = round(float(price), 2)
+            if d.get("productTitle"):
+                p["name"] = d["productTitle"].strip()
+            av = re.search(r'"availability"\s*:\s*"[^"]*/(\w+)"', html)
+            av = av and av.group(1).lower()
+            if av in ("outofstock", "soldout", "discontinued"):
+                p["tf_in_stock"] = False
+            elif av in ("instock", "limitedavailability", "preorder", "backorder", "onlineonly"):
+                # options products: stock sits on variants, so keep "unknown" as the list read did
+                p["tf_in_stock"] = None if prev_stock is None else True
+            ok += 1
+            out.append(p)
+        except requests.HTTPError as e:
+            _TL.blocked = False
+            if e.response is not None and e.response.status_code == 404:
+                gone += 1
+                print(f"  {p['sku']}: product page gone (404), left out this run: {p['url']}")
+                continue
+            p["tf_price_cached"] = True
+            kept += 1
+            out.append(p)
+        except Exception as e:  # noqa: BLE001
+            _TL.blocked = False
+            print(f"  {p['sku']}: product page not read ({e}), keeping last price {p['price']}")
+            p["tf_price_cached"] = True
+            kept += 1
+            out.append(p)
+    print(f"Toolforce product pages: {ok} read, {kept} kept at last price, {gone} gone")
+    if products and kept > max(3, len(products) // 4):
+        sys.exit(f"toolforce.ie product pages failing too: {kept} of {len(products)} not read")
     return out
 
 
@@ -996,9 +1156,15 @@ def collect_products(k: int = 0, n: int = 1) -> list[dict]:
     position (i % n == k) and the extra pinned SKUs (in config order, those not
     already best sellers) the same way, so each shard pays for its own share of
     the toolforce.ie pinned lookups and the shards come out about the same size."""
-    products = toolforce_products()
+    try:
+        products = toolforce_products()
+    except TFListBlocked as e:
+        print(f"!! toolforce.ie search.php challenged ({e}): best seller list from the last check, "
+              f"Toolforce prices from product pages")
+        _set_tf_blocked()
+        products = cached_top_sellers()  # then split into shards below like a fresh list
     if n == 1:
-        return products + pinned_products(products)
+        return _refresh_cached(products + pinned_products(products))
     pins = [str(s).strip() for s in (CFG.get("pinned_skus") or []) if str(s).strip()]
     top = {norm(p["sku"]): p for p in products}
     for s in pins:  # mark before splitting: a pinned best seller keeps its tag in whichever shard gets it
@@ -1009,7 +1175,16 @@ def collect_products(k: int = 0, n: int = 1) -> list[dict]:
     mine_pins = [s for j, s in enumerate(extra) if j % n == k]
     print(f"Shard {k}/{n}: {len(mine_top)} of {len(products)} best sellers, "
           f"{len(mine_pins)} of {len(extra)} extra pinned SKUs")
-    return mine_top + pinned_products(mine_top, mine_pins)
+    return _refresh_cached(mine_top + pinned_products(mine_top, mine_pins))
+
+
+def _refresh_cached(products: list[dict]) -> list[dict]:
+    """Rows taken from the last check (search.php challenged) get their live price + stock from their
+    product pages; rows read fresh from search.php this run are left as they are."""
+    cached = [p for p in products if "_prev_stock" in p]
+    if not cached:
+        return products
+    return [p for p in products if "_prev_stock" not in p] + refresh_from_pages(cached)
 
 
 def _howden_cache():
@@ -1044,6 +1219,7 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
     row = {
         **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold", "tf_in_stock")},
         "pinned": bool(p.get("pinned")),
+        **({"tf_price_cached": True} if p.get("tf_price_cached") else {}),  # product page not read: last price
         "image": p.get("image") or prev_img.get(p["sku"]),
         "competitors": sorted(found, key=lambda c: c["price"]),
         "cheapest": cheapest["competitor"] if cheapest else None,
@@ -1239,6 +1415,9 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
         "lost_matches": lost,
         "rival_health": health,
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        # set when toolforce.ie search.php was challenged: best sellers + ranks reused from this time (UTC),
+        # Toolforce prices + stock read from the product pages
+        "toolforce_list_cached_since_utc": TF_LIST_CACHED_SINCE,
         "competitors": [c["name"] for c in comps],
         "summary": {
             "checked": len(rows),
@@ -1368,9 +1547,12 @@ def add_week_ago(rows: list[dict], today: dt.date) -> None:
 
 def merge_parts(paths: list[str]) -> tuple[list[dict], dict[str, list[int]]]:
     """Combine shard part files: rows (one per SKU) and summed request counts."""
+    global TF_LIST_CACHED_SINCE
     rows, seen, reqs = [], set(), {}
     for path in paths:
         part = json.loads(Path(path).read_text())
+        if part.get("toolforce_list_cached_since_utc"):  # a shard reused the last best seller list
+            TF_LIST_CACHED_SINCE = min(filter(None, [TF_LIST_CACHED_SINCE, part["toolforce_list_cached_since_utc"]]))
         print(f"{path}: shard {part.get('shard')}, {len(part['rows'])} products, "
               f"{part.get('seconds', 0) / 60:.1f} min")
         for r in part["rows"]:
@@ -1431,7 +1613,8 @@ def main():
         part = Path(a.part or f"part-{k}.json")
         part.parent.mkdir(parents=True, exist_ok=True)
         part.write_text(json.dumps({"shard": f"{k}/{n}", "seconds": round(time.time() - t0),
-                                    "rows": rows, "requests": comp_requests()}, ensure_ascii=False))
+                                    "rows": rows, "requests": comp_requests(),
+                                    "toolforce_list_cached_since_utc": TF_LIST_CACHED_SINCE}, ensure_ascii=False))
         print(f"Shard {k}/{n} done: {len(rows)} products in {(time.time() - t0) / 60:.1f} min -> {part}")
         return
     write_outputs(rows, comp_requests())
