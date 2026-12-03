@@ -623,6 +623,99 @@ def matches(product: dict, title: str, extra: str = "") -> bool:
     return bool(hit)
 
 
+# ------------------------------------------------- product variants (3 Dec 2026)
+# A rival page with several options (bare tool / kit, 2.0Ah / 5.0Ah, single / pack of 5, 110V / 230V, or
+# "twinpack only" / "twinpack + router") has one price per option; the first option is often not our item
+# (Tool Source DUN461WRT read the EUR 195 "Bare Tool" option, kit EUR 330). pick_variant() takes the option
+# whose code is ours, else the only option whose kit/bare, Ah, pack and voltage words fit our product.
+# No clear winner (and the candidates' prices differ) -> None: the price is skipped rather than guessed.
+_BARE_RE = re.compile(r"\b(bare|body[\s-]*only|tool[\s-]*only|unit[\s-]*only|naked|skin[\s-]*only|solo)\b", re.I)
+_KIT_RE = re.compile(r"\b(kit|batter(?:y|ies)|charger|\d+(?:\.\d+)?\s?ah)\b", re.I)
+_AH_RE = re.compile(r"(\d+(?:\.\d+)?)\s?ah\b", re.I)
+
+
+def _traits(text: str, sku: str = "", brand: str = "") -> dict:
+    t = text or ""
+    bare = True if _BARE_RE.search(t) else (False if _KIT_RE.search(t) else None)
+    if bare is None and sku and (brand or "").split()[:1] and brand.split()[0].lower() in ("makita", "dewalt", "milwaukee"):
+        # maker codes: Makita ...Z, DeWalt ...N / ...NT, Milwaukee ...-0 are the bare tool
+        s = re.sub(r"-(XJ|GB|QW|GB1)$", "", sku.strip().upper())
+        if re.search(r"(\d[A-Z]*Z|\dNT?|-0[A-Z]?)$", s):
+            bare = True
+    m = PACK_RE.search(t)
+    pack = int(m.group(1) or m.group(2)) if m else (1 if re.search(r"\b(single|1\s*x\s*\d+\s*mm)\b", t, re.I) and not _KIT_RE.search(t) else None)
+    v = "110" if re.search(r"\b110\s?v", t, re.I) else ("230" if re.search(r"\b2[34]0\s?v", t, re.I) else None)
+    return {"bare": bare, "ah": {float(a) for a in _AH_RE.findall(t)}, "pack": pack, "v": v}
+
+
+def _strip_common(titles: list[str]) -> list[str]:
+    """Drop the words every option title shares at the start/end (Ray Grahams repeats the product name)."""
+    ws = [t.split() for t in titles]
+    if len(ws) < 2:
+        return titles
+    i = 0
+    while all(len(w) > i for w in ws) and len({w[i] for w in ws}) == 1:
+        i += 1
+    j = 0
+    while all(len(w) > i + j for w in ws) and len({w[-1 - j] for w in ws}) == 1:
+        j += 1
+    return [" ".join(w[i:len(w) - j]) for w in ws]
+
+
+def pick_variant(product: dict, variants: list[dict]):
+    """variants: [{title, sku, codes(list), price, ...}]. Returns the one that is our product, or None."""
+    vs = [v for v in variants if v.get("price")]
+    if not vs:
+        return None
+    if len({round(float(v["price"]), 2) for v in vs}) == 1:
+        return vs[0]  # every option costs the same: no ambiguity in the price
+    want = {norm(c) for c in [product["sku"], *product.get("codes", [])] if len(norm(c)) >= 5}
+    main = {norm(product["sku"]), norm(re.sub(r"-(XJ|GB|QW|GB1)$", "", product["sku"], flags=re.I))}
+    names = _strip_common([v.get("title") or "" for v in vs])  # the words that tell the options apart
+    def code_hit(v, nm):
+        for c in [v.get("sku"), *(v.get("codes") or [])]:
+            n = norm(c)
+            if len(n) >= 5 and (n in want or (len(n) >= 12 and any(w.startswith(n) for w in want))):
+                return True
+        return bool(main & tokens(nm))
+    hits = [(v, nm) for v, nm in zip(vs, names) if code_hit(v, nm)]
+    if hits:
+        if len({round(float(v["price"]), 2) for v, _ in hits}) == 1:
+            return hits[0][0]
+        pairs = hits  # several options carry our code (Ray Grahams DRA25832 single / pack of 5): narrow by words
+    else:
+        pairs = list(zip(vs, names))
+    ours = _traits(product["name"], product["sku"], product.get("brand", ""))
+    ok, agree = [], []
+    for v, nm in pairs:
+        t = _traits(nm)
+        if re.search(r"(&|\+|\bwith\b|\bplus\b|\bfree\b)", nm, re.I) and not re.search(r"\bonly\b", nm, re.I) \
+                and not re.search(r"\b(batter|charger|case|ah\b)", nm, re.I):
+            continue  # an option bundling another tool ("Twinpack & 1/2\" Router")
+        bad = ((ours["bare"] is not None and t["bare"] is not None and ours["bare"] != t["bare"])
+               or (ours["ah"] and t["ah"] and not ours["ah"] & t["ah"])
+               or ((ours["pack"] or 1) != (t["pack"] or 1) if (ours["pack"] or t["pack"]) else False)
+               or (t["v"] == "110" and ours["v"] != "110") or (ours["v"] == "110" and t["v"] not in (None, "110")))
+        if bad:
+            continue
+        ok.append(v)
+        if (ours["bare"] is not None and t["bare"] == ours["bare"]) or (ours["ah"] and ours["ah"] & t["ah"]) \
+                or (ours["pack"] and t["pack"] == ours["pack"]) or (ours["v"] and t["v"] == ours["v"]):
+            agree.append(v)
+    for group in (ok, agree):
+        if group and len({round(float(v["price"]), 2) for v in group}) == 1:
+            return group[0]
+    return None
+
+
+def shopify_variants(base: str, handle: str) -> list[dict]:
+    """All options of a Shopify product from /products/HANDLE.js (prices in cents)."""
+    d = get(f"{base}/products/{handle}.js").json()
+    return [{"title": v.get("title") or "", "sku": v.get("sku") or "", "codes": [v.get("barcode") or ""],
+             "price": (v.get("price") or 0) / 100, "available": v.get("available")}
+            for v in d.get("variants") or []]
+
+
 def shopify_suggest(comp: dict, product: dict):
     base = comp["base_url"].rstrip("/")
     for code in product["codes"]:
@@ -635,11 +728,24 @@ def shopify_suggest(comp: dict, product: dict):
             continue
         for it in items:
             if matches(product, it.get("title", ""), it.get("handle", "").replace("-", " ")):
+                price, title, stock = money(it.get("price")), it.get("title"), bool(it.get("available", True))
+                if money(it.get("price_min")) != money(it.get("price_max")) and it.get("handle"):
+                    # options at different prices: suggest.json's price is the first/cheapest option
+                    try:
+                        v = pick_variant(product, shopify_variants(base, it["handle"]))
+                    except Exception as e:  # noqa: BLE001
+                        print(f"  {comp['name']}: variants of {it['handle']}: {e}")
+                        continue
+                    if v is None:  # skip the price rather than guess (and don't fall through to a lesser match)
+                        print(f"  {comp['name']}: {it['handle']} has options at different prices, none clearly ours: skipped")
+                        return None
+                    price, title = v["price"], f"{title} ({v['title']})"
+                    stock = bool(v.get("available", True))
                 return {
-                    "price": inc_vat(money(it.get("price")), comp["prices_include_vat"]),
+                    "price": inc_vat(price, comp["prices_include_vat"]),
                     "url": urljoin(base, it.get("url", "").split("?")[0]),
-                    "title": it.get("title"),
-                    "in_stock": bool(it.get("available", True)),
+                    "title": title,
+                    "in_stock": stock,
                 }
     return None
 
@@ -1027,22 +1133,26 @@ def raygrahams_search(comp: dict, product: dict):
             if not matches(product, title, it["sku"]):
                 continue
             html = get(it["link"]).text
-            offer, name = None, title  # search-box label: the clean product title
+            name = title  # search-box label: the clean product title
+            nodes = []
             for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
                 try:
                     d = json.loads(blk)
                 except ValueError:
                     continue
-                # a page with variants (e.g. 230V / 110V) lists one Product per variant:
-                # take the one whose sku is the code the search box gave
                 for o in (d if isinstance(d, list) else [d]):
                     if isinstance(o, dict) and o.get("@type") == "Product" and o.get("offers"):
-                        if offer is not None and norm(o.get("sku")) != norm(it["sku"]):
-                            continue
-                        offer = o["offers"]
-                        offer = offer[0] if isinstance(offer, list) else offer
-                        if norm(o.get("sku")) == norm(it["sku"]):
-                            break
+                        off = o["offers"][0] if isinstance(o["offers"], list) else o["offers"]
+                        nodes.append({"title": o.get("name") or "", "sku": o.get("sku") or "",
+                                      "codes": [o.get("mpn") or "", o.get("gtin13") or ""],
+                                      "price": float(off.get("price") or 0), "offer": off})
+            # a page with options (230V / 110V, single / pack of 5, "twinpack only" / "+ router") lists one
+            # Product per option: take the one that is ours (pick_variant), never just the search box's sku
+            # (M18FPP2A3-502X's search sku KITMILWAUKEE10 is the twinpack + router option, EUR 1,174.87)
+            v = nodes[0] if len(nodes) == 1 else pick_variant(product, nodes)
+            if len(nodes) > 1 and v is None:
+                print(f"  {comp['name']}: {it['link']} has options at different prices, none clearly ours: skipped")
+            offer = v["offer"] if v else None
             if not offer or offer.get("priceCurrency") != "EUR" or not offer.get("price"):
                 continue  # not a EUR price (shop defaults to GBP)
             av = str(offer.get("availability") or "")
@@ -1259,6 +1369,32 @@ STALE_MAX_DAYS = 7          # a carried (blocked) rival price is dropped after t
 CARRIED: dict[str, int] = {}  # rival -> prices carried this run because its site sent a bot check
 
 
+# Sanity guard (3 Dec 2026): a rival price far from ours is almost always a wrong read, not a real price -
+# Powertools Ireland's DCS579T2 placeholder EUR 54,472 ex VAT, Carey's catalogue price on an out-of-stock
+# DCD996N, a wrong item. Dropped (logged "implausible price") when above PRICE_MAX x ours or below
+# PRICE_MIN x ours (the scraper's long-standing "different item" floor; the request said 0.3, 0.4 is kept as
+# it is the stricter of the two), unless the listing is a hand-checked page in competitor_urls.csv.
+PRICE_MAX, PRICE_MIN = 3.0, 0.4
+IMPLAUSIBLE: list[str] = []  # log lines this run
+
+
+def hand_checked(competitor: str, url: str | None) -> bool:
+    url_map({"name": ""}, {"sku": "", "codes": []})  # loads competitor_urls.csv once
+    k = _url_key(url)
+    return bool(k) and any(c == competitor and _url_key(u) == k for (c, _), u in (_URL_MAP or {}).items())
+
+
+def implausible(competitor: str, sku: str, price: float | None, ours: float | None, url: str | None) -> bool:
+    if not price or not ours:
+        return False
+    if PRICE_MIN * ours <= price <= PRICE_MAX * ours or hand_checked(competitor, url):
+        return False
+    msg = f"implausible price: {sku} {competitor} EUR {price:,.2f} vs ours EUR {ours:,.2f} ({price / ours:.2f}x) {url}"
+    IMPLAUSIBLE.append(msg)
+    print(f"  {msg}")
+    return True
+
+
 def stale_expired(since: str | None, now: dt.datetime) -> bool:
     if not since:
         return False
@@ -1312,11 +1448,14 @@ def check_products(products: list[dict]) -> list[dict]:
         due = (roll_n <= 1 or old is None or (rk and rk <= hot_n)
                or zlib.crc32(norm(p["sku"]).encode()) % roll_n == slot)
         if not due:
-            found = [{**c, "gap": round(p["price"] - c["price"], 2)}
-                     for c in old.get("competitors", []) if not is_bad(c["competitor"], p["sku"], c.get("url"))
-                     and not stale_expired(c.get("stale_since_utc"), now_utc)]
             print(f"[{i}/{len(products)}] {p['name']} (rival prices carried from {old.get('rivals_checked_utc') or 'last check'})")
+            keep = [c for c in old.get("competitors", []) if not is_bad(c["competitor"], p["sku"], c.get("url"))
+                    and not stale_expired(c.get("stale_since_utc"), now_utc)]
+            odd = [c["competitor"] for c in keep if implausible(c["competitor"], p["sku"], c["price"], p["price"], c.get("url"))]
+            found = [{**c, "gap": round(p["price"] - c["price"], 2)} for c in keep if c["competitor"] not in odd]
             row = _row(p, found, min_gap, prev_img, old.get("rivals_checked_utc") or now_s)
+            if odd:
+                row["rivals_implausible"] = odd
             if old.get("rivals_blocked"):
                 row["rivals_blocked"] = [n for n in old["rivals_blocked"] if any(c["competitor"] == n for c in found)]
             rows.append(row)
@@ -1352,7 +1491,7 @@ def check_products(products: list[dict]) -> list[dict]:
                 return comp, None
         with ThreadPoolExecutor(max_workers=len(comps)) as pool:
             results = list(pool.map(look, comps))  # one request at a time per site, sites in parallel
-        blocked = []
+        blocked, odd = [], []
         for comp, res, was_blocked in results:
             if (not res or not res.get("price")) and was_blocked:
                 # bot check / refusal, not "not listed": keep the last good price (and stock) for up to
@@ -1360,7 +1499,9 @@ def check_products(products: list[dict]) -> list[dict]:
                 blocked.append(comp["name"])
                 oc = prev_c.get(p["sku"], {}).get(comp["name"])
                 since = oc and (oc.get("stale_since_utc") or (prev_rows.get(p["sku"]) or {}).get("rivals_checked_utc"))
-                if oc and since and not stale_expired(since, now_utc) and not is_bad(comp["name"], p["sku"], oc.get("url")):
+                if oc and since and implausible(comp["name"], p["sku"], oc.get("price"), p["price"], oc.get("url")):
+                    odd.append(comp["name"])
+                elif oc and since and not stale_expired(since, now_utc) and not is_bad(comp["name"], p["sku"], oc.get("url")):
                     found.append({**oc, "gap": round(p["price"] - oc["price"], 2), "change": None, "stale_since_utc": since})
                     CARRIED[comp["name"]] = CARRIED.get(comp["name"], 0) + 1
                     print(f"  {comp['name']}: blocked, carrying last price {oc['price']} from {since}")
@@ -1371,8 +1512,9 @@ def check_products(products: list[dict]) -> list[dict]:
                 continue
             if is_bad(comp["name"], p["sku"], res.get("url")):
                 continue  # hand-checked: rival listing is a different item (config bad_matches)
-            if res["price"] < 0.4 * p["price"]:
-                continue  # far too cheap: almost certainly a different item
+            if implausible(comp["name"], p["sku"], res["price"], p["price"], res.get("url")):
+                odd.append(comp["name"])  # wrong read or different item; not a lost match either
+                continue
             before = prev.get(p["sku"], {}).get(comp["name"])
             # Back in stock: was out of stock last check, now sellable. Kept for 48h while still in stock.
             was_stk, was_rs = prev_stk.get(p["sku"], {}).get(comp["name"], (None, None))
@@ -1392,10 +1534,15 @@ def check_products(products: list[dict]) -> list[dict]:
         row = _row(p, found, min_gap, prev_img, now_s)
         if blocked:
             row["rivals_blocked"] = blocked
+        if odd:
+            row["rivals_implausible"] = odd
         rows.append(row)
 
     if BLOCKED or CARRIED:
         print(f"Bot checks this run: {BLOCKED}; last prices carried: {CARRIED}")
+    print(f"Implausible prices dropped this run: {len(IMPLAUSIBLE)}")
+    for m in IMPLAUSIBLE:
+        print(f"  {m}")
     return rows
 
 
@@ -1494,8 +1641,9 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
         if bad or r is None or name not in names or any(c["competitor"] == name for c in r["competitors"]):
             continue
         prev = old_lost.get(key)
-        if status.get(name) == "down" or name in (r.get("rivals_blocked") or []):
-            # site down, or this product's read hit a bot check: not evidence the listing went
+        if status.get(name) == "down" or name in (r.get("rivals_blocked") or []) or name in (r.get("rivals_implausible") or []):
+            # site down, this product's read hit a bot check, or its price was dropped as implausible:
+            # not evidence the listing went
             if prev:
                 out[key] = prev
             continue
