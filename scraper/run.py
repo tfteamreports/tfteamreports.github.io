@@ -262,8 +262,11 @@ def storefront_top_sellers() -> list[dict]:
     query = CFG["toolforce"].get("storefront_query", "a")
     brands = {b.lower() for b in CFG["toolforce"].get("brands", [])}
     min_price = float(CFG["toolforce"].get("min_price_eur", 0))
+    # config extra_top_sellers: best sellers of other brands, kept with their real rank, not counted toward n
+    extra = {norm(s) for s in (CFG.get("extra_top_sellers") or [])}
     out, seen, page, rank, skipped = [], set(), 1, 0, 0
-    while len(out) < n and page <= 10:
+    tracked = lambda: sum(1 for o in out if not o.get("extra_top"))
+    while tracked() < n and page <= 10:
         url = (f"{base}/search.php?search_query={quote_plus(query)}"
                f"&sort=bestselling&limit=100&section=product&page={page}")
         html = get(url).text
@@ -285,7 +288,9 @@ def storefront_top_sellers() -> list[dict]:
             brand = ((p.get("brand") or {}).get("name") or "").strip()
             # Only products worth watching: a brand other shops also stock,
             # a price where a gap matters, and one row per SKU.
-            if (brands and brand.lower() not in brands) or float(price) < min_price or not sku or sku in seen:
+            is_extra = norm(sku) in extra
+            if ((brands and brand.lower() not in brands and not is_extra)
+                    or (float(price) < min_price and not is_extra) or not sku or sku in seen):
                 skipped += 1
                 continue
             seen.add(sku)
@@ -303,11 +308,14 @@ def storefront_top_sellers() -> list[dict]:
                 "total_sold": None,
                 "url": p.get("url", "").split("?")[0],
                 "tf_in_stock": tf_stock(p),
+                **({"extra_top": True} if is_extra else {}),
             })
-            if len(out) >= n:
+            if tracked() >= n:
                 break
         page += 1
-    print(f"Read {len(out)} best sellers from toolforce.ie (skipped {skipped} off-brand, cheap or duplicate)")
+    got = {norm(o["sku"]) for o in out if o.get("extra_top")}
+    print(f"Read {len(out)} best sellers from toolforce.ie (skipped {skipped} off-brand, cheap or duplicate; "
+          f"{len(got)} of {len(extra)} extra_top_sellers" + (f", not in the scanned pages: {sorted(extra - got)}" if extra - got else "") + ")")
     return out
 
 
@@ -361,10 +369,21 @@ def csv_products(path: Path) -> list[dict]:
 
 # ------------------------------------------------------ competitor lookups
 ACCESSORY_WORDS = ("to fit", "replacement", "suitable for", "compatible with", "spare ")
+PACK_RE = re.compile(r"\b(\d+)\s*-?\s*(?:pk|pack|pcs?|pce|pieces?)\b|\b(?:pack|box|tub|tin|pk)\s+of\s+(\d+)", re.I)
+
+
+def pack_count(title: str) -> int:
+    """'(10 Pack)', '3Pk', 'Box of 100' -> the count; nothing stated -> 1."""
+    m = PACK_RE.search(title or "")
+    if m:
+        return int(m.group(1) or m.group(2))
+    return 2 if re.search(r"\btwin\s*pack\b", title or "", re.I) else 1
 
 
 def matches(product: dict, title: str, extra: str = "") -> bool:
     low = title.lower()
+    if product.get("extra_top") and pack_count(product["name"]) != pack_count(title):
+        return False  # consumables (discs, batteries): a single vs a 10/100 pack is a different price
     if any(w in low for w in ACCESSORY_WORDS) and not any(w in product["name"].lower() for w in ACCESSORY_WORDS):
         return False  # a part/accessory for the product, not the product itself
     # mains voltage: a 110V site tool and the 230/240V one share a model code (DWE7485-LX / -GB)
@@ -1190,6 +1209,8 @@ def merge_parts(paths: list[str]) -> tuple[list[dict], dict[str, list[int]]]:
             t = reqs.setdefault(name, [0, 0])
             t[0] += q
             t[1] += e
+    # true best-seller order (search.php rank) whatever shard a row came from; unranked pins after, in config order
+    rows.sort(key=lambda r: (r.get("rank") is None, r.get("rank") or 0))
     return rows, reqs
 
 
