@@ -1814,7 +1814,7 @@ document.getElementById("csv").onclick = () => {
     const words = norm(q).split(" ").filter(Boolean), qt = tight(q);
     if (!words.length || !data) return [];
     return data.products.map(p => {
-      const hay = norm([p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" "));
+      const hay = norm([p.name, p.sku, p.brand].join(" ")); // rival names show as Rival chips, not as product hits
       const skuHit = qt.length >= 3 && tight(p.sku).includes(qt);
       if (!skuHit && !words.every(w => hay.includes(w))) return null;
       let score = skuHit ? 100 : 0;
@@ -1848,6 +1848,8 @@ document.getElementById("csv").onclick = () => {
          ${hits.length ? `<button class="gall" id="gall">See all ${hits.length} results</button>` : ""}`
       : `<div class="gnone">Nothing matches "${esc(q)}".</div>`;
     gres.hidden = false;
+    // wide panel like toolforce.ie: span the page, not just the search box
+    { const W = Math.min(1240, innerWidth - 32), L = gs.getBoundingClientRect().left, pad = parseFloat(getComputedStyle(gs).paddingLeft) || 0; const x = Math.max(16, Math.min(L, innerWidth - W - 16)); gres.style.left = (x - L) + "px"; gres.style.right = "auto"; gres.style.width = W + "px"; }
     gres.querySelectorAll(".griv").forEach(el => el.onclick = () => { gres.hidden = true; openRival(el.dataset.r); });
     gres.querySelectorAll(".gbr").forEach(el => el.onclick = () => { gq.value = el.dataset.b; gq.dispatchEvent(new Event("input")); gq.focus(); });
     const all = document.getElementById("gall"); if (all) all.onclick = toTable;
@@ -2010,10 +2012,10 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 <style id="rlogocss">.rlogo{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;vertical-align:middle;background:#fff;border:1px solid #e2e2e2;font:700 11px Montserrat,sans-serif;color:#000;flex:none;overflow:hidden}.rlogo img{width:16px;height:16px;object-fit:contain}.rlogo.big{width:38px;height:38px;margin:0}.rlogo.big img{width:26px;height:26px}html.dark .rlogo{border-color:#444}.rvh{display:flex;align-items:center;gap:12px}.rvp.them small .rlogo{width:16px;height:16px;margin-right:5px}.rvp.them small .rlogo img{width:12px;height:12px}</style>
 <style id="gsearch2">
 .gres{max-height:min(78vh,760px);border-radius:0;border:0;box-shadow:0 14px 40px rgba(0,0,0,.25)}
-.gcols{display:grid;grid-template-columns:1fr 300px;gap:28px;padding:18px 22px 10px}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding:18px 22px 10px}
 .gres h5{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #999;font:700 15px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
 .gright h5{margin-top:0}.gright .gchips+h5{margin-top:22px}
-.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
 .gcard{cursor:pointer;font-size:14px;line-height:1.35;color:var(--ink);padding:6px;min-width:0}
 .gcard:hover .gn,.gcard.sel .gn{text-decoration:underline}.gcard.sel{outline:2px solid var(--red)}
 .gcard img,.gcard .ph{display:block;width:100%;height:140px;object-fit:contain;background:#fff;margin-bottom:10px}
@@ -2028,7 +2030,7 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 .gres .gall{background:#1e8f3e;color:#fff;text-align:center;text-transform:uppercase;font:700 15px Montserrat,sans-serif;padding:13px;margin:8px 22px 18px;width:calc(100% - 44px)}
 .gres .gall:hover{background:#177232}
 html.dark .gres{background:#14171b}html.dark .gchip{background:#23272e;color:#eee}html.dark .gchip:hover{background:#2e333b}html.dark .gres h5{border-color:#555}
-@media (max-width:900px){.gcols{grid-template-columns:1fr}.ggrid{grid-template-columns:repeat(2,1fr)}.gcard img,.gcard .ph{height:110px}}
+@media (max-width:900px){.gcols{grid-template-columns:minmax(0,1fr)}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard img,.gcard .ph{height:110px}}
 </style>
 </body>
 </html>
