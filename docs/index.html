@@ -2921,6 +2921,24 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 }
 @media (max-width:760px){#products .bar .lctl{flex-wrap:wrap!important}#products .bar .lctl .bsel{flex:1 1 calc(50% - 4px)!important;min-width:0!important;max-width:none!important}#products .bar .lctl .tabsrt,#products .bar .lctl .usortw{flex:1 1 100%!important;min-width:0!important;max-width:none!important}}
 .ptyp{display:none}@media print{.ptyp{display:inline}}
+@media (max-width:760px){/* phone Price check cards tighter (4 Dec) */
+#rows tr{row-gap:6px;padding:10px 12px}
+#rows td[data-l]{padding:6px 9px;border-top-width:2px}
+#rows td[data-l]::before{display:inline;margin:0 6px 0 0;vertical-align:middle}
+#rows td[data-l] .ours{font-size:17px;vertical-align:middle}
+#rows td[data-l]{white-space:normal}#rows td[data-l="Gap"] .gap{font-size:14px;vertical-align:middle;white-space:nowrap}
+#rows tr.under td[data-l="Gap"] .pct{display:none}
+#rows td[data-l="Gap"] .tomatch{display:inline-block;margin:4px 6px 0 0}
+#rows td[data-l="Gap"] .bced{display:inline-block;margin:4px 0 0}
+#rows td[data-l="Toolforce"] .sugg{margin-top:3px!important}
+#rows .urow{margin-top:4px;gap:4px 6px}
+#rows .cplist .cp{padding:4px 0}#rows td[data-l="Gap"] .gap{padding:3px 7px}#rows td[data-l="Gap"] .bced{padding:2px 6px}
+#rows td[data-l="Toolforce"],#rows td[data-l="Gap"]{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 7px!important}
+#rows td[data-l="Toolforce"]::before{margin:0}#rows td[data-l="Gap"]::before{display:none}
+#rows td[data-l="Toolforce"]>*,#rows td[data-l="Gap"]>*{margin:0!important}
+#rows td[data-l="Gap"] .bced{margin-left:auto!important}
+#rows td[data-l="Toolforce"] .sugg{margin-left:auto!important}
+}
 html{touch-action:manipulation}
 </style>
 <script>
