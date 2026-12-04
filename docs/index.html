@@ -576,6 +576,27 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 #gate .gerr{color:#ff0000;font-size:13px;margin-top:10px;min-height:16px}
 #gate .gfoot{font-size:13px;color:#999;padding:0 24px 18px;text-align:center}
 #gate .shake{animation:gShake .35s}
+/* gate polish (4 Dec): square, labels, title, caps warning */
+#gate .gcard,#gate input,#gate .gbtn{border-radius:0!important}
+#gate .gbody{text-align:left;padding:24px 24px 18px}
+#gate h2,#gate p{text-align:center}
+#gate h2{font-size:18px;letter-spacing:1px}
+#gate p{font-size:13px;margin:0 0 18px;text-transform:uppercase;letter-spacing:.8px;font-family:Montserrat,Arial,sans-serif;font-weight:600;color:#777}
+#gate label{display:block;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:#333;margin:0 0 5px}
+#gate .gpw{position:relative}
+#gate .geye{font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.5px;color:#555;padding:6px}
+#gate .geye:hover{color:#000}
+#gate .gcaps{font-size:12px;color:#ff0000;margin-top:6px}
+#gate .gerr{text-align:center}
+#gate .gbtn{text-transform:uppercase;letter-spacing:1px}
+#gate .gbtn:disabled{opacity:.7;cursor:wait}
+#gate .gerr:empty{min-height:0;margin:0}
+#gate input:focus-visible,#gate .gbtn:focus-visible,#gate .geye:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
+#gate .ghead img{width:70%!important;max-width:190px!important;aspect-ratio:934/176}
+html.dark #gate label{color:#d0d4da}
+html.dark #gate p{color:#9aa0a8}
+html.dark #gate input{background:#111418;color:#eee}
+html.dark #gate .geye:hover{color:#fff}
 @keyframes gShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media screen{
 html.dark .kpi{background:#1a1d22}
@@ -1081,15 +1102,17 @@ th{top:38px!important}
 @media (max-width:760px){.who{gap:0}.who .av,.who .av:first-child,.who .wl+.av{width:26px;height:26px;margin-left:-4px;border:2px solid #000}.who .av:first-child,.who .wl+.av{margin-left:0}
   .who .av.me{margin:0 0 0 -4px;box-shadow:0 0 0 2px #fff;z-index:1}.who .av.me:first-child,.who .wl+.av.me{margin-left:0}.who .av.fol{box-shadow:0 0 0 2px #ff0000}.top .tright{gap:12px}}
 </style>
-<div id="gate"><form id="gateForm" class="gcard">
-<div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
+<div id="gate"><form id="gateForm" class="gcard" autocomplete="on">
+<div class="ghead"><img src="logo.webp" alt="Toolforce" width="934" height="176"></div>
 <div class="gbody">
-
-<div class="gfield gname"><input id="gateName" type="text" placeholder="Your name" maxlength="30" autocomplete="name"></div>
-<div class="gfield" id="gpwf"><input id="gatePw" type="password" placeholder="Enter password" autofocus>
-<button type="button" class="geye" onclick="var i=document.getElementById('gatePw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'">Show</button></div>
+<h2>PRICE <span>CHECK</span></h2>
+<p>Toolforce team only</p>
+<div class="gfield gname"><label for="gateName">Name</label><input id="gateName" name="username" type="text" placeholder="Your name" maxlength="30" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
+<div class="gfield" id="gpwf"><label for="gatePw">Password</label><div class="gpw"><input id="gatePw" name="password" type="password" placeholder="Enter password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+<button type="button" class="geye" aria-label="Show password" onclick="var i=document.getElementById('gatePw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'SHOW':'HIDE';this.setAttribute('aria-label',i.type==='password'?'Show password':'Hide password');i.focus()">SHOW</button></div>
+<div class="gcaps" id="gcaps" hidden>Caps Lock is on</div></div>
 <button class="gbtn" type="submit">ENTER</button>
-<div class="gerr" id="gateErr"></div>
+<div class="gerr" id="gateErr" role="alert"></div>
 </div>
 </form></div>
 <script>
@@ -1110,13 +1133,17 @@ var raw=localStorage.getItem(KS),key=null;
 function done(k,n){localStorage.setItem("tfName",n);g.remove();kres(k);dispatchEvent(new Event("tfname"))}
 if(raw){stored=true;imp(u8(raw)).then(function(k){key=k;if(localStorage.getItem("tfName")){g.remove();kres(k)}}).catch(function(){localStorage.removeItem(KS);location.reload()});
 if(localStorage.getItem("tfName"))g.style.display="none";else{document.getElementById("gpwf").style.display="none";nm.autofocus=true;setTimeout(function(){nm.focus()},50)}}
+(function(){var pw=document.getElementById("gatePw"),cp=document.getElementById("gcaps"),er=document.getElementById("gateErr");try{var last=localStorage.getItem("tfName");if(last&&!nm.value)nm.value=last}catch(_){}
+if(!raw)setTimeout(function(){(nm.value?pw:nm).focus()},50);
+function caps(e){if(e.getModifierState)cp.hidden=!e.getModifierState("CapsLock")}pw.addEventListener("keydown",caps);pw.addEventListener("keyup",caps);pw.addEventListener("blur",function(){cp.hidden=true});
+[nm,pw].forEach(function(i){i.addEventListener("input",function(){er.textContent=""})})})();
 function err(t){var f=document.getElementById("gateForm");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");document.getElementById("gateErr").textContent=t}
 document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault();var n=nm.value.trim().replace(/\s+/g," ");if(!n){document.getElementById("gateErr").textContent="Please enter your name";nm.focus();return}
 if(key){done(key,n);return}
-var btn=g.querySelector(".gbtn"),pw=document.getElementById("gatePw").value.trim();if(!pw){err("Wrong password, try again");return}
+var btn=g.querySelector(".gbtn"),pw=document.getElementById("gatePw").value.trim();if(!pw){err("Please enter the password");document.getElementById("gatePw").focus();return}
 btn.disabled=true;btn.textContent="CHECKING…";document.getElementById("gateErr").textContent="";
 try{var r=await derive(pw),k=await imp(r);await getEnc(k,"data/latest.json",{cache:"no-cache"});localStorage.setItem(KS,b64(r));stored=true;done(k,n)}
-catch(x){err(x&&x.name==="OperationError"?"Wrong password, try again":"Couldn't reach the data, try again in a minute")}
+catch(x){var bad=x&&x.name==="OperationError";err(bad?"Wrong password, try again":"Couldn't reach the data, try again in a minute");if(bad){var pe=document.getElementById("gatePw");pe.select();pe.focus()}}
 finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 </script>
 
