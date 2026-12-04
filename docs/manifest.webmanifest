@@ -8,9 +8,55 @@
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
-    {"src": "fav-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-192-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-    {"src": "icon-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "fav-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192-mask.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rivals cheaper",
+      "short_name": "Rivals cheaper",
+      "url": "./?go=under",
+      "icons": [
+        {
+          "src": "fav-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Thin descriptions",
+      "short_name": "Thin descriptions",
+      "url": "./?go=descs",
+      "icons": [
+        {
+          "src": "fav-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
