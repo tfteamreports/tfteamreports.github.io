@@ -1905,7 +1905,9 @@ document.getElementById("hmodal").addEventListener("click", e => { if (e.target.
 addEventListener("keydown", e => { if (e.key === "Escape") closeHistory(); });
 function printReport(){
   const prev = view; view = "under"; render();
-  document.getElementById("prdate").textContent = "Printed " + new Date().toLocaleString("en-IE",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
+  const qv = (document.getElementById("q").value || "").trim(), fl = [brandF && brandF + " only", qv && "search “" + qv + "”", comp && comp + " only"].filter(Boolean);
+  const ftxt = " · Rivals cheaper · " + (fl.length ? fl.join(" · ") : "All brands") + " · " + rowsFor().length + " products"; // say what the print is filtered to (4 Dec)
+  document.getElementById("prdate").textContent = "Printed " + new Date().toLocaleString("en-IE",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}) + ftxt;
   setTimeout(() => { window.print(); view = prev; render(); }, 150);
 }
 document.getElementById("prt").onclick = printReport;
