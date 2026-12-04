@@ -2804,6 +2804,21 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 
 /* search panel + popups: Inter (rule), was Karla */
 .npanel,.npanel .nh button,.wpop,.who .av:hover:after,.who .wl,.gres,.gs input,#newbar,.ttip{font-family:Inter,Karla,sans-serif!important}
+/* phone search panel: fit screen (user 4 Dec) */
+@media (max-width:760px){
+.gres{width:auto!important;zoom:1!important;max-height:calc(100vh - 120px)!important;overflow-y:auto!important;overflow-x:hidden!important}
+.gcols{grid-template-columns:minmax(0,1fr)!important;row-gap:22px;padding:14px 12px 12px!important}
+.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 12px!important}
+.gcard{font-size:14px!important;line-height:20px!important}
+.gcard img,.gcard .ph{height:110px!important;margin-bottom:6px!important}
+.gcard .gb{font-size:12px!important}
+.gcard .gn{-webkit-line-clamp:3!important}
+.gcard .gpr{font-size:15px!important;white-space:nowrap}
+.gst .gtag{font-size:12px!important}
+.gchips{gap:8px!important;padding-left:0!important}
+.gchip{height:36px!important;font-size:14px!important}
+.gres .gall{width:100%!important;margin-top:16px!important}
+}
 html{touch-action:manipulation}
 </style>
 <script>
