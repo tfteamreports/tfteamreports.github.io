@@ -155,6 +155,11 @@ competitors:
     base_url: https://www.mcmahons.ie
     prices_include_vat: true
 
+  - name: Everyday Welding
+    type: url_map                     # Everyday Welding Supplies, Limerick (OpenCart); hand-checked pages only (competitor_urls.csv). JSON-LD price is ex VAT, page shows inc. Carries SWP + Draper welding/air, no Abracs (added 4 Dec 2026)
+    base_url: https://www.everydayweldingsupplies.com
+    prices_include_vat: false
+
 # Not added (3 Dec 2026): Lenehans (lenehans.ie) - every page incl. search and /graphql is behind a Cloudflare
 # "Just a moment" challenge (403) for scripts; only robots.txt answers.
 
