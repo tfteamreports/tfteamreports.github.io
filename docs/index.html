@@ -1012,6 +1012,18 @@ html.dark .xl{opacity:.84}
 @media (max-width:1100px){html.xmas .xl{height:8px}.xl i>.w{top:0}.xl i{--s:4px;--bw:4.2px;--bh:6.8px;--hw:15px;--hh:9px;--bo:1.7px;--ho:2px}.xl i:nth-child(3n+1){--s:3.4px}.xl i:nth-child(3n){--s:4.6px}}
 /* phone: bigger bulbs, header 4px taller so they clear the search box (user OK 4 Dec 17:19) */
 @media (max-width:760px){html.xmas .top .in{padding-bottom:20px!important}html.xmas .xl{height:13px}.xl i>.w{top:-1px}.xl i{--s:6.4px;--bw:6.6px;--bh:10.6px;--hw:22px;--hh:13px;--bo:2px;--ho:2.6px}.xl i:nth-child(3n+1){--s:5.6px}.xl i:nth-child(3n){--s:7.2px}}
+/* phone header, one row: logo left, initial / dark mode / bell right; Last checked as a small line under it; search below (user OK 4 Dec 17:58) */
+@media (max-width:760px){
+.top .in{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;row-gap:0!important;column-gap:6px!important;padding:10px 12px 12px!important}
+html.xmas .top .in{padding-bottom:20px!important}
+.top .tright{display:contents}
+.top .brand{grid-row:1;grid-column:1;justify-self:start;min-width:0}
+.top .who{grid-row:1;grid-column:2}.top .thm{grid-row:1;grid-column:3}.top .bell{grid-row:1;grid-column:4}
+.top .upd{grid-row:2;grid-column:1/-1;justify-self:start;margin:6px 0 0;padding:0!important;background:none!important;border:0!important;font-size:12px;text-align:left}
+.top .upd .live{width:7px;height:7px}
+.top .tflist{grid-row:3;grid-column:1/-1;justify-self:start;margin:4px 0 0;max-width:none}
+.top .gs{grid-row:4;grid-column:1/-1;margin-top:10px;width:auto;min-width:0}
+}
 @media (prefers-reduced-motion:reduce){.xl i>.b,.xl i::before{animation:none!important;opacity:1!important}.xm .xg{animation:none!important;opacity:.6}}
 @media print{.brand .xm{display:none!important}.xl,html.xmas .xl{display:none!important}}
 /* 4 Dec polish: rivals leaderboard bar track capped at 320px on desktop/tablet; count + % sit right after it, same x on every row; phone unchanged */
