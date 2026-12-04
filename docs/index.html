@@ -2111,7 +2111,7 @@ function start(){
   const draw = () => {
     const now = Date.now(), seen = new Map();
     Object.entries(S).forEach(([k, v]) => { if (now - v.t > 150e3) { delete S[k]; return; } const key = v.n.toLowerCase(); const prev = seen.get(key); seen.set(key, {n: v.n, w: (k === sid ? lastW : v.w) || (prev && prev.w) || "", me: k === sid || (prev && prev.me)}); });
-    const list = [...seen.values()].sort((a,b) => (b.me - a.me) || a.n.localeCompare(b.n));
+    const list = [...seen.values()].sort((a,b) => (!!b.me - !!a.me) || a.n.localeCompare(b.n)); /* you first */
     const shown = list.slice(0, 5), more = list.length - shown.length;
     document.getElementById("who").innerHTML = list.length ? `<span class="wl" title="Who looked today">${list.length} viewing ▾</span>` +
       shown.map(p => `<span class="av${p.me ? " me" : ""}${!p.me && fol === p.n.toLowerCase() ? " fol" : ""}" data-k="${esc2(p.n.toLowerCase())}" style="background:${col(p.n)}" data-n="${esc2(p.n)}${p.me ? " (you)" : ""}${p.w ? " · " + esc2(p.w) : ""}">${esc2(ini(p.n))}</span>`).join("") +
