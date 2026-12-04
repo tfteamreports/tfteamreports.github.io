@@ -2846,6 +2846,16 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 #gaps .rgpr small{display:inline;margin:0 0 0 6px}
 #gaps .rgn a{line-height:1.7}
 }
+/* phone Thin descriptions cards: compact grid (user 4 Dec) */
+@media (max-width:760px){
+#descs tbody tr.dsrow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;row-gap:8px;padding:12px!important}
+#descs tbody tr.dsrow>td{display:block!important;padding:0!important;border:0!important;min-width:0;text-align:left!important;width:auto!important}
+#descs tbody tr.dsrow>td[data-l="Product"]{grid-column:1/-1}
+#descs tbody tr.dsrow>td[data-l]::before{display:block!important;width:auto!important;margin:0 0 2px!important;font-size:12px!important}
+#descs tbody tr.dsrow>td[data-l="Product"]::before{display:none!important}
+#descs tbody tr.dsrow .dsk{white-space:normal;overflow-wrap:anywhere}
+#descs tbody tr.dsrow td.num{font-size:14px}
+}
 html{touch-action:manipulation}
 </style>
 <script>
