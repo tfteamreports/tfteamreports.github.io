@@ -1311,7 +1311,7 @@ function sortOpts(v){ const P = ["pri", "Priority (best sellers first)"], B = ["
   if (v === "drops") return [["gap", "Biggest price drop"], P, B, T, N];
   if (v === "raise") return [["gap", "Most room to raise"], P, B, T, N];
   if (v === "only") return [B, T, N];
-  return [["gap", "Biggest gap (rivals cheaper)"], P, B, T, N]; }
+  return [["gap", "Biggest gap"], P, B, T, N]; }
 function effSort(){ const m = sortMode(), o = sortOpts(view); return o.some(x => x[0] === m) ? m : o[0][0]; }
 const sortMode = () => { const m = localStorage.getItem("tfumode3"); return SMODES.includes(m) ? m : "new"; };
 
