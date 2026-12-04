@@ -586,7 +586,7 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 #gate .gpw{position:relative}
 #gate .geye{font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.5px;color:#555;padding:6px}
 #gate .geye:hover{color:#000}
-#gate .gcaps{font-size:12px;color:#ff0000;margin-top:6px}
+#gate .gcaps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding:7px 10px;background:#fff1f1;border-left:3px solid #ff0000;color:#c00000;font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.5px}#gate .gcaps[hidden]{display:none}#gate .gcaps b{font-size:15px;line-height:1}#gate .gcaps span{font:400 12px Inter,Arial,sans-serif;letter-spacing:0;color:#666;text-transform:none}#gate input.capsw{border-color:#ff0000}html.dark #gate .gcaps{background:#2a1214;color:#ff6b6b}html.dark #gate .gcaps span{color:#b0b5bc}
 #gate .gerr{text-align:center}
 #gate .gbtn{text-transform:uppercase;letter-spacing:1px}
 #gate .gbtn:disabled{opacity:.7;cursor:wait}
@@ -1119,7 +1119,7 @@ th{top:38px!important}
 <div class="gfield gname"><label for="gateName">Name</label><input id="gateName" name="username" type="text" placeholder="Your name" maxlength="30" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
 <div class="gfield" id="gpwf"><label for="gatePw">Password</label><div class="gpw"><input id="gatePw" name="password" type="password" placeholder="Enter password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
 <button type="button" class="geye" aria-label="Show password" onclick="var i=document.getElementById('gatePw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'SHOW':'HIDE';this.setAttribute('aria-label',i.type==='password'?'Show password':'Hide password');i.focus()">SHOW</button></div>
-<div class="gcaps" id="gcaps" hidden>Caps Lock is on</div></div>
+<div class="gcaps" id="gcaps" role="status" hidden><b>⇪</b> CAPS LOCK IS ON <span>Passwords are case sensitive</span></div></div>
 <button class="gbtn" type="submit">ENTER</button>
 <div class="gerr" id="gateErr" role="alert"></div>
 </div>
@@ -1144,7 +1144,7 @@ if(raw){stored=true;imp(u8(raw)).then(function(k){key=k;if(localStorage.getItem(
 if(localStorage.getItem("tfName"))g.style.display="none";else{document.getElementById("gpwf").style.display="none";nm.autofocus=true;setTimeout(function(){nm.focus()},50)}}
 (function(){var pw=document.getElementById("gatePw"),cp=document.getElementById("gcaps"),er=document.getElementById("gateErr");try{var last=localStorage.getItem("tfName");if(last&&!nm.value)nm.value=last}catch(_){}
 if(!raw)setTimeout(function(){(nm.value?pw:nm).focus()},50);
-function caps(e){if(e.getModifierState)cp.hidden=!e.getModifierState("CapsLock")}pw.addEventListener("keydown",caps);pw.addEventListener("keyup",caps);pw.addEventListener("blur",function(){cp.hidden=true});
+var capsOn=false;function show(){cp.hidden=!(capsOn&&document.activeElement===pw);pw.classList.toggle("capsw",!cp.hidden)}function caps(e){if(e&&e.getModifierState){capsOn=e.getModifierState("CapsLock");show()}}["keydown","keyup","mousedown","pointerdown"].forEach(function(t){g.addEventListener(t,caps)});pw.addEventListener("focus",show);pw.addEventListener("blur",show);
 [nm,pw].forEach(function(i){i.addEventListener("input",function(){er.textContent=""})})})();
 document.addEventListener("DOMContentLoaded",function(){var src=document.querySelector(".top .xl"),h=g.querySelector(".ghead");if(!src||!h||!document.body.contains(g))return;var c=src.cloneNode(true);c.querySelectorAll(".xd,[id]").forEach(function(e){if(e.classList.contains("xd"))e.remove();else e.removeAttribute("id")});h.appendChild(c)});
 function err(t){var f=document.getElementById("gateForm");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");document.getElementById("gateErr").textContent=t}
