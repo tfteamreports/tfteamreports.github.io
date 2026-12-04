@@ -1602,7 +1602,7 @@ function rowsFor(){
   const room = p => { const cs = p.competitors.filter(c => c.in_stock !== false); return cs.length ? Math.min(...cs.map(c => c.price)) - p.price : 0; };
   const inView = p => view === "all" ? true : view === "under" ? p.undercut : view === "drops" ? RD[p.sku] != null
     : view === "raise" ? room(p) >= 5 : view === "only" ? !p.competitors.length && !(SFX.items && SFX.items[p.sku]) : view === "matched" ? p.competitors.length : true;
-  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; { const f = data.products.filter(inView); VCOUNT[v] = f.length; VSKU[v] = f.map(p => p.sku); } view = keep; }); { const kb = document.getElementById("k-best"); if (kb) kb.textContent = VCOUNT.raise; }
+  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; { const f = data.products.filter(inView); VCOUNT[v] = f.length; VSKU[v] = f.map(p => p.sku); BCOUNT[v] = brandF ? f.filter(p => p.brand === brandF).length : f.length; } view = keep; }); { const kb = document.getElementById("k-best"); if (kb) kb.textContent = VCOUNT.raise; }
   let r = data.products.filter(p => inView(p) &&
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
@@ -1626,7 +1626,7 @@ const SV = (() => { const now = Date.now(); let v = {}; try { v = JSON.parse(loc
   if (!v.cur || now - v.cur > 30 * 60e3) { v.prev = v.cur || null; v.cur = now; } else v.cur = now;
   try { localStorage.setItem("tfVisit", JSON.stringify(v)); } catch(e) {}
   return v.prev; })();
-let SINCE = {}, UTAG = {}, VCOUNT = {}, VSKU = {};
+let SINCE = {}, UTAG = {}, VCOUNT = {}, VSKU = {}, BCOUNT = {}; // BCOUNT: tab badges follow the Brand filter (4 Dec); VCOUNT/VSKU stay all-brand for KPIs and dots
 function vSeen(){ try { return JSON.parse(localStorage.getItem("tfvseen") || "{}"); } catch(e) { return {}; } }
 function markSeen(v){ const S = vSeen(); S[v] = VSKU[v] || []; try { localStorage.setItem("tfvseen", JSON.stringify(S)); } catch(e) {} drawDots(); }
 function drawDots(){ const S = vSeen(); let ch = false; ["under", "drops", "raise", "only"].forEach(v => { if (!VSKU[v]) return; if (!S[v]) { S[v] = VSKU[v]; ch = true; } const old = new Set(S[v]); const n = VSKU[v].filter(k => !old.has(k)).length; const b = document.querySelector(`#products .bar .tab[data-v="${v}"]`); if (!b) return; let d = b.querySelector(".ndot"); if (n && !d) { d = document.createElement("i"); d.className = "ndot"; b.appendChild(d); } if (d) { d.hidden = !n; d.title = n ? n + " new since you last looked" : ""; } }); if (ch) try { localStorage.setItem("tfvseen", JSON.stringify(S)); } catch(e) {} }
@@ -1720,7 +1720,7 @@ function render(){
   cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
   if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
-  ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = VCOUNT[v] ?? ""; }); drawDots();
+  ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = BCOUNT[v] ?? VCOUNT[v] ?? ""; }); drawDots();
   document.getElementById("empty").hidden = rows.length > 0;
   const lk = [view, brandF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
