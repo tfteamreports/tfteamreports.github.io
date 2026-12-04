@@ -2819,6 +2819,20 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 .gchip{height:36px!important;font-size:14px!important}
 .gres .gall{width:100%!important;margin-top:16px!important}
 }
+/* phone Stock watch cards: 2x2 facts (user 4 Dec) */
+@media (max-width:760px){
+#stockw tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:8px;padding:12px!important}
+#stockw tbody td{display:block!important;padding:0!important;border:0!important;min-width:0}
+#stockw tbody td[data-l="Product"]{grid-column:1/-1;order:0}
+#stockw tbody td[data-l="SKU"]{order:1}#stockw tbody td[data-l="Out since"]{order:2}
+#stockw tbody td[data-l="Toolforce price"]{order:3;text-align:left!important;font-weight:700}
+#stockw tbody td[data-l="Rivals in stock"]{order:4}
+#stockw tbody td[data-l]::before{display:block!important;width:auto!important;margin:0 0 2px!important;font-size:12px!important}
+#stockw tbody td[data-l="Product"]::before{display:none!important}
+#stockw .swd small{display:inline;margin:0 0 0 4px}
+#stockw .swr .swc{margin-top:2px}
+#stockw .dsk{white-space:normal;overflow-wrap:anywhere}
+}
 html{touch-action:manipulation}
 </style>
 <script>
