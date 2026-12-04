@@ -1137,7 +1137,7 @@ if(p[0]===31&&p[1]===139)p=new Uint8Array(await new Response(new Blob([p]).strea
 async function getEnc(k,url,opt){var i=url.indexOf("?"),u=i<0?url+".enc":url.slice(0,i)+".enc"+url.slice(i),r=await fetch(u,opt);if(!r.ok)throw new Error("HTTP "+r.status);return dec(k,await r.text())}
 /* every data fetch goes through here: tfGet("data/x.json[?q]", fetchOpts) -> parsed JSON */
 window.tfGet=function(url,opt){return KP.then(function(k){return getEnc(k,url,opt)}).catch(function(e){if(e&&e.name==="OperationError"&&stored){localStorage.removeItem(KS);location.reload()}throw e})};
-localStorage.removeItem("tfGate");if(/[?&]lock/.test(location.search))localStorage.removeItem(KS);
+localStorage.removeItem("tfGate");if(/[?&]lock/.test(location.search)){localStorage.removeItem(KS);try{var q=new URLSearchParams(location.search);q.delete("lock");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}catch(_){}}
 var raw=localStorage.getItem(KS),key=null;
 function done(k,n){localStorage.setItem("tfName",n);g.remove();kres(k);dispatchEvent(new Event("tfname"))}
 if(raw){stored=true;imp(u8(raw)).then(function(k){key=k;if(localStorage.getItem("tfName")){g.remove();kres(k)}}).catch(function(){localStorage.removeItem(KS);location.reload()});
