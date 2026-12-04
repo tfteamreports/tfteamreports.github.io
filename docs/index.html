@@ -597,6 +597,11 @@ html.dark #gate label{color:#d0d4da}
 html.dark #gate p{color:#9aa0a8}
 html.dark #gate input{background:#111418;color:#eee}
 html.dark #gate .geye:hover{color:#fff}
+/* gate Christmas lights (cloned from header .xl; follows html.xmas, off by itself after 6 Jan) */
+html.xmas #gate .ghead{position:relative;padding-bottom:30px}
+html.xmas #gate .xl{height:16px;padding:0 8px}
+#gate .xl i:nth-child(n+13){display:none}
+@media (max-width:760px){#gate .xl i:nth-child(n+11){display:none}}
 @keyframes gShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media screen{
 html.dark .kpi{background:#1a1d22}
@@ -1137,6 +1142,7 @@ if(localStorage.getItem("tfName"))g.style.display="none";else{document.getElemen
 if(!raw)setTimeout(function(){(nm.value?pw:nm).focus()},50);
 function caps(e){if(e.getModifierState)cp.hidden=!e.getModifierState("CapsLock")}pw.addEventListener("keydown",caps);pw.addEventListener("keyup",caps);pw.addEventListener("blur",function(){cp.hidden=true});
 [nm,pw].forEach(function(i){i.addEventListener("input",function(){er.textContent=""})})})();
+document.addEventListener("DOMContentLoaded",function(){var src=document.querySelector(".top .xl"),h=g.querySelector(".ghead");if(!src||!h||!document.body.contains(g))return;var c=src.cloneNode(true);c.querySelectorAll(".xd,[id]").forEach(function(e){if(e.classList.contains("xd"))e.remove();else e.removeAttribute("id")});h.appendChild(c)});
 function err(t){var f=document.getElementById("gateForm");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");document.getElementById("gateErr").textContent=t}
 document.getElementById("gateForm").onsubmit=async function(e){e.preventDefault();var n=nm.value.trim().replace(/\s+/g," ");if(!n){document.getElementById("gateErr").textContent="Please enter your name";nm.focus();return}
 if(key){done(key,n);return}
