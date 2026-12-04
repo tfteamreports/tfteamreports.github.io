@@ -972,6 +972,8 @@ def woo_store(comp: dict, product: dict):
                 extra += " " + (product.get("brand") or "")
             if not matches(product, title, extra):
                 continue
+            if is_bad(comp["name"], product["sku"], it.get("permalink")):
+                continue  # url-blocked wrong listing (e.g. a spare part naming the code): try the next hit
             pr = it.get("prices") or {}
             try:
                 val = int(pr.get("price")) / 10 ** int(pr.get("currency_minor_unit", 2))
