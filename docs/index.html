@@ -578,7 +578,7 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 #gate .shake{animation:gShake .35s}
 /* gate polish (4 Dec): square, labels, title, caps warning */
 #gate .gcard,#gate input,#gate .gbtn{border-radius:0!important}
-#gate .gbody{text-align:left;padding:24px 24px 18px}
+#gate .gbody{text-align:left;padding:22px 24px 16px}
 #gate h2,#gate p{text-align:center}
 #gate h2{font-size:18px;letter-spacing:1px}
 #gate p{font-size:13px;margin:0 0 18px;text-transform:uppercase;letter-spacing:.8px;font-family:Montserrat,Arial,sans-serif;font-weight:600;color:#777}
@@ -591,7 +591,7 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 #gate .gbtn{text-transform:uppercase;letter-spacing:1px}
 #gate .gbtn:disabled{opacity:.7;cursor:wait}
 #gate .gerr:empty{min-height:0;margin:0}
-#gate input:focus-visible,#gate .gbtn:focus-visible,#gate .geye:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
+#gate input:focus,#gate input:focus-visible{outline:none!important}#gate .gbtn:focus-visible,#gate .geye:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
 #gate .ghead img{width:70%!important;max-width:190px!important;aspect-ratio:934/176}
 html.dark #gate label{color:#d0d4da}
 html.dark #gate p{color:#9aa0a8}
@@ -667,7 +667,7 @@ html.dark .gall{background:#202329}
 html.dark #gate .gcard{background:#1a1d22}
 html.dark #gate h2{color:#ececec}
 html.dark #gate p{color:#bcc1c8}
-html.dark #gate input{border:2px solid #2c3037}
+html.dark #gate input{border:2px solid #2c3037}html.dark #gate input:focus{border-color:#ff0000}
 html.dark #gate .geye{color:#b0b5bc}
 html.dark #gate .gfoot{color:#a6abb2}
 
@@ -1116,7 +1116,6 @@ th{top:38px!important}
 <div id="gate"><form id="gateForm" class="gcard" autocomplete="on">
 <div class="ghead"><img src="logo.webp" alt="Toolforce" width="934" height="176"><h2>PRICE <span>CHECK</span></h2></div>
 <div class="gbody">
-<p>Toolforce team only</p>
 <div class="gfield gname"><label for="gateName">Name</label><input id="gateName" name="username" type="text" placeholder="Your name" maxlength="30" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
 <div class="gfield" id="gpwf"><label for="gatePw">Password</label><div class="gpw"><input id="gatePw" name="password" type="password" placeholder="Enter password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
 <button type="button" class="geye" aria-label="Show password" onclick="var i=document.getElementById('gatePw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'SHOW':'HIDE';this.setAttribute('aria-label',i.type==='password'?'Show password':'Hide password');i.focus()">SHOW</button></div>
