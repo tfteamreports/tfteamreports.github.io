@@ -602,6 +602,12 @@ html.xmas #gate .ghead{position:relative;padding-bottom:30px}
 html.xmas #gate .xl{height:16px;padding:0 8px}
 #gate .xl i:nth-child(n+13){display:none}
 @media (max-width:760px){#gate .xl i:nth-child(n+11){display:none}}
+/* gate backdrop = Toolforce look (4 Dec): black bar with red rule over the light page */
+#gate{background:var(--bg)!important}
+#gate:before{background:#000!important;bottom:auto!important;height:64px;border-bottom:4px solid #ff0000}
+#gate .gcard{box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.12)!important;border:1px solid var(--line)}
+html.dark #gate .gcard{box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
+@media (max-width:760px){#gate:before{height:52px}}
 @keyframes gShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media screen{
 html.dark .kpi{background:#1a1d22}
