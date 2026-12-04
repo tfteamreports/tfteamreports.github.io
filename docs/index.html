@@ -2616,7 +2616,10 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   function rows(){var B=brandRows(),a=[],d=[];B.forEach(function(i){(isDone(i)?d:a).push(i)});return hide.checked?a:a.concat(d)} /* done rows go to the bottom */
   function setSub(){
     var B=brandRows(), n=B.filter(isDone).length, f=function(x){return Number(x||0).toLocaleString("en-IE")};
-    sub.textContent=f(n)+" of "+f(B.length)+(sel.value?" "+sel.value:"")+(isel.value?" "+ISL[isel.value]:"")+" done \u00b7 "+SUB;
+    var R=B.filter(function(i){return i.rank!=null}), nr=R.filter(isDone).length, U=B.filter(function(i){return ucOf(i)}), nu=U.filter(isDone).length;
+    /* progress (user 4 Dec): best sellers and rival-cheaper first, then everything in this view */
+    sub.innerHTML=(R.length?"<b>"+f(nr)+" of "+f(R.length)+" best sellers done</b> \u00b7 ":"")+(U.length?"<b>"+f(nu)+" of "+f(U.length)+" rival-cheaper done</b> \u00b7 ":"")+
+      esc(f(n)+" of "+f(B.length)+(sel.value?" "+sel.value:"")+(isel.value?" "+ISL[isel.value]:"")+" done in all \u00b7 "+SUB);
   }
   function render(){
     setSub();
