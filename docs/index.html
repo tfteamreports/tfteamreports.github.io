@@ -1050,6 +1050,22 @@ th{top:38px!important}
 #products .bsum{row-gap:2px!important;line-height:1.35}
 #products .bar .tabs.end{-webkit-mask-image:none!important;mask-image:none!important;padding-right:0!important}
 }
+/* phone product cards: tighter spacing, nothing removed (user OK 4 Dec 18:13) */
+@media (max-width:760px){
+#products tbody tr{padding:10px!important;gap:6px 8px!important;margin-bottom:8px!important}
+#products td.pname .agotxt{margin-top:1px!important}
+#products td.pname .utags,#products td.pname .hline{margin-top:3px!important}
+#products td.num{padding:6px 9px!important}
+#products td.num .sugg,#products td.num .tomatch{margin-top:2px!important}
+#products td.num .gap{padding:2px 8px!important;font-size:15px!important}
+#products td.num .bced{margin-top:4px!important}
+#products .cplist .cp{padding:4px 0!important}
+#products .cplist .cpmore.mob{padding:7px!important;margin-top:4px!important}
+#products .cplist{grid-template-columns:minmax(0,1fr) auto!important;column-gap:8px!important;align-items:center!important}
+#products .cplist>*{grid-column:1/-1}
+#products .cplist>.cpmore.mob:not(:last-child){grid-column:1}
+#products .cplist>.cpmore.mob+.sfrow{grid-column:2;border:0!important;padding:4px 0 0!important}
+}
 @media (prefers-reduced-motion:reduce){.xl i>.b,.xl i::before{animation:none!important;opacity:1!important}.xm .xg{animation:none!important;opacity:.6}}
 @media print{.brand .xm{display:none!important}.xl,html.xmas .xl{display:none!important}}
 /* 4 Dec polish: rivals leaderboard bar track capped at 320px on desktop/tablet; count + % sit right after it, same x on every row; phone unchanged */
