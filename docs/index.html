@@ -965,16 +965,39 @@ html.dark .stalew.red{background:#3b1717;color:#ff8a8a;border-bottom-color:#5a2a
 .mvp{text-align:right;white-space:nowrap;color:#5c5c5c}.mvp b{display:block;font-weight:700}.mvp.dn b{color:#137a3b}.mvp.up b{color:#d10000}
 html.dark .trc{border-color:#444}html.dark .trmv li{border-color:#2a2e35}html.dark .mvn{color:#ececec}html.dark .mvp.dn b{color:#4fd383}html.dark .mvp.up b{color:#ff6b6b}
 @media(max-width:700px){.trgrid{grid-template-columns:1fr!important}.mvp{white-space:normal}}
-/* Christmas accent (1 Dec - 6 Jan, html.xmas set by date in head): gold snowflake by logo + green/gold pinstripe at the foot of the black header; static, absolutely placed, no layout change */
+/* Christmas accent (1 Dec - 6 Jan, html.xmas set by date in head): gold snowflake by logo + a string of fairy lights along the foot of the black header.
+   Lights: absolutely placed overlay inside the header's own bottom padding (no layout change, pointer-events:none), opacity-only twinkle, each bulb 4-5.6s per cycle, static under reduced motion, hidden in print */
 .brand .xm{display:none}
 html.xmas .brand{position:relative}
 html.xmas .brand .xm{display:block;position:absolute;top:-7px;right:-25px;width:20px;height:20px;color:#c9a54a;opacity:.9;pointer-events:none}
-html.xmas .top{background:repeating-linear-gradient(135deg,#1d5c3a 0 7px,#c9a54a 7px 9px) left bottom/100% 3px no-repeat,#000!important}
-html.dark.xmas .top{background:repeating-linear-gradient(135deg,#1d5c3a 0 7px,#b8954a 7px 9px) left bottom/100% 3px no-repeat,#000!important}
 html.dark.xmas .brand .xm{color:#b8954a}
 @media (max-width:1100px){html.xmas .brand .xm{width:15px;height:15px;top:-5px;right:-18px}}
 @media (max-width:760px){html.xmas .brand .xm{width:13px;height:13px;top:-5px;right:-15px}}
-@media print{.brand .xm{display:none!important}html.xmas .top{background-image:none!important}}
+.xl{display:none}
+html.xmas .top{position:relative!important}
+html.xmas .xl{display:flex;position:absolute;left:0;right:0;bottom:0;height:18px;z-index:0;pointer-events:none;overflow:hidden;padding:0 6px}
+.xl i{flex:1 1 0;position:relative;height:100%;background:linear-gradient(#4f534c,#4f534c) 50% 4px/2px 4px no-repeat}
+.xl i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:6px;border-bottom:1px solid #3b3f3a;border-radius:0 0 50% 50%/0 0 100% 100%}
+.xl i::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:var(--c);box-shadow:0 0 4px 1px var(--g),inset 0 -2px 2px rgba(0,0,0,.25);opacity:1;animation:xlt 4.6s ease-in-out infinite both;transform:rotate(var(--r,0deg));transform-origin:50% 0}
+.xl i:nth-child(5n+1){--c:#e8b84a;--g:rgba(232,184,74,.55)}
+.xl i:nth-child(5n+2){--c:#fff0cc;--g:rgba(255,236,190,.5)}
+.xl i:nth-child(5n+3){--c:#3fa55f;--g:rgba(63,165,95,.55)}
+.xl i:nth-child(5n+4){--c:#4d8fdc;--g:rgba(77,143,220,.55)}
+.xl i:nth-child(5n+5){--c:#b8343f;--g:rgba(184,52,63,.6)}
+.xl i:nth-child(even){--r:7deg}.xl i:nth-child(odd){--r:-6deg}
+.xl i:nth-child(4n+1)::after{animation-duration:4.2s;animation-delay:-.3s}
+.xl i:nth-child(4n+2)::after{animation-duration:5s;animation-delay:-1.9s}
+.xl i:nth-child(4n+3)::after{animation-duration:5.6s;animation-delay:-3.4s}
+.xl i:nth-child(4n+4)::after{animation-duration:4.6s;animation-delay:-2.6s}
+.xl i:nth-child(3n)::after{animation-name:xlt2}
+@keyframes xlt{0%,38%,100%{opacity:1}55%{opacity:.32}72%{opacity:1}}
+@keyframes xlt2{0%,100%{opacity:.4}30%,62%{opacity:1}}
+html.dark .xl i::before{border-bottom-color:#353833}
+html.dark .xl i::after{filter:brightness(.88)}
+@media (max-width:1100px){html.xmas .xl{height:14px;padding:0 4px}.xl i{background-position:50% 4px;background-size:2px 3px}.xl i::before{top:0;height:5px}.xl i::after{top:6px;width:5px;height:7px;margin-left:-2.5px}.xl i:nth-child(n+29){display:none}}
+@media (max-width:760px){.xl i:nth-child(n+19){display:none}}
+@media (prefers-reduced-motion:reduce){.xl i::after{animation:none!important;opacity:1!important}}
+@media print{.brand .xm{display:none!important}.xl,html.xmas .xl{display:none!important}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -1015,7 +1038,7 @@ catch(x){err(x&&x.name==="OperationError"?"Wrong password, try again":"Couldn't 
 finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 </script>
 
-<div class="top"><div class="in">
+<div class="top"><div class="xl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="in">
   <div class="brand">
     <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"><svg class="xm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/><g transform="rotate(60 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(120 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(180 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(240 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(300 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g></svg>
   </div>
