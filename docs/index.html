@@ -1715,7 +1715,7 @@ function render(){
     bs.onchange = () => { brandF = bs.value; render(); goArea("#products"); }; }
   const bsum = document.getElementById("bsum"), st = BSTAT[brandF];
   bsum.hidden = !st;
-  if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} undercut (${Math.round(st.u / st.m * 100)}%)` +
+  if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} matched products undercut (${Math.round(st.u / st.m * 100)}%)` +
     (st.u ? ` · average gap <b>−${eur(st.avg)}</b>` : "") + (st.top ? ` · most often beaten by <b>${esc(st.top[0])}</b> (${st.top[1]})` : "") +
     (brandF ? ` <button type="button" title="Show all brands">×</button>` : "");
   if (st && brandF) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
