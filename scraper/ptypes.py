@@ -1,4 +1,4 @@
-"""Product type for every tracked product, from toolforce.ie's own categories.
+"""Product type for every toolforce.ie product (tracked ones always included), from toolforce.ie's own categories.
 
 Reads each category page's BODL.categoryProducts (the same data gaps.py uses),
 puts every tracked SKU in the most specific category it appears in, then folds
@@ -87,19 +87,22 @@ def main():
     if len(fails) > 10 or not member:
         print(f"too many category pages failed ({len(fails)}), keeping the old types.json"); print("\n".join(fails[:10]))
         return 0
-    out = {}
+    out = {x: min(c)[2] for x, c in member.items()}  # every product in a category (Thin descriptions lists the whole store)
     for sku in tracked:
         c = member.get(sku)
         out[sku] = min(c)[2] if c else next((t for rx, t in NAME_RULES if re.search(rx, names[sku])), "Other")
     old = {}
     try: old = json.load(open(a.out)).get("types", {})
     except Exception: pass
-    for sku, t in out.items():  # a page that failed this week: keep last week's type
+    if fails:  # a page that failed this week: keep last week's type
+        for sku, t in old.items():
+            out.setdefault(sku, t)
+    for sku, t in out.items():
         if t == "Other" and old.get(sku) and old[sku] != "Other" and fails:
             out[sku] = old[sku]
     Path(a.out).write_text(json.dumps({"updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "types": out}, ensure_ascii=False, separators=(",", ":")))
     from collections import Counter
-    print(f"types: {len(out)} products, {len(fails)} category pages failed"); print(Counter(out.values()).most_common())
+    print(f"types: {len(out)} products ({sum(1 for x in tracked if out.get(x) != 'Other')} of {len(tracked)} tracked typed), {len(fails)} category pages failed"); print(Counter(out.values()).most_common())
     return 0
 
 
