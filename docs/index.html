@@ -602,27 +602,11 @@ html.xmas #gate .ghead{position:relative;padding-bottom:30px}
 html.xmas #gate .xl{height:16px;padding:0 8px}
 #gate .xl i:nth-child(n+13){display:none}
 @media (max-width:760px){#gate .xl i:nth-child(n+11){display:none}}
-/* gate backdrop = Toolforce look (4 Dec): black bar with red rule over the light page */
-#gate{background:var(--bg)!important}
-#gate:before{background:#000!important;bottom:auto!important;height:64px;border-bottom:4px solid #ff0000}
-#gate .gcard{box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.12)!important;border:1px solid var(--line)}
+/* gate: dark backdrop kept (user prefers it, 4 Dec) */
+#gate .gcard{box-shadow:0 20px 60px rgba(0,0,0,.6)!important}
 html.dark #gate .gcard{box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
-@media (max-width:760px){#gate:before{height:52px}}
-/* gate backdrop v2: toolforce.ie look (strip, black logo header, nav with red rule, black footer) */
-#gate:before{display:none!important}
-#gate .gsite{position:absolute;left:0;right:0;top:0;pointer-events:none;user-select:none}
-#gate .gstrip{background:#ff0000;color:#fff;font:700 12px Montserrat,Arial,sans-serif;letter-spacing:1px;text-align:center;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gate .gtop{background:#000;padding:16px 24px;display:flex;align-items:center}
-#gate .gtop img{height:34px;width:auto;display:block}
-#gate .gnav{background:#111;border-bottom:4px solid #ff0000;display:flex;justify-content:center;gap:28px;padding:11px 20px;overflow:hidden;white-space:nowrap}
-#gate .gnav span{font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fff;opacity:.85}
-#gate .gfootbar{position:absolute;left:0;right:0;bottom:0;background:#000;color:#bbb;font:700 12px Montserrat,Arial,sans-serif;letter-spacing:1px;text-align:center;padding:12px;border-top:4px solid #ff0000;pointer-events:none}
-#gate .gcard{z-index:1;margin-top:60px}
-html.dark #gate .gnav{background:#0a0a0a}
-@media (max-width:760px){#gate .gtop{justify-content:center;padding:12px}#gate .gtop img{height:26px}#gate .gnav{display:none}#gate .gtop{border-bottom:4px solid #ff0000}#gate .gcard{margin-top:40px}#gate .gfootbar{padding:10px}}
-#gate .gtop{border-bottom:4px solid #ff0000}
 #gate .ghead{padding-top:20px}
-#gate .ghead h2{color:#fff!important;font-size:22px;letter-spacing:1.5px;margin:0}
+#gate .ghead h2{color:#fff!important;font-size:14px;letter-spacing:3px;margin:12px 0 0}
 #gate .gbody p{margin-top:0}
 @keyframes gShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media screen{
@@ -1129,8 +1113,8 @@ th{top:38px!important}
 @media (max-width:760px){.who{gap:0}.who .av,.who .av:first-child,.who .wl+.av{width:26px;height:26px;margin-left:-4px;border:2px solid #000}.who .av:first-child,.who .wl+.av{margin-left:0}
   .who .av.me{margin:0 0 0 -4px;box-shadow:0 0 0 2px #fff;z-index:1}.who .av.me:first-child,.who .wl+.av.me{margin-left:0}.who .av.fol{box-shadow:0 0 0 2px #ff0000}.top .tright{gap:12px}}
 </style>
-<div id="gate"><div class="gsite" aria-hidden="true"><div class="gtop"><img src="logo.webp" alt="" width="934" height="176"></div></div><form id="gateForm" class="gcard" autocomplete="on">
-<div class="ghead"><h2>PRICE <span>CHECK</span></h2></div>
+<div id="gate"><form id="gateForm" class="gcard" autocomplete="on">
+<div class="ghead"><img src="logo.webp" alt="Toolforce" width="934" height="176"><h2>PRICE <span>CHECK</span></h2></div>
 <div class="gbody">
 <p>Toolforce team only</p>
 <div class="gfield gname"><label for="gateName">Name</label><input id="gateName" name="username" type="text" placeholder="Your name" maxlength="30" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
