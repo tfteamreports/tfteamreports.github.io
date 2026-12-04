@@ -132,60 +132,186 @@ def _mark_blocked(host: str, r=None) -> None:
         print(f"  !! bot check from {host}: HTTP {r.status_code}, {len(r.content)} bytes, {r.url} {hd}")
 
 
-def get(url: str, method: str = "GET", **kw):
-    host = _host(url)
-    h = HEALTH.setdefault(host, [0, 0])
-    h[0] += 1
-    if getattr(_TL, "blocked", False) and BLOCKED.get(host):
-        h[1] += 1  # this lookup already hit the bot check: don't keep knocking, its last price is carried
-        raise Blocked(f"{host}: bot check earlier in this lookup, not retrying")
-    if HOST_FAILS.get(host, 0) >= DEAD_AFTER:
-        h[1] += 1
-        if BLOCKED.get(host):
-            _TL.blocked = True
-        raise requests.RequestException(f"{host} skipped: not answering this run")
-    for attempt in range(2):
+# Transient errors (4 Dec 2026): a short network blip on one runner (run 47316499594, shard 2, ~3 min) timed out
+# 9 rival hosts at once; Munster Auto and McQuillan Tools hit DEAD_AFTER and were skipped for the rest of the shard,
+# and every skipped lookup was taken as "not listed" (58/59 errors, 13 false lost matches, real prices dropped).
+# Now: (1) after get()'s usual 2 attempts, a transient failure (timeout, connection reset, 5xx, empty body) gets
+# up to 2 polite extra tries per call, after 3 s then 8 s, capped per host and per run; (2) a host's delay grows
+# while its errors cluster and eases back after a run of clean answers; (3) a host marked dead by plain errors
+# (not by a bot check) is probed once more after a 2, then 5, then 10 min cool-down (at most 3 probes a run); (4) every
+# failed lookup sets _TL.error, so check_products carries the rival's last price instead of dropping it.
+TRANSIENT_STATUS = (500, 502, 503, 504, 520, 521, 522, 523, 524)
+RETRY_WAITS = (3, 8)                 # seconds before the extra tries of one call
+RETRY_HOST_CAP = 3                   # calls per host per run that may use the extra tries
+RETRY_RUN_CAP = 12                   # ... and per run (shard) in total
+RETRY_STOP_AFTER = 35 * 60           # no extra tries once the shard has run this long (job cap 50 min)
+REVIVE_AFTER = (120, 300, 600)          # cool-downs before probing a host that went dead on plain errors
+RETRIES: dict[str, int] = {}         # host -> calls that used the extra tries
+RETRY_SAVED: dict[str, int] = {}     # host -> calls rescued by an extra try
+ERR_KINDS: dict[str, dict[str, int]] = {}  # host -> error kind -> count (logged per run)
+DEAD_UNTIL: dict[str, float] = {}    # host -> time it may be probed again
+REVIVED: dict[str, int] = {}         # host -> probes used
+HOST_OK: dict[str, int] = {}         # consecutive good answers (delay eases back)
+T_START = time.time()
+NO_RETRY_HOSTS = ("toolforce.ie",)   # own site: its own fallback logic (TF_PAGE_GAP, search blocked)
+
+
+class Transient(requests.RequestException):
+    """A failure worth another try later: timeout, connection reset, 5xx, empty body."""
+
+
+def _kind(e) -> str:
+    if isinstance(e, requests.Timeout):
+        return "timeout"
+    if isinstance(e, requests.ConnectionError):
+        return "connection"
+    if isinstance(e, requests.HTTPError) and e.response is not None:
+        return f"HTTP {e.response.status_code}"
+    return type(e).__name__
+
+
+def _note_err(host: str, kind: str) -> None:
+    ERR_KINDS.setdefault(host, {})
+    ERR_KINDS[host][kind] = ERR_KINDS[host].get(kind, 0) + 1
+
+
+def _fail_lookup() -> None:
+    _TL.error = True  # this rival lookup failed: its last price is carried, never taken as "not listed"
+
+
+def _lookup_error(comp: dict, e: Exception) -> None:
+    """An adapter's search or page read failed (network, bot check, unreadable JSON/HTML): print it and mark the
+    lookup as an error. A 404 is an answer (the page is gone), not an error."""
+    print(f"  {comp['name']}: {e}")
+    if not (isinstance(e, requests.HTTPError) and e.response is not None and e.response.status_code == 404):
+        _fail_lookup()
+
+
+def _once(host: str, method: str, url: str, kw: dict, attempts: int = 2):
+    """The original two attempts (12 s timeout, short pauses). Returns the response, or raises Blocked,
+    a 404 HTTPError (an answer), Transient, or RequestException (other failure)."""
+    last = None
+    for attempt in range(attempts):
         time.sleep(max(HOST_DELAY.get(host, DELAY), HOST_MIN.get(host, 0)) * random.uniform(1.0, 1.3))  # jitter: no fixed rhythm
         try:
             r = S.request(method, url, timeout=12, **kw)
             if r.status_code != 404 and bot_page(r):
-                if attempt < 1:
+                if attempt < attempts - 1:
                     time.sleep(6)  # one gentle retry, then give up on this lookup
                     continue
                 _mark_blocked(host, r)
-                h[1] += 1
-                HOST_FAILS[host] = HOST_FAILS.get(host, 0) + 1
-                if HOST_FAILS[host] == DEAD_AFTER:
-                    print(f"  !! {host} failed {DEAD_AFTER} times in a row, skipping it for the rest of this run")
+                _note_err(host, f"bot check {r.status_code}")
                 raise Blocked(f"{host}: bot check (HTTP {r.status_code}, {len(r.content)} bytes)")
-            if r.status_code in (403, 429, 500, 502, 503) and attempt < 1:
+            if r.status_code in (403, 429, 500, 502, 503) and attempt < attempts - 1:
                 HOST_DELAY[host] = min(HOST_DELAY.get(host, DELAY) * 2, 4.0)  # slow down for this site
                 time.sleep(3)
                 continue
             r.raise_for_status()
-            HOST_FAILS[host] = 0
+            if r.status_code == 200 and not r.content:
+                raise Transient(f"{host}: empty answer")
             return r
         except Blocked:
             raise
         except requests.HTTPError as e:
             if e.response is not None and e.response.status_code == 404:
                 raise  # a missing page is an answer, not a slow site
-            if attempt < 1:
+            last = e
+            if attempt < attempts - 1:
                 time.sleep(2)
                 continue
             if e.response is not None and e.response.status_code in (403, 429):
                 _mark_blocked(host)  # refused (rate limit / firewall): same as a bot check for carrying prices
-            break
-        except requests.RequestException:
-            if attempt < 1:
+        except requests.RequestException as e:
+            last = e
+            if attempt < attempts - 1:
                 time.sleep(2)
                 continue
-            break
-    h[1] += 1
-    HOST_FAILS[host] = HOST_FAILS.get(host, 0) + 1
+    kind = _kind(last) if last is not None else "unknown"
+    _note_err(host, kind)
+    transient = isinstance(last, (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError,
+                                  Transient)) or (isinstance(last, requests.HTTPError) and last.response is not None
+                                                  and last.response.status_code in TRANSIENT_STATUS)
+    raise (Transient if transient else requests.RequestException)(f"{host} not answering ({kind})")
+
+
+def _dead_note(host: str) -> None:
     if HOST_FAILS[host] == DEAD_AFTER:
-        print(f"  !! {host} failed {DEAD_AFTER} times in a row, skipping it for the rest of this run")
-    raise requests.RequestException(f"{host} not answering")
+        n = REVIVED.get(host, 0)
+        if not BLOCKED.get(host) and host not in NO_RETRY_HOSTS and n < len(REVIVE_AFTER):
+            DEAD_UNTIL[host] = time.time() + REVIVE_AFTER[n]
+            print(f"  !! {host} failed {DEAD_AFTER} times in a row, pausing it for {REVIVE_AFTER[n]}s "
+                  f"(lookups meanwhile carry last prices)")
+        else:
+            DEAD_UNTIL[host] = float("inf")
+            print(f"  !! {host} failed {DEAD_AFTER} times in a row, skipping it for the rest of this run")
+
+
+def get(url: str, method: str = "GET", **kw):
+    host = _host(url)
+    h = HEALTH.setdefault(host, [0, 0])
+    h[0] += 1
+    if getattr(_TL, "blocked", False) and BLOCKED.get(host):
+        h[1] += 1  # this lookup already hit the bot check: don't keep knocking, its last price is carried
+        _fail_lookup()
+        raise Blocked(f"{host}: bot check earlier in this lookup, not retrying")
+    probe = False
+    if HOST_FAILS.get(host, 0) >= DEAD_AFTER:
+        if time.time() < DEAD_UNTIL.get(host, float("inf")):
+            h[1] += 1
+            if BLOCKED.get(host):
+                _TL.blocked = True
+            _fail_lookup()
+            raise requests.RequestException(f"{host} skipped: not answering this run")
+        probe = True  # cool-down over: one probe call (no extra tries); a failure pauses it again
+        REVIVED[host] = REVIVED.get(host, 0) + 1
+        DEAD_UNTIL[host] = float("inf")  # other threads wait for this probe's verdict
+        print(f"  {host}: probing again after the pause ({REVIVED[host]}/{len(REVIVE_AFTER)})")
+    tries = 0
+    while True:
+        try:
+            r = _once(host, method, url, kw, 1 if tries else 2)  # an extra try is one attempt
+            HOST_FAILS[host] = 0
+            if tries:
+                RETRY_SAVED[host] = RETRY_SAVED.get(host, 0) + 1
+            HOST_OK[host] = HOST_OK.get(host, 0) + 1
+            if HOST_OK[host] >= 10 and HOST_DELAY.get(host, 0) > max(DELAY, HOST_MIN.get(host, 0)) and host in RAISED:
+                HOST_DELAY[host] = max(DELAY, HOST_DELAY[host] * 0.75)  # errors stopped clustering: ease back
+                HOST_OK[host] = 0
+            if probe:
+                print(f"  {host}: answering again")
+            return r
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                HOST_FAILS[host] = 0
+                raise
+            err = e
+        except Blocked as e:
+            err = e
+        except Transient as e:
+            err = e
+            HOST_OK[host] = 0
+            # errors clustering at this host: widen its gap (max 4 s, eases back after 10 clean answers)
+            HOST_DELAY[host] = min(max(HOST_DELAY.get(host, DELAY), DELAY) * 1.5, 4.0)
+            RAISED.add(host)
+            if (not probe and tries < len(RETRY_WAITS) and host not in NO_RETRY_HOSTS
+                    and (tries or (RETRIES.get(host, 0) < RETRY_HOST_CAP and sum(RETRIES.values()) < RETRY_RUN_CAP
+                                   and time.time() - T_START < RETRY_STOP_AFTER))):
+                if not tries:
+                    RETRIES[host] = RETRIES.get(host, 0) + 1
+                print(f"  {host}: {e}; trying again in {RETRY_WAITS[tries]}s")
+                time.sleep(RETRY_WAITS[tries])
+                tries += 1
+                continue
+        except requests.RequestException as e:
+            err = e
+        h[1] += 1
+        HOST_FAILS[host] = DEAD_AFTER if probe else HOST_FAILS.get(host, 0) + 1
+        _dead_note(host)
+        _fail_lookup()
+        raise err
+
+
+RAISED: set[str] = set()  # hosts whose delay was raised by transient errors this run
 
 
 def inc_vat(price: float | None, includes: bool) -> float | None:
@@ -734,7 +860,7 @@ def shopify_suggest(comp: dict, product: dict):
         try:
             items = get(url).json()["resources"]["results"]["products"]
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         for it in items:
             if matches(product, it.get("title", ""), it.get("handle", "").replace("-", " ")):
@@ -744,7 +870,7 @@ def shopify_suggest(comp: dict, product: dict):
                     try:
                         v = pick_variant(product, shopify_variants(base, it["handle"]))
                     except Exception as e:  # noqa: BLE001
-                        print(f"  {comp['name']}: variants of {it['handle']}: {e}")
+                        _lookup_error(comp, RuntimeError(f"variants of {it['handle']}: {e}"))
                         continue
                     if v is None:  # skip the price rather than guess (and don't fall through to a lesser match)
                         print(f"  {comp['name']}: {it['handle']} has options at different prices, none clearly ours: skipped")
@@ -767,7 +893,7 @@ def bigcommerce_search(comp: dict, product: dict):
         try:
             soup = BeautifulSoup(get(url).text, "html.parser")
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         cards = soup.select("article.card, li.product, .productGrid .product")
         for card in cards[:15]:
@@ -817,20 +943,23 @@ def url_map(comp: dict, product: dict):
     if not url:
         return None
     price = title = stock = None
-    info = ""
+    info, len_text = "", 0
     for attempt in range(2):  # busy sites (Caulfield) sometimes send a page with no price: wait and try once more
         if attempt:
             time.sleep(5)
         try:
             r = get(url)
+            len_text = len(r.text)
             price, title, stock = product_page_price(r.text)
             info = f"(HTTP {r.status_code}, {len(r.text)} chars, final {r.url}, title {title[:60]!r})"
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
         if price is not None:
             break
     if price is None:
         print(f"  {comp['name']}: no price on saved page {url} {info}")
+        if info and len_text < 20000:
+            _fail_lookup()  # a short page with no price is a degraded / busy page, not a removed product
         return None
     return {"price": inc_vat(price, comp["prices_include_vat"]), "url": url,
             "title": title, "in_stock": stock}
@@ -899,7 +1028,7 @@ def powertool_search(comp: dict, product: dict):
         try:
             r = get(f"{base}/search/keywords/?keywords={quote_plus(code)}")
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         soup = BeautifulSoup(r.text, "html.parser")
         det = soup.select_one("#mz_det_price")
@@ -937,7 +1066,7 @@ def carey_search(comp: dict, product: dict):
         try:
             html = get(f"{base}/application/api/careys_search_box.php?search={quote_plus(code)}").text
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         soup = BeautifulSoup(html, "html.parser")
         for a in soup.select('a[href*="/products/"]')[:10]:
@@ -949,7 +1078,7 @@ def carey_search(comp: dict, product: dict):
             try:
                 page = get(url).text
             except Exception as e:  # noqa: BLE001
-                print(f"  {comp['name']}: {e}")
+                _lookup_error(comp, e)
                 continue
             # JSON-LD offers.price is the inc-VAT price (ex-VAT x 1.23, unrounded);
             # the "€X (Inc. VAT)" text on the page is a promo banner, not this product.
@@ -971,7 +1100,7 @@ def woo_store(comp: dict, product: dict):
         try:
             items = get(url).json()
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         if not isinstance(items, list):
             continue
@@ -1008,7 +1137,7 @@ def mds_search(comp: dict, product: dict):
         try:
             html = get(f"{base}/search/{quote_plus(code)}/1").text
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         soup = BeautifulSoup(html, "html.parser")
         for box in soup.select(".pb_box")[:12]:
@@ -1037,7 +1166,7 @@ def howden_search(comp: dict, product: dict):
         try:
             html = get(f"{base}/search/{quote_plus(code)}/1").text
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         soup = BeautifulSoup(html, "html.parser")
         for box in soup.select(".product_block")[:15]:
@@ -1081,7 +1210,7 @@ def micksgarage_search(comp: dict, product: dict):
         try:
             data = get(api, method="POST", json=body).json()
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         for g in data.get("Groups") or []:
             for it in (g.get("Products") or [])[:10]:
@@ -1142,7 +1271,7 @@ def raygrahams_search(comp: dict, product: dict):
             items = get(f"{base}/ProductAutoComplete.asmx/MultiMatch", method="POST",
                         data={"searchQuery": code}).json()
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         for it in (items or [])[:10]:
             if not it.get("sku") or not it.get("link"):
@@ -1223,7 +1352,7 @@ def kick_magento_search(comp: dict, product: dict):
         try:
             html = get(f"{base}/catalogsearch/result/?q={quote_plus(code)}").text
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             continue
         for title, url in _kick_list(html, base)[:15]:
             if not matches(product, title, url.rsplit("/", 1)[-1].replace("-", " ")):
@@ -1237,7 +1366,7 @@ def kick_magento_search(comp: dict, product: dict):
         try:
             html = get(f"{base}/catalogsearch/result/?q={quote_plus(q)}").text
         except Exception as e:  # noqa: BLE001
-            print(f"  {comp['name']}: {e}")
+            _lookup_error(comp, e)
             return None
         want = {norm(c) for c in product["codes"]}
         tried = 0
@@ -1425,6 +1554,23 @@ def stale_expired(since: str | None, now: dt.datetime) -> bool:
     return now - t > dt.timedelta(days=STALE_MAX_DAYS)
 
 
+ERROR_CARRY_HOURS = 26       # a price carried over a lookup error counts only while its read is this fresh
+ERR_CARRIED: dict[str, int] = {}  # rival -> prices carried this run over a lookup error
+ERR_DROPPED: dict[str, int] = {}  # rival -> errored lookups with nothing fresh enough to carry
+
+
+def error_carry_ok(c: dict, read: str | None, now: dt.datetime) -> bool:
+    """A rival price carried over a lookup error stays only if its real read is under ERROR_CARRY_HOURS old
+    and it was not out of stock then."""
+    if not read or c.get("in_stock") is False:
+        return False
+    try:
+        t = dt.datetime.strptime(read, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return False
+    return now - t < dt.timedelta(hours=ERROR_CARRY_HOURS)
+
+
 def check_products(products: list[dict]) -> list[dict]:
     global HOWDEN_CACHE
     HOWDEN_CACHE = _howden_cache()
@@ -1472,7 +1618,8 @@ def check_products(products: list[dict]) -> list[dict]:
         if not due:
             print(f"[{i}/{len(products)}] {p['name']} (rival prices carried from {old.get('rivals_checked_utc') or 'last check'})")
             keep = [c for c in old.get("competitors", []) if not is_bad(c["competitor"], p["sku"], c.get("url"))
-                    and not stale_expired(c.get("stale_since_utc"), now_utc)]
+                    and not stale_expired(c.get("stale_since_utc"), now_utc)
+                    and not (c.get("carried") == "error" and not error_carry_ok(c, c.get("stale_since_utc"), now_utc))]
             odd = [c["competitor"] for c in keep if implausible(c["competitor"], p["sku"], c["price"], p["price"], c.get("url"))]
             found = [{**c, "gap": round(p["price"] - c["price"], 2),
                       "checked_utc": c.get("checked_utc") or old.get("rivals_checked_utc") or now_s}
@@ -1483,6 +1630,8 @@ def check_products(products: list[dict]) -> list[dict]:
                 row["rivals_implausible"] = odd
             if old.get("rivals_blocked"):
                 row["rivals_blocked"] = [n for n in old["rivals_blocked"] if any(c["competitor"] == n for c in found)]
+            if old.get("rivals_error"):
+                row["rivals_error"] = list(old["rivals_error"])  # still no fresh verdict for these rivals
             rows.append(row)
             continue
         print(f"[{i}/{len(products)}] {p['name']}")
@@ -1496,8 +1645,9 @@ def check_products(products: list[dict]) -> list[dict]:
                     print(f"  slow: {comp['name']} took {time.time() - t1:.0f}s")
         def _look(comp):
             _TL.blocked = False
+            _TL.error = False
             comp, res = _look2(comp)
-            return comp, res, bool(getattr(_TL, "blocked", False))
+            return comp, res, bool(getattr(_TL, "blocked", False)), bool(getattr(_TL, "error", False))
         def _look2(comp):
             try:
                 if comp["type"] == "howden_search" and HOWDEN_CACHE is not None:
@@ -1505,19 +1655,19 @@ def check_products(products: list[dict]) -> list[dict]:
                 try:
                     res = ADAPTERS[comp["type"]](comp, p)
                 except Exception as e:  # noqa: BLE001  (search failed: still try the saved page)
-                    print(f"  {comp['name']}: {e}")
+                    _lookup_error(comp, e)
                     res = None
                 if not res and comp["type"] != "url_map":
                     # hand-checked page in competitor_urls.csv for titles with no code
                     res = url_map(comp, p)
                 return comp, res
             except Exception as e:  # noqa: BLE001
-                print(f"  {comp['name']}: {e}")
+                _lookup_error(comp, e)
                 return comp, None
         with ThreadPoolExecutor(max_workers=len(comps)) as pool:
             results = list(pool.map(look, comps))  # one request at a time per site, sites in parallel
-        blocked, odd = [], []
-        for comp, res, was_blocked in results:
+        blocked, odd, errored = [], [], []
+        for comp, res, was_blocked, was_error in results:
             if (not res or not res.get("price")) and was_blocked:
                 # bot check / refusal, not "not listed": keep the last good price (and stock) for up to
                 # STALE_MAX_DAYS, marked with when it was really read. change=None: never a new price cut.
@@ -1534,8 +1684,29 @@ def check_products(products: list[dict]) -> list[dict]:
                 else:
                     print(f"  {comp['name']}: blocked, no recent price to carry")
                 continue
-            if not res or not res.get("price"):
+            if (not res or not res.get("price")) and was_error:
+                # transient error (timeout, reset, 5xx, empty page, host paused): not "not listed". The last
+                # read is carried with its own read time; it only stays (and counts for undercut) while under
+                # ERROR_CARRY_HOURS old and in stock, else it is dropped - but never reported as a lost match.
+                errored.append(comp["name"])
+                oc = prev_c.get(p["sku"], {}).get(comp["name"])
+                read = oc and _entry_time(oc, prev_rows.get(p["sku"]) or {})
+                if oc and is_bad(comp["name"], p["sku"], oc.get("url")):
+                    pass
+                elif oc and read and implausible(comp["name"], p["sku"], oc.get("price"), p["price"], oc.get("url")):
+                    odd.append(comp["name"])
+                elif oc and read and error_carry_ok(oc, read, now_utc):
+                    found.append({**oc, "gap": round(p["price"] - oc["price"], 2), "change": None,
+                                  "stale_since_utc": read, "checked_utc": read, "carried": "error"})
+                    ERR_CARRIED[comp["name"]] = ERR_CARRIED.get(comp["name"], 0) + 1
+                    print(f"  {comp['name']}: lookup failed, carrying last price {oc['price']} read {read}")
+                else:
+                    ERR_DROPPED[comp["name"]] = ERR_DROPPED.get(comp["name"], 0) + 1
+                    print(f"  {comp['name']}: lookup failed, last read too old / out of stock / none: "
+                          f"not shown, not a lost match")
                 continue
+            if not res or not res.get("price"):
+                continue  # clean not-found: the site answered with no match
             if is_bad(comp["name"], p["sku"], res.get("url")):
                 continue  # hand-checked: rival listing is a different item (config bad_matches)
             if implausible(comp["name"], p["sku"], res["price"], p["price"], res.get("url")):
@@ -1562,12 +1733,18 @@ def check_products(products: list[dict]) -> list[dict]:
         row["_fresh"] = True
         if blocked:
             row["rivals_blocked"] = blocked
+        if errored:
+            row["rivals_error"] = errored
         if odd:
             row["rivals_implausible"] = odd
         rows.append(row)
 
     if BLOCKED or CARRIED:
         print(f"Bot checks this run: {BLOCKED}; last prices carried: {CARRIED}")
+    if ERR_KINDS or ERR_CARRIED or ERR_DROPPED:
+        print(f"Errors by host and kind: {ERR_KINDS}")
+        print(f"Extra tries used: {RETRIES}; calls rescued by them: {RETRY_SAVED}; host pauses probed: {REVIVED}")
+        print(f"Lookup errors: last price carried {ERR_CARRIED}; not shown (too old / out of stock / none) {ERR_DROPPED}")
     print(f"Implausible prices dropped this run: {len(IMPLAUSIBLE)}")
     for m in IMPLAUSIBLE:
         print(f"  {m}")
@@ -1599,8 +1776,8 @@ def _verdict(row: dict | None, name: str) -> tuple[str, dict | None]:
     c = next((x for x in row.get("competitors") or [] if x["competitor"] == name), None)
     if c:
         return _entry_time(c, row), c
-    if name in (row.get("rivals_blocked") or []):
-        return "", None
+    if name in (row.get("rivals_blocked") or []) or name in (row.get("rivals_error") or []):
+        return "", None  # bot check / lookup error with nothing carried: no verdict either way
     return row.get("rivals_checked_utc") or "", None
 
 
@@ -1632,7 +1809,7 @@ def reconcile_with_committed(rows: list[dict]) -> list[dict]:
             r = {**r, "price": com["price"], "tf_in_stock": com.get("tf_in_stock")}
         names = list(dict.fromkeys(names_cfg + [c["competitor"] for c in r.get("competitors") or []]
                                    + [c["competitor"] for c in (com or {}).get("competitors") or []]))
-        found, now_names, blocked, odd = [], [], [], []
+        found, now_names, blocked, odd, errs = [], [], [], [], []
         for n in names:
             st, se = _verdict(r, n)
             ct, ce = _verdict(com, n)
@@ -1642,6 +1819,8 @@ def reconcile_with_committed(rows: list[dict]) -> list[dict]:
                     blocked.append(n)
                 if n in (com.get("rivals_implausible") or []):
                     odd.append(n)
+                if e is not None and n in (com.get("rivals_error") or []):
+                    errs.append(n)
             else:
                 src, e = r, se
                 if fresh and (st == t_r if se is None else
@@ -1651,9 +1830,20 @@ def reconcile_with_committed(rows: list[dict]) -> list[dict]:
                     blocked.append(n)
                 if n in (r.get("rivals_implausible") or []):
                     odd.append(n)
+                if n in (r.get("rivals_error") or []):
+                    errs.append(n)
             if e is None:
                 continue
             e = {**e, "checked_utc": e.get("checked_utc") or _entry_time(e, src)}
+            if n in (r.get("rivals_error") or []) and _entry_time(e, src) <= t_r and (src is com or e.get("carried")):
+                # this run's lookup failed and nothing newer than the run exists: the error-carry rule applies
+                # (a committed read is only as good as the one the run would have carried)
+                read = _entry_time(e, src)
+                if not error_carry_ok(e, read, now_utc):
+                    continue
+                e = {**e, "stale_since_utc": read, "checked_utc": read, "carried": "error", "change": None}
+            if e.get("carried") == "error" and not error_carry_ok(e, e.get("stale_since_utc"), now_utc):
+                continue  # carried over an error and now too old
             if is_bad(n, r["sku"], e.get("url")) or stale_expired(e.get("stale_since_utc"), now_utc):
                 continue  # blocked since (newest config) or carried too long
             if implausible(n, r["sku"], e.get("price"), r["price"], e.get("url")):
@@ -1684,10 +1874,12 @@ def reconcile_with_committed(rows: list[dict]) -> list[dict]:
         if r.get("match_margin_pct") is not None and nr["cheapest"] == r.get("cheapest") and nr["cheapest_price"] == r.get("cheapest_price"):
             nr["match_margin_pct"] = r["match_margin_pct"]
         for k, v in r.items():  # anything else the run put on the row
-            if k not in nr and k not in ("rivals_blocked", "rivals_implausible"):
+            if k not in nr and k not in ("rivals_blocked", "rivals_implausible", "rivals_error"):
                 nr[k] = v
         if blocked:
             nr["rivals_blocked"] = list(dict.fromkeys(blocked))
+        if errs:
+            nr["rivals_error"] = list(dict.fromkeys(errs))
         if odd:
             nr["rivals_implausible"] = list(dict.fromkeys(odd))
         nr["_now"] = now_names
@@ -1707,8 +1899,9 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
         rate = err / req if req else 1
         status = "down" if (req == 0 or rate >= 0.8) else ("partial" if rate >= 0.2 else "ok")
         carried = sum(1 for r in rows for x in r["competitors"] if x["competitor"] == c["name"] and x.get("stale_since_utc"))
+        lookup_err = sum(1 for r in rows if c["name"] in (r.get("rivals_error") or []))
         health.append({"name": c["name"], "requests": req, "errors": err, "found": found_n, "status": status,
-                       "carried": carried})  # carried = last good prices kept because the site sent a bot check
+                       "carried": carried, "lookup_errors": lookup_err})  # carried = last good prices kept because the site sent a bot check
 
     now = dt.datetime.now(dt.timezone.utc)
     add_week_ago(rows, now.date())
@@ -1790,7 +1983,8 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
             if prev:
                 out[key] = prev
             continue
-        if status.get(name) == "down" or name in (r.get("rivals_blocked") or []) or name in (r.get("rivals_implausible") or []):
+        if (status.get(name) == "down" or name in (r.get("rivals_blocked") or []) or name in (r.get("rivals_error") or [])
+                or name in (r.get("rivals_implausible") or [])):
             # site down, this product's read hit a bot check, or its price was dropped as implausible:
             # not evidence the listing went
             if prev:
@@ -1911,7 +2105,8 @@ def main():
         rows = check_products(collect_products(k, n))
         out = {}
         for r in rows:
-            c = next((c for c in r["competitors"] if c["competitor"] == CFG["competitors"][0]["name"]), None)
+            c = next((c for c in r["competitors"] if c["competitor"] == CFG["competitors"][0]["name"]
+                      and not c.get("stale_since_utc")), None)  # never re-stamp a carried price as a fresh read
             out[r["sku"]] = c and {"price": c["price"], "url": c.get("url"), "title": c.get("title", ""),
                                    "in_stock": c.get("in_stock")}
         Path(a.howden).write_text(json.dumps(out, ensure_ascii=False))
