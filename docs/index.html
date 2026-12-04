@@ -1359,6 +1359,7 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
 
 Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cache"})).then(d => {
   data = d;
+  try { dispatchEvent(new Event("tfdata")); } catch (e) {}
   tfFresh(d.generated_utc || d.generated || d.updated_utc);
   tfListNote(d);
 
@@ -2512,6 +2513,7 @@ html.dark .pprr.oos .ppn,html.dark .pprr.oos .ppp,html.dark .pprr.oos .ppd{color
 #descs tr.done td.num,#descs tr.done .dsi{color:#8a8a8a!important}
 #descs tr.done .dsi.missing{background:transparent;border-color:#bbb}
 #descs tr.done .dsr{background:#8a8a8a}
+#descs .dsuc{display:block;font:700 12px Montserrat,sans-serif;color:var(--red);margin-top:3px;text-transform:uppercase;letter-spacing:.03em}
 #descs .dsok{display:block;font:700 12px Montserrat,sans-serif;color:#8a8a8a;margin-top:3px;text-transform:uppercase;letter-spacing:.03em}
 #descs .rgsel:hover,#descs .rgsel:focus{border-color:#111;outline:0}
 #descs table th{color:#fff!important}
@@ -2595,6 +2597,12 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(e){return ""}}
   function brandRows(){var b=sel.value,q=isel.value;return D.items.filter(function(i){return (!b||(i.brand||"No brand")===b)&&(!q||i.issue===q)})} /* brand + problem filters (list, subtitle and CSV) */
   var ISL={thin:"thin",missing:"missing",same_as_title:"same as title"};
+  /* Rivals cheaper (user 4 Dec): price check data (latest.json) where a rival undercuts Toolforce on the same SKU, same UC() rule as Price check */
+  var UCM={};
+  function buildUC(){UCM={};try{(typeof data!=="undefined"&&data&&data.products||[]).forEach(function(p){if(p.undercut&&p.sku&&window.UC&&UC(p.gap_eur))UCM[String(p.sku).toUpperCase()]=p})}catch(e){}}
+  function ucOf(i){return i.sku?UCM[String(i.sku).toUpperCase()]:null}
+  function eur(x){return "\u20ac"+Number(x).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function ucTag(i){var p=ucOf(i);return p?'<span class="dsuc" title="'+esc(p.cheapest||"A rival")+' sells it for '+eur(p.cheapest_price)+', Toolforce '+eur(p.price)+'. Strong copy matters most here.">'+esc(p.cheapest||"Rival")+' '+eur(p.gap_eur)+' cheaper</span>':""}
   /* BigCommerce admin edit page, same pattern as Price check's bcEdit(): store-<hash>.mybigcommerce.com/manage/products/edit/<product id> */
   function editUrl(i){return HASH&&i.id?"https://store-"+HASH+".mybigcommerce.com/manage/products/edit/"+encodeURIComponent(i.id):""}
   function editLink(i){var u=editUrl(i);return u?'<a class="dsed" href="'+esc(u)+'" target="_blank" rel="noopener" title="Open in BigCommerce admin to edit the description">Edit</a>':""}
@@ -2617,7 +2625,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
       var ex=i.issue!=="missing"&&i.excerpt?'<span class="dsx">\u201c'+esc(i.excerpt.length>110?i.excerpt.slice(0,110)+"\u2026":i.excerpt)+'\u201d</span>':"";
       var dn=isDone(i), k=esc(key(i));
       var op=OPEN===key(i);
-      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'<span class="dstg">'+(op?'\u25b4 Hide text':'\u25be Show text')+'</span></td>'+
+      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+ucTag(i)+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'<span class="dstg">'+(op?'\u25b4 Hide text':'\u25be Show text')+'</span></td>'+
         '<td data-l="SKU" class="dsk">'+esc(i.sku||"\u2013")+'</td>'+
         '<td data-l="Brand">'+esc(i.brand||"\u2013")+'</td>'+
         '<td data-l="Words" class="num">'+i.words+'</td>'+
@@ -2628,7 +2636,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   }
   tfGet("data/descaudit.json",{cache:"no-cache"}).then(function(d){
     if(!d||!d.items) return;
-    D=d;
+    D=d; buildUC();
     HASH=d.store_hash||"";
     if(!HASH){try{var im=(typeof data!=="undefined"&&data&&data.products||[]).map(function(p){return p.image||""}).join(" ").match(/\/s-(\w+)\//);if(im)HASH=im[1]}catch(e){}} /* older audit data: hash from the Price check images */
     if(d.thin_words&&d.thin_words!==50)isel.options[1].textContent="Thin (<"+d.thin_words+" words)";
@@ -2642,6 +2650,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     sec.hidden=false; document.getElementById("navdescs").hidden=false;
     render();
   }).catch(function(){});
+  addEventListener("tfdata",function(){buildUC();if(D)render()});
   sel.onchange=function(){LIM=20;render()};
   more.onclick=function(){LIM+=20;render()};
   isel.onchange=function(){LIM=20;render()};
@@ -2653,8 +2662,8 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     var k=c.getAttribute("data-k");if(c.checked)DONE[k]=new Date().toISOString();else delete DONE[k];saveDone();render()});
   dl.onclick=function(){if(!D)return;
     var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
-    var head=["Rank","SKU","Product","Brand","Price","Words (own copy)","Issue","Toolforce URL","Done"];
-    var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",i.price==null?"":i.price,i.words,ISS[i.issue]||i.issue||"",i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
+    var head=["Rank","SKU","Product","Brand","Price","Rival cheaper by","Words (own copy)","Issue","Toolforce URL","Done"];
+    var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",i.price==null?"":i.price,ucOf(i)?ucOf(i).gap_eur:"",i.words,ISS[i.issue]||i.issue||"",i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
     var blob=new Blob(["\ufeff"+[head.map(q).join(",")].concat(L).join("\r\n")],{type:"text/csv;charset=utf-8"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="toolforce-thin-descriptions"+(sel.value?"-"+sel.value.toLowerCase().replace(/\W+/g,"-"):"")+(isel.value?"-"+isel.value.replace(/_/g,"-"):"")+"-"+new Date().toISOString().slice(0,10)+".csv";
