@@ -1869,7 +1869,7 @@ function render(){
       : `<span class="gap ok">Level</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : p.pinned ? `<b class="rk" title="You added this, so it stays checked even outside the top 200">Added by you</b> · ` : ""}${esc(p.sku)}${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></div></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : p.pinned ? `<b class="rk" title="You added this, so it stays checked even outside the top 200">Added by you</b> · ` : ""}<span class="skuv">${esc(p.sku)}</span>${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></div></td>
       <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span>${sugTxt(p)}${wkTxt(p)}</td>
       <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}</td>
@@ -2932,7 +2932,11 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 #rows td[data-l="Gap"] .bced{display:inline-block;margin:4px 0 0}
 #rows td[data-l="Toolforce"] .sugg{margin-top:3px!important}
 #rows .urow{margin-top:4px;gap:4px 6px}
-#rows .cplist .cp{padding:4px 0}#rows td[data-l="Gap"] .gap{padding:3px 7px}#rows td[data-l="Gap"] .bced{padding:2px 6px}
+#rows .cplist .cp{padding:4px 0}
+#rows .pinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:center}
+#rows .pinfo>*{grid-column:1/-1}#rows .pinfo>a{grid-row:1}#rows .pinfo>.sku{grid-row:2;grid-column:1}
+.skuv{white-space:nowrap}#rows .pinfo .urow{display:contents}#rows .pinfo .utags{grid-column:1/-1}
+#rows .pinfo .hline{grid-row:2;grid-column:2;margin:0!important}#rows .pinfo .hbtn{padding:2px 7px;font-size:12px}#rows td[data-l="Gap"] .gap{padding:3px 7px}#rows td[data-l="Gap"] .bced{padding:2px 6px}
 #rows td[data-l="Toolforce"],#rows td[data-l="Gap"]{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 7px!important}
 #rows td[data-l="Toolforce"]::before{margin:0}#rows td[data-l="Gap"]::before{display:none}
 #rows td[data-l="Toolforce"]>*,#rows td[data-l="Gap"]>*{margin:0!important}
