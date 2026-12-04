@@ -1231,7 +1231,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <button class="tab" data-v="raise">Toolforce cheapest<span class="c" id="c-raise"></span></button>
       <button class="tab" data-v="only">Only at Toolforce<span class="c" id="c-only"></span></button>
     </div>
-    <div class="lctl"><select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select><span class="tabsrt"></span></div>
+    <div class="lctl"><select id="brandf" class="bsel" aria-label="Brand"><option value="">All brands</option></select><select id="typef" class="bsel" aria-label="Product type" hidden><option value="">All types</option></select><span class="tabsrt"></span></div>
     </div>
     <input type="search" id="q" placeholder="Search this list: product or part number" hidden style="display:none">
     <span class="cfil" id="cfil" hidden></span>
@@ -1342,6 +1342,7 @@ const rlogo = (n, hide, big) => { if (!RDOM) { RDOM = {Screwfix: "www.screwfix.i
   return src ? `<span class="rlogo"><img src="${esc(src)}" alt="" loading="lazy" onerror="${hide ? "this.parentNode.remove()" : `this.replaceWith(document.createTextNode('${L}'))`}"></span>` : hide ? "" : `<span class="rlogo">${L}</span>`; };
 let trend = {}, SFX = {};
 const sfxP = tfGet("data/screwfix.json", {cache: "no-cache"}).then(j => { SFX = j || {}; }).catch(() => {});
+const typP = tfGet("data/types.json", {cache: "no-cache"}).then(j => { TYPES = (j && j.types) || {}; }).catch(() => {});
 const trendP = tfGet("data/trend.json", {cache: "no-cache"}).then(t => { trend = t || {}; }).catch(() => {});
 function spark(sku){
   const pts = (trend[sku] || []).filter(p => p[1] != null);
@@ -1361,9 +1362,9 @@ const gapTxt = (g, base) => { const pc = gpct(g, base); return (g > 0 ? "−" : 
 const imgSz = (u, n) => String(u || "").replace(/\/stencil\/\d+x\d+\//, "/stencil/" + n + "x" + n + "/");
 window.imgSz = imgSz;
 const thumb = p => p.image ? `<img class="thumb" src="${esc(imgSz(p.image, 160))}" srcset="${esc(imgSz(p.image, 320))} 2x" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
-let brandF = "", setF = "", data, view = "under", comp = "", USINCE = {};
+let typeF = "", TYPES = {}, brandF = "", setF = "", data, view = "under", comp = "", USINCE = {};
 // remember tab and brand across reloads, this browser only (user 4 Dec)
-try { const sv = JSON.parse(localStorage.getItem("tfListState") || "{}"); if (["all", "under", "drops", "raise", "only"].includes(sv.v)) view = sv.v; if (typeof sv.b === "string") brandF = sv.b; } catch(e) {}
+try { const sv = JSON.parse(localStorage.getItem("tfListState") || "{}"); if (["all", "under", "drops", "raise", "only"].includes(sv.v)) view = sv.v; if (typeof sv.b === "string") brandF = sv.b; if (typeof sv.t === "string") typeF = sv.t; } catch(e) {}
 // app icon long-press shortcut (manifest): ?go=under opens the Rivals cheaper tab (4 Dec)
 try { if (new URLSearchParams(location.search).get("go") === "under") view = "under"; } catch(e) {}
 // the Sort dropdown is the only way to sort the list (user 2 Dec 12:22); an unknown saved value falls back to Newest first
@@ -1416,7 +1417,7 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
   if (m < 1) return "just now"; if (m < 60) return m + " min ago";
   const h = Math.round(m / 60); return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago"; }
 
-Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cache"})).then(d => {
+Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "no-cache"})).then(d => {
   data = d;
   try { dispatchEvent(new Event("tfdata")); } catch (e) {}
   tfFresh(d.generated_utc || d.generated || d.updated_utc);
@@ -1668,11 +1669,11 @@ function rowsFor(){
   const room = p => { const cs = p.competitors.filter(c => c.in_stock !== false); return cs.length ? Math.min(...cs.map(c => c.price)) - p.price : 0; };
   const inView = p => view === "all" ? true : view === "under" ? p.undercut : view === "drops" ? RD[p.sku] != null
     : view === "raise" ? room(p) >= 5 : view === "only" ? !p.competitors.length && !(SFX.items && SFX.items[p.sku]) : view === "matched" ? p.competitors.length : true;
-  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; { const f = data.products.filter(inView); VCOUNT[v] = f.length; VSKU[v] = f.map(p => p.sku); BCOUNT[v] = brandF ? f.filter(p => p.brand === brandF).length : f.length; } view = keep; }); { const kb = document.getElementById("k-best"); if (kb) kb.textContent = VCOUNT.raise; }
+  VCOUNT = {}; ["all", "under", "drops", "raise", "only"].forEach(v => { const keep = view; view = v; { const f = data.products.filter(inView); VCOUNT[v] = f.length; VSKU[v] = f.map(p => p.sku); BCOUNT[v] = (brandF || typeF) ? f.filter(p => (!brandF || p.brand === brandF) && (!typeF || TYPES[p.sku] === typeF)).length : f.length; } view = keep; }); { const kb = document.getElementById("k-best"); if (kb) kb.textContent = VCOUNT.raise; }
   let r = data.products.filter(p => inView(p) &&
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
-    (!brandF || p.brand === brandF) &&
+    (!brandF || p.brand === brandF) && (!typeF || TYPES[p.sku] === typeF) &&
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || UC(c.gap)))));
   { const qr = document.getElementById("qres"); if (qr) { qr.hidden = !q; if (q) qr.innerHTML = `<b>${r.length}</b> result${r.length === 1 ? "" : "s"} for “${esc(q)}”${brandF ? " in " + esc(brandF) : ""} · <button type="button" id="qclr">Clear search</button>`;
     const b = document.getElementById("qclr"); if (b) b.onclick = () => { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } }; } }
@@ -1777,8 +1778,13 @@ function render(){
   if (bs.options.length < 2 && data) { [...new Set(data.products.map(p => p.brand).filter(Boolean))].sort().forEach(b => { const n = data.products.filter(p => p.brand === b).length; const st = BSTAT[b]; bs.add(new Option(b, b)); });
     bs.onchange = () => { brandF = bs.value; render(); goArea("#products"); }; }
   if (bs.options.length > 1) { if (brandF && ![...bs.options].some(o => o.value === brandF)) brandF = ""; if (bs.value !== brandF) bs.value = brandF; }
+  { const ts = document.getElementById("typef"); // Type filter (toolforce.ie categories, scraper/ptypes.py; user 4 Dec)
+    if (ts && ts.options.length < 2 && data && Object.keys(TYPES).length) { const cnt = {}; data.products.forEach(p => { const t = TYPES[p.sku]; if (t) cnt[t] = (cnt[t] || 0) + 1; });
+      Object.keys(cnt).sort((a, b) => (a === "Other") - (b === "Other") || a.localeCompare(b)).forEach(t => ts.add(new Option(t + " (" + cnt[t] + ")", t))); ts.hidden = false;
+      ts.onchange = () => { typeF = ts.value; render(); goArea("#products"); }; }
+    if (ts && ts.options.length > 1) { if (typeF && ![...ts.options].some(o => o.value === typeF)) typeF = ""; if (ts.value !== typeF) ts.value = typeF; } }
   document.querySelectorAll("#products .bar .tab").forEach(x => x.classList.toggle("on", x.dataset.v === view));
-  try { localStorage.setItem("tfListState", JSON.stringify({v: view, b: brandF})); } catch(e) {}
+  try { localStorage.setItem("tfListState", JSON.stringify({v: view, b: brandF, t: typeF})); } catch(e) {}
   const bsum = document.getElementById("bsum"), st = BSTAT[brandF];
   bsum.hidden = !st;
   if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} matched products undercut (${Math.round(st.u / st.m * 100)}%)` +
@@ -1792,16 +1798,17 @@ function render(){
   ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) { const n = BCOUNT[v] ?? VCOUNT[v]; e.textContent = n ?? ""; const t = e.closest(".tab"); if (t) t.classList.toggle("zero", n === 0); } }); drawDots();
   { const em = document.getElementById("empty"); em.hidden = rows.length > 0; // empty state says what is empty and offers to clear the filter that caused it (4 Dec)
     if (!rows.length) { const qv = (document.getElementById("q").value || "").trim(), PH = {under: "where a rival is cheaper", drops: "with a recent price cut", raise: "where Toolforce is cheapest", only: "sold only at Toolforce", all: ""};
-      const filt = brandF || qv || comp;
-      let m = filt ? `No ${brandF ? esc(brandF) + " " : ""}products ${PH[view] || ""}${qv ? ` matching “${esc(qv)}”` : ""}${comp ? ` at ${esc(comp)}` : ""}.`.replace(/\s+\./, ".").replace(/\s+/g, " ")
+      const filt = brandF || typeF || qv || comp;
+      let m = filt ? `No ${brandF ? esc(brandF) + " " : ""}${typeF ? esc(typeF.toLowerCase()) + " " : ""}products ${PH[view] || ""}${qv ? ` matching “${esc(qv)}”` : ""}${comp ? ` at ${esc(comp)}` : ""}.`.replace(/\s+\./, ".").replace(/\s+/g, " ")
         : view === "under" ? "No rival is cheaper right now. Nice." : `No products ${PH[view] || ""} right now.`.replace(/\s+/g, " ");
-      const bt = [brandF && '<button type="button" class="btn" data-x="brand">Show all brands</button>', qv && '<button type="button" class="btn" data-x="q">Clear search</button>', comp && '<button type="button" class="btn" data-x="comp">Show all rivals</button>'].filter(Boolean).join(" ");
+      const bt = [brandF && '<button type="button" class="btn" data-x="brand">Show all brands</button>', typeF && '<button type="button" class="btn" data-x="type">Show all types</button>', qv && '<button type="button" class="btn" data-x="q">Clear search</button>', comp && '<button type="button" class="btn" data-x="comp">Show all rivals</button>'].filter(Boolean).join(" ");
       em.innerHTML = m + (bt ? `<div class="emb">${bt}</div>` : "");
       em.querySelectorAll("button").forEach(x => x.onclick = () => { const k = x.dataset.x;
         if (k === "brand") { brandF = ""; const bs = document.getElementById("brandf"); if (bs) bs.value = ""; render(); }
+        else if (k === "type") { typeF = ""; const ts = document.getElementById("typef"); if (ts) ts.value = ""; render(); }
         else if (k === "comp") { comp = ""; document.querySelectorAll(".comp").forEach(y => y.classList.remove("on")); render(); }
         else { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } } }); } }
-  const lk = [view, brandF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
+  const lk = [view, brandF, typeF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
   document.getElementById("rows").innerHTML = rows.slice(0, LIM).map(p => {
     const sf = SFX.items && SFX.items[p.sku];
@@ -1965,7 +1972,7 @@ document.getElementById("hmodal").addEventListener("click", e => { if (e.target.
 addEventListener("keydown", e => { if (e.key === "Escape") closeHistory(); });
 function printReport(){
   const prev = view; view = "under"; render();
-  const qv = (document.getElementById("q").value || "").trim(), fl = [brandF && brandF + " only", qv && "search “" + qv + "”", comp && comp + " only"].filter(Boolean);
+  const qv = (document.getElementById("q").value || "").trim(), fl = [brandF && brandF + " only", typeF && typeF + " only", qv && "search “" + qv + "”", comp && comp + " only"].filter(Boolean);
   const ftxt = " · Rivals cheaper · " + (fl.length ? fl.join(" · ") : "All brands") + " · " + rowsFor().length + " products"; // say what the print is filtered to (4 Dec)
   document.getElementById("prdate").textContent = "Printed " + new Date().toLocaleString("en-IE",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}) + ftxt;
   setTimeout(() => { window.print(); view = prev; render(); }, 150);
@@ -2856,6 +2863,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 #descs tbody tr.dsrow .dsk{white-space:normal;overflow-wrap:anywhere}
 #descs tbody tr.dsrow td.num{font-size:14px}
 }
+@media (max-width:760px){#products .bar .lctl{flex-wrap:wrap!important}#products .bar .lctl .bsel{flex:1 1 calc(50% - 4px)!important;min-width:0!important;max-width:none!important}#products .bar .lctl .tabsrt,#products .bar .lctl .usortw{flex:1 1 100%!important;min-width:0!important;max-width:none!important}}
 html{touch-action:manipulation}
 </style>
 <script>
