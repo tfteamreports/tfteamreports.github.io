@@ -1310,6 +1310,8 @@ const thumb = p => p.image ? `<img class="thumb" src="${esc(imgSz(p.image, 160))
 let brandF = "", setF = "", data, view = "under", comp = "", USINCE = {};
 // remember tab and brand across reloads, this browser only (user 4 Dec)
 try { const sv = JSON.parse(localStorage.getItem("tfListState") || "{}"); if (["all", "under", "drops", "raise", "only"].includes(sv.v)) view = sv.v; if (typeof sv.b === "string") brandF = sv.b; } catch(e) {}
+// app icon long-press shortcut (manifest): ?go=under opens the Rivals cheaper tab (4 Dec)
+try { if (new URLSearchParams(location.search).get("go") === "under") view = "under"; } catch(e) {}
 // the Sort dropdown is the only way to sort the list (user 2 Dec 12:22); an unknown saved value falls back to Newest first
 // unranked products (added by you) count as just below the lowest-ranked top seller
 const NORANK = () => 1 + Math.max(0, ...((typeof data !== "undefined" && data && data.products) || []).map(p => p.rank || 0));
@@ -2117,6 +2119,15 @@ document.getElementById("thm").onclick = () => { const d = document.documentElem
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 window.scrollTo(0, 0); addEventListener("load", () => window.scrollTo(0, 0));
+/* app shortcuts (4 Dec): ?go=under -> Price check list, ?go=descs -> Thin descriptions. Waits for the password screen to go and the section to fill, scrolls once, then tidies the address */
+(function(){ let go; try { go = new URLSearchParams(location.search).get("go"); } catch(e) {} const id = {under: "insights", descs: "descs"}[go]; if (!id) return;
+  history.replaceState(null, "", location.pathname); const t0 = Date.now();
+  const tick = () => { const g = document.getElementById("gate"), s = document.getElementById(id);
+    const gone = !g || !g.isConnected || g.hidden || getComputedStyle(g).display === "none" || getComputedStyle(g).visibility === "hidden";
+    if (gone && s && s.offsetHeight > 0 && (id !== "descs" || !document.getElementById("navdescs").hidden)) { let moved = false; const stop = () => moved = true; ["touchstart","wheel","keydown"].forEach(e => addEventListener(e, stop, {once: true, passive: true}));
+      [400, 1500, 3000].forEach(ms => setTimeout(() => { if (!moved) s.scrollIntoView(); }, ms)); return; }
+    if (Date.now() - t0 < 120000) setTimeout(tick, 300); };
+  setTimeout(tick, 800); })();
 document.querySelectorAll(".snav a[href^='#']").forEach(a => a.addEventListener("click", e => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; e.preventDefault(); t.scrollIntoView({behavior: "smooth"}); }));
 </script>
 <script>
