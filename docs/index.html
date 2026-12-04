@@ -1142,7 +1142,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   </section>
   <section class="sec" id="descs" hidden>
     <div class="sech"><h2>Thin descriptions</h2><p id="descsub"></p></div>
-    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><select id="descissue" class="rgsel" aria-label="Problem"><option value="">All problems</option><option value="thin">Thin (&lt;50 words)</option><option value="missing">Missing</option><option value="same_as_title">Same as title</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
+    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><select id="descissue" class="rgsel" aria-label="Problem"><option value="">All problems</option><option value="thin">Thin (&lt;50 words)</option><option value="missing">Missing</option><option value="same_as_title">Same as title</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl dsun" id="descundo" hidden title="Reverse the last Done tick">Undo</button><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
     <div class="card rgcard">
       <table>
         <thead><tr><th>Product</th><th>SKU</th><th>Brand</th><th class="num">Words</th><th>Issue</th><th class="dsdh">Done</th></tr></thead>
@@ -2507,6 +2507,7 @@ html.dark .pprr.oos .ppn,html.dark .pprr.oos .ppp,html.dark .pprr.oos .ppd{color
 #descs .dsc:focus-visible,#descs .dshd input:focus-visible{outline:2px solid #111;outline-offset:2px}
 #descs .dsdl{border:1px solid #111;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;cursor:pointer}
 #descs .dsdl:hover{background:#111;color:#fff}
+#descs .dsun[hidden]{display:none}
 #descs th.dsdh,#descs td.dsdc{text-align:center;width:56px}
 #descs tr.done td{background:#f4f4f4;color:#8a8a8a}
 #descs tr.done .dsn{color:#8a8a8a;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35)}
@@ -2583,7 +2584,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
 (function(){
   var sec=document.getElementById("descs"); if(!sec||!window.tfGet) return;
   var body=document.getElementById("descrows"), sel=document.getElementById("descbrand"), more=document.getElementById("descmore"), sub=document.getElementById("descsub");
-  var hide=document.getElementById("deschide"), dl=document.getElementById("descdl"), isel=document.getElementById("descissue");
+  var hide=document.getElementById("deschide"), dl=document.getElementById("descdl"), undo=document.getElementById("descundo"), LAST=null, UT=0, isel=document.getElementById("descissue");
   var OPEN="", HASH=""; /* OPEN = key of the row whose description is expanded; HASH = BigCommerce store hash */
   var D=null, LIM=20, ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"}, SUB="";
   /* Done ticks: per browser only (no backend), localStorage tfDescDone = {SKU: ISO time ticked}; tfDescHide = "1" hides done rows */
@@ -2662,7 +2663,11 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   body.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("dsrow")){e.preventDefault();toggle(e.target)}});
   hide.onchange=function(){try{localStorage.setItem("tfDescHide",hide.checked?"1":"0")}catch(e){}render()};
   body.addEventListener("change",function(e){var c=e.target;if(!c.classList||!c.classList.contains("dsc"))return;
-    var k=c.getAttribute("data-k");if(c.checked)DONE[k]=new Date().toISOString();else delete DONE[k];saveDone();render()});
+    var k=c.getAttribute("data-k");LAST={k:k,was:Object.prototype.hasOwnProperty.call(DONE,k)?DONE[k]:null};
+    if(c.checked)DONE[k]=new Date().toISOString();else delete DONE[k];saveDone();render();
+    /* Undo (user 4 Dec): inline button beside Download, reverses the last tick/untick, hides after 20 s */
+    undo.textContent="Undo "+(c.checked?"done":"untick")+": "+k;undo.hidden=false;clearTimeout(UT);UT=setTimeout(function(){undo.hidden=true;LAST=null},20000)});
+  undo.onclick=function(){if(!LAST)return;if(LAST.was)DONE[LAST.k]=LAST.was;else delete DONE[LAST.k];saveDone();LAST=null;undo.hidden=true;clearTimeout(UT);render()};
   dl.onclick=function(){if(!D)return;
     var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
     var head=["Rank","SKU","Product","Brand","Price","Rival cheaper by","Words (own copy)","Issue","Toolforce URL","Done"];
