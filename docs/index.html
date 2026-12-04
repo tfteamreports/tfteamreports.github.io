@@ -1853,11 +1853,11 @@ function render(){
     const sf = SFX.items && SFX.items[p.sku];
     const SFC = sf ? {competitor: "Screwfix", price: sf.price, url: sf.url, _sf: 1, gap: p.price - sf.price} : null;
     const cs = p.competitors.concat(SFC ? [SFC] : []).sort((a,b) => ((a.in_stock === false) - (b.in_stock === false)) || a.price - b.price).map((c, i, all) => {
-      if (c._sf) { const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : ""); return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}${more}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">${rlogo("Screwfix", 1)}<span class="cpnm">Screwfix</span></a><span class="pr"><small class="sfd">checked ${esc(SFX.checked)}</small><span class="pv">${eur(sf.price)}</span></span></div>`; }
+      if (c._sf) { const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : ""); return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}${more}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">${rlogo("Screwfix", 1)}<span class="cpnm">Screwfix</span></a><span class="pr"><small class="sfd" title="Screwfix price checked ${esc(SFX.checked)}">${esc(SFX.checked)}</small><span class="pv">${eur(sf.price)}</span></span></div>`; }
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (UC(c.gap) && c.in_stock !== false ? "cheaper" : "");
       const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
-      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag">Out of stock</span>' : ''}${staleTag(c)}${ch}<span class="pv">${eur(c.price)}</span></span></div>`;
+      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag" title="Out of stock at this rival">No stock</span>' : ''}${staleTag(c)}${ch}<span class="pv">${eur(c.price)}</span></span></div>`;
     }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button">Show all ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
     const sfx = sf ? ""
       : (SFX.missing || []).includes(p.sku) ? `<div class="cp sfrow">${rlogo("Screwfix", 1)}<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span></div>`
@@ -2382,15 +2382,19 @@ html.dark .sech .trange button.on{background:#ff0000;color:#fff}
 <style id="chkcss">.chkp{display:inline-block;margin-top:5px;padding:3px 7px;border:1px solid #ff0000;color:#c00000;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em}html.dark .chkp{color:#ff6b6b}</style>
 <style id="stalecss">.stale{font-size:12px;font-weight:400;color:#8a8a8a;white-space:nowrap}html.dark .stale{color:#9aa0a6}.cplist .cp .pr .stale{order:-1}</style>
 <style id="agocss">.agotxt{display:block;font-size:12px;color:#666;margin-top:3px}html.dark .agotxt{color:#aaa}</style>
-<style id="compactcss">/* Price check rows tighter on desktop (4 Dec): rival price sits by its name, more rivals per row, product details on 3 lines */
+<style id="compactcss">/* Price check rows tighter on desktop (4 Dec): rival price sits by its name, two rivals side by side from laptop width, product details on 3 lines */
 .urow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:5px}
 #products td.pname .urow .utags,#products td.pname .urow .hline{margin:0!important}
 @media (min-width:761px){
-#products .cplist{grid-template-columns:repeat(auto-fill,minmax(min(var(--rivmin,250px),100%),300px))!important;justify-content:start;column-gap:28px!important}
+#products .cplist{grid-template-columns:repeat(auto-fill,minmax(min(var(--rivmin,250px),100%),1fr))!important;column-gap:16px!important}
+#products .cplist>.cp{max-width:320px}
 #products tr.under td[data-l="Gap"] .pct{display:none}
 #products td[data-l="Gap"] .tomatch{margin-top:4px!important}
 }
-@media (min-width:1500px){#products td.pname .sku .agotxt{display:inline;margin:0!important}#products td.pname .sku .agotxt:before{content:" · "}#products td.pname{width:36%}#products td.pname .pinfo{min-width:0}}</style>
+@media (min-width:1440px) and (max-width:1699px){#products td.comps{min-width:590px}}
+@media (min-width:761px){#products th.tfh{width:1%}}
+#products .hbtn{white-space:nowrap}
+@media (min-width:1700px){#products td.pname .sku .agotxt{display:inline;margin:0!important}#products td.pname .sku .agotxt:before{content:" · "}#products td.pname{width:36%}#products td.pname .pinfo{min-width:0}}</style>
 <style id="lbcss">.crow .cb small.pc{font-size:12px;color:var(--mut,#777);margin-left:6px;min-width:34px;display:inline-block;text-align:right}.crow.zero{opacity:.5}</style>
 <style id="qrcss">.qres{flex-basis:100%;font-size:13px;color:var(--mut,#666);padding:4px 2px 0}.qres b{color:var(--ink,#111)}.qres button{border:0;background:none;color:#ff0000;font:600 13px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:0}</style>
 <style id="grivcss">.gitem .ph.rv{display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:700 13px Montserrat,sans-serif}</style>
