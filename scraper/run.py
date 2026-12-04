@@ -1952,10 +1952,23 @@ def tf_oos_since(rows: list[dict], now: dt.datetime) -> None:
     print(f"Toolforce stock: {n} out of stock, {sum(1 for r in rows if r.get('tf_in_stock') is None)} unknown, of {len(rows)}")
 
 
+LOST_MAX_DAYS = 3     # a lost match whose clean not-found repeats this long is taken as gone and dropped
+LOST_MIN_MISSES = 3   # ...and only after this many clean not-found checks in a row
+
+
+def lost_aged_out(prev: dict, now: dt.datetime) -> bool:
+    try:
+        t = dt.datetime.strptime(prev["since_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except (KeyError, TypeError, ValueError):
+        return False
+    return now - t > dt.timedelta(days=LOST_MAX_DAYS) and (prev.get("misses") or 0) + 1 >= LOST_MIN_MISSES
+
+
 def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list[dict]:
     """Rival prices a product had on the last check but not on this one,
     carried forward until the rival price comes back. Rivals that didn't
-    respond this check are not counted. misses = checks in a row missing."""
+    respond this check are not counted. misses = checks in a row missing. An entry whose clean
+    not-found repeats for over LOST_MAX_DAYS (and LOST_MIN_MISSES checks) is dropped as gone."""
     status = {h["name"]: h["status"] for h in health}
     names = set(status)
     old_rows, old_lost = {}, {}
@@ -1970,6 +1983,7 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
     cur = {r["sku"]: r for r in rows}
     out = {}
     cands = {(sku, n): c for sku, cs in old_rows.items() for n, c in cs.items()}
+    aged: list[str] = []
     for key in set(cands) | set(old_lost):
         sku, name = key
         r = cur.get(sku)
@@ -1990,6 +2004,11 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
             if prev:
                 out[key] = prev
             continue
+        if prev and lost_aged_out(prev, now):
+            # a clean not-found has repeated for over LOST_MAX_DAYS: the listing is gone from that rival,
+            # stop reporting it (it comes back as a normal match if the rival lists it again)
+            aged.append(f"{sku} {name} (since {prev['since_utc']}, {prev['misses'] + 1} misses)")
+            continue
         c = cands.get(key) or {}
         out[key] = {"sku": sku, "name": r.get("name"), "competitor": name,
                     "last_price": c.get("price", prev and prev.get("last_price")),
@@ -1998,6 +2017,8 @@ def lost_matches(rows: list[dict], health: list[dict], now: dt.datetime) -> list
                     "misses": (prev["misses"] if prev else 0) + 1}
     res = sorted(out.values(), key=lambda x: x["since_utc"], reverse=True)
     print(f"lost_matches: {len(res)} ({sum(1 for x in res if x['misses'] >= 2)} for 2+ checks)")
+    if aged:
+        print(f"lost_matches: {len(aged)} aged out after {LOST_MAX_DAYS} days of clean not-found: " + "; ".join(sorted(aged)))
     return res
 
 
