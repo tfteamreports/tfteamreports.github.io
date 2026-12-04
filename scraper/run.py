@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import csv
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -61,6 +62,15 @@ def tokens(text: str) -> set[str]:
     parts = re.split(r"[\s,/()|]+", text or "")
     out = {norm(p) for p in parts if p}
     return {t for t in out if len(t) >= 4}
+
+
+def clean_title(text: str | None) -> str | None:
+    """Decode HTML entities in a rival's title ("1/2&#8243;" -> 1/2″, "&amp;" -> &), twice for
+    double-encoded ones ("&amp;#8243;"). Applied in _row() to every stored rival listing (all adapters,
+    rolling/blocked carries and the committed-data merge); matching still runs on the adapter's raw title."""
+    if not isinstance(text, str) or "&" not in text:
+        return text
+    return html.unescape(html.unescape(text))
 
 
 def money(text: str | None) -> float | None:
@@ -1345,6 +1355,8 @@ def is_bad(competitor: str, sku: str, url: str | None = None) -> bool:
 
 
 def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: str) -> dict:
+    # one central point for every adapter's stored title (4 Dec 2026): HTML entities decoded
+    found = [{**c, "title": clean_title(c["title"])} if c.get("title") else c for c in found]
     # Stock watch: only a shop that can actually sell it counts as undercutting us.
     live = [c for c in found if c.get("in_stock") is not False]
     cheapest = min(live, key=lambda c: c["price"]) if live else None
