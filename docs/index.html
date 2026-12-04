@@ -561,6 +561,8 @@ background:radial-gradient(ellipse at top,#2a0000 0%,#0b0b0b 55%,#000 100%);font
 @keyframes gIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #gate .ghead{background:#000;padding:22px 24px 18px;text-align:center;border-bottom:4px solid #ff0000}
 #gate .ghead img{max-width:190px;width:70%;height:auto;display:block;margin:0 auto}
+#gate .ghead img{background:none!important;height:auto!important;object-fit:initial!important;margin:0 auto!important} /* .gcard img (search cards) gave it a white box (4 Dec) */
+#gate .gcard{padding:0!important;cursor:default!important;outline:0!important;font-size:14px;line-height:normal}
 #gate .gbody{padding:28px 24px 20px;text-align:center}
 #gate h2{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:20px;margin:0 0 4px;color:#111;letter-spacing:.3px}
 #gate h2 span{color:#ff0000}
@@ -2820,11 +2822,11 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 .gres{width:auto!important;zoom:1!important;max-height:calc(100vh - 120px)!important;overflow-y:auto!important;overflow-x:hidden!important}
 .gcols{grid-template-columns:minmax(0,1fr)!important;row-gap:22px;padding:14px 12px 12px!important}
 .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 12px!important}
-.gcard{font-size:14px!important;line-height:20px!important}
-.gcard img,.gcard .ph{height:110px!important;margin-bottom:6px!important}
-.gcard .gb{font-size:12px!important}
-.gcard .gn{-webkit-line-clamp:3!important}
-.gcard .gpr{font-size:15px!important;white-space:nowrap}
+.gres .gcard{font-size:14px!important;line-height:20px!important}
+.gres .gcard img,.gres .gcard .ph{height:110px!important;margin-bottom:6px!important}
+.gres .gcard .gb{font-size:12px!important}
+.gres .gcard .gn{-webkit-line-clamp:3!important}
+.gres .gcard .gpr{font-size:15px!important;white-space:nowrap}
 .gst .gtag{font-size:12px!important}
 .gchips{gap:8px!important;padding-left:0!important}
 .gchip{height:36px!important;font-size:14px!important}
