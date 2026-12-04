@@ -41,13 +41,23 @@ jobs:
           ARGS="--out docs/data/descaudit.json --minutes 40"
           if [ -n "${{ github.event.inputs.limit_pages }}" ]; then ARGS="$ARGS --limit-pages ${{ github.event.inputs.limit_pages }}"; fi
           python scraper/descaudit.py $ARGS
+      - name: Product types (Price check Type filter)
+        continue-on-error: true   # toolforce.ie blocked: keep last week's types
+        env:
+          DATA_PASS: ${{ secrets.DATA_PASS }}
+        run: |
+          python scraper/crypt.py decrypt docs/data/latest.json.enc
+          [ -f docs/data/types.json.enc ] && python scraper/crypt.py decrypt docs/data/types.json.enc || true
+          python scraper/ptypes.py --out docs/data/types.json
       - name: Encrypt
         env:
           DATA_PASS: ${{ secrets.DATA_PASS }}
         run: |
           python scraper/crypt.py encrypt docs/data/descaudit.json
           rm docs/data/descaudit.json
-      - name: Save descaudit.json.enc only
+          if [ -f docs/data/types.json ]; then python scraper/crypt.py encrypt docs/data/types.json; rm docs/data/types.json; fi
+          rm -f docs/data/latest.json
+      - name: Save descaudit.json.enc and types.json.enc only
         if: github.event.inputs.commit != 'false'
         run: |
           git config user.name  "price-bot"
@@ -55,7 +65,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --soft origin/main   # price checks commit hourly: build on the newest main
             git reset -q
-            git add docs/data/descaudit.json.enc
+            git add docs/data/descaudit.json.enc docs/data/types.json.enc
             if git diff --cached --name-only | grep -E '\.json$'; then echo "plaintext staged, refusing"; exit 1; fi
             git diff --cached --quiet && { echo "no change"; exit 0; }
             git commit -q -m "Thin descriptions $(date -u +%F)"
