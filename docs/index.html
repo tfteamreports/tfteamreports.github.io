@@ -1034,6 +1034,13 @@ html.xmas .top .in{padding-bottom:20px!important}
 .kpi .kic{display:none!important}
 }
 @media (max-width:390px){.kpi{padding:10px 11px!important}.kpi small{letter-spacing:0!important}}
+/* phone section bar: slimmer, right-edge fade while more sections are off-screen (user OK 4 Dec 18:05) */
+@media (max-width:760px){
+.rnav a{height:38px!important;font-size:13px!important;padding:0 12px!important}
+.rnav .in{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+.rnav.end .in{-webkit-mask-image:none;mask-image:none}
+th{top:38px!important}
+}
 @media (prefers-reduced-motion:reduce){.xl i>.b,.xl i::before{animation:none!important;opacity:1!important}.xm .xg{animation:none!important;opacity:.6}}
 @media print{.brand .xm{display:none!important}.xl,html.xmas .xl{display:none!important}}
 /* 4 Dec polish: rivals leaderboard bar track capped at 320px on desktop/tablet; count + % sit right after it, same x on every row; phone unchanged */
@@ -2141,6 +2148,10 @@ document.getElementById("thm").onclick = () => { const d = document.documentElem
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 window.scrollTo(0, 0); addEventListener("load", () => window.scrollTo(0, 0));
+/* section bar fade: drop it once scrolled to the end, or when everything fits */
+(function(){ const n = document.querySelector(".rnav"), s = n && n.querySelector(".in"); if (!s) return;
+  const f = () => n.classList.toggle("end", s.scrollLeft + s.clientWidth >= s.scrollWidth - 2);
+  s.addEventListener("scroll", f, {passive: true}); addEventListener("resize", f); new MutationObserver(f).observe(s, {subtree: true, attributes: true, attributeFilter: ["hidden"]}); f(); })();
 /* app shortcuts (4 Dec): ?go=under -> Price check list, ?go=descs -> Thin descriptions. Waits for the password screen to go and the section to fill, scrolls once, then tidies the address */
 (function(){ let go; try { go = new URLSearchParams(location.search).get("go"); } catch(e) {} const id = {under: "insights", descs: "descs"}[go]; if (!id) return;
   history.replaceState(null, "", location.pathname); const t0 = Date.now();
