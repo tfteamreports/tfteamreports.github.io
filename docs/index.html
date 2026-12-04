@@ -905,6 +905,7 @@ html.dark #products .bar .tab .ndot{border-color:#15171b}
 #products .usortw{display:inline-flex!important;margin-left:0}
 #products .bar .tabs{flex-basis:100%}
 #products #csv,#products #prt{padding:6px 10px;font-size:12px}
+#empty .emb{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #products .bar .tab.zero:not(.on){opacity:.4}#products .bar .tab.zero:not(.on):hover{opacity:1}
 #products #prt{background:#111!important;border-color:#111!important;color:#fff!important}#products #prt:hover{background:#333!important;border-color:#333!important}
 html.dark #products #prt{background:#ececec!important;border-color:#ececec!important;color:#111!important}html.dark #products #prt:hover{background:#fff!important}
@@ -1724,7 +1725,17 @@ function render(){
   if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
   ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) { const n = BCOUNT[v] ?? VCOUNT[v]; e.textContent = n ?? ""; const t = e.closest(".tab"); if (t) t.classList.toggle("zero", n === 0); } }); drawDots();
-  document.getElementById("empty").hidden = rows.length > 0;
+  { const em = document.getElementById("empty"); em.hidden = rows.length > 0; // empty state says what is empty and offers to clear the filter that caused it (4 Dec)
+    if (!rows.length) { const qv = (document.getElementById("q").value || "").trim(), PH = {under: "where a rival is cheaper", drops: "with a recent price cut", raise: "where Toolforce is cheapest", only: "sold only at Toolforce", all: ""};
+      const filt = brandF || qv || comp;
+      let m = filt ? `No ${brandF ? esc(brandF) + " " : ""}products ${PH[view] || ""}${qv ? ` matching “${esc(qv)}”` : ""}${comp ? ` at ${esc(comp)}` : ""}.`.replace(/\s+\./, ".").replace(/\s+/g, " ")
+        : view === "under" ? "No rival is cheaper right now. Nice." : `No products ${PH[view] || ""} right now.`.replace(/\s+/g, " ");
+      const bt = [brandF && '<button type="button" class="btn" data-x="brand">Show all brands</button>', qv && '<button type="button" class="btn" data-x="q">Clear search</button>', comp && '<button type="button" class="btn" data-x="comp">Show all rivals</button>'].filter(Boolean).join(" ");
+      em.innerHTML = m + (bt ? `<div class="emb">${bt}</div>` : "");
+      em.querySelectorAll("button").forEach(x => x.onclick = () => { const k = x.dataset.x;
+        if (k === "brand") { brandF = ""; const bs = document.getElementById("brandf"); if (bs) bs.value = ""; render(); }
+        else if (k === "comp") { comp = ""; document.querySelectorAll(".comp").forEach(y => y.classList.remove("on")); render(); }
+        else { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } } }); } }
   const lk = [view, brandF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
   document.getElementById("rows").innerHTML = rows.slice(0, LIM).map(p => {
