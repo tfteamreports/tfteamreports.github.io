@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("tftheme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<script>/* festive accent: on 1 Dec - 6 Jan by browser date, off by itself after */(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11||(m===0&&n<=6))document.documentElement.classList.add("xmas")})()</script>
 <style>
   :root{--w:1680px;--red:#ff0000;--red-d:#d40000;--ink:#1a1a1a;--txt:#333;--mut:#4a4a4a;--line:#e5e5e5;--bg:#f5f5f5;--green:#148e44;--amber:#e08a00}
   *{box-sizing:border-box}
@@ -964,6 +965,16 @@ html.dark .stalew.red{background:#3b1717;color:#ff8a8a;border-bottom-color:#5a2a
 .mvp{text-align:right;white-space:nowrap;color:#5c5c5c}.mvp b{display:block;font-weight:700}.mvp.dn b{color:#137a3b}.mvp.up b{color:#d10000}
 html.dark .trc{border-color:#444}html.dark .trmv li{border-color:#2a2e35}html.dark .mvn{color:#ececec}html.dark .mvp.dn b{color:#4fd383}html.dark .mvp.up b{color:#ff6b6b}
 @media(max-width:700px){.trgrid{grid-template-columns:1fr!important}.mvp{white-space:normal}}
+/* Christmas accent (1 Dec - 6 Jan, html.xmas set by date in head): gold snowflake by logo + green/gold pinstripe at the foot of the black header; static, absolutely placed, no layout change */
+.brand .xm{display:none}
+html.xmas .brand{position:relative}
+html.xmas .brand .xm{display:block;position:absolute;top:-7px;right:-25px;width:20px;height:20px;color:#c9a54a;opacity:.9;pointer-events:none}
+html.xmas .top{background:repeating-linear-gradient(135deg,#1d5c3a 0 7px,#c9a54a 7px 9px) left bottom/100% 3px no-repeat,#000!important}
+html.dark.xmas .top{background:repeating-linear-gradient(135deg,#1d5c3a 0 7px,#b8954a 7px 9px) left bottom/100% 3px no-repeat,#000!important}
+html.dark.xmas .brand .xm{color:#b8954a}
+@media (max-width:1100px){html.xmas .brand .xm{width:15px;height:15px;top:-5px;right:-18px}}
+@media (max-width:760px){html.xmas .brand .xm{width:13px;height:13px;top:-5px;right:-15px}}
+@media print{.brand .xm{display:none!important}html.xmas .top{background-image:none!important}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
@@ -1006,7 +1017,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 
 <div class="top"><div class="in">
   <div class="brand">
-    <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce">
+    <img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"><svg class="xm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/><g transform="rotate(60 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(120 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(180 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(240 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g><g transform="rotate(300 12 12)"><path d="M12 12V2.8M9.7 4.9 12 7.2l2.3-2.3"/></g></svg>
   </div>
   <div class="gs" id="gs"><div class="gbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search product, part number, brand or rival" autocomplete="off" aria-label="Search all products"><kbd>/</kbd></div><div class="gres" id="gres" hidden></div></div>
   <div class="tright">
