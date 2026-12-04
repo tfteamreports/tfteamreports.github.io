@@ -1208,7 +1208,9 @@ const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{m
 const wkDay = w => { const d = w && w.date && new Date(w.date + "T12:00:00Z"); return d && !isNaN(d) ? d.toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"}) : ""; };
 // suggested price: a .99 price just under the cheapest in-stock rival (undercut rows only)
 // rivals cheaper than Toolforce but sold out: Toolforce can hold its price there
-const soldTxt = p => { const o = (p.competitors || []).filter(c => c.in_stock === false && c.price != null && c.price < p.price - 0.5 && (p.cheapest_price == null || c.price < p.cheapest_price));
+/* one rule everywhere: rival counts as cheaper when more than €0.50 cheaper, compared in whole cents */
+window.UC = d => d != null && Math.round(d * 100) > 50;
+const soldTxt = p => { const o = (p.competitors || []).filter(c => c.in_stock === false && c.price != null && UC(p.price - c.price) && (p.cheapest_price == null || c.price < p.cheapest_price));
   if (!o.length) return ""; o.sort((a, b) => a.price - b.price);
   return `<span class="sold" title="${esc(o.map(c => c.competitor + " " + eur(c.price)).join(" · "))}">Sold out at ${esc(o[0].competitor)} (${eur(o[0].price)})${o.length > 1 ? ` +${o.length - 1} more` : ""}</span>`; };
 // possible pricing mistake (user 2 Dec): Toolforce 30%+ below every in-stock rival (sold-out listings often show stale high prices)
@@ -1390,13 +1392,13 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
         L.map(x => `<div class="lmr"><span><b>${esc(x.sku)}</b> ${esc(x.name || "")}</span><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.competitor)}</a>` : esc(x.competitor)}</span><span class="r">${x.last_price != null ? eur(x.last_price) : "–"}</span><span class="r">${ago(x.since_utc)}</span></div>`).join(""); } }
   const stats = d.competitors.map(name => {
     const listed = P.filter(p => p.competitors.some(c => c.competitor === name));
-    const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && c.gap > 0.5 && c.in_stock !== false));
+    const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && UC(c.gap) && c.in_stock !== false));
     return {name, listed: listed.length, cheaper: cheaper.length,
       total: cheaper.reduce((s,p) => s + p.competitors.find(c => c.competitor === name).gap, 0)};
   });
   const sfRows = window.sfRows = () => P.filter(p => SFX.items && SFX.items[p.sku]).map(p => { const it = SFX.items[p.sku]; return {p, c: {competitor: "Screwfix", price: it.price, url: it.url, gap: +(p.price - it.price).toFixed(2)}}; });
   const sfr = sfRows();
-  if (sfr.length) { const ch = sfr.filter(x => x.c.gap > 0.5); stats.push({name: "Screwfix", listed: sfr.length, cheaper: ch.length, total: ch.reduce((t,x) => t + x.c.gap, 0), weekly: true}); }
+  if (sfr.length) { const ch = sfr.filter(x => UC(x.c.gap)); stats.push({name: "Screwfix", listed: sfr.length, cheaper: ch.length, total: ch.reduce((t,x) => t + x.c.gap, 0), weekly: true}); }
   stats.sort((a,b) => b.cheaper - a.cheaper);
   const lbh = `<div class="lbh"><span>#</span><span>Rival</span><span>Cheaper than Toolforce on</span><span class="r">Products in common</span><span class="r">Avg € cheaper</span></div>`;
   const rowsH = stats.map((s, i) => {
@@ -1431,11 +1433,11 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
   const RIVAL_ADDS = [
     {t: Date.UTC(2026,10,30,20,25), n: ["McQuillan Tools","Triace","Joe McKenna","Caulfield Industrial","Toolequip","Tool Depot Ireland","Mallow Tools","Keans","Powertools Ireland"]},
     {t: Date.UTC(2026,11,1,10,40), n: ["Tool Source"]}, {t: Date.UTC(2026,11,1,11,0), n: ["DW Tool Shop"]}, {t: Date.UTC(2026,11,1,11,28), n: ["MDS Tools"]}, {t: Date.UTC(2026,11,1,21,40), n: ["MicksGarage","Howden Tools"]}, {t: Date.UTC(2026,11,2,9,20), n: ["Ray Grahams"]}, {t: Date.UTC(2026,11,3,14,25), n: ["Brooks","McMahons"]}];
-  const urg = P.filter(p => p.undercut && p.gap_eur > 0.5).map(p => {
-    const rivals = p.competitors.filter(c => c.in_stock !== false && c.price < p.price - 0.5).length;
+  const urg = P.filter(p => p.undercut && UC(p.gap_eur)).map(p => {
+    const rivals = p.competitors.filter(c => c.in_stock !== false && UC(p.price - c.price)).length;
     // how long it has been undercut: walk back through hourly checks while the cheapest rival stayed below Toolforce
     const pts = (trend[p.sku] || []).filter(q => q[1] != null && q[2] != null && !isNaN(parseTime(q[0])));
-    let i = pts.length; while (i > 0 && pts[i-1][2] < pts[i-1][1] - 0.5) i--;
+    let i = pts.length; while (i > 0 && UC(pts[i-1][1] - pts[i-1][2])) i--;
     let since = null, open = false, why = "";
     if (pts.length && i < pts.length) { since = parseTime(pts[i][0]); open = i === 0;
       if (i > 0) { const a = pts[i-1], b = pts[i];
@@ -1498,9 +1500,9 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
     box.style.opacity = 0; setTimeout(() => { usort(); drawUrg(); box.style.opacity = 1; }, 160); };
   const wat = P.map(p => { const ins = p.competitors.filter(c => c.in_stock !== false).map(c => c.price);
       const lo = ins.length ? Math.min(...ins) : Infinity;
-      const oos = p.competitors.filter(c => c.in_stock === false && c.price < p.price - 0.5 && c.price < lo - 0.5).sort((a,b) => a.price - b.price);
+      const oos = p.competitors.filter(c => c.in_stock === false && UC(p.price - c.price) && UC(lo - c.price)).sort((a,b) => a.price - b.price);
       return oos.length ? {p, c: oos[0], n: oos.length} : null; }).filter(Boolean).sort((a,b) => (b.p.price - b.c.price) / Math.sqrt(b.p.rank || NORANK()) - (a.p.price - a.c.price) / Math.sqrt(a.p.rank || NORANK())); // importance
-  const bis = []; P.forEach(p => p.competitors.forEach(c => { if (c.restocked_utc && c.in_stock !== false && c.price < p.price - 0.5) bis.push({p, c}); }));
+  const bis = []; P.forEach(p => p.competitors.forEach(c => { if (c.restocked_utc && c.in_stock !== false && UC(p.price - c.price)) bis.push({p, c}); }));
   bis.sort((a,b) => Date.parse(b.c.restocked_utc) - Date.parse(a.c.restocked_utc));
   const bisHtml = bis.length ? `<div class="bish">Back in stock and cheaper than Toolforce</div>` + bis.map(({p, c}) =>
     irow(p, "bis", `<span class="bist">Back in stock</span> ${esc(c.competitor)} · ${ago(Date.parse(c.restocked_utc))} · ${esc(p.sku)}`, vs(eur(p.price), eur(c.price), esc(c.competitor)),
@@ -1541,7 +1543,7 @@ Promise.all([sfxP, trendP]).then(() => tfGet("data/latest.json", {cache: "no-cac
     : '<div class="nodrops">No Toolforce price changes this week yet. When you change a price, it shows here with how its sales rank moved.</div>';
   document.querySelectorAll("#ours .og-b").forEach(b => b.onclick = e => { e.stopPropagation(); const l = b.nextElementSibling; l.hidden = !l.hidden; b.textContent = l.hidden ? `Show all ${l.children.length}` : "Hide"; });
   document.getElementById("drops").innerHTML = drops.length ? drops.slice(0, 12).map(({p, c}) => {
-    const hit = c.price < p.price - 0.5;
+    const hit = UC(p.price - c.price);
     return irow(p, hit ? "hit" : "", `${esc(c.competitor)} <span class="dn2">▼${eur(-c.change)}</span>`,
       `<s>${eur(c.price - c.change)}</s> <b>${eur(c.price)}</b> <span class="ir-l">· Toolforce ${eur(p.price)}</span>`,
       hit ? '<span class="ir-tag bad">Cheaper than ours</span>' : '<span class="ir-tag">Still dearer</span>'); }).join("")
@@ -1570,7 +1572,7 @@ function buildNotes(d){
     }
     p.competitors.forEach(c => {
       if (c.stale_since_utc) return; // carried after a bot check: not news
-      if (c.in_stock !== false && c.price < p.price - 0.5 && ((old && old.o && old.o.includes(c.competitor)) || (c.restocked_utc && seen && Date.parse(c.restocked_utc) > Date.parse(seen.t))))
+      if (c.in_stock !== false && UC(p.price - c.price) && ((old && old.o && old.o.includes(c.competitor)) || (c.restocked_utc && seen && Date.parse(c.restocked_utc) > Date.parse(seen.t))))
         notes.push({p, kind: "under", t: `${c.competitor} back in stock, cheaper`, s: `${eur(c.price)} vs ours ${eur(p.price)} (−${eur(p.price - c.price)})`, url: c.url});
       const was = seen ? old && old.c[c.competitor] : (c.change ? c.price - c.change : null);
       if (was != null && c.price < was - 0.009)
@@ -1605,7 +1607,7 @@ function rowsFor(){
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
     (!brandF || p.brand === brandF) &&
-    (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || c.gap > 0.5))));
+    (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || UC(c.gap)))));
   { const qr = document.getElementById("qres"); if (qr) { qr.hidden = !q; if (q) qr.innerHTML = `<b>${r.length}</b> result${r.length === 1 ? "" : "s"} for “${esc(q)}”${brandF ? " in " + esc(brandF) : ""} · <button type="button" id="qclr">Clear search</button>`;
     const b = document.getElementById("qclr"); if (b) b.onclick = () => { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } }; } }
   { // one list, sorted only by the Sort dropdown (user 14:51 1 Dec; headings no longer sort, 2 Dec)
@@ -1635,7 +1637,7 @@ function buildSince(P){
   const G = {nu: [], fx: [], rd: [], tf: []};
   P.forEach(p => { const pts = trend[p.sku] || []; if (pts.length < 2) return;
     const a = at(pts, base), b = pts[pts.length - 1]; if (!a || a === b) return;
-    const wasU = a[2] != null && a[2] < a[1] - 0.5, isU = b[2] != null && b[2] < b[1] - 0.5;
+    const wasU = a[2] != null && UC(a[1] - a[2]), isU = b[2] != null && UC(b[1] - b[2]);
     if (!wasU && isU && p.undercut) G.nu.push({p, a, b, d: b[1] - b[2]});
     if (wasU && !isU) G.fx.push({p, a, b, d: a[1] - a[2]});
     if (a[2] != null && b[2] != null && b[2] < a[2] - 0.5) G.rd.push({p, a, b, d: a[2] - b[2]});
@@ -1657,7 +1659,7 @@ function buildSince(P){
 // one-line headline: the single biggest in-stock undercut right now
 function buildTop(P){
   const el = document.getElementById("tophl"); if (!el) return;
-  const U = P.filter(p => p.undercut && p.gap_eur > 0.5).sort((a,b) => b.gap_eur - a.gap_eur), t = U[0];
+  const U = P.filter(p => p.undercut && UC(p.gap_eur)).sort((a,b) => b.gap_eur - a.gap_eur), t = U[0];
   if (!t) { el.className = "tophl ok"; el.innerHTML = `<span class="thl g">All clear</span><span class="thx">Toolforce is cheapest or level on every matched top seller.</span>`; return; }
   const c = (t.competitors || []).filter(x => x.in_stock !== false).sort((a,b) => a.price - b.price)[0] || {};
   const rn = esc(t.cheapest || c.competitor || "Rival"), pct = t.gap_pct != null ? t.gap_pct : Math.round(t.gap_eur / t.cheapest_price * 100);
@@ -1689,14 +1691,14 @@ function openSince(k, when){
 function buildBrands(P){
   const by = {}; P.forEach(p => { if (!p.brand) return; (by[p.brand] = by[p.brand] || []).push(p); });
   const rows = Object.entries(by).map(([b, ps]) => {
-    const m = ps.filter(p => p.competitors.length), u = ps.filter(p => p.undercut && p.gap_eur > 0.5);
-    const rc = {}; u.forEach(p => p.competitors.forEach(c => { if (c.in_stock !== false && c.price < p.price - 0.5) rc[c.competitor] = (rc[c.competitor] || 0) + 1; }));
+    const m = ps.filter(p => p.competitors.length), u = ps.filter(p => p.undercut && UC(p.gap_eur));
+    const rc = {}; u.forEach(p => p.competitors.forEach(c => { if (c.in_stock !== false && UC(p.price - c.price)) rc[c.competitor] = (rc[c.competitor] || 0) + 1; }));
     const top = Object.entries(rc).sort((a, b) => b[1] - a[1])[0];
     return {b, n: ps.length, m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top};
   }).filter(x => x.m).sort((a, b) => b.u - a.u || b.m - a.m);
   BSTAT = Object.fromEntries(rows.map(x => [x.b, x]));
-  const m = P.filter(p => p.competitors.length), u = P.filter(p => p.undercut && p.gap_eur > 0.5), rc = {};
-  u.forEach(p => p.competitors.forEach(c => { if (c.in_stock !== false && c.price < p.price - 0.5) rc[c.competitor] = (rc[c.competitor] || 0) + 1; }));
+  const m = P.filter(p => p.competitors.length), u = P.filter(p => p.undercut && UC(p.gap_eur)), rc = {};
+  u.forEach(p => p.competitors.forEach(c => { if (c.in_stock !== false && UC(p.price - c.price)) rc[c.competitor] = (rc[c.competitor] || 0) + 1; }));
   BSTAT[""] = {b: "All brands", m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top: Object.entries(rc).sort((a, b) => b[1] - a[1])[0]};
 }
 
@@ -1728,7 +1730,7 @@ function render(){
     const cs = p.competitors.concat(SFC ? [SFC] : []).sort((a,b) => ((a.in_stock === false) - (b.in_stock === false)) || a.price - b.price).map((c, i, all) => {
       if (c._sf) { const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : ""); return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp sfsnap ${sf.price < p.price - 0.5 ? "cheaper" : ""}${more}"><a href="${esc(sf.url)}" target="_blank" rel="noopener">${rlogo("Screwfix", 1)}<span class="cpnm">Screwfix</span></a><span class="pr"><small class="sfd">checked ${esc(SFX.checked)}</small><span class="pv">${eur(sf.price)}</span></span></div>`; }
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
-      const cls = c.competitor === p.cheapest && p.undercut ? "best" : (c.gap > 0.5 && c.in_stock !== false ? "cheaper" : "");
+      const cls = c.competitor === p.cheapest && p.undercut ? "best" : (UC(c.gap) && c.in_stock !== false ? "cheaper" : "");
       const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
       return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag">Out of stock</span>' : ''}${staleTag(c)}${ch}<span class="pv">${eur(c.price)}</span></span></div>`;
     }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button">Show all ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
@@ -1780,7 +1782,7 @@ function openHistory(sku, back){
   const big = v => v == null ? "–" : "€ " + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
   const comps = (p.competitors || []).slice().sort((a,b) => a.price - b.price);
   const inst = comps.filter(c => c.in_stock !== false && c.price != null);
-  const nCheaper = inst.filter(c => c.price < p.price - 0.5).length;
+  const nCheaper = inst.filter(c => UC(p.price - c.price)).length;
   let stat;
   if (!comps.length) stat = `<div class="ppst na">Only at Toolforce: not found at any rival we check</div>`;
   else if (p.undercut) stat = `<div class="ppst bad"><b>Undercut:</b> ${nCheaper || 1} rival${(nCheaper || 1) === 1 ? "" : "s"} cheaper, cheapest ${esc(p.cheapest)} ${eur(p.cheapest_price)} (−${eur(p.gap_eur)})</div>`;
@@ -1832,21 +1834,21 @@ function openRival(name){
   const P = data.products, h = (data.rival_health || []).find(x => x.name === name);
   const isSF = name === "Screwfix", logo = rlogo(name, 0, 1);
   const rows = isSF ? sfRows() : P.map(p => ({p, c: p.competitors.find(c => c.competitor === name)})).filter(x => x.c);
-  const cheaper = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock !== false).sort((a,b) => b.c.gap - a.c.gap);
-  const oosL = rows.filter(x => x.c.gap > 0.5 && x.c.in_stock === false).sort((a,b) => b.c.gap - a.c.gap), oos = oosL.length;
-  const oursL = rows.filter(x => !(x.c.gap > 0.5)).sort((a,b) => a.c.gap - b.c.gap), ours = oursL.length;
+  const cheaper = rows.filter(x => UC(x.c.gap) && x.c.in_stock !== false).sort((a,b) => b.c.gap - a.c.gap);
+  const oosL = rows.filter(x => UC(x.c.gap) && x.c.in_stock === false).sort((a,b) => b.c.gap - a.c.gap), oos = oosL.length;
+  const oursL = rows.filter(x => !(UC(x.c.gap))).sort((a,b) => a.c.gap - b.c.gap), ours = oursL.length;
   const tot = cheaper.reduce((s,x) => s + x.c.gap, 0);
   const st = isSF ? "Checked weekly" + (SFX.checked ? " (" + SFX.checked + ")" : "") : h ? (h.status === "ok" ? "Site checked OK on last check" : h.status === "partial" ? "Site partly checked on last check" : "Site didn't respond on last check") : "Not checked";
   const stc = isSF ? "na" : h ? (h.status === "ok" ? "good" : h.status === "partial" ? "warn" : "bad") : "na";
   const host = (RDOM || {})[name];
   const stt = (k, v, c="") => `<div class="${c}"><small>${k}</small><b>${v}</b></div>`;
-  const card = ({p, c}) => { const g = c.gap, cls = g > 0.5 ? "bad" : g < -0.005 ? "good" : "";
+  const card = ({p, c}) => { const g = c.gap, cls = UC(g) ? "bad" : g < -0.005 ? "good" : "";
     return `<div class="pprv${c.in_stock === false ? " oos" : ""}" data-sku="${esc(p.sku)}" title="Open product details">
       <span class="pprvi">${p.image ? `<img src="${esc(imgSz(p.image, 320))}" alt="" loading="lazy">` : ""}</span>
       <div class="pprvn">${p.brand ? `<small class="ppbrand">${esc(p.brand)}</small>` : ""}<span class="pprvt">${esc(p.name)}</span><small>${esc(p.sku)}${p.rank ? " · #" + p.rank + " seller" : ""}${c.in_stock === false ? " · out of stock at " + esc(name) : ""}${c.stale_since_utc ? " · " + staleTag(c, 1) : ""}</small></div>
       <div class="pprvp"><small>Toolforce</small><b>${eur(p.price)}</b><a href="${esc(p.url)}" target="_blank" rel="noopener">toolforce.ie ↗</a></div>
       <div class="pprvp them ${cls}"><small>${esc(name)}</small><b>${eur(c.price)}</b>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}</div>
-      <span class="ppd ${cls}">${g > 0.005 ? "−" + eur(g) : g < -0.005 ? "+" + eur(-g) : "Level"}<small>${g > 0.5 ? "cheaper there" : g < -0.005 ? "Toolforce cheaper" : ""}</small></span>
+      <span class="ppd ${cls}">${g > 0.005 ? "−" + eur(g) : g < -0.005 ? "+" + eur(-g) : "Level"}<small>${UC(g) ? "cheaper there" : g < -0.005 ? "Toolforce cheaper" : ""}</small></span>
     </div>`; };
   const SHOW = 12;
   const sect = (t, L, cap) => L.length ? `<h4 class="pph">${t} <small>${L.length}</small></h4><div class="pprvl">${L.slice(0, cap || L.length).map(card).join("")}</div>${cap && L.length > cap ? `<div class="ppmore">+ ${L.length - cap} more in the list</div>` : ""}` : "";
@@ -1906,7 +1908,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && Da
 document.getElementById("csv").onclick = () => {
   const head = ["Product","SKU","Brand","Toolforce price","Cheapest rival","Rival price","Match at","Suggested price","Gap EUR","Gap %","Rival stock","Rivals cheaper","Toolforce week ago","Cheapest rival week ago","Toolforce URL","Rival URL"];
   const lines = rowsFor().map(p => { const c = p.competitors.find(x => x.competitor === p.cheapest) || {};
-    const n = p.competitors.filter(x => x.gap > 0.5 && x.in_stock !== false).length;
+    const n = p.competitors.filter(x => UC(x.gap) && x.in_stock !== false).length;
     return [p.name, p.sku, p.brand || "", p.price, p.cheapest || "", p.cheapest_price ?? "", p.undercut ? p.cheapest_price : "", suggP(p) ?? "", p.gap_eur ?? "", p.gap_pct ?? "",
       c.in_stock === false ? "Out of stock" : (c.competitor ? "In stock" : ""), n, p.week_ago?.price ?? "", p.week_ago?.cheapest_price ?? "", p.url, c.url || ""]
       .map(v => '"' + String(v).replace(/"/g,'""') + '"').join(","); });
@@ -2036,9 +2038,9 @@ document.getElementById("csv").onclick = () => {
     // dropdown laid out like toolforce.ie's own search (user 3 Dec): product grid left, rivals + brands right, big See more results bar
     const hl = t => { let h = esc(t); norm(q).split(" ").filter(w => w.length >= 2).forEach(w => { h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<b>$1</b>"); }); return h; };
     const cards = hits.slice(0, 8).map((p, i) => `<div class="gcard" data-i="${i}">${p.image ? `<img src="${esc(imgSz(p.image, 500))}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="gb">${esc(p.brand || "")}</div><div class="gn">${hl(p.name)}</div><div class="gpr">€ ${Number(p.price).toFixed(2)}</div><div class="gst">${tag(p)}</div></div>`).join("");
-    const nq = norm(q), RN = {}; if (nq.length >= 2) data.products.forEach(p => p.competitors.forEach(c => { if (norm(c.competitor).includes(nq)) { const o = RN[c.competitor] = RN[c.competitor] || {n: 0, ch: 0}; o.n++; if (c.gap > 0.5 && c.in_stock !== false) o.ch++; } }));
+    const nq = norm(q), RN = {}; if (nq.length >= 2) data.products.forEach(p => p.competitors.forEach(c => { if (norm(c.competitor).includes(nq)) { const o = RN[c.competitor] = RN[c.competitor] || {n: 0, ch: 0}; o.n++; if (UC(c.gap) && c.in_stock !== false) o.ch++; } }));
     // Screwfix lives in its own weekly file, not in each product's rival list (user 3 Dec: it was missing here)
-    if (nq.length >= 2 && norm("Screwfix").includes(nq) && window.sfRows) { const sr = window.sfRows(); if (sr.length) RN.Screwfix = {n: sr.length, ch: sr.filter(x => x.c.gap > 0.5).length}; }
+    if (nq.length >= 2 && norm("Screwfix").includes(nq) && window.sfRows) { const sr = window.sfRows(); if (sr.length) RN.Screwfix = {n: sr.length, ch: sr.filter(x => UC(x.c.gap)).length}; }
     const rl = Object.keys(RN).slice(0, 6).map(n => `<button class="gchip griv" data-r="${esc(n)}" title="${RN[n].n} products in common · cheaper on ${RN[n].ch}">${rlogo(n)}${esc(n)}<small class="${RN[n].ch ? "bad" : "ok"}">${RN[n].ch}</small></button>`).join("");
     const BR = {}; hits.forEach(p => { if (p.brand) BR[p.brand] = (BR[p.brand] || 0) + 1; });
     const bl = Object.keys(BR).sort((a, b) => BR[b] - BR[a]).slice(0, 8).map(b => `<button class="gchip gbr" data-b="${esc(b)}">${esc(b)}<small>${BR[b]}</small></button>`).join("");
