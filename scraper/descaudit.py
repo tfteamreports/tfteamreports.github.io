@@ -414,7 +414,7 @@ def main():
                       "url": p["url"], "words": p["words"], "raw_words": p.get("raw_words"),
                       "issue": iss, "rank": rk, "excerpt": p.get("excerpt", ""),
                       "text": p.get("text", p.get("excerpt", ""))})
-    items.sort(key=lambda i: (i["rank"] is None, i["rank"] or 0, i["words"], i["name"].lower()))
+    items.sort(key=lambda i: (i["rank"] is None, i["rank"] or 0, -(i.get("price") or 0), i["words"], i["name"].lower()))  # best sellers, then highest price
     cov = len(recs)
     out = {
         "updated_utc": now,
