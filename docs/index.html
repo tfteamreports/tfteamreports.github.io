@@ -2632,13 +2632,13 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     HASH=d.store_hash||"";
     if(!HASH){try{var im=(typeof data!=="undefined"&&data&&data.products||[]).map(function(p){return p.image||""}).join(" ").match(/\/s-(\w+)\//);if(im)HASH=im[1]}catch(e){}} /* older audit data: hash from the Price check images */
     if(d.thin_words&&d.thin_words!==50)isel.options[1].textContent="Thin (<"+d.thin_words+" words)";
-    d.items.sort(function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))||(a.words-b.words)||String(a.name).localeCompare(String(b.name))}); /* best sellers first, then fewest words */
+    d.items.sort(function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))||((Number(b.price)||0)-(Number(a.price)||0))||(a.words-b.words)||String(a.name).localeCompare(String(b.name))}); /* best sellers first (by rank), then highest price, then fewest words (user 4 Dec) */
     var bs={}; d.items.forEach(function(i){var b=i.brand||"No brand";bs[b]=1});
     Object.keys(bs).sort(function(a,b){return (a==="No brand")-(b==="No brand")||a.localeCompare(b,"en",{sensitivity:"base"})}).forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b;sel.appendChild(o)});
     if(d.complete){var fl={},ch=false;d.items.forEach(function(i){fl[key(i)]=1});Object.keys(DONE).forEach(function(k){if(!fl[k]){delete DONE[k];ch=true}});if(ch)saveDone()} /* the latest full audit no longer flags it: drop the tick */
     var n=d.items.length, m=d.total_products||d.checked_products||0, c=d.counts||{}, f=function(x){return Number(x||0).toLocaleString("en-IE")};
     SUB=f(n)+" of "+f(m)+" products have thin descriptions ("+f(c.missing)+" missing"+(c.same_as_title?", "+f(c.same_as_title)+" same as title":"")+")"+
-      (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words of product copy (the name and Toolforce\u2019s standard delivery text aren\u2019t counted) \u00b7 best sellers first \u00b7 checked "+day(d.updated_utc);
+      (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words of product copy (the name and Toolforce\u2019s standard delivery text aren\u2019t counted) \u00b7 best sellers first, then highest price \u00b7 checked "+day(d.updated_utc);
     sec.hidden=false; document.getElementById("navdescs").hidden=false;
     render();
   }).catch(function(){});
@@ -2653,8 +2653,8 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     var k=c.getAttribute("data-k");if(c.checked)DONE[k]=new Date().toISOString();else delete DONE[k];saveDone();render()});
   dl.onclick=function(){if(!D)return;
     var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
-    var head=["Rank","SKU","Product","Brand","Words (own copy)","Issue","Toolforce URL","Done"];
-    var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",i.words,ISS[i.issue]||i.issue||"",i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
+    var head=["Rank","SKU","Product","Brand","Price","Words (own copy)","Issue","Toolforce URL","Done"];
+    var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",i.price==null?"":i.price,i.words,ISS[i.issue]||i.issue||"",i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
     var blob=new Blob(["\ufeff"+[head.map(q).join(",")].concat(L).join("\r\n")],{type:"text/csv;charset=utf-8"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="toolforce-thin-descriptions"+(sel.value?"-"+sel.value.toLowerCase().replace(/\W+/g,"-"):"")+(isel.value?"-"+isel.value.replace(/_/g,"-"):"")+"-"+new Date().toISOString().slice(0,10)+".csv";
