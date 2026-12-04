@@ -102,6 +102,8 @@ competitors:
     type: woo_store
     base_url: https://www.tooldepotireland.ie
     prices_include_vat: true
+    timeout: 30                       # Store API search answers in 5-18 s (uncached origin behind Cloudflare); 12 s cut it off at busy times (4 Dec 11:00-12:00 UTC)
+    request_delay: 3                  # and a wider gap so our 4 shards add less load while it is slow
 
   - name: Mallow Tools
     type: shopify_suggest             # suggest.json gives ex VAT prices here; 23% added

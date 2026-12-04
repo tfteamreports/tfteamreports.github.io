@@ -96,6 +96,12 @@ HOST_MIN: dict[str, float] = {
     _host(c["base_url"]): float(c["request_delay"])
     for c in CFG.get("competitors", []) if c.get("request_delay") and c.get("base_url")
 }
+# per-site read timeout (config: timeout on a competitor) for slow-but-answering sites; default 12 s
+HTTP_TIMEOUT = 12
+HOST_TIMEOUT: dict[str, float] = {
+    _host(c["base_url"]): float(c["timeout"])
+    for c in CFG.get("competitors", []) if c.get("timeout") and c.get("base_url")
+}
 
 
 # Bot checks: some sites (Caulfield, 3 Dec) intermittently answer GitHub's servers with an empty
@@ -188,13 +194,13 @@ def _lookup_error(comp: dict, e: Exception) -> None:
 
 
 def _once(host: str, method: str, url: str, kw: dict, attempts: int = 2):
-    """The original two attempts (12 s timeout, short pauses). Returns the response, or raises Blocked,
+    """The original two attempts (12 s timeout, or the site's own config timeout; short pauses). Returns the response, or raises Blocked,
     a 404 HTTPError (an answer), Transient, or RequestException (other failure)."""
     last = None
     for attempt in range(attempts):
         time.sleep(max(HOST_DELAY.get(host, DELAY), HOST_MIN.get(host, 0)) * random.uniform(1.0, 1.3))  # jitter: no fixed rhythm
         try:
-            r = S.request(method, url, timeout=12, **kw)
+            r = S.request(method, url, timeout=HOST_TIMEOUT.get(host, HTTP_TIMEOUT), **kw)
             if r.status_code != 404 and bot_page(r):
                 if attempt < attempts - 1:
                     time.sleep(6)  # one gentle retry, then give up on this lookup
