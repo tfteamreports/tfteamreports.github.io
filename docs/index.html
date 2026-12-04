@@ -905,6 +905,7 @@ html.dark #products .bar .tab .ndot{border-color:#15171b}
 #products .usortw{display:inline-flex!important;margin-left:0}
 #products .bar .tabs{flex-basis:100%}
 #products #csv,#products #prt{padding:6px 10px;font-size:12px}
+#products .bar .tab.zero:not(.on){opacity:.4}#products .bar .tab.zero:not(.on):hover{opacity:1}
 #products #prt{background:#111!important;border-color:#111!important;color:#fff!important}#products #prt:hover{background:#333!important;border-color:#333!important}
 html.dark #products #prt{background:#ececec!important;border-color:#ececec!important;color:#111!important}html.dark #products #prt:hover{background:#fff!important}
 #products #csv{margin-left:auto}
@@ -1722,7 +1723,7 @@ function render(){
   cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
   if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
-  ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) e.textContent = BCOUNT[v] ?? VCOUNT[v] ?? ""; }); drawDots();
+  ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) { const n = BCOUNT[v] ?? VCOUNT[v]; e.textContent = n ?? ""; const t = e.closest(".tab"); if (t) t.classList.toggle("zero", n === 0); } }); drawDots();
   document.getElementById("empty").hidden = rows.length > 0;
   const lk = [view, brandF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
