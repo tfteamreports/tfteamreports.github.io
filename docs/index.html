@@ -1007,6 +1007,16 @@ html.dark .xl{opacity:.84}
 @media (max-width:1100px){html.xmas .xl{height:8px}.xl i>.w{top:0}.xl i{--s:4px;--bw:4.2px;--bh:6.8px;--hw:15px;--hh:9px;--bo:1.7px;--ho:2px}.xl i:nth-child(3n+1){--s:3.4px}.xl i:nth-child(3n){--s:4.6px}}
 @media (prefers-reduced-motion:reduce){.xl i>.b,.xl i::before{animation:none!important;opacity:1!important}.xm .xg{animation:none!important;opacity:.6}}
 @media print{.brand .xm{display:none!important}.xl,html.xmas .xl{display:none!important}}
+/* 4 Dec polish: rivals leaderboard bar track capped at 320px on desktop/tablet; count + % sit right after it, same x on every row; phone unchanged */
+@media (min-width:761px){#comps .cb .meter{flex:1 1 auto;max-width:320px}#comps .cb b{min-width:30px}}
+/* 4 Dec polish: live viewer avatars side by side with a small gap (no overlap), centred on the header row */
+.who{gap:6px;flex:none}.who .wl{margin-right:4px;line-height:30px}
+.who .av,.who .av:first-child,.who .wl+.av{width:30px;height:30px;margin-left:0;border:0;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.02em;box-sizing:border-box}
+.who .av.me{box-shadow:0 0 0 2px #000,0 0 0 4px #fff;margin:0 3px}.who .av.fol{box-shadow:0 0 0 2px #000,0 0 0 4px #ff0000}
+.top .tright .thm{flex:none}
+/* phone: tight row, so a light 4px overlap with a black ring keeps every initial readable (was -8px) */
+@media (max-width:760px){.who{gap:0}.who .av,.who .av:first-child,.who .wl+.av{width:26px;height:26px;margin-left:-4px;border:2px solid #000}.who .av:first-child,.who .wl+.av{margin-left:0}
+  .who .av.me{margin:0 0 0 -4px;box-shadow:0 0 0 2px #fff;z-index:1}.who .av.me:first-child,.who .wl+.av.me{margin-left:0}.who .av.fol{box-shadow:0 0 0 2px #ff0000}.top .tright{gap:12px}}
 </style>
 <div id="gate"><form id="gateForm" class="gcard">
 <div class="ghead"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"></div>
