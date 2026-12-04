@@ -1095,7 +1095,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
         <button class="itab" data-p="only">Only at Toolforce<span class="ic k" id="n-only">0</span></button>
         <button class="itab" data-p="ours">Our price changes<span class="ic k" id="n-ours">0</span></button>
         <button class="itab" data-p="drops">Recent price cuts<span class="ic k" id="n-drops">0</span></button>
-      </div><label class="usortw" id="usortw">Sort <select id="usort"><option value="new">Newest first</option><option value="pri">Priority (best sellers first)</option><option value="gap">Biggest gap</option><option value="price">Toolforce price (high to low)</option><option value="name">Product A to Z</option></select></label></div>
+      </div><label class="usortw" id="usortw">Sort <select id="usort"><option value="new">Newest first</option><option value="pri">Big gaps on best sellers</option><option value="gap">Biggest gap</option><option value="price">Highest price</option><option value="name">Name A to Z</option></select></label></div>
       <div class="since" id="since"></div>
       <div class="ipane" data-p="since"><p class="idesc"><span id="sdesc"></span> Click a row for its price history.<button type="button" class="svx" id="svx">× Clear</button></p><section class="drops" id="sincel"></section></div>
       <div class="ipane on" data-p="urgent"><p class="idesc"><span id="udesc">Top sellers where an in-stock rival beats Toolforce.</span> Click a row for its price history.<span class="umode"><button type="button" data-m="new">Newest first</button><button type="button" data-m="pri" title="Gap weighted by how well the item sells">Priority (best sellers first)</button></span></p><section class="drops" id="urgent"><div class="nodrops">Loading…</div></section></div>
@@ -1306,12 +1306,12 @@ let brandF = "", setF = "", data, view = "under", comp = "", USINCE = {};
 const NORANK = () => 1 + Math.max(0, ...((typeof data !== "undefined" && data && data.products) || []).map(p => p.rank || 0));
 const SMODES = ["new", "pri", "gap", "rank", "price", "name"];
 // sort options adapt to the active filter (user 2 Dec): options that would do nothing are hidden, "gap" is labelled for what it means there
-function sortOpts(v){ const P = ["pri", "Priority (best sellers first)"], B = ["rank", "Best sellers"], T = ["price", "Toolforce price (high to low)"], N = ["name", "Product A to Z"];
-  if (v === "under") return [["new", "Newest first"], P, ["gap", "Biggest gap"], B, T, N];
-  if (v === "drops") return [["gap", "Biggest price drop"], P, B, T, N];
-  if (v === "raise") return [["gap", "Most room to raise"], P, B, T, N];
+function sortOpts(v){ const B = ["rank", "Best seller rank"], T = ["price", "Highest price"], N = ["name", "Name A to Z"];
+  if (v === "under") return [["new", "Newest first"], ["pri", "Big gaps on best sellers"], ["gap", "Biggest gap"], B, T, N];
+  if (v === "drops") return [["gap", "Biggest price drop"], ["pri", "Big drops on best sellers"], B, T, N];
+  if (v === "raise") return [["gap", "Most room to raise"], ["pri", "Most room on best sellers"], B, T, N];
   if (v === "only") return [B, T, N];
-  return [["gap", "Biggest gap"], P, B, T, N]; }
+  return [["gap", "Biggest gap"], ["pri", "Big gaps on best sellers"], B, T, N]; }
 function effSort(){ const m = sortMode(), o = sortOpts(view); return o.some(x => x[0] === m) ? m : o[0][0]; }
 const sortMode = () => { const m = localStorage.getItem("tfumode3"); return SMODES.includes(m) ? m : "new"; };
 
