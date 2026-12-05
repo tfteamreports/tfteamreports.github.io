@@ -1828,7 +1828,7 @@ function render(){
   const bsum = document.getElementById("bsum"), st = BSTAT[brandF];
   bsum.hidden = !st;
   if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m}<span class="bl"> matched products</span> undercut (${Math.round(st.u / st.m * 100)}%)` +
-    (st.u ? ` · <span class="bl">average</span><span class="bs">avg</span>&nbsp;gap&nbsp;<b>−${eur(st.avg)}</b>` : "") + (st.top ? ` · most <span class="bl">often beaten </span>by <b>${esc(st.top[0])}</b> (${st.top[1]})` : "") +
+    (st.u ? ` · <span class="bl">average</span><span class="bs">avg</span>&nbsp;gap&nbsp;<b style="white-space:nowrap">−${eur(st.avg)}</b>` : "") + (st.top ? ` · most <span class="bl">often beaten </span>by <b>${esc(st.top[0])}</b> (${st.top[1]})` : "") +
     (brandF ? ` <button type="button" title="Show all brands">×</button>` : "");
   if (st && brandF) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
   const cf = document.getElementById("cfil");
@@ -2971,6 +2971,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){#rows .pinfo>a{font-size:15px}#rows .cplist .cp{font-size:14px}} /* phone cards: slightly larger text */
 @media (max-width:760px){#rows .cplist .cp.best .cpnm{color:var(--ink);font-weight:700}} /* phone: cheaper rival name in ink, chip+price stay red */
 @media (max-width:760px){#rows .rkd{display:none}#rows .pinfo .sku .rk{display:block}} /* phone: no stray dot after rank */
+@media (max-width:760px){#rows .cplist>.cpmore.mob{grid-column:1/-1!important}} /* phone: rivals button full width */
 html{touch-action:manipulation}
 </style>
 <script>
