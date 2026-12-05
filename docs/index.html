@@ -1439,7 +1439,7 @@ function tfFresh(u){
   const dub = x => x.toLocaleDateString("en-IE",{timeZone:"Europe/Dublin"}), age = Date.now() - t;
   const hm = t.toLocaleTimeString("en-IE",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Europe/Dublin"});
   const day = dub(t) === dub(new Date()) ? "" : t.toLocaleDateString("en-IE",{weekday:"short",timeZone:"Europe/Dublin"}) + " ";
-  up.innerHTML = "Last checked <b>" + day + hm + "</b><span class=\"upx\"><i class=\"ups\"> · </i>" + ago(t) + " · checks hourly</span>";
+  up.innerHTML = "Last checked <b>" + day + hm + "</b><span class=\"upx\"><i class=\"ups\"> · </i>" + ago(t) + " · <i class=\"ups2\">checks </i>hourly</span>";
   { const is = document.getElementById("isub"); if (is && typeof data !== "undefined" && data && data.products) is.textContent = data.products.length + " products · checked " + day + hm; }
   const stale = age > 2 * 3600e3; dot.classList.toggle("stale", stale);
   if (st) { st.hidden = true; } if (false) { st.hidden = !stale; if (stale) { const h = Math.floor(age / 3600e3), a = h < 48 ? h + "h" : Math.floor(h / 24) + " days";
@@ -3136,6 +3136,9 @@ html.sidel .top .tright .upd .live{display:inline-block;margin-right:6px;vertica
 html.sidel .top .tright .upd #upd{white-space:normal}
 html.sidel .top .tright .upd .upx{display:block!important;color:#888;font-size:12px}
 html.sidel .top .tright .upd .ups{display:none}
+.ups2{font-style:normal}html.sidel .top .tright .upd .ups2{display:none}html.sidel .top .tright .upd .upx{white-space:nowrap}
+html.sidel .top .tright{align-items:start!important}html.sidel .top .tright .thm,html.sidel .top .tright .bell{align-self:start;margin-top:-2px}
+html.sidel .top .tright .upd{grid-row:2!important}
 .ups{font-style:normal}
 html.sidel .top .rnav a .ncnt{text-transform:none}
 /* 5 Dec: sidebar polish - smooth hover, keyboard focus ring, divider above second group, active link bolder, hover nudge */
