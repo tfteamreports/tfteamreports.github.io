@@ -1869,7 +1869,7 @@ function render(){
       : `<span class="gap ok">Level</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : p.pinned ? `<b class="rk" title="You added this, so it stays checked even outside the top 200">Added by you</b> · ` : ""}<span class="skuv">${esc(p.sku)}</span>${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></div></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b> · ` : p.pinned ? `<b class="rk" title="You added this, so it stays checked even outside the top 200">Added by you</b> · ` : ""}<span class="skuv">${esc(p.sku)}</span>${ageTxt(p).replace('class="agotxt"','class="agom"').replace("Rival prices from ","")}${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button></div></div></div></div></td>
       <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span>${sugTxt(p)}${wkTxt(p)}</td>
       <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}</td>
@@ -2955,6 +2955,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:380px){#rows td[data-l] .ours{font-size:16px}#rows td[data-l="Gap"] .mat{display:none}#rows td[data-l="Gap"] .gap{font-size:12px!important}}
 @media (max-width:760px){#rows .stale .stl{display:none}}/* phone stale tag date only (user 5 Dec) */
 @media (max-width:760px){#products .cplist .cpmore.mob{white-space:nowrap;letter-spacing:.03em}}/* one-line All N rivals (5 Dec) */
+.sku .agom{display:none}@media (max-width:760px){#rows .pinfo .sku .agotxt{display:none}#rows .pinfo .sku .agom{display:inline;color:#666;white-space:nowrap}#rows .pinfo .sku .agom:before{content:" · "}html.dark #rows .pinfo .sku .agom{color:#aaa}}/* phone: rival age on SKU line (5 Dec) */
 html{touch-action:manipulation}
 </style>
 <script>
