@@ -1586,10 +1586,11 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   const udesc = () => document.getElementById("udesc").textContent = UMODE === "pri" ? "In-stock rivals beating Toolforce, best sellers with big gaps first." : UMODE === "gap" ? "In-stock rivals beating Toolforce, biggest euro gap first." : UMODE === "price" ? "In-stock rivals beating Toolforce, dearest Toolforce price first." : UMODE === "name" ? "In-stock rivals beating Toolforce, A to Z." : UMODE === "rank" ? "In-stock rivals beating Toolforce, best-selling products first." : "In-stock rivals beating Toolforce, newest undercut first.";
   const dur = (since, open) => { if (since == null) return '<span class="udur new">New this hour</span>';
     const h = (Date.now() - since) / 36e5;
-    if (open) return `<span class="udur" title="Undercut at every check since this item was first tracked">Undercut since tracking began</span>`;
+    if (open) return `<span class="udur" title="Undercut at every check since this item was first tracked"><span class="ul">Undercut since tracking began</span><span class="us">Undercut since start</span></span>`;
     if (h < 1.5) return '<span class="udur new">New this hour</span>';
     const t = h < 24 ? `${Math.round(h)} hour${Math.round(h) === 1 ? "" : "s"}` : `${Math.floor(h / 24)} day${Math.floor(h / 24) === 1 ? "" : "s"}`;
-    return `<span class="udur">Undercut for ${t}</span>`; };
+    const ts = h < 24 ? `${Math.round(h)}h` : `${Math.floor(h / 24)}d`;
+    return `<span class="udur" title="Undercut for ${t}"><span class="ul">Undercut for ${t}</span><span class="us">Undercut ${ts}</span></span>`; };
   const WHY = {rival: '<span class="uwhy r">Rival cut price</span>', ours: '<span class="uwhy o">Toolforce price went up</span>', new: '<span class="uwhy n">Newly tracked rival</span>'};
   USINCE = {}; urgAll.forEach(u => USINCE[u.p.sku] = u.open || u.since == null ? (u.since == null && !u.open ? Date.now() : 0) : u.since);
   UTAG = {}; urgAll.forEach(u => { UTAG[u.p.sku] = dur(u.since, u.open) + (u.why ? WHY[u.why] : ""); });
@@ -2966,6 +2967,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 .hsfx{display:none}@media (max-width:760px){#rows .pinfo .hline{display:flex;flex-direction:column;align-items:stretch;gap:4px}#rows .pinfo a.hsfx{display:block;text-align:center;padding:2px 7px;font:700 12px/14px Karla,sans-serif;color:#111;border:1px solid var(--line);border-radius:4px;background:#fff;text-decoration:none;white-space:nowrap;-webkit-line-clamp:unset;overflow:visible}html.dark #rows .pinfo a.hsfx{color:#ececec;background:#1b1d21;border-color:#3a3f47}#rows .cplist .cp.sfrow:has(a.sfx){display:none!important}#rows td.pname{background:#f5f5f5;margin:-12px -12px 0 -8px;padding:12px 12px 10px 8px;border-bottom:1px solid #e3e3e3}html.dark #rows td.pname{background:#1a1a1a;border-bottom-color:#2a2e35}} /* phone cards: Screwfix search beside Price history; light header band */
 .cpd{display:none}@media (max-width:760px){#rows .cplist .cpd{display:inline-block;font:700 12px/1 Karla,sans-serif;color:var(--red);background:#ffecec;border-radius:3px;padding:3px 5px;white-space:nowrap}html.dark #rows .cplist .cpd{background:#3a1515;color:#ff6b6b}} /* phone: how much cheaper each rival is */
 @media (max-width:760px){#rows td.pname{cursor:pointer}#rows td.pname:active{background:#ececec}html.dark #rows td.pname:active{background:#222}} /* header tap feedback */
+.udur .us{display:none}@media (max-width:760px){#rows .udur .ul{display:none}#rows .udur .us{display:inline}} /* phone short undercut tag */
 html{touch-action:manipulation}
 </style>
 <script>
