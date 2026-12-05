@@ -3138,6 +3138,15 @@ html.sidel .top .tright .upd .upx{display:block!important;color:#888;font-size:1
 html.sidel .top .tright .upd .ups{display:none}
 .ups{font-style:normal}
 html.sidel .top .rnav a .ncnt{text-transform:none}
+/* 5 Dec: sidebar polish - smooth hover, keyboard focus ring, divider above second group, active link bolder, hover nudge */
+html.sidel .top .rnav a{transition:background-color .15s,color .15s,border-color .15s}
+html.sidel .top .rnav .nic{transition:color .15s,transform .15s}
+html.sidel .top .rnav a:hover .nic{transform:translateX(2px)}
+html.sidel .top .rnav a:focus-visible{outline:2px solid #fff!important;outline-offset:-2px}
+html.sidel .top .rnav a.on{font-weight:700!important}
+html.sidel .top .rnav .ngr{border-top:1px solid #1e1e1e;padding-top:18px;margin-top:16px}
+html.sidel .top .tright button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html.sidel .top .rnav a,html.sidel .top .rnav .nic{transition:none}html.sidel .top .rnav a:hover .nic{transform:none}}
 /* 5 Dec: sidebar icons + groups */
 .rnav .nic,.rnav .ngl{display:none}
 html.sidel .top .rnav .nic{display:inline-flex;order:-1;flex:none;width:18px;height:18px;color:#777}
