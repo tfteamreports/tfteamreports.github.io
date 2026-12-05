@@ -1808,7 +1808,7 @@ function buildBrands(P){
   BSTAT[""] = {b: "All brands", m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top: Object.entries(rc).sort((a, b) => b[1] - a[1])[0]};
 }
 
-let LIM = 20, LKEY = "";
+let LIM = (matchMedia("(max-width:760px)").matches ? 10 : 20), LKEY = "";
 function render(){
   { const us = document.getElementById("usort"), o = sortOpts(view), key = o.map(x => x[0] + x[1]).join("|");
     if (us && us.dataset.k !== key) { us.innerHTML = o.map(x => `<option value="${x[0]}">${x[1]}</option>`).join(""); us.dataset.k = key; }
@@ -1847,7 +1847,7 @@ function render(){
         else if (k === "type") { typeF = ""; const ts = document.getElementById("typef"); if (ts) ts.value = ""; render(); }
         else if (k === "comp") { comp = ""; document.querySelectorAll(".comp").forEach(y => y.classList.remove("on")); render(); }
         else { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } } }); } }
-  const lk = [view, brandF, typeF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = 20; }
+  const lk = [view, brandF, typeF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = (matchMedia("(max-width:760px)").matches ? 10 : 20); }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
   document.getElementById("rows").innerHTML = rows.slice(0, LIM).map(p => {
     const sf = SFX.items && SFX.items[p.sku];
