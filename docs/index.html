@@ -1900,8 +1900,8 @@ function render(){
 }
 
 function fmtT(t){ return t.toLocaleString("en-IE",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"}); }
-function bigChart(pts, W = 640){
-  const H = 230, L = 56, R = 14, T = 14, B = 30;
+function bigChart(pts, W = 640, H = 230){
+  const L = 56, R = 14, T = 14, B = 30;
   const vals = pts.flatMap(p => [p[1], p[2]]).filter(v => v != null);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max((hi - lo) * .12, 2); lo -= pad; hi += pad;
   const ts = pts.map(p => parseTime(p[0]).getTime()), t0 = ts[0], t1 = ts[ts.length - 1] === t0 ? t0 + 1 : ts[ts.length - 1];
@@ -1911,10 +1911,17 @@ function bigChart(pts, W = 640){
   for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4;
     g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${+y(v) + 4}" text-anchor="end" font-size="12" fill="#777">€${v.toFixed(0)}</text>`; }
   const lab = t => new Date(t).toLocaleString("en-IE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
+  const span = t1 - t0, DAY = 864e5;
+  if (W >= 500 && span > DAY * 1.2 && span < DAY * 15) { /* day ticks between the end labels (5 Dec) */
+    const dl = t => new Date(t).toLocaleDateString("en-IE",{weekday:"short",day:"numeric",timeZone:"Europe/Dublin"});
+    const d0 = new Date(new Date(t0).toLocaleDateString("en-CA",{timeZone:"Europe/Dublin"}) + "T00:00:00Z").getTime() + DAY;
+    for (let t = d0; t < t1; t += DAY) { const xx = +x(t); if (xx - L < 110 || W - R - xx < 110) continue;
+      g += `<line x1="${xx}" x2="${xx}" y1="${T}" y2="${H - B}" stroke="#f3f3f3"/><text x="${xx}" y="${H - 8}" font-size="12" fill="#999" text-anchor="middle">${dl(t)}</text>`; } }
   g += `<text x="${L}" y="${H - 8}" font-size="12" fill="#777">${lab(t0)}</text><text x="${W - R}" y="${H - 8}" font-size="12" fill="#777" text-anchor="end">${lab(ts[ts.length - 1])}</text>`;
   const last = pts[pts.length - 1], lx = x(ts[ts.length - 1]);
   const dots = (last[1] != null ? `<circle cx="${lx}" cy="${y(last[1])}" r="4" fill="#111"/>` : "") + (last[2] != null ? `<circle cx="${lx}" cy="${y(last[2])}" r="4" fill="#ff0000"/>` : "");
-  return `<svg class="hchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}<path d="${path(2)}" fill="none" stroke="#ff0000" stroke-width="2.2" stroke-dasharray="5 3"/><path d="${path(1)}" fill="none" stroke="#111" stroke-width="2.4"/>${dots}</svg>`;
+  window.tfHX = {xs: ts.map(t => +x(t)), y, W, H, T, B};
+  return `<svg class="hchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}<path d="${path(2)}" fill="none" stroke="#ff0000" stroke-width="2.2" stroke-dasharray="5 3"/><path d="${path(1)}" fill="none" stroke="#111" stroke-width="2.4"/>${dots}<line class="hguide" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#999" stroke-dasharray="3 3" visibility="hidden"/><circle class="hgo" r="4.5" fill="#111" visibility="hidden"/><circle class="hgr" r="4.5" fill="#ff0000" visibility="hidden"/></svg>`;
 }
 // product popup in toolforce.ie product-page style (user 3 Dec): photo left, price + status right, rival table, history
 let PPBACK = "";
@@ -1966,15 +1973,41 @@ function openHistory(sku, back){
     <h4 class="pph">Rival prices <small>${comps.length} rival${comps.length === 1 ? "" : "s"}${sf ? " + Screwfix" : ""}, cheapest first</small></h4>
     ${rtab}
     <h4 class="pph">Price history${pts.length > 1 ? ` <small>${pts.length} checks since ${fmtT(parseTime(pts[0][0]))}</small>` : ""}</h4>
-    ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span></div>${bigChart(pts, innerWidth < 760 ? Math.max(300, innerWidth - 32) : 640)}` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}
-    <div class="ppstats">
+    ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span></div><div class="hcw">${bigChart(pts, innerWidth < 760 ? Math.max(300, innerWidth - 32) : 640)}<div class="htip" hidden></div></div>` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}
+    <div class="ppstats${ranks.length > 1 || p.rank ? "" : " two"}">
       ${stt("Lowest rival price seen", riv.length ? eur(Math.min(...riv)) : "–")}
       ${stt("Toolforce price changes", changes)}
-      ${ranks.length > 1 ? stt("Best-seller rank", "#" + ranks[0] + " → #" + ranks[ranks.length - 1]) : stt("Best-seller rank", p.rank ? "#" + p.rank : "–")}
+      ${ranks.length > 1 ? stt("Best-seller rank", "#" + ranks[0] + " → #" + ranks[ranks.length - 1]) : p.rank ? stt("Best-seller rank", "#" + p.rank) : ""}
     </div></div>`;
   const bb = document.querySelector("#hbody .ppback"); if (bb) bb.onclick = () => openRival(PPBACK);
   const hc = document.querySelector("#hmodal .hcard"); hc.classList.add("ppc"); hc.scrollTop = 0;
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
+  tfHistHover(pts);
+}
+/* 5 Dec: Price history chart drawn at its real size (no stretched text) + hover/tap readout: time, Toolforce, cheapest rival */
+function tfHistHover(pts){
+  const w = document.querySelector("#hbody .hcw"); if (!w || pts.length < 2) return;
+  const sv = w.querySelector("svg"), bw = Math.round(sv.clientWidth), bh = Math.round(sv.clientHeight);
+  if (bw > 200 && bh > 100) sv.outerHTML = bigChart(pts, bw, bh);
+  const svg = w.querySelector("svg"), tip = w.querySelector(".htip"), G = window.tfHX;
+  const gl = svg.querySelector(".hguide"), go = svg.querySelector(".hgo"), gr = svg.querySelector(".hgr");
+  const lab = t => t.toLocaleString("en-IE",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Dublin"});
+  const hide = () => { tip.hidden = true; [gl, go, gr].forEach(e => e.setAttribute("visibility","hidden")); };
+  const show = e => {
+    const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * G.W;
+    let i = 0, bd = 1e9; G.xs.forEach((v,k) => { const d = Math.abs(v - vx); if (d < bd) { bd = d; i = k; } });
+    const q = pts[i], X = G.xs[i];
+    gl.setAttribute("x1", X); gl.setAttribute("x2", X); gl.setAttribute("visibility","visible");
+    if (q[1] != null) { go.setAttribute("cx", X); go.setAttribute("cy", G.y(q[1])); go.setAttribute("visibility","visible"); } else go.setAttribute("visibility","hidden");
+    if (q[2] != null) { gr.setAttribute("cx", X); gr.setAttribute("cy", G.y(q[2])); gr.setAttribute("visibility","visible"); } else gr.setAttribute("visibility","hidden");
+    const rv = q[4] ? String(q[4]).split("|")[0] : "";
+    const gap = q[1] != null && q[2] != null ? q[1] - q[2] : null;
+    tip.innerHTML = `<b>${esc(lab(parseTime(q[0])))}</b><span><i style="background:#111"></i>Toolforce ${eur(q[1])}</span>` + (q[2] != null ? `<span><i style="background:#ff0000"></i>${rv ? esc(rv) : "Cheapest rival"} ${eur(q[2])}</span>` + (UC(gap) ? `<em>Toolforce ${eur(gap)} dearer</em>` : "") : `<span>No rival in stock</span>`);
+    tip.hidden = false; tip.style.left = "0px";
+    const cw = w.clientWidth, px = X / G.W * cw, tw = tip.offsetWidth; /* CSS px: popup is zoomed on big screens */
+    tip.style.left = Math.max(0, Math.min(cw - tw, px + 12 + tw > cw ? px - tw - 12 : px + 12)) + "px";
+  };
+  svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show); svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
 }
 function openRival(name){
   const P = data.products, h = (data.rival_health || []).find(x => x.name === name);
@@ -2665,7 +2698,7 @@ html.dark .gcard,html.dark .gchip{color:#eee}
 .pp .hchart{height:250px}
 .pp .hlegend{font-size:13px}
 .ppstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e6e6e6;margin-top:16px}
-.ppstats.five{grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 0}
+.ppstats.five{grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 0}.ppstats.two{grid-template-columns:repeat(2,minmax(0,1fr))}.hcw{position:relative}.hcw svg{touch-action:pan-y;cursor:crosshair}.htip{position:absolute;top:6px;z-index:2;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 10px;font:500 13px/1.45 Inter,sans-serif;color:#111;pointer-events:none;white-space:nowrap}.htip b{display:block;font-weight:700;margin-bottom:2px}.htip span{display:block}.htip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}.htip em{display:block;font-style:normal;color:#ff0000;font-weight:600}html.dark .htip{background:#1f2329;border-color:#3a3f47;color:#e6e8eb}
 .ppstats>div{padding:14px 16px;border-right:1px solid #e6e6e6}.ppstats>div:last-child{border-right:0}
 .ppstats small{display:block;font:500 12px Inter,sans-serif;color:#666;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .ppstats b{font:700 22px Inter,sans-serif;color:#111}
