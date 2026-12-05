@@ -1318,8 +1318,13 @@ const soldTxt = p => { const o = (p.competitors || []).filter(c => c.in_stock ==
 const chkTxt = p => { const ps = (p.competitors || []).filter(c => c.in_stock !== false).map(c => c.price).filter(v => v != null); if (!ps.length || !(p.price > 0)) return "";
   const lo = Math.min(...ps); if (p.price > 0.7 * lo) return "";
   return `<span class="chkp" title="Toolforce ${eur(p.price)} is ${Math.round((1 - p.price / lo) * 100)}% below the cheapest rival (${eur(lo)}). Check it's not a typo or an old price.">Check price: ${Math.round((1 - p.price / lo) * 100)}% below every rival</span>`; };
-const suggP = p => p.undercut && p.cheapest_price > 1 ? Math.floor(p.cheapest_price) - 0.01 : null;
-const sugTxt = p => { const v = suggP(p); return v == null ? "" : `<span class="sugg" title="A .99 price just under ${esc(p.cheapest || "the cheapest rival")} at ${eur(p.cheapest_price)}">Suggested: <b>${eur(v)}</b></span>`; };
+/* 5 Dec: likely wrong match = in stock, 35%+ under Toolforce and 30%+ under every other rival (or under half Toolforce's price when it's the only rival) */
+function oddMatch(p, c){ if (c.in_stock === false || !(c.price < p.price * 0.65)) return false;
+  const o = p.competitors.filter(x => x.competitor !== c.competitor).map(x => x.price); return o.length ? c.price <= 0.7 * Math.min(...o) : c.price < 0.5 * p.price; }
+/* Suggested price follows the cheapest in-stock rival that isn't flagged "Check match" (5 Dec) */
+const sugBase = p => { if (!p.undercut) return null; const cs = (p.competitors || []).filter(c => c.in_stock !== false && !oddMatch(p, c) && UC(p.price - c.price)).sort((a,b) => a.price - b.price); return cs[0] || null; };
+const suggP = p => { const c = sugBase(p); return c && c.price > 1 ? Math.floor(c.price) - 0.01 : null; };
+const sugTxt = p => { const v = suggP(p), c = sugBase(p); return v == null ? "" : `<span class="sugg" title="A .99 price just under ${esc(c.competitor)} at ${eur(c.price)}${c.competitor !== p.cheapest ? " (" + esc(p.cheapest) + " skipped: Check match)" : ""}">Suggested: <b>${eur(v)}</b></span>`; };
 // Rolling checks: most products are re-checked at rivals every 3 hours; say how old the rival prices are when > 50 min
 const ageTxt = p => { const t = p.rivals_checked_utc && Date.parse(p.rivals_checked_utc); if (!t || !(p.competitors || []).length) return "";
   const m = Math.round((Date.now() - t) / 60000); if (m < 50) return "";
@@ -1857,9 +1862,6 @@ function render(){
         else { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } } }); } }
   const lk = [view, brandF, typeF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = (matchMedia("(max-width:760px)").matches ? 10 : 20); }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
-  /* 5 Dec: likely wrong match = in stock, 35%+ under Toolforce and 30%+ under every other rival (or under half Toolforce's price when it's the only rival) */
-  const oddMatch = (p, c) => { if (c.in_stock === false || !(c.price < p.price * 0.65)) return false;
-    const o = p.competitors.filter(x => x.competitor !== c.competitor).map(x => x.price); return o.length ? c.price <= 0.7 * Math.min(...o) : c.price < 0.5 * p.price; };
   document.getElementById("rows").innerHTML = rows.slice(0, LIM).map(p => {
     const sf = SFX.items && SFX.items[p.sku];
     const SFC = sf ? {competitor: "Screwfix", price: sf.price, url: sf.url, _sf: 1, gap: p.price - sf.price} : null;
@@ -1947,7 +1949,7 @@ function openHistory(sku, back){
         <div class="ppmeta">Part number: <b>${esc(p.sku)}</b>${p.rank ? ` · <span class="pprk">#${p.rank} seller</span>` : p.pinned ? ` · <span class="pprk">Added by you</span>` : ""}</div>
         <div class="ppprice">${big(p.price)}<small>Toolforce price</small></div>
         ${stat}
-        ${sg != null ? `<div class="ppsug">Suggested: <b>${eur(sg)}</b> <small>just under ${esc(p.cheapest)}</small></div>` : ""}
+        ${sg != null ? `<div class="ppsug">Suggested: <b>${eur(sg)}</b> <small>just under ${esc((sugBase(p) || {}).competitor || p.cheapest)}</small></div>` : ""}
         ${wk}
         <div class="ppnote">${chkTxt(p)}${soldTxt(p)}${ageTxt(p)}</div>
         <div class="ppbtns"><a class="ppbtn" href="${esc(p.url)}" target="_blank" rel="noopener">View on toolforce.ie</a>${ed}</div>
