@@ -1461,6 +1461,10 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000);
 
 Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "no-cache"})).then(d => {
   data = d;
+  /* one rule for every shop (user 5 Dec): a shop showing a was price on more than half its matched listings is showing RRP, not a sale (Toolforce itself ~83%, Mallow ~66%), so its was prices are dropped: no tag, no "on sale" count */
+  try { const T = {}, W = {}; d.products.forEach(p => p.competitors.forEach(c => { T[c.competitor] = (T[c.competitor] || 0) + 1; if (c.was) W[c.competitor] = (W[c.competitor] || 0) + 1; }));
+    window.tfRrpShops = Object.keys(W).filter(k => T[k] >= 10 && W[k] / T[k] > 0.5);
+    if (tfRrpShops.length) d.products.forEach(p => p.competitors.forEach(c => { if (c.was && tfRrpShops.includes(c.competitor)) delete c.was; })); } catch (e) {}
   try { dispatchEvent(new Event("tfdata")); } catch (e) {}
   tfFresh(d.generated_utc || d.generated || d.updated_utc);
   tfListNote(d);
