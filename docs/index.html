@@ -3161,6 +3161,8 @@ html.dark #products .bar .lstrip .tabs{border-bottom-color:#3a3f47!important}
 .gsfx{display:none}@media print{#rows a.gsfx{display:none!important}}
 /* 5 Dec: mini sparkline removed from product cards (user: not needed; Price history opens the full chart) */
 #rows .hline .spark{display:none!important}
+/* 5 Dec: Stock watch desktop - rivals note on one line, price column only as wide as the price */
+@media (min-width:1100px){#stockw .swr small,#stockw .swr .swc{white-space:nowrap}#stockw thead th:last-child,#stockw tbody td:last-child{width:1%;white-space:nowrap}}
 /* 5 Dec: desktop cards show the 3 cheapest rivals; +N more opens the rest in place */
 .cpmore .cpmd{display:none}
 @media (min-width:761px){#rows .cplist:not(.open) .cp.m3,#rows .cplist .cpmore:not(.mob){display:none!important}#rows .cplist .cpmore.mob{display:block;grid-column:1/-1!important;justify-self:start;width:auto;padding:3px 10px!important;margin-top:6px!important}#rows .cplist.open .cpmore.mob{display:none}#rows .cplist.open .cp.xtra{display:flex}.cpmore .cpmm{display:none}.cpmore .cpmd{display:inline}}
@@ -3228,7 +3230,7 @@ html{touch-action:manipulation}
     body.innerHTML=shown.length?shown.map(function(p){
       var L=live(p), c=L[0], d=c?p.price-c.price:null;
       return '<tr data-sku="'+e(p.sku)+'"><td data-l="Product"><div class="swp">'+(p.image?'<img class="thumb" src="'+e(img(p.image))+'" alt="" loading="lazy">':'')+'<div>'+
-        (p.rank?'<span class="dsr" title="Best-seller rank">#'+p.rank+'</span>':'')+'<a class="swn" href="'+e(p.url)+'" target="_blank" rel="noopener">'+e(p.name)+'</a><br><span class="swo">Out of stock</span></div></div></td>'+
+        (p.rank?'<span class="dsr" title="Best-seller rank">#'+p.rank+'</span>':'')+'<a class="swn" href="'+e(p.url)+'" target="_blank" rel="noopener">'+e(p.name)+'</a></div></div></td>'+
         '<td data-l="SKU" class="dsk">'+e(p.sku)+'</td>'+
         '<td data-l="Out since" class="swd">'+(p.tf_oos_since_utc?day(p.tf_oos_since_utc)+'<small>for '+ago(p.tf_oos_since_utc)+'</small>':'\u2013')+'</td>'+
         '<td data-l="Rivals in stock" class="swr"><b>'+L.length+'</b>'+(L.length===1?'rival':'rivals')+
@@ -3243,7 +3245,7 @@ html{touch-action:manipulation}
     var rk=function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))};
     R=oos.filter(function(p){return live(p).length}).sort(function(a,b){return rk(a,b)||(live(b).length-live(a).length)||String(a.name).localeCompare(String(b.name))});
     var T=oos.filter(function(p){return !live(p).length}).sort(rk);
-    sub.textContent=oos.length+" best seller"+(oos.length===1?"":"s")+" out of stock at Toolforce, "+R.length+" of them in stock at a rival \u00b7 of "+P.length+" tracked \u00b7 best sellers first \u00b7 "+(matchMedia("(hover:none)").matches?"tap":"click")+" a row for its prices";
+    sub.textContent=oos.length+" out of stock at Toolforce \u00b7 "+R.length+" in stock at a rival \u00b7 best sellers first";
     tail.hidden=!T.length;
     tail.querySelector("summary").textContent=T.length+" more out of stock, no rival has them in stock";
     tl.innerHTML=T.map(function(p){return '<div data-sku="'+e(p.sku)+'"><span>'+(p.rank?'#'+p.rank+' ':'')+e(p.name)+'</span><small>'+e(p.sku)+(p.tf_oos_since_utc?' \u00b7 since '+day(p.tf_oos_since_utc):'')+'</small></div>'}).join("");
