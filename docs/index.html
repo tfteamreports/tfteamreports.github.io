@@ -313,7 +313,7 @@
   .rvp.them{color:var(--red)}.rvp.them:hover small{color:var(--red)}
   .rvrow .gap{justify-self:end}
   .rvlist{max-height:52vh;overflow:auto}
-  #overview,.rnav a[href="#overview"]{display:none!important}#overview+#insights{margin-top:0!important}.avgl{font:500 13px Inter,sans-serif;color:#666;white-space:nowrap;margin:0 auto 0 16px;align-self:center}@media (max-width:760px){.avgl{white-space:normal;margin:0;flex-basis:100%}}@media (min-width:761px){.avgl{flex-basis:100%;order:99;margin:-2px 0 0}#products .bar .cfil{margin-left:8px}}.avgl b{color:#ff0000;font-weight:700}.avgl u{cursor:pointer;text-underline-offset:2px}html.dark .avgl{color:#9aa0a6}.avgl[hidden]{display:none!important}
+  #overview,.rnav a[href="#overview"]{display:none!important}#overview+#insights{margin-top:0!important}.avgl{display:inline-flex;align-items:center;gap:12px;margin:0 auto 0 14px;align-self:center}.avst{display:inline-flex;align-items:baseline;gap:6px;font:500 13px Inter,sans-serif;color:#888;white-space:nowrap}.avst small{font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#666}.avst b{font:800 15px Montserrat,Arial,sans-serif;color:#111}.avst em{font-style:normal}.avsale{display:inline-flex;align-items:center;height:32px;padding:0 10px;border:1px solid #ccc;background:#fff;color:#333;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;border-radius:0;cursor:pointer;white-space:nowrap}.avsale .c{margin-left:6px;padding:0 6px;font:800 12px/18px Montserrat,Arial,sans-serif;background:#333;color:#fff}.avsale:hover{border-color:#111}.avsale.on{border-color:#ff0000;color:#ff0000}.avsale.on .c{background:#ff0000}html.dark .avst,html.dark .avst small{color:#9aa0a6}html.dark .avst b{color:#eee}html.dark .avsale{background:#1c1c1c;border-color:#444;color:#ddd}html.dark .avsale.on{border-color:#ff4d4d;color:#ff6b6b}@media (max-width:760px){.avgl{margin:0;flex-basis:100%;justify-content:space-between}.avsale{height:30px}}@media (min-width:761px) and (max-width:1849px){.avgl{flex-basis:100%;order:99;margin:0}}#products .bar .cfil{margin-left:8px}.avgl[hidden]{display:none!important}
   .cfil{display:inline-flex;align-items:center;gap:6px;background:#ffecec;color:var(--red);font:700 13px Montserrat,Arial,sans-serif;padding:6px 6px 6px 12px;border-radius:99px;white-space:nowrap}
   .cfil button{border:0;background:var(--red);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
   html.dark .cfil{background:#3b1717;color:#ff6b6b}
@@ -1489,8 +1489,8 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   { const al = document.getElementById("avgl"); /* 5 Dec: KPI tiles removed; their one unique fact lives here, Rivals cheaper tab only */
-    if (al) { al.innerHTML = ug.length ? `Toolforce is <b>${eur(avg)}</b> dearer on average (${avgPct.toFixed(1)}%)${saleOnly ? ` · ${saleOnly} of these are just rival sales: <u title="Show only the products where the rival is cheaper because of a temporary sale">show them</u>` : ""}` : "";
-      const u = al.querySelector("u"); if (u) u.onclick = () => { goTab("under"); saleF = true; render(); }; } }
+    if (al) { al.innerHTML = ug.length ? `<span class="avst" title="Average amount Toolforce is dearer on these products"><small>Avg gap</small><b>${eur(avg)}</b><em>${avgPct.toFixed(1)}%</em></span>${saleOnly ? `<button type="button" class="avsale" title="Show only products where the rival is cheaper because of a temporary sale">Rival sales<span class="c">${saleOnly}</span></button>` : ""}` : "";
+      const u = al.querySelector(".avsale"); if (u) u.onclick = () => { saleF = !saleF; render(); }; } }
   document.getElementById("k-avgpct").innerHTML = ug.length ? `<span class="kx">Toolforce </span>${avgPct.toFixed(1)}% dearer<span class="kx"> on those ${ug.length}</span>` : "";
   const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; saleF = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
@@ -1857,9 +1857,9 @@ function render(){
     (brandF ? ` <button type="button" title="Show all brands">×</button>` : "");
   if (st && brandF) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
   const cf = document.getElementById("cfil");
-  { const al = document.getElementById("avgl"); if (al) al.hidden = view !== "under" || !!saleF || !!comp || !al.innerHTML; }
-  cf.hidden = !comp && !saleF; cf.innerHTML = (comp || saleF) ? `${comp ? "Only " + esc(comp) : ""}${comp && saleF ? " · " : ""}${saleF ? (comp ? "rival sales only" : "Showing rival sales only") : ""} <button type="button" title="Clear filter">×</button>` : "";
-  if (comp || saleF) cf.querySelector("button").onclick = () => { comp = ""; saleF = false; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
+  { const al = document.getElementById("avgl"); if (al) { al.hidden = view !== "under" || !al.innerHTML; const sb = al.querySelector(".avsale"); if (sb) sb.classList.toggle("on", !!saleF); } }
+  cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
+  if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
   ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) { const n = BCOUNT[v] ?? VCOUNT[v]; e.textContent = n ?? ""; const t = e.closest(".tab"); if (t) t.classList.toggle("zero", n === 0); } }); drawDots();
   { const em = document.getElementById("empty"); em.hidden = rows.length > 0; // empty state says what is empty and offers to clear the filter that caused it (4 Dec)
