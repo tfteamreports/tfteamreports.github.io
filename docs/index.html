@@ -1255,6 +1255,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
       <div class="trc"><h3 id="tr3h">Rival price cuts per day</h3><div class="trbig" id="tr3n">–</div><div id="tr3"></div></div>
       <div class="trc"><h3>Biggest price moves</h3><div class="trbig" id="tr4n">–</div><div id="tr4"></div></div>
       <div class="trc" style="grid-column:1/-1"><h3>Toolforce price changes</h3><div class="trbig" id="tr5n">–</div><div id="tr5"></div></div>
+      <div class="trc" style="grid-column:1/-1"><h3>Rivals over time</h3><div class="trbig" id="tr6n">–</div><div id="tr6"></div></div>
     </div>
   </section>
 
@@ -2142,12 +2143,35 @@ document.getElementById("csv").onclick = () => {
       document.getElementById("tr4n").innerHTML=mv.length+'<small>rival listings that changed price</small><small style="display:block">Counted from 3 Dec</small>';
       document.getElementById("tr4").innerHTML=top.length?'<ol class="trmv">'+top.map(function(m){var pc=m.d/m.a*100;return'<li><div class="mvn">'+esc(nm[m.sku]||m.sku)+'<span>'+esc(m.sku)+(m.rv?' · '+esc(m.rv):'')+(m.o!=null?' · Toolforce €'+m.o.toFixed(2):'')+'</span></div><div class="mvp '+(m.d<0?'dn':'up')+'">€'+m.a.toFixed(2)+' → €'+m.z.toFixed(2)+'<b>'+(m.d<0?'▼ ':'▲ ')+'€'+Math.abs(m.d).toFixed(2)+' ('+Math.abs(pc).toFixed(0)+'%)</b></div></li>'}).join("")+'</ol>':'<p class="trnone">No rival price moves in this period.</p>';
     })();
+    paint6();
     draw(document.getElementById("tr2"),[{pts:gp,c:"#111",cls:"tfl",name:"Toolforce dearer by"}],{fmt:function(v){return Math.round(v)+"%"},fmt2:function(v){return v.toFixed(1)+"%"}});
   }
   document.querySelectorAll("#trange button").forEach(function(b){b.classList.toggle("on",b.dataset.r===RANGE);b.onclick=function(){RANGE=b.dataset.r;localStorage.setItem("tfrange",RANGE);
     document.querySelectorAll("#trange button").forEach(function(x){x.classList.toggle("on",x===b)});paint()}});
   var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(paint,200)});
   tfGet("data/trend.json",{cache:"no-cache"}).then(function(t){RAW=t;paint()}).catch(function(){});
+  /* 5 Dec: per-rival trend from rivaltrend.json (scraper update_rivaltrend). Change = the same products the rival had in common with Toolforce at both dates, so new matches don't count as getting cheaper. Detail (which SKUs) exists for each day's last check and the latest one */
+  var RT=null,RT6=8;
+  function paint6(){var el=document.getElementById("tr6"),hn=document.getElementById("tr6n");if(!RT||!RT.pts||!RT.pts.length){if(RT)el.innerHTML='<p class="trnone">Not enough checks yet.</p>';return}
+    var P=RT.pts.map(function(x){return{t:Date.parse(x[0]),s:x[1]||{},d:x[2]||null}}).filter(function(x){return!isNaN(x.t)});if(!P.length)return;
+    var L=P[P.length-1],cut=RANGE==="24h"?L.t-24*36e5:RANGE==="7d"?L.t-7*24*36e5:-Infinity,D=P.filter(function(x){return x.d&&x!==L});
+    var S=D.filter(function(x){return x.t>=cut})[0]||(RANGE==="24h"?D[D.length-1]:D[0]);
+    var when=S?fT(S.t,{weekday:"short",day:"numeric",month:"short"}):"";
+    var rows=Object.keys(L.s).map(function(n){var v=L.s[n],r={n:n,c:v[0],l:v[1],g:v[0]?v[2]/v[0]:0,cuts:0,d:null,b:0};
+      P.forEach(function(x){if(x.t>cut&&x.t>(S?S.t:-Infinity)&&x.s[n])r.cuts+=x.s[n][3]||0});
+      var A=S&&S.d[n],B=L.d&&L.d[n];if(A&&B){var la={},lb={};A[1].forEach(function(i){la[i]=1});var both=B[1].filter(function(i){return la[i]});both.forEach(function(i){lb[i]=1});
+        var a=A[0].filter(function(i){return lb[i]}).length,z=B[0].filter(function(i){return lb[i]}).length;r.b=both.length;r.d=z-a;r.a=a;r.z=z}
+      return r});
+    rows.sort(function(x,y){return((y.d||0)-(x.d||0))||(y.c-x.c)});
+    var up=rows.filter(function(r){return r.d>0}).length,dn=rows.filter(function(r){return r.d<0}).length;
+    hn.innerHTML=up+'<small>rival'+(up===1?'':'s')+' cheaper on more products than '+(S?when:'before')+(dn?' \u00b7 '+dn+' on fewer':'')+'</small><small style="display:block">Compared on the same products at both dates. Price cuts counted from 5 Dec.</small>';
+    var sh=rows.slice(0,RT6);
+    el.innerHTML='<ol class="trmv trrv">'+sh.map(function(r){var cl=r.d>0?'up':r.d<0?'dn':'',ch=r.d==null?'New since '+when:r.d===0?'No change':(r.d>0?'\u25b2 ':'\u25bc ')+Math.abs(r.d)+(r.d>0?' more':' fewer');
+      return'<li><div class="mvn">'+esc(r.n)+'<span>Cheaper on '+r.c+' of '+r.l+(r.c?' \u00b7 avg \u20ac'+r.g.toFixed(2)+' below':'')+(r.cuts?' \u00b7 '+r.cuts+' price cut'+(r.cuts===1?'':'s'):'')+'</span></div><div class="mvp '+cl+'">'+(r.d!=null&&r.b?'Same '+r.b+': '+r.a+' \u2192 '+r.z:'')+'<b>'+ch+'</b></div></li>'}).join("")+'</ol>'+
+      (rows.length>8?'<div class="trmore"><button type="button" id="tr6m">'+(RT6>8?'Show fewer':'Show all '+rows.length+' rivals')+'</button></div>':'');
+    var m=document.getElementById("tr6m");if(m)m.onclick=function(){RT6=RT6>8?8:999;paint6()};}
+  tfGet("data/rivaltrend.json",{cache:"no-cache"}).then(function(t){RT=t||{};paint6()}).catch(function(){RT={};paint6()});
+
   addEventListener("tfdata",function(){if(RAW)paint()}); /* product names come from latest.json, which can land after trend.json */
   document.addEventListener("pointerdown",function(e){if(e.target.closest("#trends svg"))return;document.querySelectorAll("#trends .ttip").forEach(function(x){x.hidden=true});document.querySelectorAll("#trends .hx").forEach(function(x){x.style.display="none"})});
 })();
@@ -3054,6 +3078,8 @@ html.pages main>section:not(.pgon){display:none!important}
 html.pages .top .rnav a[href="#overview"]{display:none!important}
 html.pages .top .brand{cursor:pointer}
 html.pages main{min-height:calc(100vh - 220px)}
+.trmore{display:flex;justify-content:center;padding:12px 0 2px}.trmore button{border:1px solid #111;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 14px;cursor:pointer}.trmore button:hover{background:#111;color:#fff}
+html.dark .trmore button{background:#202329;color:#ececec;border-color:#555}html.dark .trmore button:hover{background:#ececec;color:#111}
 @media (min-width:961px) and (max-width:1099px){#products td.pname{min-width:0!important;width:34%}#products td.comps{min-width:0!important;width:auto}} /* 5 Dec: no sideways scroll on 961-1099px windows */
 html{touch-action:manipulation}
 </style>
