@@ -2122,15 +2122,15 @@ document.getElementById("csv").onclick = () => {
       document.getElementById("tr2n").innerHTML=(Math.abs(g1)<0.1?'Level':Math.abs(g1).toFixed(1)+'%')+'<small>Toolforce '+(g1>=0?'dearer':'cheaper')+' than the cheapest rival on average</small><small class="trlf '+cls(gd)+'">'+(LF.n?'Same '+LF.n+' products: '+gw(gA)+' \u2192 '+gw(gZ):'')+'</small>'}
     /* tr2n set above */
     draw(document.getElementById("tr1"),[{pts:sh,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Rival cheaper on"}],{zero:true,fmt:function(v){return Math.round(v)+"%"},fmt2:function(v){return Math.round(v)+"% of matched items"}});
-    (function(){var hr=RANGE==="24h",bs=hr?36e5:864e5,dr={},mv=[],nm={};
+    (function(){var hr=RANGE==="24h",bs=hr?36e5:864e5,dr={},byr={},mv=[],nm={};
       try{(data&&data.products||[]).forEach(function(p){nm[p.sku]=p.name})}catch(e){}
       Object.keys(t).forEach(function(sku){var q=(t[sku]||[]).map(function(p){return[Date.parse(p[0]),p[1],p[2],p[4]]}).filter(function(p){return!isNaN(p[0])&&p[0]>=cut}).sort(function(a,b){return a[0]-b[0]});
-        var pv=null;q.forEach(function(p){if(p[2]==null)return;if(pv!=null&&p[2]<pv-0.005){var k=Math.floor(p[0]/bs)*bs;dr[k]=(dr[k]||0)+1}pv=p[2]});
+        var pv=null,pk=null;q.forEach(function(p){if(p[2]==null)return;/* 5 Dec: only the same listing getting cheaper counts as a cut (a new or different cheapest listing is not), and the cut is credited to that rival */if(pv!=null&&p[2]<pv-0.005&&p[3]&&p[3]===pk){var k=Math.floor(p[0]/bs)*bs;dr[k]=(dr[k]||0)+1;if(p[3]){var rn=p[3].split("|")[0];byr[rn]=(byr[rn]||0)+1}}pv=p[2];pk=p[3]});
         var r=q.filter(function(p){return p[2]!=null});if(r.length>1){var a=r[0][2],z=r[r.length-1][2],ka=r[0][3],kz=r[r.length-1][3];/* same rival, different listing = a match change, not a price move */if(ka&&kz&&ka!==kz&&ka.split("|")[0]===kz.split("|")[0])return;if(Math.abs(z-a)>=0.5)mv.push({sku:sku,a:a,z:z,d:z-a,o:r[r.length-1][1]})}});
       var ks2=[];if(ks.length){for(var k=Math.floor(ks[0]/bs)*bs;k<=last;k+=bs)ks2.push(k)}
       var dp=ks2.map(function(k){return[k,dr[k]||0]}),tot=dp.reduce(function(s,p){return s+p[1]},0);
       document.getElementById("tr3h").textContent="Rival price cuts per "+(hr?"hour":"day");
-      document.getElementById("tr3n").innerHTML=tot+'<small>rival price cuts '+(RANGE==="all"?"since the first check":"in the last "+(hr?"24 hours":"7 days"))+'</small>';
+      document.getElementById("tr3n").innerHTML=tot+'<small>rival price cuts '+(RANGE==="all"?"since the first check":"in the last "+(hr?"24 hours":"7 days"))+'</small>'+(hr?'':'<small style="display:block">A listing that got cheaper, counted from 3 Dec</small>')+(function(){var top=Object.keys(byr).sort(function(a,b){return byr[b]-byr[a]}).slice(0,3);return top.length?'<small class="trlf trwho">Most cuts: '+top.map(function(r){return esc(r)+' '+byr[r]}).join(' \u00b7 ')+'</small>':''})();
       if(dp.length>1)draw(document.getElementById("tr3"),[{pts:dp,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Price drops"}],{zero:true,fmt:function(v){return Math.round(v)},fmt2:function(v){return v+" drops"}});else document.getElementById("tr3").innerHTML='<p class="trnone">Not enough checks yet.</p>';
       (function(){var ch=[];Object.keys(t).forEach(function(sku){var q=(t[sku]||[]).map(function(p){return[Date.parse(p[0]),p[1],p[2]]}).filter(function(p){return!isNaN(p[0])&&p[1]!=null}).sort(function(a,b){return a[0]-b[0]});
           for(var i=1;i<q.length;i++){if(q[i][0]<cut)continue;var a=q[i-1][1],b=q[i][1];if(Math.abs(b-a)<0.5)continue;var r0=q[i-1][2],r1=q[i][2];
@@ -3021,6 +3021,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 .throw{margin-top:4px}@media (max-width:760px){#rows .pinfo .throw{grid-column:1/-1;margin-top:2px}#rows .hthin{font-weight:600;color:#6b6b6b;letter-spacing:.02em}html.dark #rows .hthin{color:#8f8f8f}}
 #descs .dstop{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--ink);color:var(--ink);font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;line-height:17px}html.dark #descs .dstop{border-color:#ececec;color:#ececec}
 #trends .trbig small.trlf{display:block;margin-top:4px;font-weight:600}
+#trends .trbig small.trwho{color:inherit}
 html{touch-action:manipulation}
 </style>
 <script>
