@@ -1184,12 +1184,17 @@ def mds_search(comp: dict, product: dict):
             title = a.get_text(" ", strip=True)
             if not matches(product, title, a.get("href", "").replace("-", " ")):
                 continue
-            inc = box.select_one(".pb_inc_vat")
+            # on sale the box shows .wasprice (inc VAT, = the page's "WAS" ex VAT x 1.23) + .nowprice; both
+            # carry the class "hidden" otherwise (checked 5 Dec 2026 on the M18 F2LM46 mower: was 1,088.55, now 867.15)
+            wp = box.select_one(".wasprice")
+            on_sale = wp is not None and "hidden" not in (wp.get("class") or [])
+            inc = box.select_one(".nowprice .pb_inc_vat" if on_sale else ".mainprice .pb_inc_vat") or box.select_one(".pb_inc_vat")
             price = money(inc.get_text(" ", strip=True)) if inc else None
             if not price:
                 continue
-            return {"price": price, "url": urljoin(base, a["href"]), "title": title,
-                    "in_stock": "OUT OF STOCK" not in box.get_text(" ", strip=True).upper()}
+            return with_was({"price": price, "url": urljoin(base, a["href"]), "title": title,
+                    "in_stock": "OUT OF STOCK" not in box.get_text(" ", strip=True).upper()},
+                    money(wp.get_text(" ", strip=True)) if on_sale else None)
     return None
 
 
