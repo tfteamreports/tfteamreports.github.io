@@ -3091,6 +3091,14 @@ html.sidel .top .tright .who{order:0;margin-right:auto}
 html.sidel .sbar{padding-bottom:24px!important}html.sidel .sbar .gs{z-index:1}
 html.sidel .sbar{background:#000;border-bottom:4px solid var(--red);padding:12px 32px;position:relative;z-index:42}
 html.sidel .sbar .gs{max-width:760px;margin:0;padding:0!important;position:relative;flex:none}
+/* 5 Dec: sidebar search bar matches the header search (square white box, one red border on focus, icon right) */
+html.sidel .sbar .gs{flex:none;width:100%;max-width:760px}
+html.sidel .sbar .gs .gbox{background:#fff!important;border:2px solid #fff;border-radius:0;padding:0 14px 0 18px;height:46px;flex-direction:row-reverse;box-shadow:none!important}
+html.sidel .sbar .gs .gbox:focus-within{border-color:var(--red)}
+html.sidel .sbar .gs input,html.sidel .sbar .gs input:focus,html.sidel .sbar .gs input:focus-visible{outline:0!important;box-shadow:none!important;border:0!important;background:none!important;padding:0;font-size:15px;color:#222}
+html.sidel .sbar .gs input::placeholder{color:#8a8a8a}
+html.sidel .sbar .gs svg{color:#9a9a9a;width:22px;height:22px;flex-basis:22px}
+html.sidel .sbar .gs kbd{display:none}
 html.sidel .npanel{top:auto;bottom:16px;left:252px;right:auto}
 html.sidel th{top:0!important}
 html.sidel main,html.sidel .ftband .in{max-width:none}
@@ -3117,7 +3125,8 @@ html.dark .rvfl{background:#16181c}html.dark .rvfl li.rvfh{color:#ececec}
 @media(hover:none){.trrv li.rvx:hover .mvn,.trrv li.rvf:hover .mvn{text-decoration:none}}
 .trmore{display:flex;justify-content:center;padding:12px 0 2px}.trmore button{border:1px solid #111;border-radius:0;background:#fff;color:#111;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 14px;cursor:pointer}.trmore button:hover{background:#111;color:#fff}
 html.dark .trmore button{background:#202329;color:#ececec;border-color:#555}html.dark .trmore button:hover{background:#ececec;color:#111}
-@media (min-width:961px) and (max-width:1099px){#products td.pname{min-width:0!important;width:34%}#products td.comps{min-width:0!important;width:auto}} /* 5 Dec: no sideways scroll on 961-1099px windows */
+@media (min-width:761px) and (max-width:1099px){#products td.pname{min-width:0!important;width:34%}#products td.comps{min-width:0!important;width:auto}} /* 5 Dec: no sideways scroll on 761-1099px windows */
+@media (min-width:761px) and (max-width:960px){#products td.pname{width:auto!important}#products td,#products th{padding-left:10px!important;padding-right:10px!important}#products td.num:not(:last-child),#products td.num:not(:last-child) *{white-space:normal!important}#products td.num{min-width:0!important;width:1%}#products td.comps{width:40%!important}#stockw td,#stockw th{padding-left:10px!important;padding-right:10px!important;min-width:0!important}#stockw td *{white-space:normal!important}#stockw th{white-space:normal!important}} /* 5 Dec: 761-960px tablets/half windows: Price check + Stock watch fit, no sideways scroll */
 html{touch-action:manipulation}
 </style>
 <script>
