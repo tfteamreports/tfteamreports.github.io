@@ -3141,6 +3141,7 @@ html.sidel .top .tright{align-items:start!important}html.sidel .top .tright .thm
 html.sidel .top .tright .upd{grid-row:2!important}
 .ups{font-style:normal}
 html.sidel .top .rnav a .ncnt{text-transform:none}
+/* 5 Dec: user - no counts in the sidebar at all (kept in DOM for tab titles) */html.sidel .top .rnav a .ncnt,html.sidel .top .rnav a .ndel{display:none!important}
 .rnav .ndel{display:none}html.sidel .top .rnav a .ndel{display:inline;margin-left:auto;font:600 12px Montserrat,Arial,sans-serif;color:#888;letter-spacing:0}html.sidel .top .rnav a .ndel:empty{display:none}html.sidel .top .rnav a .ndel:not(:empty)+.ncnt{margin-left:6px}
 /* 5 Dec: sidebar polish - smooth hover, keyboard focus ring, divider above second group, active link bolder, hover nudge */
 html.sidel .top .rnav a{transition:background-color .15s,color .15s,border-color .15s}
@@ -3156,7 +3157,7 @@ html.sidel .top .tright button:focus-visible{outline:2px solid #fff;outline-offs
 html.sidel .top .rnav .nic{display:inline-flex;order:-1;flex:none;width:18px;height:18px;color:#777}
 html.sidel .top .rnav .nic svg{width:18px;height:18px}
 html.sidel .top .rnav a:hover .nic,html.sidel .top .rnav a.on .nic{color:#fff}
-html.sidel .top .rnav a{gap:8px;padding:0 14px 0 16px!important;letter-spacing:.02em!important;font-size:12px!important}html.sidel .top .rnav{min-width:0;max-width:100%;width:100%;align-self:stretch}html.sidel .top .rnav .in{width:100%!important;box-sizing:border-box}
+html.sidel .top .rnav a{gap:10px;padding:0 14px 0 18px!important;letter-spacing:.05em!important;font-size:13px!important}html.sidel .top .rnav{min-width:0;max-width:100%;width:100%;align-self:stretch}html.sidel .top .rnav .in{width:100%!important;box-sizing:border-box}
 html.sidel .top .rnav .nic{width:16px;height:16px}html.sidel .top .rnav .nic svg{width:16px;height:16px}
 html.sidel .top .rnav .ngl{display:block;padding:0 20px 6px;font:600 12px Montserrat,Arial,sans-serif;letter-spacing:.12em;color:#666}
 html.sidel .top .rnav .ngr{margin-top:22px}
