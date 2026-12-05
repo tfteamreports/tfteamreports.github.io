@@ -1500,7 +1500,8 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   const stats = d.competitors.map(name => {
     const listed = P.filter(p => p.competitors.some(c => c.competitor === name));
     const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && UC(c.gap) && c.in_stock !== false));
-    return {name, listed: listed.length, cheaper: cheaper.length,
+    const sale = listed.filter(p => p.competitors.some(c => c.competitor === name && c.was && c.in_stock !== false)).length;
+    return {name, listed: listed.length, cheaper: cheaper.length, sale,
       total: cheaper.reduce((s,p) => s + p.competitors.find(c => c.competitor === name).gap, 0)};
   });
   const sfRows = window.sfRows = () => P.filter(p => SFX.items && SFX.items[p.sku]).map(p => { const it = SFX.items[p.sku]; return {p, c: {competitor: "Screwfix", price: it.price, url: it.url, gap: +(p.price - it.price).toFixed(2)}}; });
@@ -1513,7 +1514,7 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
     const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
     return `<div class="comp crow${s.cheaper ? "" : " zero"}" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
-      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}<span class="cnm">${esc(s.name)}</span>${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
+      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}<span class="cnm">${esc(s.name)}</span>${s.sale ? `<span class="rsale" title="${s.sale} of the products in common are on sale at ${esc(s.name)} (their page shows a was price)">${s.sale} on sale</span>` : ""}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
       <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b><small class="pc" title="${s.cheaper} of ${s.listed} products in common">${Math.round(pct)}%</small><span class="rvd" data-rvd="${esc(s.name)}"></span></span>
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
@@ -3118,7 +3119,7 @@ html.pages main{min-height:calc(100vh - 220px)}
 .ppsince{display:block;font:400 12px Inter,Arial,sans-serif;color:#d10000;margin-top:2px}html.dark .ppsince{color:#ff6b6b}
 .rvd{display:inline-block;min-width:34px;box-sizing:border-box;text-align:center;font:700 12px Inter,Arial,sans-serif;margin-left:4px;padding:1px 4px;cursor:pointer;white-space:nowrap}.rvd:empty{visibility:hidden}
 @media (min-width:601px){#comps .cb .meter{min-width:24px}#comps .cb{gap:6px;min-width:0}#comps .crow>*{min-width:0}}.rvd.up{color:#d10000;background:#ffecec}.rvd.dn{color:#137a3b;background:#e8f6ee}.rvd:hover{text-decoration:underline}
-html.dark .rvd.up{color:#ff6b6b;background:#3a1d1f}html.dark .rvd.dn{color:#4fd383;background:#173323}
+.rsale{display:inline-block;flex:none;font:600 12px Inter,Arial,sans-serif;line-height:1;color:#666;background:#f0f0f0;border-radius:3px;padding:3px 5px;margin-left:6px;white-space:nowrap}html.dark .rsale{background:#2a2e35;color:#aab0b8}html.dark .rvd.up{color:#ff6b6b;background:#3a1d1f}html.dark .rvd.dn{color:#4fd383;background:#173323}
 .trrv li.rvx,.trrv li.rvf{cursor:pointer}.trrv li.rvx:hover .mvn,.trrv li.rvf:hover .mvn{text-decoration:underline}
 .rvcv{display:inline-block;width:7px;height:7px;border-right:2px solid #999;border-bottom:2px solid #999;transform:rotate(45deg);margin:0 0 3px 8px}.rvx.on .rvcv{transform:rotate(-135deg);margin-bottom:-1px}
 .trrv li.rvfw{display:block;padding:0 0 10px;border-top:0}.rvfl{background:#f6f6f6;padding:4px 12px;margin:0}.rvfl li{counter-increment:none}.rvfl .mvn:before{content:none}
@@ -3129,6 +3130,7 @@ html.dark .rvfl{background:#16181c}html.dark .rvfl li.rvfh{color:#ececec}
 html.dark .trmore button{background:#202329;color:#ececec;border-color:#555}html.dark .trmore button:hover{background:#ececec;color:#111}
 @media (min-width:761px) and (max-width:1099px){#products td.pname{min-width:0!important;width:34%}#products td.comps{min-width:0!important;width:auto}} /* 5 Dec: no sideways scroll on 761-1099px windows */
 @media (min-width:761px) and (max-width:960px){#products td.pname{width:auto!important}#products td,#products th{padding-left:10px!important;padding-right:10px!important}#products td.num:not(:last-child),#products td.num:not(:last-child) *{white-space:normal!important}#products td.num{min-width:0!important;width:1%}#products td.comps{width:40%!important}#stockw td,#stockw th{padding-left:10px!important;padding-right:10px!important;min-width:0!important}#stockw td *{white-space:normal!important}#stockw th{white-space:normal!important}} /* 5 Dec: 761-960px tablets/half windows: Price check + Stock watch fit, no sideways scroll */
+@media (max-width:380px){#comps .cb .pc{display:none}}
 html{touch-action:manipulation}
 </style>
 <script>
