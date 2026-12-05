@@ -2749,13 +2749,21 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   function ucTag(i){var p=ucOf(i);return p?'<span class="dsuc" title="'+esc(p.cheapest||"A rival")+' sells it for '+eur(p.cheapest_price)+', Toolforce '+eur(p.price)+'. Strong copy matters most here.">'+esc(p.cheapest||"Rival")+' '+eur(p.gap_eur)+' cheaper</span>':""}
   /* BigCommerce admin edit page, same pattern as Price check's bcEdit(): store-<hash>.mybigcommerce.com/manage/products/edit/<product id> */
   function editUrl(i){return HASH&&i.id?"https://store-"+HASH+".mybigcommerce.com/manage/products/edit/"+encodeURIComponent(i.id):""}
-  function editLink(i){var u=editUrl(i);return u?'<a class="dsed" href="'+esc(u)+'" target="_blank" rel="noopener" title="Open in BigCommerce admin to edit the description">Edit</a>':""}
+  function editLink(i,lb){var u=editUrl(i);return u?'<a class="dsed" href="'+esc(u)+'" target="_blank" rel="noopener" title="Open in BigCommerce admin to edit the description">'+(lb||'Edit')+'</a>':""}
+  function rivalCopy(i){ /* how rivals describe it: word counts + links only (scraper/rivalcopy.py) */
+    var rs=D&&D.rival_copy&&D.rival_copy[(i.sku||"").toUpperCase()]; if(!rs||!rs.length) return "";
+    var L=rs.map(function(r){return {c:r.c,u:r.u,w:r.w}}).concat([{c:"Toolforce",w:i.words,tf:1}]).sort(function(a,b){return b.w-a.w});
+    var top=rs[0].w, gap=top-i.words;
+    return '<div class="dsrc"><h4>How rivals describe it</h4><ol>'+L.map(function(r){
+      return '<li'+(r.tf?' class="tf"':'')+'>'+(r.tf?'<span class="rcn">Toolforce</span>':'<a class="rcn" href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.c)+' \u2197</a>')+'<span class="rcw"><b>'+r.w+'</b> words</span></li>'}).join("")+'</ol>'+
+      '<p class="rcs">'+(gap>0?esc(rs[0].c)+' has '+gap+' more word'+(gap===1?'':'s')+'. Beat it with '+Math.max(50,top+10)+'+ words of your own.':gap===0?'Level with '+esc(rs[0].c)+'. '+Math.max(50,top+10)+'+ words puts Toolforce ahead.':'Toolforce already has the most copy; 50+ words clears the thin flag.')+'</p></div>';
+  }
   function detail(i){
     var t=i.text!=null?i.text:(i.excerpt||""), f=function(x){return Number(x||0).toLocaleString("en-IE")};
     var body2=!t&&i.issue==="same_as_title"?'<p class="none">The description is just the product name: \u201c'+esc(i.name)+'\u201d.</p>':i.issue==="missing"||!t?'<p class="none">No product copy: the description is empty or only Toolforce\u2019s standard delivery text.</p>':'<p>'+esc(t)+'</p>';
     return '<tr class="dsxp" data-x="'+esc(key(i))+'"><td colspan="6"><div class="dspv"><h4>Current description (own copy, standard delivery text removed)</h4>'+body2+
       '<div class="dsmeta"><span><b>'+f(i.words)+'</b> word'+(i.words===1?'':'s')+' of own copy'+(i.raw_words!=null&&i.raw_words!==i.words?' \u00b7 '+f(i.raw_words)+' with the standard text':'')+'</span>'+
-      '<a class="dslv" href="'+esc(i.url)+'" target="_blank" rel="noopener">View live page \u2197</a>'+editLink(i)+'</div></div></td></tr>';
+      '<a class="dslv" href="'+esc(i.url)+'" target="_blank" rel="noopener">View live page \u2197</a>'+editLink(i,'Edit in BigCommerce \u2197')+'</div>'+rivalCopy(i)+'</div></td></tr>';
   }
   function rows(){var B=brandRows(),a=[],d=[];B.forEach(function(i){(isDone(i)?d:a).push(i)});return hide.checked?a:a.concat(d)} /* done rows go to the bottom */
   function setSub(){
@@ -2979,6 +2987,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){#stockw tbody td[data-l="Rivals in stock"]{grid-column:1/-1}} /* phone: rival full width */
 #gaps .rgm{display:none}@media (max-width:760px){#gaps tbody td[data-l="Brand"]{display:none!important}#gaps tbody td[data-l="Cheapest"]{grid-column:1/-1}#gaps .rgpr small{display:inline;margin:0 0 0 6px}#gaps .rgn a{border-bottom-color:#bbb}html.dark #gaps .rgn a{border-bottom-color:#666}#gaps .rgn:not(.rgopen) .rgx{display:none}#gaps .rgn:not(.rgopen) .rgm{display:inline-block}#gaps .rgm{border:1px solid var(--line);background:none;color:var(--ink);font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;padding:3px 8px;margin-left:6px;cursor:pointer;border-radius:0}} /* phone Range gaps: 4 rivals + more, no Brand, grey underline */
 .dss{display:none}@media (max-width:760px){#descs .dsl{display:none}#descs .dss{display:inline}#descs tbody tr.dsrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}#descs tbody tr.dsrow>td[data-l="Brand"]{display:none!important}#descs tbody tr.dsrow.open .dsx,#descs tbody tr.dsrow.open td[data-l="Product"] .dsed{display:none!important}} /* phone Thin descriptions: short heading, one meta row, no duplicates when open */
+#descs .dsrc{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e3e3e3)}#descs .dsrc h4{margin:0 0 6px}#descs .dsrc ol{list-style:none;margin:0;padding:0;max-width:420px}#descs .dsrc li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #ddd;font-size:13px}#descs .dsrc li.tf{font-weight:700}#descs .dsrc .rcn{color:var(--ink);text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}#descs .dsrc li.tf .rcn{text-decoration:none}#descs .dsrc .rcw{color:var(--mut);white-space:nowrap}#descs .dsrc .rcw b{color:var(--ink)}#descs .dsrc .rcs{margin:8px 0 0;font-size:13px;color:var(--mut)}html.dark #descs .dsrc{border-top-color:#333}html.dark #descs .dsrc li{border-bottom-color:#333}html.dark #descs .dsrc .rcn,html.dark #descs .dsrc .rcw b{color:#ececec}html.dark #descs .dsrc .rcn{text-decoration-color:#666}
 html{touch-action:manipulation}
 </style>
 <script>

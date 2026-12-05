@@ -49,6 +49,13 @@ jobs:
           python scraper/crypt.py decrypt docs/data/latest.json.enc
           [ -f docs/data/types.json.enc ] && python scraper/crypt.py decrypt docs/data/types.json.enc || true
           python scraper/ptypes.py --out docs/data/types.json
+      - name: How rivals describe it (word counts of matched rival pages)
+        continue-on-error: true   # a failure keeps the audit; counts come back next week
+        env:
+          DATA_PASS: ${{ secrets.DATA_PASS }}
+        run: |
+          [ -f docs/data/latest.json ] || python scraper/crypt.py decrypt docs/data/latest.json.enc
+          python scraper/rivalcopy.py
       - name: Encrypt
         env:
           DATA_PASS: ${{ secrets.DATA_PASS }}
