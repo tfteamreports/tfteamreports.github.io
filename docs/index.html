@@ -2508,7 +2508,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
     var real=d.items.filter(function(i){return !i.tf_pack}).length, pl=d.items.length-real, n=Math.max(d.total_gaps||real,real), pk=Math.max(d.pack_total||0,pl), f=function(v){return v.toLocaleString("en-IE")};
     /* one set of numbers: found (gaps + different pack), then what the list holds (= the Show more button's "N listed") */
     sub.textContent=f(n)+" products rivals sell that Toolforce doesn't"+(pk?", plus "+f(pk)+" where Toolforce sells a different pack":"")+" \u00b7 "+f(d.items.length)+" listed: "+(n>real?"top "+f(real):f(real))+" gaps"+(pl?", then "+(pk>pl?f(pl)+" of the different-pack ones":"the different-pack ones"):"")+" \u00b7 checked "+day(d.updated_utc);
-    sec.hidden=false; document.getElementById("navgaps").hidden=false;
+    sec.hidden=false; document.getElementById("navgaps").hidden=false; if(window.tfNavSet)tfNavSet("#gaps",n,false,"Products rivals sell that Toolforce doesn\u2019t");
     render();
   }).catch(function(){});
   sel.onchange=function(){LIM=(matchMedia("(max-width:760px)").matches?10:20);render()};
@@ -2745,7 +2745,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   var DK="tfDescDone", DONE={};
   try{DONE=JSON.parse(localStorage.getItem(DK)||"{}")||{}}catch(e){DONE={}}
   try{hide.checked=localStorage.getItem("tfDescHide")==="1"}catch(e){}
-  function saveDone(){try{localStorage.setItem(DK,JSON.stringify(DONE))}catch(e){}}
+  function saveDone(){try{localStorage.setItem(DK,JSON.stringify(DONE))}catch(e){}if(window.tfNav)setTimeout(tfNav,0)}
   /* Still thin (user 4 Dec): ticked Done before a full audit that still flags it -> untick, tag "Still thin", keep tag till ticked again. localStorage tfDescStill = {SKU:1} */
   var SK="tfDescStill", STILL={};
   try{STILL=JSON.parse(localStorage.getItem(SK)||"{}")||{}}catch(e){STILL={}}
@@ -2825,7 +2825,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     CHK=day(d.updated_utc);
     SUB=f(n)+" of "+f(m)+" products have thin descriptions ("+f(c.missing)+" missing"+(c.same_as_title?", "+f(c.same_as_title)+" same as title":"")+")"+
       (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words of product copy (the name and Toolforce\u2019s standard delivery text aren\u2019t counted) \u00b7 best sellers first, then highest price \u00b7 checked "+day(d.updated_utc);
-    sec.hidden=false; document.getElementById("navdescs").hidden=false;
+    sec.hidden=false; document.getElementById("navdescs").hidden=false; if(window.tfNav)setTimeout(tfNav,0);
     fillTypes(); render();
     BYSKU={};d.items.forEach(function(i){if(i.sku)BYSKU[String(i.sku).toUpperCase()]=i});
     window.tfThin=function(s){var i=BYSKU[String(s||"").toUpperCase()];return i&&!isDone(i)?{w:i.words,issue:i.issue}:null};
@@ -3045,6 +3045,10 @@ html.sidel th{top:0!important}
 html.sidel main,html.sidel .ftband .in{max-width:none}
 @media (max-width:1340px){html.sidel #comps{grid-template-columns:1fr!important}html.sidel .lbcol+.lbcol{border-left:0}html.sidel .lbcol+.lbcol .lbh{display:none}}
 @media (max-width:1675px){html.sidel #products td.comps{min-width:0!important}}
+.rnav .ncnt{display:none}
+html.sidel .top .rnav a{gap:10px}html.sidel .top .rnav a .ncnt{display:inline-block;margin-left:auto;flex:none;min-width:22px;padding:2px 7px;border-radius:0;background:#2a2a2a;color:#ddd;font:700 11.5px Montserrat,Arial,sans-serif;letter-spacing:0;text-align:center;line-height:16px}
+html.sidel .top .rnav a .ncnt.hot{background:var(--red);color:#fff}
+html.sidel .top .rnav a .ncnt:empty{display:none}
 html.dark.sidel .top .rnav a:hover,html.dark.sidel .top .rnav a.on{background:#1f1f1f!important}
 html{touch-action:manipulation}
 </style>
@@ -3085,7 +3089,7 @@ html{touch-action:manipulation}
     tail.hidden=!T.length;
     tail.querySelector("summary").textContent=T.length+" more out of stock, no rival has them in stock";
     tl.innerHTML=T.map(function(p){return '<div data-sku="'+e(p.sku)+'"><span>'+(p.rank?'#'+p.rank+' ':'')+e(p.name)+'</span><small>'+e(p.sku)+(p.tf_oos_since_utc?' \u00b7 since '+day(p.tf_oos_since_utc):'')+'</small></div>'}).join("");
-    sec.hidden=false; document.getElementById("navstock").hidden=false;
+    sec.hidden=false; document.getElementById("navstock").hidden=false; if(window.tfNavSet)tfNavSet("#stockw",R.length,R.length>0,"Out of stock at Toolforce, in stock at a rival");
     render();
   }
   function open(ev){if(ev.target.closest("a"))return;var r=ev.target.closest("[data-sku]");if(r&&typeof openHistory==="function")openHistory(r.dataset.sku)}
@@ -3103,5 +3107,10 @@ html{touch-action:manipulation}
 var navHome=document.createComment("rnav"),gsHome=document.createComment("gs"),bar=document.createElement("div");bar.className="sbar";nav.parentNode.insertBefore(navHome,nav);gs.parentNode.insertBefore(gsHome,gs);
 function lay(){var on=mq.matches,ae=document.activeElement;if(on&&!bar.parentNode){br.after(nav);bar.appendChild(gs);if(xl)bar.appendChild(xl);top.after(bar);document.documentElement.classList.add("sidel")}else if(!on&&bar.parentNode){navHome.after(nav);gsHome.after(gs);if(xl)top.insertBefore(xl,top.firstChild);bar.remove();document.documentElement.classList.remove("sidel")}if(ae&&ae.id==="gq")ae.focus()}
 lay();mq.addEventListener?mq.addEventListener("change",lay):mq.addListener(lay)})();</script>
+<script>/* 5 Dec: work counts beside the desktop sidebar links (hidden on phones). Price check = rivals cheaper, Stock watch = out at Toolforce but in stock at a rival, Range gaps = gaps found, Thin descriptions = tracked best sellers still thin and not ticked Done */
+(function(){function put(sel,n,hot,tip){var a=document.querySelector('.rnav a[href="'+sel+'"]');if(!a)return;var c=a.querySelector(".ncnt");if(!c){c=document.createElement("span");c.className="ncnt";a.appendChild(c)}c.textContent=n?Number(n).toLocaleString("en-IE"):"";c.classList.toggle("hot",!!hot);if(tip)c.title=tip}
+window.tfNav=function(){try{var k=document.getElementById("k-under");if(k&&/^\d+$/.test(k.textContent.trim()))put("#insights",k.textContent.trim(),true,"Products where a rival is cheaper");
+  if(typeof data!=="undefined"&&data&&data.products&&window.tfThin){var t=0;data.products.forEach(function(p){if(window.tfThin(p.sku))t++});put("#descs",t,false,"Tracked best sellers with thin copy, not marked done")}}catch(e){}};
+window.tfNavSet=put;addEventListener("tfdata",function(){setTimeout(tfNav,0)});setInterval(function(){if(document.documentElement.classList.contains("sidel"))tfNav()},4000)})();</script>
 </body>
 </html>
