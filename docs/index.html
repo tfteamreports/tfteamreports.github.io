@@ -1439,7 +1439,7 @@ function tfFresh(u){
   const dub = x => x.toLocaleDateString("en-IE",{timeZone:"Europe/Dublin"}), age = Date.now() - t;
   const hm = t.toLocaleTimeString("en-IE",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Europe/Dublin"});
   const day = dub(t) === dub(new Date()) ? "" : t.toLocaleDateString("en-IE",{weekday:"short",timeZone:"Europe/Dublin"}) + " ";
-  up.innerHTML = "Last checked <b>" + day + hm + "</b><span class=\"upx\"> · " + ago(t) + " · checks hourly</span>";
+  up.innerHTML = "Last checked <b>" + day + hm + "</b><span class=\"upx\"><i class=\"ups\"> · </i>" + ago(t) + " · checks hourly</span>";
   { const is = document.getElementById("isub"); if (is && typeof data !== "undefined" && data && data.products) is.textContent = data.products.length + " products · checked " + day + hm; }
   const stale = age > 2 * 3600e3; dot.classList.toggle("stale", stale);
   if (st) { st.hidden = true; } if (false) { st.hidden = !stale; if (stale) { const h = Math.floor(age / 3600e3), a = h < 48 ? h + "h" : Math.floor(h / 24) + " days";
@@ -3124,6 +3124,20 @@ html.sidel .top .rnav a{gap:10px}html.sidel .top .rnav a .ncnt{display:inline-bl
 html.sidel .top .rnav a .ncnt.hot{background:var(--red);color:#fff}
 html.sidel .top .rnav a .ncnt:empty{display:none}
 html.dark.sidel .top .rnav a:hover,html.dark.sidel .top .rnav a.on{background:#1f1f1f!important}
+/* 5 Dec: tidy sidebar footer - bell, initial and dark-mode on one row, "N viewing" small under them; last checked on two left-aligned lines, grey edge that turns red only when data is stale */
+html.sidel .top .tright{display:grid!important;grid-template-columns:1fr auto auto;align-items:center;column-gap:6px!important;row-gap:12px!important}
+html.sidel .top .tright .who{grid-row:1;grid-column:1;order:0;margin:0!important;flex-wrap:wrap;row-gap:6px}
+html.sidel .top .tright .who .wl{order:9;flex-basis:100%;margin:0!important;font-size:12px;color:#999}
+html.sidel .top .tright .thm{grid-row:1;grid-column:2}
+html.sidel .top .tright .bell{grid-row:1;grid-column:3}
+html.sidel .top .tright .upd{grid-row:2;grid-column:1/-1;display:block!important;text-align:left!important;border-left-color:#444!important;padding:8px 12px!important;line-height:1.5;font-size:12.5px!important;color:#bbb}
+html.sidel .top .tright .upd:has(.live.stale){border-left-color:var(--red)!important}
+html.sidel .top .tright .upd .live{display:inline-block;margin-right:6px;vertical-align:1px}
+html.sidel .top .tright .upd #upd{white-space:normal}
+html.sidel .top .tright .upd .upx{display:block!important;color:#888;font-size:12px}
+html.sidel .top .tright .upd .ups{display:none}
+.ups{font-style:normal}
+html.sidel .top .rnav a .ncnt{text-transform:none}
 html.pages main>section:not(.pgon){display:none!important}
 html.pages .top .rnav a[href="#overview"]{display:none!important}
 html.pages .top .brand{cursor:pointer}
@@ -3201,7 +3215,7 @@ var navHome=document.createComment("rnav"),gsHome=document.createComment("gs"),b
 function lay(){var on=mq.matches,ae=document.activeElement;if(on&&!bar.parentNode){br.after(nav);bar.appendChild(gs);if(xl)bar.appendChild(xl);top.after(bar);document.documentElement.classList.add("sidel")}else if(!on&&bar.parentNode){navHome.after(nav);gsHome.after(gs);if(xl)top.insertBefore(xl,top.firstChild);bar.remove();document.documentElement.classList.remove("sidel")}if(ae&&ae.id==="gq")ae.focus()}
 lay();mq.addEventListener?mq.addEventListener("change",lay):mq.addListener(lay)})();</script>
 <script>/* 5 Dec: work counts beside the desktop sidebar links (hidden on phones). Price check = rivals cheaper, Stock watch = out at Toolforce but in stock at a rival, Range gaps = gaps found, Thin descriptions = tracked best sellers still thin and not ticked Done */
-(function(){function put(sel,n,hot,tip){var a=document.querySelector('.rnav a[href="'+sel+'"]');if(!a)return;var c=a.querySelector(".ncnt");if(!c){c=document.createElement("span");c.className="ncnt";a.appendChild(c)}c.textContent=n?Number(n).toLocaleString("en-IE"):"";c.classList.toggle("hot",!!hot);if(tip)c.title=tip}
+(function(){function put(sel,n,hot,tip){var a=document.querySelector('.rnav a[href="'+sel+'"]');if(!a)return;var c=a.querySelector(".ncnt");if(!c){c=document.createElement("span");c.className="ncnt";a.appendChild(c)}var nn=Number(n);c.textContent=n?(nn>=10000?(nn/1000).toFixed(1).replace(/\.0$/,"")+"k":nn.toLocaleString("en-IE")):"";if(nn>=10000)tip=(tip?tip+": ":"")+nn.toLocaleString("en-IE");c.classList.toggle("hot",!!hot);if(tip)c.title=tip}
 window.tfNav=function(){try{var k=document.getElementById("k-under");if(k&&/^\d+$/.test(k.textContent.trim()))put("#insights",k.textContent.trim(),true,"Products where a rival is cheaper");
   if(typeof data!=="undefined"&&data&&data.products&&window.tfThin){var t=0;data.products.forEach(function(p){if(window.tfThin(p.sku))t++});put("#descs",t,false,"Tracked best sellers with thin copy, not marked done")}}catch(e){}};
 window.tfNavSet=put;addEventListener("tfdata",function(){setTimeout(tfNav,0)});setInterval(function(){if(document.documentElement.classList.contains("sidel"))tfNav()},4000)})();</script>
