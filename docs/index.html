@@ -1468,12 +1468,12 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   document.getElementById("k-under").textContent = under.length;
   document.getElementById("k-underpct").textContent = matched.length ? Math.round(under.length / matched.length * 100) + "% of matched" : "";
   const holds = P.filter(p => p.hold).length;
-  if (holds) document.getElementById("k-underpct").textContent += " · " + holds + " more where rival is out of stock";
+  if (holds) document.getElementById("k-underpct").insertAdjacentHTML("beforeend", '<span class="kx"> · ' + holds + ' more where rival is out of stock</span>'); /* .kx hidden on phones */
   document.getElementById("k-bestsub").textContent = `€5+ below every rival · ${P.length - matched.length} only at Toolforce`;
   const ug = under.filter(p => p.gap_eur > 0), avg = ug.length ? ug.reduce((a,p) => a + p.gap_eur, 0) / ug.length : 0;
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
-  document.getElementById("k-avgpct").textContent = ug.length ? `Toolforce ${avgPct.toFixed(1)}% dearer on those ${ug.length}` : "";
+  document.getElementById("k-avgpct").innerHTML = ug.length ? `<span class="kx">Toolforce </span>${avgPct.toFixed(1)}% dearer<span class="kx"> on those ${ug.length}</span>` : "";
   const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
   document.getElementById("kp-best").onclick = () => goTab("raise");
@@ -2959,6 +2959,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){#rows td[data-l="Toolforce"] .wkago{display:none}}/* phone: week-ago line hidden, Price history has it (5 Dec) */
 @media (hover:none){.cp a:hover,.thn:hover,.thmore:hover,.ppback:hover,.pprv:hover .pprvt,.gcard:not(.sel):hover .gn{text-decoration:none}}/* touch: no stuck hover underline (5 Dec) */
 .bsum .bs{display:none}@media (max-width:760px){.bsum .bl{display:none}.bsum .bs{display:inline}#products .bsum{display:block;line-height:1.5}#products .bsum .bbbar{width:48px;vertical-align:middle;margin:0 2px}}/* phone short summary (5 Dec) */
+@media (max-width:760px){.kpi .kx{display:none}} /* phone KPI small print short */
 html{touch-action:manipulation}
 </style>
 <script>
