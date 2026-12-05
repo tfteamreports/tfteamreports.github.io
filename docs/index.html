@@ -1737,14 +1737,17 @@ function rowsFor(){
     (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || UC(c.gap)))) && (!saleF || tfSaleOnly(p)));
   { const qr = document.getElementById("qres"); if (qr) { qr.hidden = !q; if (q) qr.innerHTML = `<b>${r.length}</b> result${r.length === 1 ? "" : "s"} for “${esc(q)}”${brandF ? " in " + esc(brandF) : ""} · <button type="button" id="qclr">Clear search</button>`;
     const b = document.getElementById("qclr"); if (b) b.onclick = () => { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } }; } }
-  { // one list, sorted only by the Sort dropdown (user 14:51 1 Dec; headings no longer sort, 2 Dec)
+  const srt = (() => { // one list, sorted only by the Sort dropdown (user 14:51 1 Dec; headings no longer sort, 2 Dec)
     const M = effSort();
     if (M === "rank") return r.sort((a,b) => (a.rank || 1e9) - (b.rank || 1e9) || String(a.name).localeCompare(String(b.name)));
     if (M === "price") return r.sort((a,b) => (b.price ?? -1) - (a.price ?? -1) || String(a.name).localeCompare(String(b.name)));
     if (M === "name") { const nm = p => String(p.name || "").replace(/\s+/g, " ").trim(); return r.sort((a,b) => nm(a).localeCompare(nm(b), "en-IE", {sensitivity: "base", numeric: true})); }
     const amt = p => view === "raise" ? room(p) : view === "drops" ? (RD[p.sku] || 0) : (p.undercut ? p.gap_eur : 0);
     const key = p => M === "gap" ? amt(p) : M === "new" && view === "under" ? (USINCE[p.sku] || 0) : amt(p) / Math.sqrt(p.rank || NORANK());
-    return r.sort((a,b) => (key(b) - key(a)) || (M === "new" && view === "under" ? b.gap_eur - a.gap_eur : 0) || (a.rank || 999) - (b.rank || 999)); }
+    return r.sort((a,b) => (key(b) - key(a)) || (M === "new" && view === "under" ? b.gap_eur - a.gap_eur : 0) || (a.rank || 999) - (b.rank || 999)); })();
+  /* 5 Dec: sale-only undercuts go to the bottom of Rivals cheaper whatever the sort (they vanish when the sale ends) */
+  if (view === "under" && !saleF && typeof tfSaleOnly === "function") { const tmp = srt.filter(p => !tfSaleOnly(p)); return tmp.concat(srt.filter(p => tfSaleOnly(p))); }
+  return srt;
 }
 
 let BSTAT = {};
