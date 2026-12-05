@@ -1877,7 +1877,7 @@ function render(){
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (UC(c.gap) && c.in_stock !== false ? "cheaper" : "");
       const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
       return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag" title="Out of stock at this rival">No stock</span>' : ''}${staleTag(c)}${c.was && c.in_stock !== false ? `<span class="stag" title="On sale at ${esc(c.competitor)}: was ${eur(c.was)}, now ${eur(c.price)}"><i>Was </i><s>${eur(c.was)}</s></span>` : ""}${ch}${UC(c.gap) && c.in_stock !== false ? `<small class="cpd" title="${eur(c.gap)} cheaper than Toolforce">−€${Math.round(c.gap)}</small>` : ""}<span class="pv">${eur(c.price)}</span></span></div>`;
-    }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button" title="Show all ${p.competitors.length} rivals">All ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
+    }).join("") + (p.competitors.length + (SFC ? 1 : 0) > 3 ? `<button class="cpmore mob" type="button" title="Show all ${p.competitors.length} rivals"><span class="cpmm">All ${p.competitors.length} rivals ▾</span><span class="cpmd">+${p.competitors.length + (SFC ? 1 : 0) - 3} more rival${p.competitors.length + (SFC ? 1 : 0) - 3 === 1 ? "" : "s"}</span></button>` : "") || '<span class="oos">Not found at competitors</span>';
     const sfx = sf ? ""
       : (SFX.missing || []).includes(p.sku) ? `<div class="cp sfrow">${rlogo("Screwfix", 1)}<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span></div>`
       : `<div class="cp sfrow">${rlogo("Screwfix", 1)}<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a></div>`;
@@ -3161,6 +3161,9 @@ html.dark #products .bar .lstrip .tabs{border-bottom-color:#3a3f47!important}
 .gsfx{display:none}@media print{#rows a.gsfx{display:none!important}}
 /* 5 Dec: mini sparkline removed from product cards (user: not needed; Price history opens the full chart) */
 #rows .hline .spark{display:none!important}
+/* 5 Dec: desktop cards show the 3 cheapest rivals; +N more opens the rest in place */
+.cpmore .cpmd{display:none}
+@media (min-width:761px){#rows .cplist:not(.open) .cp.m3,#rows .cplist .cpmore:not(.mob){display:none!important}#rows .cplist .cpmore.mob{display:block;grid-column:1/-1!important;justify-self:start;width:auto;padding:3px 10px!important;margin-top:6px!important}#rows .cplist.open .cpmore.mob{display:none}#rows .cplist.open .cp.xtra{display:flex}.cpmore .cpmm{display:none}.cpmore .cpmd{display:inline}}
 /* 5 Dec: slimmer Price check table header on desktop */
 @media (min-width:761px){#products thead th{padding-top:12px!important;padding-bottom:12px!important;vertical-align:middle}}
 /* 5 Dec: desktop sidebar layout - rival list only needs ~340px, so give the spare width to the product cell (shorter cards) */
