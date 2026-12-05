@@ -3159,6 +3159,10 @@ html.dark #products .bar .lstrip .tabs{border-bottom-color:#3a3f47!important}
 #rows td[data-l="Gap"] a.gsfx:hover{color:var(--red);text-decoration:underline}
 }
 .gsfx{display:none}@media print{#rows a.gsfx{display:none!important}}
+/* 5 Dec: mini sparkline removed from product cards (user: not needed; Price history opens the full chart) */
+#rows .hline .spark{display:none!important}
+/* 5 Dec: desktop sidebar layout - rival list only needs ~340px, so give the spare width to the product cell (shorter cards) */
+@media (min-width:1100px){html.sidel #products td.pname{width:44%!important;min-width:300px!important}html.sidel #products td.comps{width:auto!important;min-width:340px!important}}
 /* 5 Dec: user - no counts in the sidebar at all (kept in DOM for tab titles) */html.sidel .top .rnav a .ncnt,html.sidel .top .rnav a .ndel{display:none!important}
 .rnav .ndel{display:none}html.sidel .top .rnav a .ndel{display:inline;margin-left:auto;font:600 12px Montserrat,Arial,sans-serif;color:#888;letter-spacing:0}html.sidel .top .rnav a .ndel:empty{display:none}html.sidel .top .rnav a .ndel:not(:empty)+.ncnt{margin-left:6px}
 /* 5 Dec: sidebar polish - smooth hover, keyboard focus ring, divider above second group, active link bolder, hover nudge */
