@@ -92,6 +92,7 @@ competitors:
     base_url: https://www.caulfieldindustrial.com
     prices_include_vat: false
     request_delay: 4                  # blocks bursts (403); go slow
+    shard_rotate: true                # one shard per hourly run reads it (bot checks when all 4 hit it, 5 Dec)
 
   - name: Toolequip
     type: woo_store

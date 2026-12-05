@@ -1558,6 +1558,13 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
 
 STALE_MAX_DAYS = 7          # a carried (blocked) rival price is dropped after this long
 CARRIED: dict[str, int] = {}  # rival -> prices carried this run because its site sent a bot check
+# Shard rotation (5 Dec 2026): a rival with `shard_rotate: true` in config.yaml is read by ONE of the parallel
+# shards per hourly run (Dublin hour % N == K), so its site sees a quarter of the traffic. Caulfield Industrial
+# bot-checked GitHub's runners all day on 5 Dec when all 4 shards hit it at once. Other shards keep its last
+# price unchanged (same read time); each product is still read about every N hours.
+SHARD = (0, 1)
+ROTATED: dict[str, int] = {}  # rival -> prices kept from an earlier read because it was another shard's turn
+SKIP_TURN = object()
 
 
 # Sanity guard (3 Dec 2026): a rival price far from ours is almost always a wrong read, not a real price -
@@ -1691,6 +1698,8 @@ def check_products(products: list[dict]) -> list[dict]:
             comp, res = _look2(comp)
             return comp, res, bool(getattr(_TL, "blocked", False)), bool(getattr(_TL, "error", False))
         def _look2(comp):
+            if comp.get("shard_rotate") and SHARD[1] > 1 and dt.datetime.now(ZoneInfo("Europe/Dublin")).hour % SHARD[1] != SHARD[0]:
+                return comp, SKIP_TURN
             try:
                 if comp["type"] == "howden_search" and HOWDEN_CACHE is not None:
                     return comp, HOWDEN_CACHE.get(p["sku"])  # Howden blocks GitHub's servers: prices come from howden.json
@@ -1708,8 +1717,19 @@ def check_products(products: list[dict]) -> list[dict]:
                 return comp, None
         with ThreadPoolExecutor(max_workers=len(comps)) as pool:
             results = list(pool.map(look, comps))  # one request at a time per site, sites in parallel
-        blocked, odd, errored = [], [], []
+        blocked, odd, errored, skipped = [], [], [], []
         for comp, res, was_blocked, was_error in results:
+            if res is SKIP_TURN:
+                skipped.append(comp["name"])  # not read this run: no verdict (never a lost match)
+                oc = prev_c.get(p["sku"], {}).get(comp["name"])
+                if (oc and not is_bad(comp["name"], p["sku"], oc.get("url"))
+                        and not stale_expired(oc.get("stale_since_utc"), now_utc)
+                        and not (oc.get("carried") == "error" and not error_carry_ok(oc, oc.get("stale_since_utc"), now_utc))
+                        and not implausible(comp["name"], p["sku"], oc.get("price"), p["price"], oc.get("url"))):
+                    found.append({**oc, "gap": round(p["price"] - oc["price"], 2), "change": None,
+                                  "checked_utc": oc.get("checked_utc") or (prev_rows.get(p["sku"]) or {}).get("rivals_checked_utc") or now_s})
+                    ROTATED[comp["name"]] = ROTATED.get(comp["name"], 0) + 1
+                continue
             if (not res or not res.get("price")) and was_blocked:
                 # bot check / refusal, not "not listed": keep the last good price (and stock) for up to
                 # STALE_MAX_DAYS, marked with when it was really read. change=None: never a new price cut.
@@ -1773,6 +1793,8 @@ def check_products(products: list[dict]) -> list[dict]:
             })
         row = _row(p, found, min_gap, prev_img, now_s)
         row["_fresh"] = True
+        if skipped:
+            row["_skipped"] = skipped
         if blocked:
             row["rivals_blocked"] = blocked
         if errored:
@@ -1818,7 +1840,7 @@ def _verdict(row: dict | None, name: str) -> tuple[str, dict | None]:
     c = next((x for x in row.get("competitors") or [] if x["competitor"] == name), None)
     if c:
         return _entry_time(c, row), c
-    if name in (row.get("rivals_blocked") or []) or name in (row.get("rivals_error") or []):
+    if name in (row.get("rivals_blocked") or []) or name in (row.get("rivals_error") or []) or name in (row.get("_skipped") or []):
         return "", None  # bot check / lookup error with nothing carried: no verdict either way
     return row.get("rivals_checked_utc") or "", None
 
@@ -1952,6 +1974,7 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     for r in rows:
         r.pop("_fresh", None)
         r.pop("_now", None)
+        r.pop("_skipped", None)
     out = {
         "lost_matches": lost,
         "rival_health": health,
@@ -2180,7 +2203,11 @@ def main():
         return
     t0 = time.time()
     k, n = shard_spec(a.shard)
+    global SHARD
+    SHARD = (k, n)
     rows = check_products(collect_products(k, n))
+    if ROTATED:
+        print(f"Kept from earlier reads (another shard's turn this hour): {ROTATED}")
     if a.shard:
         part = Path(a.part or f"part-{k}.json")
         part.parent.mkdir(parents=True, exist_ok=True)
