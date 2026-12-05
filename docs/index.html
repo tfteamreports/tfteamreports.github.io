@@ -1394,7 +1394,7 @@ function spark(sku){
 }
 // BigCommerce admin edit page for a Toolforce product (id + store hash read from its image url)
 const bcEdit = p => { const m = String(p.image || "").match(/\/s-(\w+)\/.*\/products\/(\d+)\//);
-  return m ? `<a class="bced" href="https://store-${m[1]}.mybigcommerce.com/manage/products/edit/${m[2]}" target="_blank" rel="noopener" title="Open in BigCommerce admin to change the price">Edit price ↗</a>` : ""; };
+  return m ? `<a class="bced" href="https://store-${m[1]}.mybigcommerce.com/manage/products/edit/${m[2]}" target="_blank" rel="noopener" title="Open in BigCommerce admin to change the price">Edit price<span class="bcar"> ↗</span></a>` : ""; };
 // signed gap: negative/red = Toolforce dearer, positive/green = Toolforce cheaper. g = Toolforce minus rival, base = rival price
 const gpct = (g, base) => { const v = base ? Math.abs(g) / base * 100 : null; return v == null ? "" : v > 0 && v < 1 ? "<1%" : Math.round(v) + "%"; };
 const gapTxt = (g, base) => { const pc = gpct(g, base); return (g > 0 ? "−" : "+") + eur(Math.abs(g)) + (pc ? " · " + pc : ""); };
@@ -1864,7 +1864,7 @@ function render(){
       : `<div class="cp sfrow">${rlogo("Screwfix", 1)}<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a></div>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
-      : p.undercut ? `<span class="gap bad" title="Toolforce is dearer than ${esc(p.cheapest)}">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce dearer</span><span class="tomatch">Match at <b>${eur(p.cheapest_price)}</b></span>${bcEdit(p)}`
+      : p.undercut ? `<span class="gap bad" title="Toolforce is dearer than ${esc(p.cheapest)}">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce dearer</span><span class="tomatch">Match<span class="mat"> at</span> <b>${eur(p.cheapest_price)}</b></span>${bcEdit(p)}`
       : p.gap_eur < -0.005 ? `<span class="gap ok" title="Toolforce is cheaper than the cheapest in-stock rival">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce cheapest</span>`
       : `<span class="gap ok">Level</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
@@ -1918,7 +1918,7 @@ function openHistory(sku, back){
   const sg = suggP(p);
   const w = p.week_ago, wk = w && w.price != null ? (() => { const d = p.price - w.price;
     return `<div class="ppwk">Week ago (${esc(wkDay(w))}): Toolforce <b>${eur(w.price)}</b>${Math.abs(d) > 0.005 ? ` <span class="${d < 0 ? "dn" : "up"}">${d < 0 ? "▼" : "▲"} ${eur(Math.abs(d))}</span>` : " (same)"}${w.cheapest_price != null ? ` · cheapest rival <b>${eur(w.cheapest_price)}</b>` : ""}</div>`; })() : "";
-  const ed = bcEdit(p).replace('class="bced"', 'class="ppbtn ghost"').replace("Edit price ↗", "Edit price");
+  const ed = bcEdit(p).replace('class="bced"', 'class="ppbtn ghost"').replace('<span class="bcar"> ↗</span>', "");
   const diff = c => { const g = c.gap != null ? c.gap : p.price - c.price;
     return g > 0.005 ? `<span class="ppd bad">−${eur(g)} cheaper</span>` : g < -0.005 ? `<span class="ppd">+${eur(-g)} dearer</span>` : `<span class="ppd">Same price</span>`; };
   const rrow = (c, extra) => `<div class="pprr${c.in_stock === false ? " oos" : ""}"><span class="ppn">${rlogo(c.competitor)}<span>${esc(c.competitor)}${extra || ""}${extra ? "" : " " + staleTag(c)}</span></span><b class="ppp">${eur(c.price)}</b>${diff(c)}<span class="pps ${c.in_stock === true ? "in" : ""}">${c.in_stock === false ? "Out of stock" : c.in_stock == null ? "Stock unknown" : "In stock"}</span>${c.url ? `<a class="ppv" href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>` : "<span></span>"}</div>`;
@@ -2943,6 +2943,16 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 #rows td[data-l="Gap"] .bced{margin-left:auto!important}
 #rows td[data-l="Toolforce"] .sugg{margin-left:auto!important}
 }
+@media (max-width:760px){/* phone Gap strip on one line: badge, Match at, Edit price (user 5 Dec) */
+#rows td[data-l="Gap"]{gap:4px!important}
+#rows td[data-l="Gap"] .gap{font-size:13px!important;padding:3px 5px!important;flex:none}
+#rows td[data-l="Gap"] .tomatch{font-size:12px!important;white-space:nowrap;flex:none}
+#rows td[data-l="Gap"] .bced{font-size:12px!important;padding:2px 5px!important;white-space:nowrap;flex:none;letter-spacing:0!important}
+#rows td[data-l="Gap"] .bcar,#rows td[data-l="Gap"] .gap.bad+.pct{display:none}
+#rows td[data-l="Toolforce"] .sugg{white-space:nowrap}
+#gaps .rgpr{white-space:normal;overflow-wrap:anywhere}
+}
+@media (max-width:380px){#rows td[data-l] .ours{font-size:16px}#rows td[data-l="Gap"] .mat{display:none}#rows td[data-l="Gap"] .gap{font-size:12px!important}}
 html{touch-action:manipulation}
 </style>
 <script>
