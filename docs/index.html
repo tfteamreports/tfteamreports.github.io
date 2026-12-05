@@ -1747,6 +1747,8 @@ function rowsFor(){
     const key = p => M === "gap" ? amt(p) : M === "new" && view === "under" ? (USINCE[p.sku] || 0) : amt(p) / Math.sqrt(p.rank || NORANK());
     return r.sort((a,b) => (key(b) - key(a)) || (M === "new" && view === "under" ? b.gap_eur - a.gap_eur : 0) || (a.rank || 999) - (b.rank || 999)); })();
   /* 5 Dec: sale-only undercuts go to the bottom of Rivals cheaper whatever the sort (they vanish when the sale ends) */
+  /* 5 Dec: in a rival's sale view, products that rival still undercuts at its normal (was) price go first */
+  if (compSale && comp) { const st = p => { const c = p.competitors.find(c => c.competitor === comp && c.was && c.in_stock !== false); return !!c && UC(p.price - c.was); }; return srt.filter(st).concat(srt.filter(p => !st(p))); }
   if (view === "under" && !saleF && typeof tfSaleOnly === "function") { const tmp = srt.filter(p => !tfSaleOnly(p)); return tmp.concat(srt.filter(p => tfSaleOnly(p))); }
   return srt;
 }
