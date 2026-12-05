@@ -499,6 +499,7 @@ bad_matches:
   - {competitor: DW Tool Shop, sku: "MM20", url: "https://www.dwtoolshop.com/en-ie/products/sealey-mm20hv-8-function-hi-vis-digital-multimeter-with-thermocouple", why: "listing is MM20HV, the hi-vis version"}
   - {competitor: Tool Source, sku: "MM20", url: "https://www.toolsource.ie/products/sealey-mm20hv-8-function-digital-multimeter-thermocouple-hi-vis-green", why: "listing is MM20HV, the hi-vis version"}
   - {competitor: Munster Auto, sku: "48223170", url: "https://munsterauto.ie/inkzall-fine-point-red-marker-5-pack-48223170/", why: "listing says 5 pack, ours is a single marker"}
+  - {competitor: Ray Grahams, sku: "DCK853P4-GB", url: "https://www.raygrahams.com/products/148221-dewalt-dck853p4rgl-8-piece-all-brushless-18v-powertool-kit-4-x-50ah.aspx", why: "listing is DCK853P4RGL, a Ray Grahams edition with DCD996 drill + twin charger; ours has DCD796N + DCB115 (5 Dec)"}
   - {competitor: Ray Grahams, sku: "DRA25832", url: "https://www.raygrahams.com/products/3131-draper-25832-14-standard-vertex-coupling-adaptors.aspx", why: "price is the page's pack-of-5 option (single option also on the page)"}
   - {competitor: Tool Source, sku: "DCS7485T2", url: "https://www.toolsource.ie/products/dewalt-dcs7485t2-54v-xr-flexvolt-210mm-table-saw-2-x-6ah", why: "EUR 690 listing is the bare saw: title says bare tool, What's in the Box has no batteries or charger and its FAQ says no batteries (ours is the 2x6Ah kit; URL and barcode say T2)"}
 
