@@ -1905,7 +1905,7 @@ function openHistory(sku, back){
   const riv = pts.map(q => q[2]).filter(v => v != null), ours = pts.map(q => q[1]);
   const changes = ours.filter((v,i) => i && v !== ours[i - 1]).length;
   const ranks = pts.map(q => q[3]).filter(v => v != null);
-  const big = v => v == null ? "–" : "€ " + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const big = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
   const comps = (p.competitors || []).slice().sort((a,b) => a.price - b.price);
   const inst = comps.filter(c => c.in_stock !== false && c.price != null);
   const nCheaper = inst.filter(c => UC(p.price - c.price)).length;
@@ -2974,6 +2974,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){#rows .cplist>.cpmore.mob{grid-column:1/-1!important}} /* phone: rivals button full width */
 @media (max-width:760px){#products .bar .tabs:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);padding-right:18px}} /* phone: thin tab fade, badges stay solid */
 @media (max-width:760px){.rnav:not(.end) .in{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}} /* phone: thin fade on red section bar */
+@media (max-width:760px){#stockw tbody td[data-l="Rivals in stock"]{grid-column:1/-1}} /* phone: rival full width */
 html{touch-action:manipulation}
 </style>
 <script>
@@ -3009,7 +3010,7 @@ html{touch-action:manipulation}
     var rk=function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))};
     R=oos.filter(function(p){return live(p).length}).sort(function(a,b){return rk(a,b)||(live(b).length-live(a).length)||String(a.name).localeCompare(String(b.name))});
     var T=oos.filter(function(p){return !live(p).length}).sort(rk);
-    sub.textContent=oos.length+" best seller"+(oos.length===1?"":"s")+" out of stock at Toolforce, "+R.length+" of them in stock at a rival \u00b7 of "+P.length+" tracked \u00b7 best sellers first \u00b7 click a row for its prices";
+    sub.textContent=oos.length+" best seller"+(oos.length===1?"":"s")+" out of stock at Toolforce, "+R.length+" of them in stock at a rival \u00b7 of "+P.length+" tracked \u00b7 best sellers first \u00b7 "+(matchMedia("(hover:none)").matches?"tap":"click")+" a row for its prices";
     tail.hidden=!T.length;
     tail.querySelector("summary").textContent=T.length+" more out of stock, no rival has them in stock";
     tl.innerHTML=T.map(function(p){return '<div data-sku="'+e(p.sku)+'"><span>'+(p.rank?'#'+p.rank+' ':'')+e(p.name)+'</span><small>'+e(p.sku)+(p.tf_oos_since_utc?' \u00b7 since '+day(p.tf_oos_since_utc):'')+'</small></div>'}).join("");
