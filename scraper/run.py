@@ -850,11 +850,20 @@ def pick_variant(product: dict, variants: list[dict]):
     return None
 
 
+def with_was(res: dict, was: float | None) -> dict:
+    """Add the rival's own crossed-out 'was' price (inc VAT) when its page shows one above the
+    current price (5 Dec 2026): tells a temporary sale from a standing price. RRP/list prices are not used."""
+    if was and res.get("price") and res["price"] + 0.5 < was < res["price"] * 3:  # >€0.50 off, as UC()
+        res["was"] = round(was, 2)
+    return res
+
+
 def shopify_variants(base: str, handle: str) -> list[dict]:
     """All options of a Shopify product from /products/HANDLE.js (prices in cents)."""
     d = get(f"{base}/products/{handle}.js").json()
     return [{"title": v.get("title") or "", "sku": v.get("sku") or "", "codes": [v.get("barcode") or ""],
-             "price": (v.get("price") or 0) / 100, "available": v.get("available")}
+             "price": (v.get("price") or 0) / 100, "available": v.get("available"),
+             "was": (v.get("compare_at_price") or 0) / 100}
             for v in d.get("variants") or []]
 
 
@@ -871,6 +880,7 @@ def shopify_suggest(comp: dict, product: dict):
         for it in items:
             if matches(product, it.get("title", ""), it.get("handle", "").replace("-", " ")):
                 price, title, stock = money(it.get("price")), it.get("title"), bool(it.get("available", True))
+                was = money(it.get("compare_at_price_max")) if money(it.get("compare_at_price_min")) == money(it.get("compare_at_price_max")) else None
                 if money(it.get("price_min")) != money(it.get("price_max")) and it.get("handle"):
                     # options at different prices: suggest.json's price is the first/cheapest option
                     try:
@@ -881,14 +891,14 @@ def shopify_suggest(comp: dict, product: dict):
                     if v is None:  # skip the price rather than guess (and don't fall through to a lesser match)
                         print(f"  {comp['name']}: {it['handle']} has options at different prices, none clearly ours: skipped")
                         return None
-                    price, title = v["price"], f"{title} ({v['title']})"
+                    price, title, was = v["price"], f"{title} ({v['title']})", v.get("was")
                     stock = bool(v.get("available", True))
-                return {
+                return with_was({
                     "price": inc_vat(price, comp["prices_include_vat"]),
                     "url": urljoin(base, it.get("url", "").split("?")[0]),
                     "title": title,
                     "in_stock": stock,
-                }
+                }, inc_vat(was, comp["prices_include_vat"]) if was else None)
     return None
 
 
@@ -911,6 +921,11 @@ def bigcommerce_search(comp: dict, product: dict):
             if not matches(product, title, text[:200]):
                 continue
             m = re.search(r"€\s*([\d,]+\.\d{2})\s*\(Inc\.?\s*VAT\)", text, re.I)
+            nw = card.select_one("[data-product-non-sale-price-with-tax]")
+            was = money(nw.get_text()) if nw else None
+            if not was:
+                nx = card.select_one("[data-product-non-sale-price-without-tax]")
+                was = inc_vat(money(nx.get_text()) if nx else None, False)
             if m:
                 price = float(m.group(1).replace(",", ""))
             else:
@@ -919,12 +934,12 @@ def bigcommerce_search(comp: dict, product: dict):
                                 comp["prices_include_vat"])
             if price is None:
                 continue
-            return {
+            return with_was({
                 "price": price,
                 "url": t["href"].split("?")[0],
                 "title": title,
                 "in_stock": "out of stock" not in text.lower(),
-            }
+            }, was)
     return None
 
 
@@ -1018,6 +1033,16 @@ def _mz_price(block, default_inc: bool):
     return inc_vat(price, inc)
 
 
+def _mz_was(block, default_inc: bool):
+    """The crossed-out price (.mz_prevPrice) in a Powertool/Toolfix price block, same VAT tag."""
+    prev = block.select_one(".mz_prevPrice") if block else None
+    was = money(prev.get_text(" ", strip=True)) if prev else None
+    if not was:
+        return None
+    tag = block.select_one(".mz_taxTag")
+    return inc_vat(was, default_inc if not tag else "inc" in tag.get_text().lower())
+
+
 def powertool_search(comp: dict, product: dict):
     """powertool.ie (custom platform). An exact code jumps straight to the
     product page; otherwise a results list. Prices shown ex VAT."""
@@ -1045,8 +1070,9 @@ def powertool_search(comp: dict, product: dict):
                 canon = soup.select_one('link[rel="canonical"]')
                 av = soup.select_one('meta[itemprop="availability"]')
                 stock = None if not av else "instock" in av.get("content", "").lower()
-                return {"price": _mz_price(det, comp["prices_include_vat"]),
-                        "url": canon["href"] if canon else r.url, "title": title, "in_stock": stock}
+                return with_was({"price": _mz_price(det, comp["prices_include_vat"]),
+                        "url": canon["href"] if canon else r.url, "title": title, "in_stock": stock},
+                        _mz_was(det, comp["prices_include_vat"]))
             continue
         for h3 in soup.select(".mz_list_priInfo h3")[:15]:
             a = h3.find("a")
@@ -1059,8 +1085,9 @@ def powertool_search(comp: dict, product: dict):
             price = _mz_price(h4, comp["prices_include_vat"]) if h4 else None
             if price is None:
                 continue
-            return {"price": price,
-                    "url": urljoin(base, a["href"].split("?")[0]), "title": title, "in_stock": None}
+            return with_was({"price": price,
+                    "url": urljoin(base, a["href"].split("?")[0]), "title": title, "in_stock": None},
+                    _mz_was(h4, comp["prices_include_vat"]))
     return None
 
 
@@ -1126,12 +1153,16 @@ def woo_store(comp: dict, product: dict):
                 continue
             if not val:
                 continue
-            return {
+            try:
+                reg = int(pr.get("regular_price")) / 10 ** int(pr.get("currency_minor_unit", 2)) if it.get("on_sale") else None
+            except (TypeError, ValueError):
+                reg = None
+            return with_was({
                 "price": inc_vat(val, comp["prices_include_vat"]),
                 "url": it.get("permalink"),
                 "title": title.strip(),
                 "in_stock": it.get("is_in_stock"),
-            }
+            }, inc_vat(reg, comp["prices_include_vat"]) if reg else None)
     return None
 
 
