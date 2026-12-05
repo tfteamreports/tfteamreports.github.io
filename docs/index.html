@@ -1857,6 +1857,9 @@ function render(){
         else { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } } }); } }
   const lk = [view, brandF, typeF, setF, comp, (document.getElementById("q") || {}).value || ""].join("|"); if (lk !== LKEY) { LKEY = lk; LIM = (matchMedia("(max-width:760px)").matches ? 10 : 20); }
   const lm = document.getElementById("lmore"); if (lm) { const left = rows.length - LIM; lm.hidden = left <= 0; lm.textContent = `Show ${Math.min(left, 20)} more (${rows.length} in all)`; }
+  /* 5 Dec: likely wrong match = in stock, 35%+ under Toolforce and 30%+ under every other rival (or under half Toolforce's price when it's the only rival) */
+  const oddMatch = (p, c) => { if (c.in_stock === false || !(c.price < p.price * 0.65)) return false;
+    const o = p.competitors.filter(x => x.competitor !== c.competitor).map(x => x.price); return o.length ? c.price <= 0.7 * Math.min(...o) : c.price < 0.5 * p.price; };
   document.getElementById("rows").innerHTML = rows.slice(0, LIM).map(p => {
     const sf = SFX.items && SFX.items[p.sku];
     const SFC = sf ? {competitor: "Screwfix", price: sf.price, url: sf.url, _sf: 1, gap: p.price - sf.price} : null;
@@ -1865,7 +1868,7 @@ function render(){
       const ch = c.change ? (c.change < 0 ? `<span class="dn"> ▼${eur(-c.change)}</span>` : `<span class="up"> ▲${eur(c.change)}</span>`) : "";
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (UC(c.gap) && c.in_stock !== false ? "cheaper" : "");
       const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
-      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag" title="Out of stock at this rival">No stock</span>' : ''}${staleTag(c)}${ch}${UC(c.gap) && c.in_stock !== false ? `<small class="cpd" title="${eur(c.gap)} cheaper than Toolforce">−€${Math.round(c.gap)}</small>` : ""}<span class="pv">${eur(c.price)}</span></span></div>`;
+      return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag" title="Out of stock at this rival">No stock</span>' : ''}${oddMatch(p, c) ? '<span class="otag ochk" title="35%+ below Toolforce and far below every other rival: may be a different version (bare tool vs kit, pack size). Worth a look before reacting.">Check match</span>' : ''}${staleTag(c)}${ch}${UC(c.gap) && c.in_stock !== false ? `<small class="cpd" title="${eur(c.gap)} cheaper than Toolforce">−€${Math.round(c.gap)}</small>` : ""}<span class="pv">${eur(c.price)}</span></span></div>`;
     }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button" title="Show all ${p.competitors.length} rivals">All ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
     const sfx = sf ? ""
       : (SFX.missing || []).includes(p.sku) ? `<div class="cp sfrow">${rlogo("Screwfix", 1)}<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span></div>`
