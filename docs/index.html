@@ -2031,7 +2031,7 @@ document.getElementById("tophl").after(document.getElementById("products"));
 document.querySelector("#products .tabsrt").replaceWith(document.getElementById("usortw"));
 const navA = [...document.querySelectorAll(".snav a:not([hidden])")];
 const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
-addEventListener("scroll", () => { let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
+addEventListener("scroll", () => { if (document.documentElement.classList.contains("pages")) return; let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
   navA.forEach((a, i) => a.classList.toggle("on", i === k)); }, {passive: true});
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
   view = b.dataset.v; if (b.dataset.v) markSeen(b.dataset.v); document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
@@ -2269,7 +2269,7 @@ function start(){
   const name = localStorage.getItem("tfName"); if (!name || started) return; started = true;
   const sid = sessionStorage.getItem("tfSid") || (Math.random().toString(36).slice(2) + Date.now().toString(36)); sessionStorage.setItem("tfSid", sid);
   const SECS = [["overview","Overview"],["insights","Price check"],["rivals","Rivals"],["gaps","Range gaps"],["descs","Thin descriptions"],["trends","Trends"],["products","Products"]];
-  const where = () => { let w = "Overview"; const y = innerHeight * 0.35; SECS.forEach(([id, l]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) w = l; }); return w; };
+  const where = () => { const pn = window.tfPageName && window.tfPageName(); if (pn && SECS.some(x => x[1] === pn)) return pn; let w = "Overview"; const y = innerHeight * 0.35; SECS.forEach(([id, l]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) w = l; }); return w; };
   let lastW = where();
   const beat = a => { const body = JSON.stringify({n: name, s: sid, a, w: lastW}); try { if (a === "off" && navigator.sendBeacon) navigator.sendBeacon(TOPIC, body); else fetch(TOPIC, {method: "POST", body, keepalive: true}).catch(() => {}); } catch(e){} };
   const draw = () => {
@@ -3050,6 +3050,10 @@ html.sidel .top .rnav a{gap:10px}html.sidel .top .rnav a .ncnt{display:inline-bl
 html.sidel .top .rnav a .ncnt.hot{background:var(--red);color:#fff}
 html.sidel .top .rnav a .ncnt:empty{display:none}
 html.dark.sidel .top .rnav a:hover,html.dark.sidel .top .rnav a.on{background:#1f1f1f!important}
+html.pages main>section:not(.pgon){display:none!important}
+html.pages .top .rnav a[href="#overview"]{display:none!important}
+html.pages .top .brand{cursor:pointer}
+html.pages main{min-height:calc(100vh - 220px)}
 html{touch-action:manipulation}
 </style>
 <script>
@@ -3112,5 +3116,26 @@ lay();mq.addEventListener?mq.addEventListener("change",lay):mq.addListener(lay)}
 window.tfNav=function(){try{var k=document.getElementById("k-under");if(k&&/^\d+$/.test(k.textContent.trim()))put("#insights",k.textContent.trim(),true,"Products where a rival is cheaper");
   if(typeof data!=="undefined"&&data&&data.products&&window.tfThin){var t=0;data.products.forEach(function(p){if(window.tfThin(p.sku))t++});put("#descs",t,false,"Tracked best sellers with thin copy, not marked done")}}catch(e){}};
 window.tfNavSet=put;addEventListener("tfdata",function(){setTimeout(tfNav,0)});setInterval(function(){if(document.documentElement.classList.contains("sidel"))tfNav()},4000)})();</script>
+<script>/* 5 Dec: desktop pages. With the sidebar (>=1100px), each link shows only its own section; Price check carries the KPI cards. Phones keep one long page. Anything that scrolls to a section (KPI cards, bell, shortcuts, Thin copy tags) switches to that section's page first */
+(function(){var H=document.documentElement,mq=matchMedia("(min-width:1100px) and (hover:hover)"),PG={insights:["overview","insights"],rivals:["rivals"],stockw:["stockw"],gaps:["gaps"],descs:["descs"],trends:["trends"]},cur=null;
+function top0(){try{scrollTo({top:0,left:0,behavior:"instant"})}catch(e){scrollTo(0,0)}}
+function pageOf(sec){for(var k in PG)if(PG[k].indexOf(sec.id)>=0)return k;return null}
+function mark(){document.querySelectorAll(".rnav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)})}
+function show(k,push){if(!PG[k])k="insights";var ch=k!==cur;cur=k;document.querySelectorAll("main>section").forEach(function(s){s.classList.toggle("pgon",PG[k].indexOf(s.id)>=0)});mark();try{sessionStorage.setItem("tfPage",k)}catch(e){}
+  if(push&&ch&&H.classList.contains("pages"))try{history.pushState({tfp:k},"",location.pathname+location.search+"#"+k)}catch(e){}
+  if(ch)dispatchEvent(new Event("resize"));return ch}
+window.tfPage=function(k){show(k,true);top0()};
+window.tfPageName=function(){if(!H.classList.contains("pages")||!cur)return"";var a=document.querySelector('.rnav a[href="#'+cur+'"]');return a?a.firstChild.textContent.trim():""};
+var siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){if(H.classList.contains("pages")&&this.closest){var s=this.closest("main>section"),k=s&&pageOf(s);if(k&&k!==cur){show(k,true);if(this===s){top0();return}return siv.call(this,o&&typeof o==="object"?Object.assign({},o,{behavior:"auto"}):o)}}return siv.call(this,o)};
+document.addEventListener("click",function(e){if(!H.classList.contains("pages"))return;var a=e.target.closest&&e.target.closest(".rnav a[href^='#']");if(a){var k=a.getAttribute("href").slice(1);if(PG[k]){e.preventDefault();e.stopImmediatePropagation();show(k,true);top0()}return}
+  if(e.target.closest&&e.target.closest(".top .brand")){show("insights",true);top0()}},true);
+addEventListener("popstate",function(e){if(!H.classList.contains("pages"))return;var k=(e.state&&e.state.tfp)||location.hash.slice(1)||"insights";show(PG[k]?k:"insights",false);top0()});
+function lay(){if(mq.matches){if(!H.classList.contains("pages")){var k=null;try{k=sessionStorage.getItem("tfPage")}catch(e){}H.classList.add("pages");cur=null;show(PG[k]?k:"insights",false);try{history.replaceState({tfp:cur},"",location.pathname+location.search)}catch(e){}}}
+  else if(H.classList.contains("pages")){H.classList.remove("pages");if(location.hash)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}document.querySelectorAll("main>section.pgon").forEach(function(s){s.classList.remove("pgon")})}}
+lay();mq.addEventListener?mq.addEventListener("change",lay):mq.addListener(lay);
+/* a restored page whose section never fills (e.g. Stock watch with nothing to show) falls back to Price check */
+setTimeout(function(){var s=cur&&document.getElementById(cur);if(H.classList.contains("pages")&&s&&s.hidden)show("insights",false)},15000);
+new MutationObserver(function(){var s=cur&&document.getElementById(cur);if(H.classList.contains("pages")&&s&&s.hidden&&document.readyState==="complete"&&performance.now()>15000)show("insights",false)}).observe(document.querySelector("main"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
+})();</script>
 </body>
 </html>
