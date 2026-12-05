@@ -2462,6 +2462,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
 (function(){
   var sec=document.getElementById("gaps"); if(!sec||!window.tfGet) return;
   var body=document.getElementById("gaprows"), sel=document.getElementById("gapbrand"), more=document.getElementById("gapmore"), sub=document.getElementById("gapsub");
+  body.addEventListener("click",function(e){var m=e.target.closest(".rgm");if(m){m.closest("td").classList.add("rgopen")}});
   var D=null, LIM=(matchMedia("(max-width:760px)").matches?10:20);
   function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function eur(v){return "\u20ac"+Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -2471,7 +2472,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
     var R=rows(), shown=R.slice(0,LIM);
     body.innerHTML=shown.length?shown.map(function(i){
       var cheap=i.rivals.filter(function(r){return r.in_stock!==false}); cheap=(cheap.length?cheap:i.rivals)[0];
-      var names=i.rivals.map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" title="'+esc(r.name)+': '+eur(r.price)+(r.in_stock===false?' (out of stock)':'')+'">'+esc(r.name)+'</a>'+(r.in_stock===false?' <span class="rgo">(out of stock)</span>':'')}).join(", ");
+      var names=i.rivals.map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" title="'+esc(r.name)+': '+eur(r.price)+(r.in_stock===false?' (out of stock)':'')+'">'+esc(r.name)+'</a>'+(r.in_stock===false?' <span class="rgo">(out of stock)</span>':'')}).map(function(h,k){return '<span class="rgi'+(k>=4?' rgx':'')+'">'+(k?', ':'')+h+'</span>'}).join("")+(i.rivals.length>4?' <button type="button" class="rgm">+'+(i.rivals.length-4)+' more</button>':'');
       return '<tr><td data-l="Product"><div class="rgp">'+(i.image?'<img class="thumb" loading="lazy" src="'+esc((window.imgSz||String)(i.image,320))+'" alt="" onerror="this.remove()">':'')+'<div><span class="rgt">'+esc(i.title)+'</span><span class="rgc">'+esc(i.code)+(i.volt110?'<span class="rgv">110V</span>':'')+'</span>'+(i.tf_pack?'<span class="rgc rgk">Toolforce sells a different pack: '+esc(i.tf_pack.join(", "))+'</span>':'')+'</div></div></td>'+
         '<td data-l="Brand">'+esc(i.brand)+'</td>'+
         '<td data-l="Rivals" class="rgn"><b>'+i.rival_count+'</b>'+names+'</td>'+
@@ -2975,6 +2976,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){#products .bar .tabs:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);padding-right:18px}} /* phone: thin tab fade, badges stay solid */
 @media (max-width:760px){.rnav:not(.end) .in{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}} /* phone: thin fade on red section bar */
 @media (max-width:760px){#stockw tbody td[data-l="Rivals in stock"]{grid-column:1/-1}} /* phone: rival full width */
+#gaps .rgm{display:none}@media (max-width:760px){#gaps tbody td[data-l="Brand"]{display:none!important}#gaps tbody td[data-l="Cheapest"]{grid-column:1/-1}#gaps .rgpr small{display:inline;margin:0 0 0 6px}#gaps .rgn a{border-bottom-color:#bbb}html.dark #gaps .rgn a{border-bottom-color:#666}#gaps .rgn:not(.rgopen) .rgx{display:none}#gaps .rgn:not(.rgopen) .rgm{display:inline-block}#gaps .rgm{border:1px solid var(--line);background:none;color:var(--ink);font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;padding:3px 8px;margin-left:6px;cursor:pointer;border-radius:0}} /* phone Range gaps: 4 rivals + more, no Brand, grey underline */
 html{touch-action:manipulation}
 </style>
 <script>
