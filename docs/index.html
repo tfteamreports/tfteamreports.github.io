@@ -1238,7 +1238,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   </section>
   <section class="sec" id="descs" hidden>
     <div class="sech"><h2>Thin descriptions</h2><p id="descsub"></p></div>
-    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><select id="desctype" class="rgsel" aria-label="Product type" hidden><option value="">All types</option></select><select id="descissue" class="rgsel" aria-label="Problem"><option value="">All problems</option><option value="thin">Thin (&lt;50 words)</option><option value="missing">Missing</option><option value="same_as_title">Same as title</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl dsun" id="descundo" hidden title="Reverse the last Done tick">Undo</button><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
+    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><select id="desctype" class="rgsel" aria-label="Product type" hidden><option value="">All types</option></select><select id="descissue" class="rgsel" aria-label="Problem"><option value="">All problems</option><option value="thin">Thin (&lt;50 words)</option><option value="missing">Missing</option><option value="same_as_title">Same as title</option><option value="rivalmore">Rivals have more copy</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl dsun" id="descundo" hidden title="Reverse the last Done tick">Undo</button><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
     <div class="card rgcard">
       <table>
         <thead><tr><th>Product</th><th>SKU</th><th>Brand</th><th class="num">Words</th><th>Issue</th><th class="dsdh">Done</th></tr></thead>
@@ -2739,8 +2739,11 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   function tyOf(i){try{return (typeof TYPES!=="undefined"&&i.sku&&TYPES[i.sku])||""}catch(e){return ""}} /* Type (user 4 Dec): same types as Price check, data/types.json */
   function fillTypes(){if(!D||tsel.options.length>1)return;var c={};D.items.forEach(function(i){var t=tyOf(i);if(t)c[t]=(c[t]||0)+1});var k=Object.keys(c);if(!k.length)return;
     k.sort(function(a,b){return (a==="Other")-(b==="Other")||a.localeCompare(b)}).forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t+" ("+c[t]+")";tsel.appendChild(o)});tsel.hidden=false}
-  function brandRows(){var b=sel.value,q=isel.value,ty=tsel.value;return D.items.filter(function(i){return (!b||(i.brand||"No brand")===b)&&(!q||i.issue===q)&&(!ty||tyOf(i)===ty)})} /* brand + problem filters (list, subtitle and CSV) */
-  var ISL={thin:"thin",missing:"missing",same_as_title:"same as title"};
+  function brandRows(){var b=sel.value,q=isel.value,ty=tsel.value;return D.items.filter(function(i){return (!b||(i.brand||"No brand")===b)&&(!q||(q==="rivalmore"?rGap(i)>0:i.issue===q))&&(!ty||tyOf(i)===ty)})} /* brand + problem filters (list, subtitle and CSV) */
+  var ISL={thin:"thin",missing:"missing",same_as_title:"same as title",rivalmore:"rival-longer"};
+  function rTop(i){var rs=D&&D.rival_copy&&D.rival_copy[(i.sku||"").toUpperCase()];return rs&&rs.length?rs[0]:null}
+  function rGap(i){var r=rTop(i);return r?r.w-i.words:0} /* words the longest rival description has over Toolforce */
+  function rTag(i){var g=rGap(i),r=rTop(i);return g>0?'<span class="dsrg" title="'+esc(r.c)+' has '+r.w+' words of description, Toolforce '+i.words+'">Rival +'+g+' words</span>':""}
   /* Rivals cheaper (user 4 Dec): price check data (latest.json) where a rival undercuts Toolforce on the same SKU, same UC() rule as Price check */
   var UCM={};
   function buildUC(){UCM={};try{(typeof data!=="undefined"&&data&&data.products||[]).forEach(function(p){if(p.undercut&&p.sku&&window.UC&&UC(p.gap_eur))UCM[String(p.sku).toUpperCase()]=p})}catch(e){}}
@@ -2765,7 +2768,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
       '<div class="dsmeta"><span><b>'+f(i.words)+'</b> word'+(i.words===1?'':'s')+' of own copy'+(i.raw_words!=null&&i.raw_words!==i.words?' \u00b7 '+f(i.raw_words)+' with the standard text':'')+'</span>'+
       '<a class="dslv" href="'+esc(i.url)+'" target="_blank" rel="noopener">View live page \u2197</a>'+editLink(i,'Edit in BigCommerce \u2197')+'</div>'+rivalCopy(i)+'</div></td></tr>';
   }
-  function rows(){var B=brandRows(),a=[],d=[];B.forEach(function(i){(isDone(i)?d:a).push(i)});return hide.checked?a:a.concat(d)} /* done rows go to the bottom */
+  function rows(){var B=brandRows(),a=[],d=[];if(isel.value==="rivalmore")B=B.slice().sort(function(x,y){return rGap(y)-rGap(x)});B.forEach(function(i){(isDone(i)?d:a).push(i)});return hide.checked?a:a.concat(d)} /* done rows go to the bottom */
   function setSub(){
     var B=brandRows(), n=B.filter(isDone).length, f=function(x){return Number(x||0).toLocaleString("en-IE")};
     var R=B.filter(function(i){return i.rank!=null}), nr=R.filter(isDone).length, U=B.filter(function(i){return ucOf(i)}), nu=U.filter(isDone).length;
@@ -2780,7 +2783,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
       var ex=i.issue!=="missing"&&i.excerpt?'<span class="dsx">\u201c'+esc(i.excerpt.length>110?i.excerpt.slice(0,110)+"\u2026":i.excerpt)+'\u201d</span>':"";
       var dn=isDone(i), k=esc(key(i));
       var op=OPEN===key(i);
-      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product"><span class="dscv" aria-hidden="true">\u25be</span>'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+ucTag(i)+(!dn&&STILL[key(i)]?'<span class="dsuc" title="You ticked this as done, but the weekly check still finds under 50 words of copy">Still thin after recheck</span>':'')+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'</td>'+
+      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product"><span class="dscv" aria-hidden="true">\u25be</span>'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+ucTag(i)+rTag(i)+(!dn&&STILL[key(i)]?'<span class="dsuc" title="You ticked this as done, but the weekly check still finds under 50 words of copy">Still thin after recheck</span>':'')+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'</td>'+
         '<td data-l="SKU" class="dsk">'+esc(i.sku||"\u2013")+'</td>'+
         '<td data-l="Brand">'+esc(i.brand||"\u2013")+'</td>'+
         '<td data-l="Words" class="num">'+i.words+'</td>'+
@@ -2988,6 +2991,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 #gaps .rgm{display:none}@media (max-width:760px){#gaps tbody td[data-l="Brand"]{display:none!important}#gaps tbody td[data-l="Cheapest"]{grid-column:1/-1}#gaps .rgpr small{display:inline;margin:0 0 0 6px}#gaps .rgn a{border-bottom-color:#bbb}html.dark #gaps .rgn a{border-bottom-color:#666}#gaps .rgn:not(.rgopen) .rgx{display:none}#gaps .rgn:not(.rgopen) .rgm{display:inline-block}#gaps .rgm{border:1px solid var(--line);background:none;color:var(--ink);font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;padding:3px 8px;margin-left:6px;cursor:pointer;border-radius:0}} /* phone Range gaps: 4 rivals + more, no Brand, grey underline */
 .dss{display:none}@media (max-width:760px){#descs .dsl{display:none}#descs .dss{display:inline}#descs tbody tr.dsrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}#descs tbody tr.dsrow>td[data-l="Brand"]{display:none!important}#descs tbody tr.dsrow.open .dsx,#descs tbody tr.dsrow.open td[data-l="Product"] .dsed{display:none!important}} /* phone Thin descriptions: short heading, one meta row, no duplicates when open */
 #descs .dsrc{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e3e3e3)}#descs .dsrc h4{margin:0 0 6px}#descs .dsrc ol{list-style:none;margin:0;padding:0;max-width:420px}#descs .dsrc li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #ddd;font-size:13px}#descs .dsrc li.tf{font-weight:700}#descs .dsrc .rcn{color:var(--ink);text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}#descs .dsrc li.tf .rcn{text-decoration:none}#descs .dsrc .rcw{color:var(--mut);white-space:nowrap}#descs .dsrc .rcw b{color:var(--ink)}#descs .dsrc .rcs{margin:8px 0 0;font-size:13px;color:var(--mut)}html.dark #descs .dsrc{border-top-color:#333}html.dark #descs .dsrc li{border-bottom-color:#333}html.dark #descs .dsrc .rcn,html.dark #descs .dsrc .rcw b{color:#ececec}html.dark #descs .dsrc .rcn{text-decoration-color:#666}
+#descs .dsrg{display:block;font:700 12px Montserrat,sans-serif;color:var(--mut);margin-top:3px;text-transform:uppercase;letter-spacing:.03em}
 html{touch-action:manipulation}
 </style>
 <script>
