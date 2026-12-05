@@ -431,6 +431,7 @@ def main():
         "counts": counts,
         "ranked_thin": sum(i["rank"] is not None for i in items),
         "items": items,
+        "rival_copy": prev.get("rival_copy", {}), "rival_copy_utc": prev.get("rival_copy_utc"),   # refreshed by rivalcopy.py
         # compact cache so the page fallback can work in batches across runs
         "cache": [] if (source == "graphql" and next_cursor is None) else [{"id": c.get("id"), "name": c["name"], "sku": c["sku"], "brand": c["brand"],
                    "price": c["price"], "url": c["url"],
