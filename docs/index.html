@@ -1311,6 +1311,8 @@ const wkDay = w => { const d = w && w.date && new Date(w.date + "T12:00:00Z"); r
 // rivals cheaper than Toolforce but sold out: Toolforce can hold its price there
 /* one rule everywhere: rival counts as cheaper when more than €0.50 cheaper, compared in whole cents */
 window.UC = d => d != null && Math.round(d * 100) > 50;
+/* sale-only undercut (5 Dec): every in-stock rival cheaper than Toolforce is on sale and would not be cheaper at its was price. Display/filter only */
+window.tfSaleOnly = p => { if (!p || !p.undercut) return false; const ch = p.competitors.filter(c => c.in_stock !== false && UC(p.price - c.price)); return ch.length > 0 && ch.every(c => c.was && !UC(p.price - c.was)); };
 const soldTxt = p => { const o = (p.competitors || []).filter(c => c.in_stock === false && c.price != null && UC(p.price - c.price) && (p.cheapest_price == null || c.price < p.cheapest_price));
   if (!o.length) return ""; o.sort((a, b) => a.price - b.price);
   return `<span class="sold" title="${esc(o.map(c => c.competitor + " " + eur(c.price)).join(" · "))}">Sold out at ${esc(o[0].competitor)} (${eur(o[0].price)})${o.length > 1 ? ` +${o.length - 1} more` : ""}</span>`; };
@@ -1402,7 +1404,7 @@ const gapTxt = (g, base) => { const pc = gpct(g, base); return (g > 0 ? "−" : 
 const imgSz = (u, n) => String(u || "").replace(/\/stencil\/\d+x\d+\//, "/stencil/" + n + "x" + n + "/");
 window.imgSz = imgSz;
 const thumb = p => p.image ? `<img class="thumb" src="${esc(imgSz(p.image, 160))}" srcset="${esc(imgSz(p.image, 320))} 2x" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="thumb"></span>`;
-let typeF = "", TYPES = {}, brandF = "", setF = "", data, view = "under", comp = "", USINCE = {};
+let typeF = "", TYPES = {}, brandF = "", setF = "", data, view = "under", comp = "", USINCE = {}, saleF = false;
 // remember tab and brand across reloads, this browser only (user 4 Dec)
 try { const sv = JSON.parse(localStorage.getItem("tfListState") || "{}"); if (["all", "under", "drops", "raise", "only"].includes(sv.v)) view = sv.v; if (typeof sv.b === "string") brandF = sv.b; if (typeof sv.t === "string") typeF = sv.t; } catch(e) {}
 // app icon long-press shortcut (manifest): ?go=under opens the Rivals cheaper tab (4 Dec)
@@ -1471,14 +1473,15 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   const holds = P.filter(p => p.hold).length;
   if (holds) document.getElementById("k-underpct").insertAdjacentHTML("beforeend", '<span class="kx"> · ' + holds + ' more where rival is out of stock</span>'); /* .kx hidden on phones */
   /* temporary undercuts (5 Dec): every in-stock rival cheaper than Toolforce is on sale and would not be cheaper at its was price. Display only: counts unchanged */
-  const saleOnly = under.filter(p => { const ch = p.competitors.filter(c => c.in_stock !== false && UC(p.price - c.price)); return ch.length && ch.every(c => c.was && !UC(p.price - c.was)); }).length;
-  if (saleOnly) document.getElementById("k-underpct").insertAdjacentHTML("beforeend", `<span class="ksale" title="${saleOnly} of these are cheaper only because of a rival sale: at the rival's was price Toolforce would not be dearer"> · ${saleOnly} only on sale</span>`);
+  const saleOnly = under.filter(tfSaleOnly).length;
+  if (saleOnly) { document.getElementById("k-underpct").insertAdjacentHTML("beforeend", `<span class="ksale"> · <u title="Show the ${saleOnly} that are cheaper only because of a rival sale (at the rival's was price Toolforce would not be dearer)">${saleOnly} only on sale</u></span>`);
+    document.querySelector("#k-underpct .ksale u").addEventListener("click", e => { e.stopPropagation(); goTab("under"); saleF = true; render(); }); }
   document.getElementById("k-bestsub").textContent = `€5+ below every rival · ${P.length - matched.length} only at Toolforce`;
   const ug = under.filter(p => p.gap_eur > 0), avg = ug.length ? ug.reduce((a,p) => a + p.gap_eur, 0) / ug.length : 0;
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   document.getElementById("k-avgpct").innerHTML = ug.length ? `<span class="kx">Toolforce </span>${avgPct.toFixed(1)}% dearer<span class="kx"> on those ${ug.length}</span>` : "";
-  const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
+  const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; saleF = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
   document.getElementById("kp-under").onclick = () => goTab("under");
   document.getElementById("kp-best").onclick = () => goTab("raise");
   document.getElementById("kp-avg").onclick = () => goTab("under");
@@ -1720,7 +1723,7 @@ function rowsFor(){
     (!q || q.split(/\s+/).filter(Boolean).every(w => [p.name, p.sku, p.brand, ...p.competitors.map(c => c.competitor)].join(" ").toLowerCase().includes(w)) ||
       (q.replace(/[^a-z0-9]/g, "").length >= 3 && String(p.sku).toLowerCase().replace(/[^a-z0-9]/g, "").includes(q.replace(/[^a-z0-9]/g, "")))) &&
     (!brandF || p.brand === brandF) && (!typeF || TYPES[p.sku] === typeF) &&
-    (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || UC(c.gap)))));
+    (!comp || p.competitors.some(c => c.competitor === comp && (view !== "under" || UC(c.gap)))) && (!saleF || tfSaleOnly(p)));
   { const qr = document.getElementById("qres"); if (qr) { qr.hidden = !q; if (q) qr.innerHTML = `<b>${r.length}</b> result${r.length === 1 ? "" : "s"} for “${esc(q)}”${brandF ? " in " + esc(brandF) : ""} · <button type="button" id="qclr">Clear search</button>`;
     const b = document.getElementById("qclr"); if (b) b.onclick = () => { const g = document.getElementById("gq"); if (g) { g.value = ""; g.dispatchEvent(new Event("input")); } }; } }
   { // one list, sorted only by the Sort dropdown (user 14:51 1 Dec; headings no longer sort, 2 Dec)
@@ -1843,8 +1846,8 @@ function render(){
     (brandF ? ` <button type="button" title="Show all brands">×</button>` : "");
   if (st && brandF) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
   const cf = document.getElementById("cfil");
-  cf.hidden = !comp; cf.innerHTML = comp ? `Only ${esc(comp)} <button type="button" title="Clear filter">×</button>` : "";
-  if (comp) cf.querySelector("button").onclick = () => { comp = ""; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
+  cf.hidden = !comp && !saleF; cf.innerHTML = (comp || saleF) ? `${comp ? "Only " + esc(comp) : ""}${comp && saleF ? " · " : ""}${saleF ? (comp ? "cheaper" : "Cheaper") + " only on sale" : ""} <button type="button" title="Clear filter">×</button>` : "";
+  if (comp || saleF) cf.querySelector("button").onclick = () => { comp = ""; saleF = false; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
   ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) { const n = BCOUNT[v] ?? VCOUNT[v]; e.textContent = n ?? ""; const t = e.closest(".tab"); if (t) t.classList.toggle("zero", n === 0); } }); drawDots();
   { const em = document.getElementById("empty"); em.hidden = rows.length > 0; // empty state says what is empty and offers to clear the filter that caused it (4 Dec)
@@ -1876,7 +1879,7 @@ function render(){
       : `<div class="cp sfrow">${rlogo("Screwfix", 1)}<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a></div>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
-      : p.undercut ? `<span class="gap bad" title="Toolforce is dearer than ${esc(p.cheapest)}">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce dearer</span><span class="gvs" title="Cheapest in-stock rival">vs <b class="gvn">${esc(p.cheapest)}</b> <span class="gvp">${eur(p.cheapest_price)}</span></span>${suggP(p) == null ? `<span class="tomatch">Match<span class="mat"> at</span> <b>${eur(p.cheapest_price)}</b></span>` : ""}${bcEdit(p)}`
+      : p.undercut ? `<span class="gap bad" title="Toolforce is dearer than ${esc(p.cheapest)}">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce dearer</span>${tfSaleOnly(p) ? `<span class="stag ssale" title="Every cheaper rival is on sale: at their was price Toolforce would not be dearer">Sale only</span>` : ""}<span class="gvs" title="Cheapest in-stock rival">vs <b class="gvn">${esc(p.cheapest)}</b> <span class="gvp">${eur(p.cheapest_price)}</span></span>${suggP(p) == null ? `<span class="tomatch">Match<span class="mat"> at</span> <b>${eur(p.cheapest_price)}</b></span>` : ""}${bcEdit(p)}`
       : p.gap_eur < -0.005 ? `<span class="gap ok" title="Toolforce is cheaper than the cheapest in-stock rival">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce cheapest</span>`
       : `<span class="gap ok">Level</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
@@ -2040,7 +2043,7 @@ const secs = navA.map(a => document.querySelector(a.getAttribute("href")));
 addEventListener("scroll", () => { if (document.documentElement.classList.contains("pages")) return; let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) k = i; });
   navA.forEach((a, i) => a.classList.toggle("on", i === k)); }, {passive: true});
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
-  view = b.dataset.v; if (b.dataset.v) markSeen(b.dataset.v); document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
+  view = b.dataset.v; saleF = false; if (b.dataset.v) markSeen(b.dataset.v); document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); goArea("#products"); });
 let qt; document.getElementById("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(render, 150); });
 const opened = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - opened > 15 * 60e3) location.reload(); });
@@ -3055,7 +3058,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){#rows td[data-l="Toolforce"] .wkago{display:none}}/* phone: week-ago line hidden, Price history has it (5 Dec) */
 @media (hover:none){.cp a:hover,.thn:hover,.thmore:hover,.ppback:hover,.pprv:hover .pprvt,.gcard:not(.sel):hover .gn{text-decoration:none}}/* touch: no stuck hover underline (5 Dec) */
 .bsum .bs{display:none}@media (max-width:760px){.bsum .bl{display:none}.bsum .bs{display:inline}#products .bsum{display:block;line-height:1.5}#products .bsum .bbbar{width:48px;vertical-align:middle;margin:0 2px}}/* phone short summary (5 Dec) */
-@media (max-width:760px){.kpi .kx{display:none}}.kpi .ksale{white-space:nowrap} /* phone KPI small print short */
+@media (max-width:760px){.kpi .kx{display:none}}.kpi .ksale{white-space:nowrap}.kpi .ksale u{text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:2px;cursor:pointer}.ssale{margin:3px 4px 0 0}@media (max-width:760px){.ssale{margin:0 6px 0 0}#rows td[data-l="Gap"] .ssale+.gvs{display:none}} /* phone KPI small print short */
 @media (max-width:760px){.trmv .mvp{white-space:nowrap;font-size:12px}} /* phone trends lists: old -> new on one line */
 @media (max-width:760px){#products table{background:#e9e9e9;padding:10px 0 1px}#rows tr{margin:0 0 16px!important;border-color:#d2d2d2;box-shadow:0 2px 6px rgba(0,0,0,.08)}#rows tr.under{box-shadow:inset 4px 0 0 var(--red),0 2px 6px rgba(0,0,0,.08)}html.dark #products table{background:#0a0a0a}html.dark #rows tr{border-color:#333;box-shadow:0 2px 6px rgba(0,0,0,.6)}html.dark #rows tr.under{box-shadow:inset 4px 0 0 var(--red),0 2px 6px rgba(0,0,0,.6)}} /* phone product cards: clear divide */
 .gvs{display:none}@media (max-width:760px){#rows td[data-l="Gap"] .gvs{display:flex;align-items:baseline;gap:4px;flex:1 1 auto;min-width:0;font:600 12px Inter,sans-serif;color:#555;white-space:nowrap}#rows .gvn{font-weight:700;color:var(--red);overflow:hidden;text-overflow:ellipsis;min-width:0}#rows .gvp{font-weight:700;color:#111}html.dark #rows .gvs{color:#aaa}html.dark #rows .gvp{color:#ececec}#rows td[data-l="Gap"] .gvs~.tomatch{display:none}#rows tr.under td[data-l="Gap"]{flex-wrap:nowrap!important}#rows tr.under td[data-l="Gap"]>*{flex-shrink:0}#rows tr.under td[data-l="Gap"]>.gvs{flex-shrink:1;margin-left:2px}@media (max-width:460px){#rows .gvp{display:none}}} /* phone gap strip names cheapest rival */
