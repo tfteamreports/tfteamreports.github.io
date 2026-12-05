@@ -2197,7 +2197,7 @@ document.getElementById("csv").onclick = () => {
       : `<div class="gnone">Nothing matches "${esc(q)}".</div>`;
     gres.hidden = false;
     // wide panel like toolforce.ie: span the page, not just the search box
-    { const gpos = () => { if (gres.hidden) return; const W = Math.min(1198, window.innerWidth - 36); gres.style.setProperty("right", "auto", "important"); for (let k = 0; k < 3; k++) { const r = gres.getBoundingClientRect(), cw = parseFloat(gres.style.width) || r.width, cl = parseFloat(gres.style.left) || 0; const sc = r.width ? cw / r.width : 1; if (Math.abs(r.width - W) > 0.5) gres.style.width = (W * sc) + "px"; if (Math.abs(r.left - 18) > 0.5) gres.style.setProperty("left", (cl + (18 - r.left) * sc) + "px", "important");  const nv = document.querySelector(".rnav"); if (nv) { const want = nv.getBoundingClientRect().top + 24, ct = parseFloat(gres.style.top) || parseFloat(getComputedStyle(gres).top) || 0; if (Math.abs(r.top - want) > 0.5) gres.style.setProperty("top", (ct + (want - r.top) * sc) + "px", "important"); } } }; gpos(); requestAnimationFrame(gpos); setTimeout(gpos, 150); if (!window.__gposR) { window.__gposR = 1; addEventListener("resize", gpos); } }
+    { const gpos = () => { if (gres.hidden) return; const SL = document.documentElement.classList.contains("sidel"), L0 = SL ? 268 : 18; /* desktop sidebar layout: panel starts beside the sidebar, under the search bar */ const W = Math.min(1198, window.innerWidth - (SL ? 300 : 36)); gres.style.setProperty("right", "auto", "important"); for (let k = 0; k < 3; k++) { const r = gres.getBoundingClientRect(), cw = parseFloat(gres.style.width) || r.width, cl = parseFloat(gres.style.left) || 0; const sc = r.width ? cw / r.width : 1; if (Math.abs(r.width - W) > 0.5) gres.style.width = (W * sc) + "px"; if (Math.abs(r.left - L0) > 0.5) gres.style.setProperty("left", (cl + (L0 - r.left) * sc) + "px", "important");  const nv = document.querySelector(SL ? ".sbar" : ".rnav"); if (nv) { const want = SL ? nv.getBoundingClientRect().bottom + 8 : nv.getBoundingClientRect().top + 24, ct = parseFloat(gres.style.top) || parseFloat(getComputedStyle(gres).top) || 0; if (Math.abs(r.top - want) > 0.5) gres.style.setProperty("top", (ct + (want - r.top) * sc) + "px", "important"); } } }; gpos(); requestAnimationFrame(gpos); setTimeout(gpos, 150); if (!window.__gposR) { window.__gposR = 1; addEventListener("resize", gpos); } }
     gres.querySelectorAll(".griv").forEach(el => el.onclick = () => { gres.hidden = true; openRival(el.dataset.r); });
     gres.querySelectorAll(".gbr").forEach(el => el.onclick = () => { gq.value = el.dataset.b; gq.dispatchEvent(new Event("input")); gq.focus(); });
     const all = document.getElementById("gall"); if (all) all.onclick = toTable;
@@ -3022,6 +3022,30 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 #descs .dstop{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--ink);color:var(--ink);font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;line-height:17px}html.dark #descs .dstop{border-color:#ececec;color:#ececec}
 #trends .trbig small.trlf{display:block;margin-top:4px;font-weight:600}
 #trends .trbig small.trwho{color:inherit}
+/* 5 Dec: desktop app layout (user: "look a proper site"). >=1100px: black left sidebar (logo, section links, status) fixed; search in a slim bar above content. Phones unchanged. The one allowed exception to nothing-sticky. */
+html.sidel body{padding-left:236px}
+html.sidel .top{position:fixed!important;left:0;top:0;bottom:0;width:236px;z-index:60;border-bottom:0!important;border-right:4px solid var(--red);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;display:flex;flex-direction:column}
+html.sidel .top>.in{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:0!important;padding:24px 0 16px!important;min-height:0!important;max-width:none!important;margin:0!important;flex:1;width:100%;box-sizing:border-box}
+html.sidel .top .brand{padding:0 20px 20px;margin:0!important}
+html.sidel .top .brand img{height:auto!important;width:100%;max-width:180px}
+html.sidel .top .rnav{background:none!important;position:static!important;border:0!important;margin:0}
+html.sidel .top .rnav .in{display:flex!important;flex-direction:column!important;padding:0!important;gap:0!important;max-width:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;justify-content:flex-start!important}
+html.sidel .top .rnav a{height:44px!important;padding:0 20px!important;font:600 13px Montserrat,Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;color:#bbb!important;border:0!important;border-left:4px solid transparent!important;justify-content:flex-start}
+html.sidel .top .rnav a[hidden]{display:none!important}
+html.sidel .top .rnav a:hover{background:#1a1a1a!important;color:#fff!important}
+html.sidel .top .rnav a.on{background:#1a1a1a!important;color:#fff!important;border-left-color:var(--red)!important}
+html.sidel .top .tright{margin-top:auto!important;padding:16px 20px 0;border-top:1px solid #222;display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important;justify-content:flex-start!important}
+html.sidel .top .tright .upd{flex-basis:100%;order:3;margin:0!important;font-size:12px!important;color:#999}
+html.sidel .top .tright .who{order:0;margin-right:auto}
+html.sidel .top .xl{display:none!important}
+html.sidel .sbar{background:#000;border-bottom:4px solid var(--red);padding:12px 32px;position:relative;z-index:42}
+html.sidel .sbar .gs{max-width:760px;margin:0;padding:0!important;position:relative;flex:none}
+html.sidel .npanel{top:auto;bottom:16px;left:252px;right:auto}
+html.sidel th{top:0!important}
+html.sidel main,html.sidel .ftband .in{max-width:none}
+@media (max-width:1340px){html.sidel #comps{grid-template-columns:1fr!important}html.sidel .lbcol+.lbcol{border-left:0}html.sidel .lbcol+.lbcol .lbh{display:none}}
+@media (max-width:1675px){html.sidel #products td.comps{min-width:0!important}}
+html.dark.sidel .top .rnav a:hover,html.dark.sidel .top .rnav a.on{background:#1f1f1f!important}
 html{touch-action:manipulation}
 </style>
 <script>
@@ -3074,5 +3098,10 @@ html{touch-action:manipulation}
 })();
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+<script>/* 5 Dec desktop sidebar layout: moves the section links into the black header, which becomes a left sidebar, and the search into a slim bar above the content; moves them back under 1100px */
+(function(){var mq=matchMedia("(min-width:1100px) and (hover:hover)"),top=document.querySelector(".top"),tin=top&&top.querySelector(".in"),nav=document.querySelector(".rnav"),gs=document.getElementById("gs"),br=top&&top.querySelector(".brand"),tr=top&&top.querySelector(".tright");if(!top||!tin||!nav||!gs)return;
+var navHome=document.createComment("rnav"),gsHome=document.createComment("gs"),bar=document.createElement("div");bar.className="sbar";nav.parentNode.insertBefore(navHome,nav);gs.parentNode.insertBefore(gsHome,gs);
+function lay(){var on=mq.matches,ae=document.activeElement;if(on&&!bar.parentNode){br.after(nav);bar.appendChild(gs);top.after(bar);document.documentElement.classList.add("sidel")}else if(!on&&bar.parentNode){navHome.after(nav);gsHome.after(gs);bar.remove();document.documentElement.classList.remove("sidel")}if(ae&&ae.id==="gq")ae.focus()}
+lay();mq.addEventListener?mq.addEventListener("change",lay):mq.addListener(lay)})();</script>
 </body>
 </html>
