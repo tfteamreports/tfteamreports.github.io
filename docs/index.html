@@ -1809,6 +1809,11 @@ function buildBrands(P){
   BSTAT[""] = {b: "All brands", m: m.length, u: u.length, avg: u.length ? u.reduce((a, p) => a + p.gap_eur, 0) / u.length : 0, top: Object.entries(rc).sort((a, b) => b[1] - a[1])[0]};
 }
 
+/* 5 Dec: Thin descriptions flag on Price check cards; tap opens that item in Thin descriptions */
+function thinTag(p){ const t = window.tfThin && window.tfThin(p.sku); if (!t) return "";
+  const l = t.issue === "missing" ? "No copy" : t.issue === "same_as_title" ? "Copy is just the title" : "Thin copy · " + t.w + " word" + (t.w === 1 ? "" : "s");
+  return `<button type="button" class="hthin" data-thin="${esc(p.sku)}" title="Flagged in Thin descriptions. Tap to see the current copy">${l} ›</button>`; }
+document.addEventListener("click", e => { const b = e.target.closest(".hthin"); if (b && window.tfOpenDesc) { e.preventDefault(); e.stopPropagation(); window.tfOpenDesc(b.dataset.thin); } }, true);
 let LIM = (matchMedia("(max-width:760px)").matches ? 10 : 20), LKEY = "";
 function render(){
   { const us = document.getElementById("usort"), o = sortOpts(view), key = o.map(x => x[0] + x[1]).join("|");
@@ -1870,7 +1875,7 @@ function render(){
       : `<span class="gap ok">Level</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b><span class="rkd"> · </span>` : p.pinned ? `<b class="rk pin" title="You added this, so it stays checked even outside the top 200">Added by you</b><span class="rkd"> · </span>` : ""}<span class="skuv">${esc(p.sku)}</span>${ageTxt(p).replace('class="agotxt"','class="agom"').replace("Rival prices from ","")}${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button>${!sf && !(SFX.missing || []).includes(p.sku) ? `<a class="hsfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener" title="Search Screwfix for this product">Screwfix ↗</a>` : ""}</div></div></div></div></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b><span class="rkd"> · </span>` : p.pinned ? `<b class="rk pin" title="You added this, so it stays checked even outside the top 200">Added by you</b><span class="rkd"> · </span>` : ""}<span class="skuv">${esc(p.sku)}</span>${ageTxt(p).replace('class="agotxt"','class="agom"').replace("Rival prices from ","")}${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button>${!sf && !(SFX.missing || []).includes(p.sku) ? `<a class="hsfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener" title="Search Screwfix for this product">Screwfix ↗</a>` : ""}${thinTag(p)}</div></div></div></div></td>
       <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span>${sugTxt(p)}${wkTxt(p)}</td>
       <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}</td>
@@ -2721,7 +2726,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   var sec=document.getElementById("descs"); if(!sec||!window.tfGet) return;
   var body=document.getElementById("descrows"), sel=document.getElementById("descbrand"), more=document.getElementById("descmore"), sub=document.getElementById("descsub");
   var hide=document.getElementById("deschide"), dl=document.getElementById("descdl"), undo=document.getElementById("descundo"), LAST=null, UT=0, isel=document.getElementById("descissue"), tsel=document.getElementById("desctype");
-  var OPEN="", HASH=""; /* OPEN = key of the row whose description is expanded; HASH = BigCommerce store hash */
+  var OPEN="", HASH="", BYSKU={}; /* OPEN = key of the row whose description is expanded; HASH = BigCommerce store hash */
   var D=null, LIM=(matchMedia("(max-width:760px)").matches?10:20), ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"}, SUB="", CHK="";
   /* Done ticks: per browser only (no backend), localStorage tfDescDone = {SKU: ISO time ticked}; tfDescHide = "1" hides done rows */
   var DK="tfDescDone", DONE={};
@@ -2809,6 +2814,12 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
       (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words of product copy (the name and Toolforce\u2019s standard delivery text aren\u2019t counted) \u00b7 best sellers first, then highest price \u00b7 checked "+day(d.updated_utc);
     sec.hidden=false; document.getElementById("navdescs").hidden=false;
     fillTypes(); render();
+    BYSKU={};d.items.forEach(function(i){if(i.sku)BYSKU[String(i.sku).toUpperCase()]=i});
+    window.tfThin=function(s){var i=BYSKU[String(s||"").toUpperCase()];return i&&!isDone(i)?{w:i.words,issue:i.issue}:null};
+    window.tfOpenDesc=function(s){var i=BYSKU[String(s||"").toUpperCase()];if(!i)return;sel.value="";tsel.value="";isel.value="";if(isDone(i)&&hide.checked){hide.checked=false}
+      OPEN=key(i);var R=rows(),x=R.indexOf(i);if(x>=LIM)LIM=x+1;render();
+      var tr=body.querySelector('tr.dsrow[data-k="'+(window.CSS&&CSS.escape?CSS.escape(key(i)):key(i))+'"]');if(tr){tr.scrollIntoView({block:"start"});tr.focus({preventScroll:true})}};
+    try{if(typeof data!=="undefined"&&data)window.render()}catch(e){}
   }).catch(function(){});
   addEventListener("tfdata",function(){buildUC();if(D){fillTypes();render()}});
   tsel.onchange=function(){LIM=(matchMedia("(max-width:760px)").matches?10:20);render()};
@@ -2818,6 +2829,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   function toggle(tr){var k=tr.getAttribute("data-k");OPEN=OPEN===k?"":k;render()}
   body.addEventListener("click",function(e){var t=e.target;if(t.closest("a,input,label,button"))return;var tr=t.closest("tr.dsrow");if(tr)toggle(tr)});
   body.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("dsrow")){e.preventDefault();toggle(e.target)}});
+  body.addEventListener("change",function(e){if(e.target.classList&&e.target.classList.contains("dsc"))setTimeout(function(){try{if(typeof data!=="undefined"&&data)window.render()}catch(x){}},0)}); /* Done tick updates Price check tags */
   hide.onchange=function(){try{localStorage.setItem("tfDescHide",hide.checked?"1":"0")}catch(e){}render()};
   body.addEventListener("change",function(e){var c=e.target;if(!c.classList||!c.classList.contains("dsc"))return;
     var k=c.getAttribute("data-k");LAST={k:k,was:Object.prototype.hasOwnProperty.call(DONE,k)?DONE[k]:null};
@@ -2992,6 +3004,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 .dss{display:none}@media (max-width:760px){#descs .dsl{display:none}#descs .dss{display:inline}#descs tbody tr.dsrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}#descs tbody tr.dsrow>td[data-l="Brand"]{display:none!important}#descs tbody tr.dsrow.open .dsx,#descs tbody tr.dsrow.open td[data-l="Product"] .dsed{display:none!important}} /* phone Thin descriptions: short heading, one meta row, no duplicates when open */
 #descs .dsrc{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e3e3e3)}#descs .dsrc h4{margin:0 0 6px}#descs .dsrc ol{list-style:none;margin:0;padding:0;max-width:420px}#descs .dsrc li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #ddd;font-size:13px}#descs .dsrc li.tf{font-weight:700}#descs .dsrc .rcn{color:var(--ink);text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}#descs .dsrc li.tf .rcn{text-decoration:none}#descs .dsrc .rcw{color:var(--mut);white-space:nowrap}#descs .dsrc .rcw b{color:var(--ink)}#descs .dsrc .rcs{margin:8px 0 0;font-size:13px;color:var(--mut)}html.dark #descs .dsrc{border-top-color:#333}html.dark #descs .dsrc li{border-bottom-color:#333}html.dark #descs .dsrc .rcn,html.dark #descs .dsrc .rcw b{color:#ececec}html.dark #descs .dsrc .rcn{text-decoration-color:#666}
 #descs .dsrg{display:block;font:700 12px Montserrat,sans-serif;color:var(--mut);margin-top:3px;text-transform:uppercase;letter-spacing:.03em}
+.hline{flex-wrap:wrap;row-gap:4px}.hthin{background:none;border:0;padding:0;margin:0;font:700 12px Montserrat,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;white-space:nowrap}.hthin:hover{color:var(--ink);text-decoration:underline}html.dark .hthin{color:#9a9a9a}
 html{touch-action:manipulation}
 </style>
 <script>
