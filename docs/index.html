@@ -1328,7 +1328,7 @@ const ageTxt = p => { const t = p.rivals_checked_utc && Date.parse(p.rivals_chec
 const staleWhen = c => new Date(Date.parse(c.stale_since_utc)).toLocaleString("en-IE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Europe/Dublin"}).replace(",", "");
 const staleTag = (c, bare) => { const t = c && c.stale_since_utc && Date.parse(c.stale_since_utc); if (!t) return "";
   const h = (Date.now() - t) / 36e5, w = staleWhen(c);
-  return `<small class="stale" title="${esc(c.competitor)}'s site sent a bot check instead of the page on the latest read, so this is its last good price, read ${esc(w)} (${h < 1 ? "under an hour" : Math.round(h) + " h"} ago). Dropped after 7 days if the site keeps blocking.">${bare ? "" : "("}as of ${esc(w)}${bare ? "" : ")"}</small>`; };
+  return `<small class="stale" title="${esc(c.competitor)}'s site sent a bot check instead of the page on the latest read, so this is its last good price, read ${esc(w)} (${h < 1 ? "under an hour" : Math.round(h) + " h"} ago). Dropped after 7 days if the site keeps blocking.">${bare ? `as of ${esc(w)}` : (() => { const k = w.lastIndexOf(" "); return `<span class="stl">(as of </span>${esc(w.slice(0, k))}<span class="stl"> ${esc(w.slice(k + 1))})</span>`; })()}</small>`; };
 const wkTxt = p => { const w = p.week_ago; if (!w || w.price == null) return "";
   return `<span class="wkago" title="Prices at the last check on ${esc(wkDay(w))}${w.cheapest ? " · cheapest in-stock rival then: " + esc(w.cheapest) : ""}"><span class="nw">Week ago (${esc(wkDay(w))}): <b>${eur(w.price)}</b></span>${w.cheapest_price != null ? ` <span class="nw">· rival <b>${eur(w.cheapest_price)}</b></span>` : ""}</span>`; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2953,6 +2953,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 #gaps .rgpr{white-space:normal;overflow-wrap:anywhere}
 }
 @media (max-width:380px){#rows td[data-l] .ours{font-size:16px}#rows td[data-l="Gap"] .mat{display:none}#rows td[data-l="Gap"] .gap{font-size:12px!important}}
+@media (max-width:760px){#rows .stale .stl{display:none}}/* phone stale tag date only (user 5 Dec) */
 html{touch-action:manipulation}
 </style>
 <script>
