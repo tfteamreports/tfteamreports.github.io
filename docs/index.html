@@ -1864,7 +1864,7 @@ function render(){
       : `<div class="cp sfrow">${rlogo("Screwfix", 1)}<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a></div>`;
     const gap = p.gap_eur == null ? '<span class="gap na">No match</span>'
       : p.hold ? `<span class="gap hold">Hold price</span><span class="pct">${esc(p.hold_by)} cheaper but out of stock</span>`
-      : p.undercut ? `<span class="gap bad" title="Toolforce is dearer than ${esc(p.cheapest)}">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce dearer</span><span class="tomatch">Match<span class="mat"> at</span> <b>${eur(p.cheapest_price)}</b></span>${bcEdit(p)}`
+      : p.undercut ? `<span class="gap bad" title="Toolforce is dearer than ${esc(p.cheapest)}">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce dearer</span>${suggP(p) == null ? `<span class="tomatch">Match<span class="mat"> at</span> <b>${eur(p.cheapest_price)}</b></span>` : ""}${bcEdit(p)}`
       : p.gap_eur < -0.005 ? `<span class="gap ok" title="Toolforce is cheaper than the cheapest in-stock rival">${gapTxt(p.gap_eur, p.cheapest_price)}</span><span class="pct">Toolforce cheapest</span>`
       : `<span class="gap ok">Level</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
