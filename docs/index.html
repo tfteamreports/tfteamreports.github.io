@@ -313,7 +313,7 @@
   .rvp.them{color:var(--red)}.rvp.them:hover small{color:var(--red)}
   .rvrow .gap{justify-self:end}
   .rvlist{max-height:52vh;overflow:auto}
-  #overview,.rnav a[href="#overview"]{display:none!important}#overview+#insights{margin-top:0!important}.avgl{font:500 13px Inter,sans-serif;color:#666;white-space:nowrap;margin:0 auto 0 16px;align-self:center}@media (max-width:760px){.avgl{white-space:normal;margin:0;flex-basis:100%}}@media (min-width:761px) and (max-width:1699px){.avgl{flex-basis:100%;order:99;margin:-2px 0 0}}.avgl b{color:#ff0000;font-weight:700}.avgl u{cursor:pointer;text-underline-offset:2px}html.dark .avgl{color:#9aa0a6}.avgl[hidden]{display:none!important}
+  #overview,.rnav a[href="#overview"]{display:none!important}#overview+#insights{margin-top:0!important}.avgl{font:500 13px Inter,sans-serif;color:#666;white-space:nowrap;margin:0 auto 0 16px;align-self:center}@media (max-width:760px){.avgl{white-space:normal;margin:0;flex-basis:100%}}@media (min-width:761px){.avgl{flex-basis:100%;order:99;margin:-2px 0 0}#products .bar .cfil{margin-left:8px}}.avgl b{color:#ff0000;font-weight:700}.avgl u{cursor:pointer;text-underline-offset:2px}html.dark .avgl{color:#9aa0a6}.avgl[hidden]{display:none!important}
   .cfil{display:inline-flex;align-items:center;gap:6px;background:#ffecec;color:var(--red);font:700 13px Montserrat,Arial,sans-serif;padding:6px 6px 6px 12px;border-radius:99px;white-space:nowrap}
   .cfil button{border:0;background:var(--red);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
   html.dark .cfil{background:#3b1717;color:#ff6b6b}
@@ -1489,7 +1489,7 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   { const al = document.getElementById("avgl"); /* 5 Dec: KPI tiles removed; their one unique fact lives here, Rivals cheaper tab only */
-    if (al) { al.innerHTML = ug.length ? `<span title="Average amount Toolforce is dearer on the products where a rival is cheaper">Avg undercut <b>${eur(avg)}</b> (${avgPct.toFixed(1)}%)</span>${saleOnly ? ` · <u title="Show the ${saleOnly} that are cheaper only because of a rival sale">${saleOnly} only on sale</u>` : ""}` : "";
+    if (al) { al.innerHTML = ug.length ? `Toolforce is <b>${eur(avg)}</b> dearer on average (${avgPct.toFixed(1)}%)${saleOnly ? ` · ${saleOnly} of these are just rival sales: <u title="Show only the products where the rival is cheaper because of a temporary sale">show them</u>` : ""}` : "";
       const u = al.querySelector("u"); if (u) u.onclick = () => { goTab("under"); saleF = true; render(); }; } }
   document.getElementById("k-avgpct").innerHTML = ug.length ? `<span class="kx">Toolforce </span>${avgPct.toFixed(1)}% dearer<span class="kx"> on those ${ug.length}</span>` : "";
   const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; saleF = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
@@ -1858,7 +1858,7 @@ function render(){
   if (st && brandF) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
   const cf = document.getElementById("cfil");
   { const al = document.getElementById("avgl"); if (al) al.hidden = view !== "under" || !!saleF || !!comp || !al.innerHTML; }
-  cf.hidden = !comp && !saleF; cf.innerHTML = (comp || saleF) ? `${comp ? "Only " + esc(comp) : ""}${comp && saleF ? " · " : ""}${saleF ? (comp ? "cheaper" : "Cheaper") + " only on sale" : ""} <button type="button" title="Clear filter">×</button>` : "";
+  cf.hidden = !comp && !saleF; cf.innerHTML = (comp || saleF) ? `${comp ? "Only " + esc(comp) : ""}${comp && saleF ? " · " : ""}${saleF ? (comp ? "rival sales only" : "Showing rival sales only") : ""} <button type="button" title="Clear filter">×</button>` : "";
   if (comp || saleF) cf.querySelector("button").onclick = () => { comp = ""; saleF = false; document.querySelectorAll(".comp").forEach(x => x.classList.remove("on")); render(); };
   const rows = rowsFor();
   ["all", "under", "drops", "raise", "only"].forEach(v => { const e = document.getElementById("c-" + v); if (e) { const n = BCOUNT[v] ?? VCOUNT[v]; e.textContent = n ?? ""; const t = e.closest(".tab"); if (t) t.classList.toggle("zero", n === 0); } }); drawDots();
