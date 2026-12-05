@@ -1470,6 +1470,9 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   document.getElementById("k-underpct").textContent = matched.length ? Math.round(under.length / matched.length * 100) + "% of matched" : "";
   const holds = P.filter(p => p.hold).length;
   if (holds) document.getElementById("k-underpct").insertAdjacentHTML("beforeend", '<span class="kx"> · ' + holds + ' more where rival is out of stock</span>'); /* .kx hidden on phones */
+  /* temporary undercuts (5 Dec): every in-stock rival cheaper than Toolforce is on sale and would not be cheaper at its was price. Display only: counts unchanged */
+  const saleOnly = under.filter(p => { const ch = p.competitors.filter(c => c.in_stock !== false && UC(p.price - c.price)); return ch.length && ch.every(c => c.was && !UC(p.price - c.was)); }).length;
+  if (saleOnly) document.getElementById("k-underpct").insertAdjacentHTML("beforeend", `<span class="ksale" title="${saleOnly} of these are cheaper only because of a rival sale: at the rival's was price Toolforce would not be dearer"> · ${saleOnly} only on sale</span>`);
   document.getElementById("k-bestsub").textContent = `€5+ below every rival · ${P.length - matched.length} only at Toolforce`;
   const ug = under.filter(p => p.gap_eur > 0), avg = ug.length ? ug.reduce((a,p) => a + p.gap_eur, 0) / ug.length : 0;
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
@@ -3052,7 +3055,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){#rows td[data-l="Toolforce"] .wkago{display:none}}/* phone: week-ago line hidden, Price history has it (5 Dec) */
 @media (hover:none){.cp a:hover,.thn:hover,.thmore:hover,.ppback:hover,.pprv:hover .pprvt,.gcard:not(.sel):hover .gn{text-decoration:none}}/* touch: no stuck hover underline (5 Dec) */
 .bsum .bs{display:none}@media (max-width:760px){.bsum .bl{display:none}.bsum .bs{display:inline}#products .bsum{display:block;line-height:1.5}#products .bsum .bbbar{width:48px;vertical-align:middle;margin:0 2px}}/* phone short summary (5 Dec) */
-@media (max-width:760px){.kpi .kx{display:none}} /* phone KPI small print short */
+@media (max-width:760px){.kpi .kx{display:none}}.kpi .ksale{white-space:nowrap} /* phone KPI small print short */
 @media (max-width:760px){.trmv .mvp{white-space:nowrap;font-size:12px}} /* phone trends lists: old -> new on one line */
 @media (max-width:760px){#products table{background:#e9e9e9;padding:10px 0 1px}#rows tr{margin:0 0 16px!important;border-color:#d2d2d2;box-shadow:0 2px 6px rgba(0,0,0,.08)}#rows tr.under{box-shadow:inset 4px 0 0 var(--red),0 2px 6px rgba(0,0,0,.08)}html.dark #products table{background:#0a0a0a}html.dark #rows tr{border-color:#333;box-shadow:0 2px 6px rgba(0,0,0,.6)}html.dark #rows tr.under{box-shadow:inset 4px 0 0 var(--red),0 2px 6px rgba(0,0,0,.6)}} /* phone product cards: clear divide */
 .gvs{display:none}@media (max-width:760px){#rows td[data-l="Gap"] .gvs{display:flex;align-items:baseline;gap:4px;flex:1 1 auto;min-width:0;font:600 12px Inter,sans-serif;color:#555;white-space:nowrap}#rows .gvn{font-weight:700;color:var(--red);overflow:hidden;text-overflow:ellipsis;min-width:0}#rows .gvp{font-weight:700;color:#111}html.dark #rows .gvs{color:#aaa}html.dark #rows .gvp{color:#ececec}#rows td[data-l="Gap"] .gvs~.tomatch{display:none}#rows tr.under td[data-l="Gap"]{flex-wrap:nowrap!important}#rows tr.under td[data-l="Gap"]>*{flex-shrink:0}#rows tr.under td[data-l="Gap"]>.gvs{flex-shrink:1;margin-left:2px}@media (max-width:460px){#rows .gvp{display:none}}} /* phone gap strip names cheapest rival */
