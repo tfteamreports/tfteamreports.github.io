@@ -1517,7 +1517,7 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   const stats = d.competitors.map(name => {
     const listed = P.filter(p => p.competitors.some(c => c.competitor === name));
     const cheaper = listed.filter(p => p.competitors.some(c => c.competitor === name && UC(c.gap) && c.in_stock !== false));
-    const sale = listed.filter(p => p.competitors.some(c => c.competitor === name && c.was && c.in_stock !== false)).length;
+    const sale = listed.filter(p => p.competitors.some(c => c.competitor === name && c.was && c.in_stock !== false && UC(p.price - c.price))).length; /* 5 Dec: only sale items cheaper than Toolforce */
     return {name, listed: listed.length, cheaper: cheaper.length, sale,
       total: cheaper.reduce((s,p) => s + p.competitors.find(c => c.competitor === name).gap, 0)};
   });
@@ -1531,7 +1531,7 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
     const tip = h ? (st === "ok" ? "Checked OK" : st === "partial" ? "Partly checked" : "Site didn't respond") + ` · ${h.requests} lookups, ${h.errors} failed` : "";
     return `<div class="comp crow${s.cheaper ? "" : " zero"}" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
-      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}<span class="cnm">${esc(s.name)}</span>${s.sale ? `<span class="rsale" title="${s.sale} of the products in common are on sale at ${esc(s.name)} (their page shows a was price)">${s.sale} on sale</span>` : ""}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
+      <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}<span class="cnm">${esc(s.name)}</span>${s.sale ? `<span class="rsale" title="${s.sale} products are on sale at ${esc(s.name)} and cheaper than Toolforce (their page shows a was price)">${s.sale} cheaper on sale</span>` : ""}${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
       <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b><small class="pc" title="${s.cheaper} of ${s.listed} products in common">${Math.round(pct)}%</small><span class="rvd" data-rvd="${esc(s.name)}"></span></span>
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
