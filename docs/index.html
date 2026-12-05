@@ -1514,7 +1514,7 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
     return `<div class="comp crow${s.cheaper ? "" : " zero"}" data-c="${esc(s.name)}" title="See where ${esc(s.name)} beats Toolforce">
       <span class="rk2">${i + 1}</span>
       <span class="cn"><i class="sd ${st}" title="${tip}"></i>${rlogo(s.name)}<span class="cnm">${esc(s.name)}</span>${s.weekly ? `<span class="wkp" title="Screwfix blocks automatic checks, so it's checked weekly">weekly · ${esc(SFX.checked || "")}</span>` : st !== "ok" ? hpill(s.name) : ""}</span>
-      <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b><small class="pc" title="${s.cheaper} of ${s.listed} products in common">${Math.round(pct)}%</small></span>
+      <span class="cb"><span class="meter"><i style="width:${pct}%"></i></span><b>${s.cheaper}</b><small class="pc" title="${s.cheaper} of ${s.listed} products in common">${Math.round(pct)}%</small><span class="rvd" data-rvd="${esc(s.name)}"></span></span>
       <span class="r mut">${s.listed}</span>
       <span class="r">${s.cheaper ? eur(s.total / s.cheaper) : "–"}</span>
     </div>`; });
@@ -1527,6 +1527,7 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
       : vis.length < 2 && q ? `<div class="lbcol">${lbh}${vis.join("")}</div>`
       : `<div class="lbcol">${lbh}${vis.slice(0, half).join("")}</div><div class="lbcol">${lbh}${vis.slice(half).join("")}</div>`;
     el.querySelectorAll(".comp").forEach(c => { c.onclick = () => openRival(c.dataset.c); if (typeof comp !== "undefined" && comp && c.dataset.c === comp) c.classList.add("on"); });
+    if (window.tfFillRvd) window.tfFillRvd();
   };
   window._drawComps = drawComps; drawComps();
   { const rq = document.getElementById("rq"), rqx = document.getElementById("rqx");
@@ -2152,14 +2153,7 @@ document.getElementById("csv").onclick = () => {
   tfGet("data/trend.json",{cache:"no-cache"}).then(function(t){RAW=t;paint()}).catch(function(){});
   /* 5 Dec: per-rival trend from rivaltrend.json (scraper update_rivaltrend). Change = the same products the rival had in common with Toolforce at both dates, so new matches don't count as getting cheaper. Detail (which SKUs) exists for each day's last check and the latest one */
   var RT=null,RT6=8,RT6o=null;
-  function flips(r){var PR={};try{(data&&data.products||[]).forEach(function(p){PR[p.sku]=p})}catch(e){}
-    var one=function(i,now){var sku=RT.skus[i],p=PR[sku],c=p&&(p.competitors||[]).filter(function(x){return x.competitor===r.n}).sort(function(x,y){return x.price-y.price})[0];
-      return'<li class="rvf" data-sku="'+esc(sku)+'"><div class="mvn">'+esc(p?p.name:sku)+'<span>'+esc(sku)+(p&&c?' \u00b7 Toolforce \u20ac'+p.price.toFixed(2)+' \u00b7 '+esc(r.n)+' \u20ac'+c.price.toFixed(2):'')+'</span></div><div class="mvp '+(now?'up':'dn')+'"><b>'+(now?'Now rival-cheaper':'No longer cheaper')+'</b></div></li>'};
-    var h='';if(r.inn.length)h+='<li class="rvfh">Now cheaper than Toolforce ('+r.inn.length+')</li>'+r.inn.map(function(i){return one(i,1)}).join("");
-    if(r.out.length)h+='<li class="rvfh">No longer cheaper ('+r.out.length+')</li>'+r.out.map(function(i){return one(i,0)}).join("");
-    return'<li class="rvfw"><ol class="trmv rvfl">'+h+'</ol></li>'}
-  function paint6(){var el=document.getElementById("tr6"),hn=document.getElementById("tr6n");if(!RT||!RT.pts||!RT.pts.length){if(RT)el.innerHTML='<p class="trnone">Not enough checks yet.</p>';return}
-    var P=RT.pts.map(function(x){return{t:Date.parse(x[0]),s:x[1]||{},d:x[2]||null}}).filter(function(x){return!isNaN(x.t)});if(!P.length)return;
+  function rvRows(RANGE){var P=RT.pts.map(function(x){return{t:Date.parse(x[0]),s:x[1]||{},d:x[2]||null}}).filter(function(x){return!isNaN(x.t)});
     var L=P[P.length-1],cut=RANGE==="24h"?L.t-24*36e5:RANGE==="7d"?L.t-7*24*36e5:-Infinity,D=P.filter(function(x){return x.d&&x!==L});
     var S=D.filter(function(x){return x.t>=cut})[0]||(RANGE==="24h"?D[D.length-1]:D[0]);
     var when=S?fT(S.t,{weekday:"short",day:"numeric",month:"short"}):"";
@@ -2168,6 +2162,23 @@ document.getElementById("csv").onclick = () => {
       var A=S&&S.d[n],B=L.d&&L.d[n];if(A&&B){var la={},lb={};A[1].forEach(function(i){la[i]=1});var both=B[1].filter(function(i){return la[i]});both.forEach(function(i){lb[i]=1});
         var a0={},z0={};A[0].forEach(function(i){if(lb[i])a0[i]=1});B[0].forEach(function(i){if(lb[i])z0[i]=1});var a=Object.keys(a0).length,z=Object.keys(z0).length;r.b=both.length;r.d=z-a;r.a=a;r.z=z;r.inn=Object.keys(z0).filter(function(i){return!a0[i]});r.out=Object.keys(a0).filter(function(i){return!z0[i]})}
       return r});
+    rows.sort(function(x,y){return((y.d||0)-(x.d||0))||(y.c-x.c)});
+    return{L:L,S:S,when:when,rows:rows}}
+  /* 5 Dec: 7-day change beside each rival on the Rivals page; click opens that rival in Trends */
+  window.tfFillRvd=function(){if(!RT||!RT.pts||!RT.pts.length)return;var R=rvRows("7d"),M={};R.rows.forEach(function(r){M[r.n]=r});
+    document.querySelectorAll(".rvd[data-rvd]").forEach(function(e){var r=M[e.dataset.rvd];if(!r||!r.d){e.innerHTML="";return}
+      e.className="rvd "+(r.d>0?"up":"dn");e.textContent=(r.d>0?"\u25b2":"\u25bc")+Math.abs(r.d);e.title=(r.d>0?"Cheaper than Toolforce on "+r.d+" more":"Cheaper on "+(-r.d)+" fewer")+" of the same "+r.b+" products since "+R.when+". Click for the list.";
+      e.onclick=function(ev){ev.stopPropagation();RANGE="7d";localStorage.setItem("tfrange","7d");document.querySelectorAll("#trange button").forEach(function(x){x.classList.toggle("on",x.dataset.r==="7d")});RT6o=r.n;
+        var k=R.rows.indexOf(r);if(k>=8)RT6=999;paint();var li=document.querySelector('#tr6 li.rvx.on');(li||document.getElementById("trends")).scrollIntoView({block:"center"})}})};
+  function flips(r){var PR={};try{(data&&data.products||[]).forEach(function(p){PR[p.sku]=p})}catch(e){}
+    var one=function(i,now){var sku=RT.skus[i],p=PR[sku],c=p&&(p.competitors||[]).filter(function(x){return x.competitor===r.n}).sort(function(x,y){return x.price-y.price})[0];
+      return'<li class="rvf" data-sku="'+esc(sku)+'"><div class="mvn">'+esc(p?p.name:sku)+'<span>'+esc(sku)+(p&&c?' \u00b7 Toolforce \u20ac'+p.price.toFixed(2)+' \u00b7 '+esc(r.n)+' \u20ac'+c.price.toFixed(2):'')+'</span></div><div class="mvp '+(now?'up':'dn')+'"><b>'+(now?'Now rival-cheaper':'No longer cheaper')+'</b></div></li>'};
+    var h='';if(r.inn.length)h+='<li class="rvfh">Now cheaper than Toolforce ('+r.inn.length+')</li>'+r.inn.map(function(i){return one(i,1)}).join("");
+    if(r.out.length)h+='<li class="rvfh">No longer cheaper ('+r.out.length+')</li>'+r.out.map(function(i){return one(i,0)}).join("");
+    return'<li class="rvfw"><ol class="trmv rvfl">'+h+'</ol></li>'}
+  function paint6(){var el=document.getElementById("tr6"),hn=document.getElementById("tr6n");if(!RT||!RT.pts||!RT.pts.length){if(RT)el.innerHTML='<p class="trnone">Not enough checks yet.</p>';return}
+    var P=RT.pts.map(function(x){return{t:Date.parse(x[0]),s:x[1]||{},d:x[2]||null}}).filter(function(x){return!isNaN(x.t)});if(!P.length)return;
+    var R=rvRows(RANGE),L=R.L,S=R.S,when=R.when,rows=R.rows;
     rows.sort(function(x,y){return((y.d||0)-(x.d||0))||(y.c-x.c)});
     var up=rows.filter(function(r){return r.d>0}).length,dn=rows.filter(function(r){return r.d<0}).length;
     hn.innerHTML=up+'<small>rival'+(up===1?'':'s')+' cheaper on more products than '+(S?when:'before')+(dn?' \u00b7 '+dn+' on fewer':'')+'</small><small style="display:block">Compared on the same products at both dates. Price cuts counted from 5 Dec.</small>';
@@ -2179,7 +2190,7 @@ document.getElementById("csv").onclick = () => {
     var m=document.getElementById("tr6m");if(m)m.onclick=function(){RT6=RT6>8?8:999;paint6()};
     el.onclick=function(e){if(e.target.closest("a,button"))return;var f=e.target.closest("li.rvf");if(f){if(typeof openHistory==="function")openHistory(f.dataset.sku);return}
       var x=e.target.closest("li.rvx");if(x){RT6o=RT6o===x.dataset.rv?null:x.dataset.rv;paint6()}};}
-  tfGet("data/rivaltrend.json",{cache:"no-cache"}).then(function(t){RT=t||{};paint6()}).catch(function(){RT={};paint6()});
+  tfGet("data/rivaltrend.json",{cache:"no-cache"}).then(function(t){RT=t||{};paint6();window.tfFillRvd()}).catch(function(){RT={};paint6()});
 
   addEventListener("tfdata",function(){if(RAW)paint()}); /* product names come from latest.json, which can land after trend.json */
   document.addEventListener("pointerdown",function(e){if(e.target.closest("#trends svg"))return;document.querySelectorAll("#trends .ttip").forEach(function(x){x.hidden=true});document.querySelectorAll("#trends .hx").forEach(function(x){x.style.display="none"})});
@@ -3087,6 +3098,9 @@ html.pages main>section:not(.pgon){display:none!important}
 html.pages .top .rnav a[href="#overview"]{display:none!important}
 html.pages .top .brand{cursor:pointer}
 html.pages main{min-height:calc(100vh - 220px)}
+.rvd{display:inline-block;min-width:34px;box-sizing:border-box;text-align:center;font:700 12px Inter,Arial,sans-serif;margin-left:4px;padding:1px 4px;cursor:pointer;white-space:nowrap}.rvd:empty{visibility:hidden}
+@media (min-width:601px){#comps .cb .meter{min-width:24px}#comps .cb{gap:6px;min-width:0}#comps .crow>*{min-width:0}}.rvd.up{color:#d10000;background:#ffecec}.rvd.dn{color:#137a3b;background:#e8f6ee}.rvd:hover{text-decoration:underline}
+html.dark .rvd.up{color:#ff6b6b;background:#3a1d1f}html.dark .rvd.dn{color:#4fd383;background:#173323}
 .trrv li.rvx,.trrv li.rvf{cursor:pointer}.trrv li.rvx:hover .mvn,.trrv li.rvf:hover .mvn{text-decoration:underline}
 .rvcv{display:inline-block;width:7px;height:7px;border-right:2px solid #999;border-bottom:2px solid #999;transform:rotate(45deg);margin:0 0 3px 8px}.rvx.on .rvcv{transform:rotate(-135deg);margin-bottom:-1px}
 .trrv li.rvfw{display:block;padding:0 0 10px;border-top:0}.rvfl{background:#f6f6f6;padding:4px 12px;margin:0}.rvfl li{counter-increment:none}.rvfl .mvn:before{content:none}
