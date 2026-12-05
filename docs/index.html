@@ -2574,7 +2574,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
     var real=d.items.filter(function(i){return !i.tf_pack}).length, pl=d.items.length-real, n=Math.max(d.total_gaps||real,real), pk=Math.max(d.pack_total||0,pl), f=function(v){return v.toLocaleString("en-IE")};
     /* one set of numbers: found (gaps + different pack), then what the list holds (= the Show more button's "N listed") */
     sub.textContent=f(n)+" products rivals sell that Toolforce doesn't"+(pk?", plus "+f(pk)+" where Toolforce sells a different pack":"")+" \u00b7 "+f(d.items.length)+" listed: "+(n>real?"top "+f(real):f(real))+" gaps"+(pl?", then "+(pk>pl?f(pl)+" of the different-pack ones":"the different-pack ones"):"")+" \u00b7 checked "+day(d.updated_utc);
-    sec.hidden=false; document.getElementById("navgaps").hidden=false; if(window.tfNavSet)tfNavSet("#gaps",n,false,"Products rivals sell that Toolforce doesn\u2019t");
+    sec.hidden=false; document.getElementById("navgaps").hidden=false; /* 5 Dec: no sidebar count for Range gaps (user: catalogue size, not a to-do) */
     render();
   }).catch(function(){});
   sel.onchange=function(){LIM=(matchMedia("(max-width:760px)").matches?10:20);render()};
