@@ -3037,7 +3037,7 @@ html.sidel .top .rnav a.on{background:#1a1a1a!important;color:#fff!important;bor
 html.sidel .top .tright{margin-top:auto!important;padding:16px 20px 0;border-top:1px solid #222;display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important;justify-content:flex-start!important}
 html.sidel .top .tright .upd{flex-basis:100%;order:3;margin:0!important;font-size:12px!important;color:#999}
 html.sidel .top .tright .who{order:0;margin-right:auto}
-html.sidel .top .xl{display:none!important}
+html.sidel .sbar{padding-bottom:24px!important}html.sidel .sbar .gs{z-index:1}
 html.sidel .sbar{background:#000;border-bottom:4px solid var(--red);padding:12px 32px;position:relative;z-index:42}
 html.sidel .sbar .gs{max-width:760px;margin:0;padding:0!important;position:relative;flex:none}
 html.sidel .npanel{top:auto;bottom:16px;left:252px;right:auto}
@@ -3099,9 +3099,9 @@ html{touch-action:manipulation}
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 <script>/* 5 Dec desktop sidebar layout: moves the section links into the black header, which becomes a left sidebar, and the search into a slim bar above the content; moves them back under 1100px */
-(function(){var mq=matchMedia("(min-width:1100px) and (hover:hover)"),top=document.querySelector(".top"),tin=top&&top.querySelector(".in"),nav=document.querySelector(".rnav"),gs=document.getElementById("gs"),br=top&&top.querySelector(".brand"),tr=top&&top.querySelector(".tright");if(!top||!tin||!nav||!gs)return;
+(function(){var mq=matchMedia("(min-width:1100px) and (hover:hover)"),top=document.querySelector(".top"),tin=top&&top.querySelector(".in"),nav=document.querySelector(".rnav"),gs=document.getElementById("gs"),br=top&&top.querySelector(".brand"),tr=top&&top.querySelector(".tright"),xl=top&&top.querySelector(":scope>.xl");if(!top||!tin||!nav||!gs)return;
 var navHome=document.createComment("rnav"),gsHome=document.createComment("gs"),bar=document.createElement("div");bar.className="sbar";nav.parentNode.insertBefore(navHome,nav);gs.parentNode.insertBefore(gsHome,gs);
-function lay(){var on=mq.matches,ae=document.activeElement;if(on&&!bar.parentNode){br.after(nav);bar.appendChild(gs);top.after(bar);document.documentElement.classList.add("sidel")}else if(!on&&bar.parentNode){navHome.after(nav);gsHome.after(gs);bar.remove();document.documentElement.classList.remove("sidel")}if(ae&&ae.id==="gq")ae.focus()}
+function lay(){var on=mq.matches,ae=document.activeElement;if(on&&!bar.parentNode){br.after(nav);bar.appendChild(gs);if(xl)bar.appendChild(xl);top.after(bar);document.documentElement.classList.add("sidel")}else if(!on&&bar.parentNode){navHome.after(nav);gsHome.after(gs);if(xl)top.insertBefore(xl,top.firstChild);bar.remove();document.documentElement.classList.remove("sidel")}if(ae&&ae.id==="gq")ae.focus()}
 lay();mq.addEventListener?mq.addEventListener("change",lay):mq.addListener(lay)})();</script>
 </body>
 </html>
