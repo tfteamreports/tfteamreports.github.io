@@ -2461,7 +2461,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
 (function(){
   var sec=document.getElementById("gaps"); if(!sec||!window.tfGet) return;
   var body=document.getElementById("gaprows"), sel=document.getElementById("gapbrand"), more=document.getElementById("gapmore"), sub=document.getElementById("gapsub");
-  var D=null, LIM=20;
+  var D=null, LIM=(matchMedia("(max-width:760px)").matches?10:20);
   function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function eur(v){return "\u20ac"+Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2})}
   function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(e){return ""}}
@@ -2491,7 +2491,7 @@ html.dark #gaps .rgn a:hover{color:#ff6b6b}
     sec.hidden=false; document.getElementById("navgaps").hidden=false;
     render();
   }).catch(function(){});
-  sel.onchange=function(){LIM=20;render()};
+  sel.onchange=function(){LIM=(matchMedia("(max-width:760px)").matches?10:20);render()};
   more.onclick=function(){LIM+=20;render()};
 })();
 </script>
@@ -2720,7 +2720,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   var body=document.getElementById("descrows"), sel=document.getElementById("descbrand"), more=document.getElementById("descmore"), sub=document.getElementById("descsub");
   var hide=document.getElementById("deschide"), dl=document.getElementById("descdl"), undo=document.getElementById("descundo"), LAST=null, UT=0, isel=document.getElementById("descissue"), tsel=document.getElementById("desctype");
   var OPEN="", HASH=""; /* OPEN = key of the row whose description is expanded; HASH = BigCommerce store hash */
-  var D=null, LIM=20, ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"}, SUB="";
+  var D=null, LIM=(matchMedia("(max-width:760px)").matches?10:20), ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"}, SUB="";
   /* Done ticks: per browser only (no backend), localStorage tfDescDone = {SKU: ISO time ticked}; tfDescHide = "1" hides done rows */
   var DK="tfDescDone", DONE={};
   try{DONE=JSON.parse(localStorage.getItem(DK)||"{}")||{}}catch(e){DONE={}}
@@ -2797,10 +2797,10 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     fillTypes(); render();
   }).catch(function(){});
   addEventListener("tfdata",function(){buildUC();if(D){fillTypes();render()}});
-  tsel.onchange=function(){LIM=20;render()};
-  sel.onchange=function(){LIM=20;render()};
+  tsel.onchange=function(){LIM=(matchMedia("(max-width:760px)").matches?10:20);render()};
+  sel.onchange=function(){LIM=(matchMedia("(max-width:760px)").matches?10:20);render()};
   more.onclick=function(){LIM+=20;render()};
-  isel.onchange=function(){LIM=20;render()};
+  isel.onchange=function(){LIM=(matchMedia("(max-width:760px)").matches?10:20);render()};
   function toggle(tr){var k=tr.getAttribute("data-k");OPEN=OPEN===k?"":k;render()}
   body.addEventListener("click",function(e){var t=e.target;if(t.closest("a,input,label,button"))return;var tr=t.closest("tr.dsrow");if(tr)toggle(tr)});
   body.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("dsrow")){e.preventDefault();toggle(e.target)}});
@@ -2966,7 +2966,7 @@ html{touch-action:manipulation}
 (function(){
   var sec=document.getElementById("stockw"); if(!sec) return;
   var body=document.getElementById("stockrows"), more=document.getElementById("stockmore"), sub=document.getElementById("stocksub"), tail=document.getElementById("stocktail"), tl=document.getElementById("stocktl");
-  var R=[], LIM=20;
+  var R=[], LIM=(matchMedia("(max-width:760px)").matches?10:20);
   function e(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function eur(v){return v==null?"\u2013":"\u20ac"+Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2})}
   function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(x){return ""}}
