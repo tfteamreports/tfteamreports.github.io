@@ -1858,7 +1858,7 @@ function render(){
       const cls = c.competitor === p.cheapest && p.undercut ? "best" : (UC(c.gap) && c.in_stock !== false ? "cheaper" : "");
       const more = (all.length > 7 && i >= 6 ? " xtra" : "") + (i >= 3 ? " m3" : "");
       return (i === 6 && all.length > 7 ? `<button class="cpmore" type="button">+${all.length - 6} more rivals</button>` : "") + `<div class="cp ${cls}${more}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${rlogo(c.competitor, 1)}<span class="cpnm">${esc(c.competitor)}</span></a><span class="pr">${c.in_stock === false ? '<span class="oos otag" title="Out of stock at this rival">No stock</span>' : ''}${staleTag(c)}${ch}<span class="pv">${eur(c.price)}</span></span></div>`;
-    }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button">Show all ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
+    }).join("") + (p.competitors.length > 3 ? `<button class="cpmore mob" type="button" title="Show all ${p.competitors.length} rivals">All ${p.competitors.length} rivals ▾</button>` : "") || '<span class="oos">Not found at competitors</span>';
     const sfx = sf ? ""
       : (SFX.missing || []).includes(p.sku) ? `<div class="cp sfrow">${rlogo("Screwfix", 1)}<span class="sfx sfno" title="Checked ${esc(SFX.checked || "")}">Not at Screwfix</span></div>`
       : `<div class="cp sfrow">${rlogo("Screwfix", 1)}<a class="sfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener">Search Screwfix ↗</a></div>`;
@@ -2954,6 +2954,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 }
 @media (max-width:380px){#rows td[data-l] .ours{font-size:16px}#rows td[data-l="Gap"] .mat{display:none}#rows td[data-l="Gap"] .gap{font-size:12px!important}}
 @media (max-width:760px){#rows .stale .stl{display:none}}/* phone stale tag date only (user 5 Dec) */
+@media (max-width:760px){#products .cplist .cpmore.mob{white-space:nowrap;letter-spacing:.03em}}/* one-line All N rivals (5 Dec) */
 html{touch-action:manipulation}
 </style>
 <script>
