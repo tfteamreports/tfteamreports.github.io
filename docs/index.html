@@ -1301,10 +1301,13 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
 
 </main>
 <div class="hmodal" id="hmodal" hidden><div class="hcard" role="dialog" aria-modal="true"><button class="hx" id="hx" aria-label="Close">×</button><div id="hbody"></div></div></div>
-<div class="ftband"><div class="in"><footer class="ft">
-    All prices include VAT. Gap = Toolforce price minus the cheapest in-stock rival.
-    ▼ / ▲ shows a competitor's price change since the previous check. Checks run automatically every hour.
-  </footer><div class="ftlogo"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"><span>Internal use only</span></div></div></div>
+<style id="ftkey">.ftband .ft{max-width:980px!important;flex:1 1 600px}.fth{display:block;font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:0 0 12px}.fkey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 28px}.fkey li{display:flex;align-items:center;gap:10px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#bcc1c8}.fk{flex:none;width:112px;box-sizing:border-box;text-align:center;font:700 12px Inter,Arial,sans-serif;padding:4px 7px;border-radius:3px;white-space:nowrap}.fkg{background:#ff0000;color:#fff;font-family:Montserrat,Arial,sans-serif;font-weight:800}.fkd{background:#3a1416;color:#ff6b6b}.fkw{background:#2a2e35;color:#aab0b8}.fkw s{text-decoration-thickness:1px}.fkv{background:#1c1f24;color:#fff;font-size:13px}@media (max-width:760px){.fkey{grid-template-columns:1fr}.fk{width:106px}}</style><div class="ftband"><div class="in"><footer class="ft"><b class="fth">How to read this</b><ul class="fkey">
+    <li><span class="fk fkg">−€29.00 · 22%</span><span>Gap: how much dearer Toolforce is than the cheapest in-stock rival</span></li>
+    <li><span class="fk fkd">−€15</span><span>A rival's price change since the previous check</span></li>
+    <li><span class="fk fkw">Was <s>€239.85</s></span><span>The rival is on sale; its normal price</span></li>
+    <li><span class="fk fkv">€</span><span>All prices include VAT. Ex-VAT sites have 23% added</span></li>
+    <li><span class="fk fkv">⟳</span><span>Prices are checked every hour, 7am to 10pm</span></li>
+  </ul></footer><div class="ftlogo"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/original/image-manager/2024-toolforce-logo-website-version.png?t=1721139914" alt="Toolforce"><span>Internal use only</span></div></div></div>
 
 <script>
 const eur = v => v == null ? "–" : "€" + Number(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
