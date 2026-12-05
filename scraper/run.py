@@ -1938,6 +1938,7 @@ def write_outputs(rows: list[dict], reqs: dict[str, list[int]]) -> None:
     (DATA / "latest.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     (HIST / f"{now:%Y-%m-%d}.json").write_text(json.dumps(out, ensure_ascii=False))
     update_trend(out)
+    update_rivaltrend(out)
     print(f"Done: {out['summary']}")
 
 
@@ -2192,6 +2193,85 @@ def update_trend(out: dict, keep: int = 168) -> None:
     live = {r["sku"] for r in out["products"]}
     trend = {k: v for k, v in trend.items() if k in live}
     path.write_text(json.dumps(trend, separators=(",", ":")))
+
+
+def _rival_point(out: dict, last: dict, skus: list) -> tuple[dict, dict, dict]:
+    """Per rival for one check: [cheaper than Toolforce (in stock, more than EUR 0.50 below, same rule as
+    the dashboard), products in common, summed EUR gap on the cheaper ones, listings whose own price
+    fell since that listing's previous reading], plus the detail {rival: [cheaper SKU indexes, in-common
+    SKU indexes]} into `skus`, so the dashboard can compare the same products at two dates. `last` maps
+    "<rival>|<crc32 of listing URL>" to its previous price; the updated map is returned."""
+    pt, det, new = {}, {}, dict(last)
+    ix = {k: n for n, k in enumerate(skus)}
+    for r in out.get("products", []):
+        tf, sku = r.get("price"), r.get("sku")
+        if sku not in ix:
+            ix[sku] = len(skus)
+            skus.append(sku)
+        seen = set()
+        for c in r.get("competitors") or []:
+            n, pr = c.get("competitor"), c.get("price")
+            if not n or pr is None or (tf and pr < 0.4 * tf):
+                continue
+            key = f'{n}|{zlib.crc32(_url_key(c.get("url")).encode()):08x}'
+            old = last.get(key)
+            v = pt.setdefault(n, [0, 0, 0.0, 0])
+            if old is not None and pr < old - 0.005:
+                v[3] += 1
+            new[key] = pr
+            g = c.get("gap")
+            ch = g is not None and round(g * 100) > 50 and c.get("in_stock") is not False
+            d = det.setdefault(n, [[], []])
+            if n not in seen:  # a rival with two listings for one product counts once
+                seen.add(n)
+                v[1] += 1
+                d[1].append(ix[sku])
+            if ch and ix[sku] not in d[0]:
+                v[0] += 1
+                v[2] = round(v[2] + g, 2)
+                d[0].append(ix[sku])
+    return pt, det, new
+
+
+def update_rivaltrend(out: dict, hourly_days: int = 8) -> None:
+    """docs/data/rivaltrend.json (5 Dec): {"skus": [...], "last": {listing key: price},
+    "pts": [[time, {rival: [cheaper, in common, gap sum, cuts]}, detail or 0]]}. Every check for the last
+    `hourly_days`, then the day's last check. Detail (which SKUs, see _rival_point) is kept only on each
+    day's last check. Backfilled from the daily snapshots on 5 Dec, so it starts 30 Nov."""
+    path = DATA / "rivaltrend.json"
+    try:
+        rt = json.loads(path.read_text())
+    except Exception:  # noqa: BLE001
+        rt = {}
+    rt.setdefault("pts", []); rt.setdefault("last", {}); rt.setdefault("skus", [])
+    t = out["updated_utc"]
+    if rt["pts"] and rt["pts"][-1][0] == t:
+        return
+    pt, det, rt["last"] = _rival_point(out, rt["last"], rt["skus"])
+    rt["pts"].append([t, pt, det])
+
+    def ts(x):
+        try:
+            return dt.datetime.fromisoformat(x[0].replace("Z", "+00:00")).replace(tzinfo=None)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            return dt.datetime.strptime(re.sub(r" (GMT|IST|UTC).*$", "", x[0]), "%a %Y-%m-%d %I:%M %p")
+        except Exception:  # noqa: BLE001
+            return None
+    now = ts(rt["pts"][-1])
+    keep, days = [], set()
+    for x in reversed(rt["pts"]):
+        d = ts(x)
+        day = d.date() if d else None
+        last_of_day = day not in days
+        days.add(day)
+        if not last_of_day:
+            x[2] = 0
+        if d is None or now is None or (now - d).days < hourly_days or last_of_day:
+            keep.append(x)
+    rt["pts"] = list(reversed(keep))[-2000:]
+    path.write_text(json.dumps(rt, separators=(",", ":")))
 
 if __name__ == "__main__":
     main()
