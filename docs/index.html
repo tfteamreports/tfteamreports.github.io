@@ -2694,7 +2694,7 @@ html.dark #descs tr.done .dsr{background:#555;color:#ddd}
 #descs tbody tr.dsrow.open td{background:#f7f7f7}
 #descs .dsed{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid #111;border-radius:0;color:#111;background:#fff;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
 #descs .dsed:hover{background:#111;color:#fff}
-#descs .dstg{display:inline-block;margin:6px 0 0 8px;font:600 12px Montserrat,Arial,sans-serif;color:var(--mut);user-select:none}
+#descs .dscv{float:right;margin:0 0 4px 10px;font-size:16px;line-height:1;color:#999;transition:transform .15s;user-select:none}#descs tr.dsrow.open .dscv{transform:rotate(180deg);color:var(--ink)}html.dark #descs .dscv{color:#777}html.dark #descs tr.dsrow.open .dscv{color:#eee}
 #descs tr.dsxp td{background:#f7f7f7;border-top:0;padding:4px 16px 16px}
 #descs .dspv{border-left:3px solid #111;padding:10px 14px;background:#fff;max-width:820px}
 #descs .dspv h4{margin:0 0 6px;font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
@@ -2713,7 +2713,7 @@ html.dark #descs .dsed{background:#202329;color:#ececec;border-color:#8a8f98}
 html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
 @media (max-width:760px){#descs tr.dsxp{padding:0 0 12px;border-top:0}#descs tr.dsxp td{padding:0 14px}#descs tr.dsrow.open{border-bottom:0}#descs tr.dsrow.open td{background:transparent}#descs tr.dsxp td{background:transparent}html.dark #descs tr.dsxp td,html.dark #descs tbody tr.dsrow.open td{background:transparent}}
 @media (max-width:760px){#descs td.num{text-align:left}#descs .rgsel{flex:1 1 100%;width:100%}#descs .dshd{margin-right:auto}#descs th.dsdh,#descs td.dsdc{text-align:left;width:auto}}
-@media print{#descs .rgbar,#descs .lend,#descs .dsdh,#descs .dsdc,#descs .dsed,#descs .dstg{display:none!important}}
+@media print{#descs .rgbar,#descs .lend,#descs .dsdh,#descs .dsdc,#descs .dsed,#descs .dscv{display:none!important}}
 </style>
 <script>
 /* Thin descriptions: data/descaudit.json(.enc) written weekly by scraper/descaudit.py */
@@ -2772,7 +2772,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
       var ex=i.issue!=="missing"&&i.excerpt?'<span class="dsx">\u201c'+esc(i.excerpt.length>110?i.excerpt.slice(0,110)+"\u2026":i.excerpt)+'\u201d</span>':"";
       var dn=isDone(i), k=esc(key(i));
       var op=OPEN===key(i);
-      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product">'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+ucTag(i)+(!dn&&STILL[key(i)]?'<span class="dsuc" title="You ticked this as done, but the weekly check still finds under 50 words of copy">Still thin after recheck</span>':'')+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'<span class="dstg">'+(op?'\u25b4 Hide text':'\u25be Show text')+'</span></td>'+
+      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product"><span class="dscv" aria-hidden="true">\u25be</span>'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>':'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+ucTag(i)+(!dn&&STILL[key(i)]?'<span class="dsuc" title="You ticked this as done, but the weekly check still finds under 50 words of copy">Still thin after recheck</span>':'')+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'</td>'+
         '<td data-l="SKU" class="dsk">'+esc(i.sku||"\u2013")+'</td>'+
         '<td data-l="Brand">'+esc(i.brand||"\u2013")+'</td>'+
         '<td data-l="Words" class="num">'+i.words+'</td>'+
@@ -2978,7 +2978,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 @media (max-width:760px){.rnav:not(.end) .in{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}} /* phone: thin fade on red section bar */
 @media (max-width:760px){#stockw tbody td[data-l="Rivals in stock"]{grid-column:1/-1}} /* phone: rival full width */
 #gaps .rgm{display:none}@media (max-width:760px){#gaps tbody td[data-l="Brand"]{display:none!important}#gaps tbody td[data-l="Cheapest"]{grid-column:1/-1}#gaps .rgpr small{display:inline;margin:0 0 0 6px}#gaps .rgn a{border-bottom-color:#bbb}html.dark #gaps .rgn a{border-bottom-color:#666}#gaps .rgn:not(.rgopen) .rgx{display:none}#gaps .rgn:not(.rgopen) .rgm{display:inline-block}#gaps .rgm{border:1px solid var(--line);background:none;color:var(--ink);font:700 12px Montserrat,Arial,sans-serif;text-transform:uppercase;padding:3px 8px;margin-left:6px;cursor:pointer;border-radius:0}} /* phone Range gaps: 4 rivals + more, no Brand, grey underline */
-.dss{display:none}@media (max-width:760px){#descs .dsl{display:none}#descs .dss{display:inline}#descs tbody tr.dsrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}#descs tbody tr.dsrow>td[data-l="Brand"]{display:none!important}#descs tbody tr.dsrow .dstg,#descs tbody tr.dsrow.open .dsx,#descs tbody tr.dsrow.open td[data-l="Product"] .dsed{display:none!important}} /* phone Thin descriptions: short heading, one meta row, no duplicates when open */
+.dss{display:none}@media (max-width:760px){#descs .dsl{display:none}#descs .dss{display:inline}#descs tbody tr.dsrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}#descs tbody tr.dsrow>td[data-l="Brand"]{display:none!important}#descs tbody tr.dsrow.open .dsx,#descs tbody tr.dsrow.open td[data-l="Product"] .dsed{display:none!important}} /* phone Thin descriptions: short heading, one meta row, no duplicates when open */
 html{touch-action:manipulation}
 </style>
 <script>
