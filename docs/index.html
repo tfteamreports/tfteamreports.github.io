@@ -1387,6 +1387,7 @@ const rlogo = (n, hide, big) => { if (!RDOM) { RDOM = {Screwfix: "www.screwfix.i
 let trend = {}, SFX = {};
 const sfxP = tfGet("data/screwfix.json", {cache: "no-cache"}).then(j => { SFX = j || {}; }).catch(() => {});
 const typP = tfGet("data/types.json", {cache: "no-cache"}).then(j => { TYPES = (j && j.types) || {}; }).catch(() => {});
+const tfMoved = sku => { const f = new Set(), c = new Set(); (trend[sku] || []).forEach(q => { if (q[1] != null) f.add(Math.round(q[1] * 2)); if (q[2] != null) c.add(Math.round(q[2] * 2)); }); return f.size > 1 || c.size > 1; };
 const trendP = tfGet("data/trend.json", {cache: "no-cache"}).then(t => { trend = t || {}; }).catch(() => {});
 function spark(sku){
   const pts = (trend[sku] || []).filter(p => p[1] != null);
@@ -1902,7 +1903,7 @@ function render(){
       : `<span class="gap ok">Level</span>`;
     const match = p.undercut ? `<div class="match">${eur(p.cheapest_price)}<small>${esc(p.cheapest)}</small></div>` : '<span class="oos">–</span>';
     return `<tr class="${p.undercut ? "under" : ""}">
-      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b><span class="rkd"> · </span>` : p.pinned ? `<b class="rk pin" title="You added this, so it stays checked even outside the top 200">Added by you</b><span class="rkd"> · </span>` : ""}<span class="skuv">${esc(p.sku)}</span>${ageTxt(p).replace('class="agotxt"','class="agom"').replace("Rival prices from ","")}${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">Price history ›</button>${!sf && !(SFX.missing || []).includes(p.sku) ? `<a class="hsfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener" title="Search Screwfix for this product">Screwfix ↗</a>` : ""}</div>${thinTag(p)}</div></div></div></td>
+      <td class="pname"><div class="pwrap">${thumb(p)}<div class="pinfo"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a><span class="sku">${p.rank ? `<b class="rk">#${p.rank} seller</b><span class="rkd"> · </span>` : p.pinned ? `<b class="rk pin" title="You added this, so it stays checked even outside the top 200">Added by you</b><span class="rkd"> · </span>` : ""}<span class="skuv">${esc(p.sku)}</span>${ageTxt(p).replace('class="agotxt"','class="agom"').replace("Rival prices from ","")}${TYPES[p.sku] ? `<span class="ptyp"> · ${esc(TYPES[p.sku])}</span>` : ""}${ageTxt(p)}</span>${soldTxt(p)}${chkTxt(p)}<div class="urow">${p.undercut && UTAG[p.sku] ? `<div class="utags">${UTAG[p.sku]}</div>` : ""}<div class="hline">${spark(p.sku)}<button class="hbtn" data-sku="${esc(p.sku)}">${tfMoved(p.sku) ? "Price history ›" : "Details ›"}</button>${!sf && !(SFX.missing || []).includes(p.sku) ? `<a class="hsfx" href="https://www.screwfix.ie/search?search=${encodeURIComponent(((p.brand || "") + " " + p.sku).trim())}" target="_blank" rel="noopener" title="Search Screwfix for this product">Screwfix ↗</a>` : ""}</div>${thinTag(p)}</div></div></div></td>
       <td class="num" data-l="Toolforce"><span class="ours">${eur(p.price)}</span>${sugTxt(p)}${wkTxt(p)}</td>
       <td class="comps"><div class="cplist">${cs}${sfx}</div></td>
       <td class="num" data-l="Gap">${gap}${(() => { if (!compSale || !comp) return ""; const c = p.competitors.find(c => c.competitor === comp && c.was && c.in_stock !== false); if (!c) return ""; const d = p.price - c.was;
@@ -1985,8 +1986,8 @@ function openHistory(sku, back){
     </div>
     <h4 class="pph">Rival prices <small>${comps.length} rival${comps.length === 1 ? "" : "s"}${sf ? " + Screwfix" : ""}, cheapest first</small></h4>
     ${rtab}
-    <h4 class="pph">Price history${pts.length > 1 ? ` <small>${pts.length} checks since ${fmtT(parseTime(pts[0][0]))}</small>` : ""}</h4>
-    ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span></div><div class="hcw">${bigChart(pts, innerWidth < 760 ? Math.max(300, innerWidth - 32) : 640)}<div class="htip" hidden></div></div>` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}
+    ${tfMoved(sku) ? `<h4 class="pph">Price history${pts.length > 1 ? ` <small>${pts.length} checks since ${fmtT(parseTime(pts[0][0]))}</small>` : ""}</h4>
+    ${pts.length > 1 ? `<div class="hlegend"><span><i style="background:#111"></i>Toolforce</span><span><i style="background:#ff0000"></i>Cheapest in-stock rival</span></div><div class="hcw">${bigChart(pts, innerWidth < 760 ? Math.max(300, innerWidth - 32) : 640)}<div class="htip" hidden></div></div>` : '<div class="hnone">History builds up with each hourly check. Check back in a few hours.</div>'}` : ""}
     <div class="ppstats${ranks.length > 1 || p.rank ? "" : " two"}">
       ${stt("Lowest rival price seen", riv.length ? eur(Math.min(...riv)) : "–")}
       ${stt("Toolforce price changes", changes)}
