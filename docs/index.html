@@ -1250,8 +1250,8 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   <section class="sec" id="trends">
     <div class="sech"><h2>Price movements over time</h2><div class="trange" id="trange"><button data-r="24h">24 hours</button><button data-r="7d">7 days</button><button data-r="all">All</button></div></div>
     <div class="trgrid">
-      <div class="trc"><h3>Items where a rival is cheaper</h3><div class="trbig" id="tr1n">–</div><div id="tr1"></div></div>
-      <div class="trc"><h3>Average price, Toolforce vs cheapest rival</h3><div class="trbig" id="tr2n">–</div><div id="tr2"></div></div>
+      <div class="trc"><h3>Share of items where a rival is cheaper</h3><div class="trbig" id="tr1n">–</div><div id="tr1"></div></div>
+      <div class="trc"><h3>How much dearer Toolforce is on average</h3><div class="trbig" id="tr2n">–</div><div id="tr2"></div></div>
       <div class="trc"><h3 id="tr3h">Rival price cuts per day</h3><div class="trbig" id="tr3n">–</div><div id="tr3"></div></div>
       <div class="trc"><h3>Biggest price moves</h3><div class="trbig" id="tr4n">–</div><div id="tr4"></div></div>
       <div class="trc" style="grid-column:1/-1"><h3>Toolforce price changes</h3><div class="trbig" id="tr5n">–</div><div id="tr5"></div></div>
@@ -2093,12 +2093,14 @@ document.getElementById("csv").onclick = () => {
     g+='<line class="hx" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" style="display:none"/>';
     el.innerHTML='<div class="trw"><svg viewBox="0 0 '+W+' '+H+'" role="img">'+g+'</svg><div class="ttip" hidden></div></div>'+(opt.leg||'');
     var svg=el.querySelector("svg"),tip=el.querySelector(".ttip"),hx=el.querySelector(".hx"),base=series[0].pts;
-    svg.addEventListener("mousemove",function(e){var r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*W;
+    var mv=function(e){var r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*W;
       var i=0,bd=1e18;base.forEach(function(p,j){var dd=Math.abs(X(p[0])-vx);if(dd<bd){bd=dd;i=j}});var t=base[i][0];
       hx.setAttribute("x1",X(t));hx.setAttribute("x2",X(t));hx.style.display="";
       tip.innerHTML='<b>'+fT(t,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+'</b>'+series.map(function(se){var p=se.pts.find(function(q){return q[0]===t});return p?'<span><i style="background:'+se.c+'" class="'+(se.cls||'')+'"></i>'+se.name+' '+opt.fmt2(p[1])+'</span>':''}).join("");
-      tip.hidden=false;var px=X(t)/W*r.width;tip.style.left=Math.min(Math.max(px,70),r.width-70)+"px"});
-    svg.addEventListener("mouseleave",function(){tip.hidden=true;hx.style.display="none"});
+      tip.hidden=false;var px=X(t)/W*r.width;tip.style.left=Math.min(Math.max(px,70),r.width-70)+"px"};
+    svg.addEventListener("pointermove",mv);svg.addEventListener("pointerdown",mv);
+    svg.addEventListener("pointerleave",function(e){if(e.pointerType==="touch")return;tip.hidden=true;hx.style.display="none"});
+    svg.style.touchAction="pan-y";
   }
   function paint(){
     var t=RAW,by={};if(!t)return;
@@ -2108,9 +2110,18 @@ document.getElementById("csv").onclick = () => {
     var last=ks[ks.length-1],cut=RANGE==="24h"?last-24*36e5:RANGE==="7d"?last-7*24*36e5:-Infinity;ks=ks.filter(function(k){return k>=cut});
     var u=ks.map(function(k){return[k,by[k].u]}),o=ks.map(function(k){return[k,by[k].o/Math.max(by[k].m,1)]}),c=ks.map(function(k){return[k,by[k].c/Math.max(by[k].m,1)]});
     var rl=(RANGE==="all"||!ks.length||ks[0]>cut+36e5)?"the first check":{"24h":"24 hours ago","7d":"7 days ago"}[RANGE];
-    if(u.length){var a=u[0][1],z=u[u.length-1][1],d=z-a;document.getElementById("tr1n").innerHTML=z+'<small class="'+(d>0?"up":d<0?"dn":"")+'">'+(d===0?'no change':(d>0?'▲ '+d+' more':'▼ '+(-d)+' fewer'))+' than '+rl+'</small>'}
-    if(o.length){var lo=o[o.length-1][1],lc=c[c.length-1][1],pc=(lo-lc)/lc*100;document.getElementById("tr2n").innerHTML='€'+lo.toFixed(2)+'<small>vs €'+lc.toFixed(2)+' cheapest rival · Toolforce '+(Math.abs(pc)<0.1?'level':Math.abs(pc).toFixed(1)+'% '+(pc>0?'dearer':'cheaper'))+' on average</small>'}
-    draw(document.getElementById("tr1"),[{pts:u,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Rival cheaper on"}],{zero:true,fmt:function(v){return Math.round(v)},fmt2:function(v){return v+" items"}});
+    /* 5 Dec like-for-like (user): rival and product additions made the raw counts jump, so the cards show shares and compare the same products now vs the start of the range */
+    var k0=ks[0],kL=ks[ks.length-1],LF={n:0,u0:0,u1:0,o0:0,c0:0,o1:0,c1:0};
+    if(ks.length>1)Object.keys(t).forEach(function(sku){var a=null,z=null;(t[sku]||[]).forEach(function(p){var ts=Math.round(Date.parse(p[0])/600e3)*600e3;if(p[1]==null||p[2]==null)return;if(ts===k0)a=p;if(ts===kL)z=p});
+      if(a&&z){LF.n++;if(Math.round((a[1]-a[2])*100)/100>0.5)LF.u0++;if(Math.round((z[1]-z[2])*100)/100>0.5)LF.u1++;LF.o0+=a[1];LF.c0+=a[2];LF.o1+=z[1];LF.c1+=z[2]}});
+    var sh=ks.map(function(k){return[k,by[k].m?by[k].u/by[k].m*100:0]}),gp=ks.map(function(k){return[k,by[k].c?(by[k].o-by[k].c)/by[k].c*100:0]});
+    var gw=function(g){return Math.abs(g)<0.05?'level':Math.abs(g).toFixed(1)+'% '+(g>0?'dearer':'cheaper')};var cmp=function(d,unit,more,less){return Math.abs(d)<(unit==="pts"?0.5:0.05)?'no change':(d>0?'\u25b2 ':'\u25bc ')+(unit==="pts"?Math.round(Math.abs(d))+(Math.round(Math.abs(d))===1?' point':' points'):Math.abs(d).toFixed(1)+' points')+' '+(d>0?more:less)},cls=function(d){return Math.abs(d)<0.5?"":d>0?"up":"dn"};
+    if(u.length){var lb=by[kL],z=u[u.length-1][1],zp=lb.m?z/lb.m*100:0,lf=LF.n?(LF.u1-LF.u0)/LF.n*100:0;
+      document.getElementById("tr1n").innerHTML=Math.round(zp)+'%<small>'+z+' of '+lb.m+' matched items</small><small class="trlf '+cls(lf)+'">'+(LF.n?'Same '+LF.n+' products as '+rl+': '+LF.u0+' \u2192 '+LF.u1+' rival-cheaper':'')+'</small>'}
+    if(u.length){var lb2=by[kL],g1=lb2.c?(lb2.o-lb2.c)/lb2.c*100:0,gA=LF.c0?(LF.o0-LF.c0)/LF.c0*100:0,gZ=LF.c1?(LF.o1-LF.c1)/LF.c1*100:0,gd=gZ-gA;
+      document.getElementById("tr2n").innerHTML=(Math.abs(g1)<0.1?'Level':Math.abs(g1).toFixed(1)+'%')+'<small>Toolforce '+(g1>=0?'dearer':'cheaper')+' than the cheapest rival on average</small><small class="trlf '+cls(gd)+'">'+(LF.n?'Same '+LF.n+' products: '+gw(gA)+' \u2192 '+gw(gZ):'')+'</small>'}
+    /* tr2n set above */
+    draw(document.getElementById("tr1"),[{pts:sh,c:"#ff0000",fill:"rgba(255,0,0,.08)",name:"Rival cheaper on"}],{zero:true,fmt:function(v){return Math.round(v)+"%"},fmt2:function(v){return Math.round(v)+"% of matched items"}});
     (function(){var hr=RANGE==="24h",bs=hr?36e5:864e5,dr={},mv=[],nm={};
       try{(data&&data.products||[]).forEach(function(p){nm[p.sku]=p.name})}catch(e){}
       Object.keys(t).forEach(function(sku){var q=(t[sku]||[]).map(function(p){return[Date.parse(p[0]),p[1],p[2],p[4]]}).filter(function(p){return!isNaN(p[0])&&p[0]>=cut}).sort(function(a,b){return a[0]-b[0]});
@@ -2131,12 +2142,14 @@ document.getElementById("csv").onclick = () => {
       document.getElementById("tr4n").innerHTML=mv.length+'<small>products where the cheapest rival price moved</small>';
       document.getElementById("tr4").innerHTML=top.length?'<ol class="trmv">'+top.map(function(m){var pc=m.d/m.a*100;return'<li><div class="mvn">'+esc(nm[m.sku]||m.sku)+'<span>'+esc(m.sku)+(m.o!=null?' · Toolforce €'+m.o.toFixed(2):'')+'</span></div><div class="mvp '+(m.d<0?'dn':'up')+'">€'+m.a.toFixed(2)+' → €'+m.z.toFixed(2)+'<b>'+(m.d<0?'▼ ':'▲ ')+'€'+Math.abs(m.d).toFixed(2)+' ('+Math.abs(pc).toFixed(0)+'%)</b></div></li>'}).join("")+'</ol>':'<p class="trnone">No rival price moves in this period.</p>';
     })();
-    draw(document.getElementById("tr2"),[{pts:o,c:"#111",cls:"tfl",name:"Toolforce"},{pts:c,c:"#ff0000",dash:true,name:"Cheapest rival"}],{fmt:function(v){return"€"+Math.round(v)},fmt2:function(v){return"€"+v.toFixed(2)},leg:'<div class="trleg"><i class="tfl" style="background:#111"></i>Toolforce<i style="background:#ff0000"></i>Cheapest rival</div>'});
+    draw(document.getElementById("tr2"),[{pts:gp,c:"#111",cls:"tfl",name:"Toolforce dearer by"}],{fmt:function(v){return Math.round(v)+"%"},fmt2:function(v){return v.toFixed(1)+"%"}});
   }
   document.querySelectorAll("#trange button").forEach(function(b){b.classList.toggle("on",b.dataset.r===RANGE);b.onclick=function(){RANGE=b.dataset.r;localStorage.setItem("tfrange",RANGE);
     document.querySelectorAll("#trange button").forEach(function(x){x.classList.toggle("on",x===b)});paint()}});
   var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(paint,200)});
   tfGet("data/trend.json",{cache:"no-cache"}).then(function(t){RAW=t;paint()}).catch(function(){});
+  addEventListener("tfdata",function(){if(RAW)paint()}); /* product names come from latest.json, which can land after trend.json */
+  document.addEventListener("pointerdown",function(e){if(e.target.closest("#trends svg"))return;document.querySelectorAll("#trends .ttip").forEach(function(x){x.hidden=true});document.querySelectorAll("#trends .hx").forEach(function(x){x.style.display="none"})});
 })();
 
 // ---- Global search: any product, part number, brand or rival ----
@@ -3007,6 +3020,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 .hline{flex-wrap:wrap;row-gap:4px}.hthin{background:none;border:0;padding:0;margin:0;font:700 12px Montserrat,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;white-space:nowrap}.hthin:hover{color:var(--ink);text-decoration:underline}html.dark .hthin{color:#9a9a9a}
 .throw{margin-top:4px}@media (max-width:760px){#rows .pinfo .throw{grid-column:1/-1;margin-top:2px}#rows .hthin{font-weight:600;color:#6b6b6b;letter-spacing:.02em}html.dark #rows .hthin{color:#8f8f8f}}
 #descs .dstop{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--ink);color:var(--ink);font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;line-height:17px}html.dark #descs .dstop{border-color:#ececec;color:#ececec}
+#trends .trbig small.trlf{display:block;margin-top:4px;font-weight:600}
 html{touch-action:manipulation}
 </style>
 <script>
