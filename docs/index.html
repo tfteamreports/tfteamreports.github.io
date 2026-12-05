@@ -1826,8 +1826,8 @@ function render(){
   try { localStorage.setItem("tfListState", JSON.stringify({v: view, b: brandF, t: typeF})); } catch(e) {}
   const bsum = document.getElementById("bsum"), st = BSTAT[brandF];
   bsum.hidden = !st;
-  if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m} matched products undercut (${Math.round(st.u / st.m * 100)}%)` +
-    (st.u ? ` · average gap <b>−${eur(st.avg)}</b>` : "") + (st.top ? ` · most often beaten by <b>${esc(st.top[0])}</b> (${st.top[1]})` : "") +
+  if (st) bsum.innerHTML = `<b>${esc(brandF || "All brands")}</b> <span class="bbbar"><i style="width:${Math.round(st.u / st.m * 100)}%"></i></span> <b class="r">${st.u}</b> of ${st.m}<span class="bl"> matched products</span> undercut (${Math.round(st.u / st.m * 100)}%)` +
+    (st.u ? ` · <span class="bl">average</span><span class="bs">avg</span>&nbsp;gap&nbsp;<b>−${eur(st.avg)}</b>` : "") + (st.top ? ` · most <span class="bl">often beaten </span>by <b>${esc(st.top[0])}</b> (${st.top[1]})` : "") +
     (brandF ? ` <button type="button" title="Show all brands">×</button>` : "");
   if (st && brandF) bsum.querySelector("button").onclick = () => { brandF = ""; bs.value = ""; render(); };
   const cf = document.getElementById("cfil");
@@ -2958,6 +2958,7 @@ html.dark #stockw tbody tr:hover td{background:rgba(255,255,255,.04)}
 .sku .agom{display:none}@media (max-width:760px){#rows .pinfo .sku .agotxt{display:none}#rows .pinfo .sku .agom{display:inline;color:#666;white-space:nowrap}#rows .pinfo .sku .agom:before{content:" · "}html.dark #rows .pinfo .sku .agom{color:#aaa}}/* phone: rival age on SKU line (5 Dec) */
 @media (max-width:760px){#rows td[data-l="Toolforce"] .wkago{display:none}}/* phone: week-ago line hidden, Price history has it (5 Dec) */
 @media (hover:none){.cp a:hover,.thn:hover,.thmore:hover,.ppback:hover,.pprv:hover .pprvt,.gcard:not(.sel):hover .gn{text-decoration:none}}/* touch: no stuck hover underline (5 Dec) */
+.bsum .bs{display:none}@media (max-width:760px){.bsum .bl{display:none}.bsum .bs{display:inline}#products .bsum{display:block;line-height:1.5}#products .bsum .bbbar{width:48px;vertical-align:middle;margin:0 2px}}/* phone short summary (5 Dec) */
 html{touch-action:manipulation}
 </style>
 <script>
