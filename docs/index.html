@@ -1835,7 +1835,7 @@ function buildBrands(P){
 
 /* 5 Dec: Thin descriptions flag on Price check cards; tap opens that item in Thin descriptions */
 function thinTag(p){ const t = window.tfThin && window.tfThin(p.sku); if (!t) return "";
-  const l = t.issue === "missing" ? "No copy" : t.issue === "same_as_title" ? "Copy is just the title" : "Thin copy · " + t.w + " word" + (t.w === 1 ? "" : "s");
+  const l = t.issue === "missing" ? "No description" : t.issue === "same_as_title" ? "Description is just the title" : "Short description · " + t.w + " word" + (t.w === 1 ? "" : "s");
   return `<div class="throw"><button type="button" class="hthin" data-thin="${esc(p.sku)}" title="Flagged in Thin descriptions. Tap to see the current copy">${l} ›</button></div>`; }
 document.addEventListener("click", e => { const b = e.target.closest(".hthin"); if (b && window.tfOpenDesc) { e.preventDefault(); e.stopPropagation(); window.tfOpenDesc(b.dataset.thin); } }, true);
 let LIM = (matchMedia("(max-width:760px)").matches ? 10 : 20), LKEY = "";
