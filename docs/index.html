@@ -3271,6 +3271,8 @@ html.dark .trmore button{background:#202329;color:#ececec;border-color:#555}html
 @media (min-width:761px) and (max-width:1099px){#products td.pname{min-width:0!important;width:34%}#products td.comps{min-width:0!important;width:auto}} /* 5 Dec: no sideways scroll on 761-1099px windows */
 @media (min-width:761px) and (max-width:960px){#products td.pname{width:auto!important}#products td,#products th{padding-left:10px!important;padding-right:10px!important}#products td.num:not(:last-child),#products td.num:not(:last-child) *{white-space:normal!important}#products td.num{min-width:0!important;width:1%}#products td.comps{width:40%!important}#stockw td,#stockw th{padding-left:10px!important;padding-right:10px!important;min-width:0!important}#stockw td *{white-space:normal!important}#stockw th{white-space:normal!important}} /* 5 Dec: 761-960px tablets/half windows: Price check + Stock watch fit, no sideways scroll */
 @media (max-width:380px){#comps .cb .pc{display:none}}
+/* 6 Dec: dark mode row hover (Range gaps etc. went white) */
+html.dark #stockw tbody tr:hover,html.dark #gaps tbody tr:hover,html.dark #gaps tbody tr:hover td{background:rgba(255,255,255,.04)}
 html{touch-action:manipulation}
 </style>
 <script>
