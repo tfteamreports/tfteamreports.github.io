@@ -3276,6 +3276,8 @@ html.dark #stockw tbody tr:hover,html.dark #gaps tbody tr:hover,html.dark #gaps 
 #gaps,#navgaps{display:none!important}
 /* 6 Dec: dark mode, any table row hover stays dark (Price check rows went white) */
 html.dark tbody tr:not(.under):hover{background:rgba(255,255,255,.04)}
+/* 6 Dec: Recent price cuts tab hidden while empty (user OK) */
+#products .bar .tab[data-v="drops"].zero:not(.on){display:none!important}
 html{touch-action:manipulation}
 </style>
 <script>
