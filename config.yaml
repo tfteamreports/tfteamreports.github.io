@@ -476,6 +476,12 @@ drop_codes:
 verified_matches:
   - {competitor: ToolGuy, sku: "M18FPP2AQ2-564P", url: "https://www.toolguy.ie/p/4933498967-milwaukee-m18fpp2aq2-564p-power-pack/4933498967", by: you, date: 2026-12-06, hold: true, note: "Matches Milwaukee spec (2×M18B5, 1×M12B6, 1×M12B2, M12-18FC, Packout). Toolforce listing wrong (says 2×M12B6, no Packout): no Suggested until fixed"}
   - {competitor: MDS Tools, sku: "M18ONEPP2Q-502B", url: "https://www.mdstools.ie/product/m18-onepp2q-502b-m18-onepp2q-502b", by: you, date: 2026-12-06, note: "Differs: tool bag vs Toolforce wheelie bag"}
+  - {competitor: Keans, sku: "DCK2532P2-GB", url: "https://www.keanscm.ie/products/dewalt-18v-xr-sds-hammer-impact-driver-1", by: Hark, date: 2026-12-06, note: "Same kit: DCH273 + DCF887, 2×5Ah, charger, TSTAK"}
+  - {competitor: ToolGuy, sku: "DHP484Z", url: "https://www.toolguy.ie/p/dhp484z-makita-brushless-combi-drill-54nm/dhp484z", by: Hark, date: 2026-12-06, note: "Both tool only"}
+  - {competitor: MDS Tools, sku: "M18FOPH-CA", url: "https://www.mdstools.ie/product/m18-foph-ca-quik-loktrade-cultivator-attachment", by: Hark, date: 2026-12-06, note: "Same attachment (4932492667)"}
+  - {competitor: Toolfix, sku: "4933478750", url: "https://www.toolfix.ie/p/milwaukee-l4-rlepb-301-redlithium-usb-bluetooth-jobsite-ear-buds-with-hearing-protection/4933478750", by: Hark, date: 2026-12-06, note: "Same article number; includes L4 B3 battery case"}
+  - {competitor: Powertools Ireland, sku: "DCB547-XJ", url: "https://powertoolsireland.ie/products/dewalt-dcb547-xj-54v-9-0ah-li-ion-battery-dewalt-dcb547-xj-54v-9-0ah-li-ion", by: Hark, date: 2026-12-06, note: "Single 9Ah battery; may come without retail box"}
+  - {competitor: Munster Auto, sku: "SP6000J/2", url: "https://munsterauto.ie/sp6000j-2-makita-165mm-plunge-cut-saw-in-makpac-case-230v/", by: Hark, date: 2026-12-06, note: "Same Makita part SP6000J/2, Makpac case"}
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
