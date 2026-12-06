@@ -511,6 +511,15 @@ verified_matches:
   - {competitor: Ray Grahams, sku: "4932352299", url: "https://www.raygrahams.com/products/163823-milwaukee-fixtec-sds-plus-chuck-adapter.aspx", by: Hark, date: 2026-12-06, note: "Same article 4932352299"}
   - {competitor: Toolfix, sku: "DCB546-XJ", url: "https://www.toolfix.ie/p/dewalt-dcb546-xj-18_54-volt-xr-flexvolt-60ah-battery-pack/dcb546-xj", by: Hark, date: 2026-12-06, note: "Same code, single battery"}
   - {competitor: One Stop Motorshop, sku: "S01001", url: "https://onestopmotorshop.ie/products/sealey-siegen-auto-darkening-welding-helmet-shade-9-13", by: Hark, date: 2026-12-06, note: "Same Sealey S01001, shade 9-13"}
+  - {competitor: THMP, sku: "M18B5", url: "https://thmp.ie/products/milwaukee-m18-50-ah-battery-m18b5", by: Hark, date: 2026-12-06, note: "Same 4932430483, single battery"}
+  - {competitor: THMP, sku: "M12HB5", url: "https://thmp.ie/products/milwaukee-m12-50-ah-high-output-battery-pack-m12hb5", by: Hark, date: 2026-12-06, note: "Same 4932480165, single battery"}
+  - {competitor: Munster Auto, sku: "S701G", url: "https://munsterauto.ie/gold-series-gravity-feed-spray-gun-1-4mm-set-up/", by: Hark, date: 2026-12-06, note: "Same Sealey S701G 1.4mm; stock count not shown"}
+  - {competitor: Powertool, sku: "M18FN16GA-0", url: "https://www.powertool.ie/p/milwaukee-m18fn16ga-0---m18f-16-ga-angled-nail-finish-nailer-2-mode---4933499154/4933499154", by: Hark, date: 2026-12-06, note: "Same 4933499154, bare, no case (Toolforce -0X title)"}
+  - {competitor: THMP, sku: "M18FOPH-EA", url: "https://thmp.ie/products/milwaukee-quik-lok-edger-attachment-m18foph-ea", by: Hark, date: 2026-12-06, note: "Same 4932464958, attachment only"}
+  - {competitor: Munster Auto, sku: "M18HB8", url: "https://munsterauto.ie/m18hb8-m18-8-0ah-redlithium-ion-high-output-battery-m18hb8/", by: Hark, date: 2026-12-06, note: "Single battery, 5 in stock"}
+  - {competitor: Caulfield Industrial, sku: "AP9243BB", url: "https://www.caulfieldindustrial.com/p/sealey-ap9243bb-3-drawer-red_grey-portable-tool-chest/e20055", by: Hark, date: 2026-12-06, note: "Same Sealey model, in stock"}
+  - {competitor: ToolGuy, sku: "DJR186Z", url: "https://www.toolguy.ie/p/djr186z-makita-reciprocating-saw/djr186z", by: Hark, date: 2026-12-06, note: "Both tool only"}
+  - {competitor: McQuillan Tools, sku: "DW088CG-XJ", url: "https://mcquillantools.ie/dewalt-dw088cg-cross-line-green-laser/", by: Hark, date: 2026-12-06, note: "Same laser, storage case included"}
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
