@@ -1596,7 +1596,8 @@ def verify_history(competitor: str | None, sku: str | None, url: str | None, vl:
         for v in CFG.get("verified_matches") or []:
             if v.get("competitor") == competitor and norm(v.get("sku")) == norm(sku) and (
                     not v.get("url") or _url_key(v.get("url")) == _url_key(url)):
-                return ("Confirmed by " + str(v.get("by") or "you") + " " + day(v.get("date"))).strip()
+                h = ("Confirmed by " + str(v.get("by") or "you") + " " + day(v.get("date"))).strip()
+                return h + (" · " + str(v["note"]) if v.get("note") else "")
         return "Hand-checked"
     mc = match_check(competitor, sku, url)
     if mc and mc.get("d"):

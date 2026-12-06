@@ -473,7 +473,8 @@ drop_codes:
 # Confirmed same-product matches (6 Dec 2026, user): {competitor, sku, url optional}. Only these and the
 # hand-checked pages in competitor_urls.csv count as verified; every other rival row shows "Unverified" and
 # never sets the Suggested price. Add a line only when the user confirms the match.
-verified_matches: []
+verified_matches:
+  - {competitor: MDS Tools, sku: "M18ONEPP2Q-502B", url: "https://www.mdstools.ie/product/m18-onepp2q-502b-m18-onepp2q-502b", by: you, date: 2026-12-06, note: "Differs: tool bag vs Toolforce wheelie bag"}
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
