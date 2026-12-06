@@ -2946,8 +2946,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     if(d.complete&&d.updated_utc){var au=Date.parse(d.updated_utc),c2=false,fl2={};d.items.forEach(function(i){fl2[key(i)]=1});Object.keys(DONE).forEach(function(k){var t=Date.parse(DONE[k]);if(fl2[k]&&au&&t&&t<au){delete DONE[k];STILL[k]=1;c2=true}});Object.keys(STILL).forEach(function(k){if(!fl2[k]){delete STILL[k];c2=true}});if(c2){saveDone();saveStill()}} /* ticked before this audit and still flagged: back on the list */
     var n=d.items.length, m=d.total_products||d.checked_products||0, c=d.counts||{}, f=function(x){return Number(x||0).toLocaleString("en-IE")};
     CHK=day(d.updated_utc);
-    SUB=f(n)+" of "+f(m)+" products have thin descriptions ("+f(c.missing)+" missing"+(c.same_as_title?", "+f(c.same_as_title)+" same as title":"")+")"+
-      (d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":"")+" \u00b7 under "+(d.thin_words||50)+" words of product copy (the name and Toolforce\u2019s standard delivery text aren\u2019t counted) \u00b7 best sellers first, then highest price \u00b7 checked "+day(d.updated_utc);
+    SUB=f(n)+" of "+f(m)+" products thin"+(d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":""); /* 6 Dec: no explaining text (user) */
     sec.hidden=false; document.getElementById("navdescs").hidden=false; if(window.tfNav)setTimeout(tfNav,0);
     fillTypes(); render();
     BYSKU={};d.items.forEach(function(i){if(i.sku)BYSKU[String(i.sku).toUpperCase()]=i});
@@ -3308,7 +3307,7 @@ html{touch-action:manipulation}
     var rk=function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))};
     R=oos.filter(function(p){return live(p).length}).sort(function(a,b){return rk(a,b)||(live(b).length-live(a).length)||String(a.name).localeCompare(String(b.name))});
     var T=oos.filter(function(p){return !live(p).length}).sort(rk);
-    sub.textContent=oos.length+" out of stock at Toolforce \u00b7 "+R.length+" in stock at a rival \u00b7 best sellers first";
+    sub.textContent=oos.length+" out of stock at Toolforce \u00b7 "+R.length+" in stock at a rival";
     tail.hidden=!T.length;
     tail.querySelector("summary").textContent=T.length+" more out of stock, no rival has them in stock";
     tl.innerHTML=T.map(function(p){return '<div data-sku="'+e(p.sku)+'"><span>'+(p.rank?'#'+p.rank+' ':'')+e(p.name)+'</span><small>'+e(p.sku)+(p.tf_oos_since_utc?' \u00b7 since '+day(p.tf_oos_since_utc):'')+'</small></div>'}).join("");
