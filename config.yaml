@@ -492,6 +492,16 @@ verified_matches:
   - {competitor: Ray Grahams, sku: "M18FOPH-CSA", url: "https://www.raygrahams.com/products/160367-milwaukee-m18-foph-csa-pole-chainsaw-attachment-for-foph2-0-18v-outdoor-power-head-quik-lok.aspx", by: Hark, date: 2026-12-06, note: "Same 4932464957, attachment only"}
   - {competitor: Ray Grahams, sku: "DCK266P2T-GB", url: "https://www.raygrahams.com/products/142750-dewalt-dck266p2t-18v-brushless-50ah-impact-driver-hammer-drill-twinpack.aspx", by: Hark, date: 2026-12-06, note: "Same kit: DCD796 + DCF887, 2×DCB184 5Ah, charger, kit box"}
   - {competitor: The Tool Shed, sku: "M18HB5.5", url: "https://www.thetoolshed.ie/products/milwaukee-m18-5-5-ah-high-output-battery-pack", by: Hark, date: 2026-12-06, note: "Single battery (4932464712)"}
+  - {competitor: Keans, sku: "DCB1104-GB", url: "https://www.keanscm.ie/products/dewalt-12v-18v-xr-powerstack-fast-charger-dcb1104", by: Hark, date: 2026-12-06, note: "Both charger only; Keans sale €30, in stock"}
+  - {competitor: Munster Auto, sku: "M18FB6", url: "https://munsterauto.ie/m18fb6-forge-battery-6-0-ah/", by: Hark, date: 2026-12-06, note: "Single battery (4932492533), 10 in stock"}
+  - {competitor: Ray Grahams, sku: "DCB549-XJ", url: "https://www.raygrahams.com/products/155696-dewalt-dcb549-54v-xr-15ah-flexvolt-battery.aspx", by: Hark, date: 2026-12-06, note: "Single battery, in stock"}
+  - {competitor: THMP, sku: "AK3985", url: "https://thmp.ie/products/sealey-ak3985-long-arm-threaded-nut-riveter-ak3985", by: Hark, date: 2026-12-06, note: "Same Sealey model, M3-M12 mandrels"}
+  - {competitor: Powertools Ireland, sku: "DCB548-XJ", url: "https://powertoolsireland.ie/products/dewalt-dcb548-18v-54v-xr-flexvolt-12ah-li-ion-battery", by: Hark, date: 2026-12-06, note: "Single battery; may come without retail box"}
+  - {competitor: Mallow Tools, sku: "SIP06459", url: "https://mallowtools.ie/products/sip-50-litre-airmate-rc2-50-2hp-air-compressor-8cfm", by: Hark, date: 2026-12-06, note: "Same SIP 06459 50L"}
+  - {competitor: Ray Grahams, sku: "M18FOPH-HTA", url: "https://www.raygrahams.com/products/160370-milwaukee-m18-foph-hta-hedge-trimmer-attachment-for-foph2-0-outdoor-power-head-18v-quik-lok.aspx", by: Hark, date: 2026-12-06, note: "Same 4932464959, attachment + blade guard"}
+  - {competitor: Ray Grahams, sku: "M18FOPH-EXA", url: "https://www.raygrahams.com/products/160369-milwaukee-m18-foph-exa-extension-attachment-for-foph2-0-18v-outdoor-power-head-quik-lok.aspx", by: Hark, date: 2026-12-06, note: "Same 4932464960, extension only"}
+  - {competitor: THMP, sku: "M18FPP2A3-502X", url: "https://thmp.ie/products/milwaukee-m18-fuel-power-pack-m18fpp2a3-502x", by: Hark, date: 2026-12-06, note: "Same 4933480876: FPD3 + FID3, 2×B5, M12-18FC; THMP lists HD box, Toolforce page omits case"}
+  - {competitor: Ray Grahams, sku: "DCD796P1-GB", url: "https://www.raygrahams.com/products/145684-dewalt-dcd796p1-18v-xr-compact-brushless-hammer-drill-50ah-18v-xr-li-ion-battery.aspx", by: Hark, date: 2026-12-06, note: "Same kit: DCD796, 1×5Ah, charger, TSTAK (base 'Drill Kit' option)"}
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
