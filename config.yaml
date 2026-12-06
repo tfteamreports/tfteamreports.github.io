@@ -521,6 +521,7 @@ verified_matches:
   - {competitor: ToolGuy, sku: "DJR186Z", url: "https://www.toolguy.ie/p/djr186z-makita-reciprocating-saw/djr186z", by: Hark, date: 2026-12-06, note: "Both tool only"}
   - {competitor: McQuillan Tools, sku: "DW088CG-XJ", url: "https://mcquillantools.ie/dewalt-dw088cg-cross-line-green-laser/", by: Hark, date: 2026-12-06, note: "Same laser, storage case included"}
 bad_matches:
+  - {competitor: Caulfield Industrial, sku: "M12FIR38G2-252B", url: "https://www.caulfieldindustrial.com/p/milwaukee-m12fir38g2-252b-12-volt-fuel-1_4-impact-ratchet-1-x-20ah-batteries-4933498935/g14061", why: "page describes M12FIR14 1/4in ratchet, 1x2.0Ah, bag (252B is 3/8in, 2x2.5Ah)"}
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
   - {competitor: Toolfix, sku: "MM20", why: "listing is a garden sprinkler"}
