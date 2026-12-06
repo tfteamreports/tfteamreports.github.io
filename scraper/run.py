@@ -1536,6 +1536,24 @@ _KIT_EXTRAS = [("rails", re.compile(r"\b(guide rails?|rails)\b", re.I)),
                ("joining bars", re.compile(r"\bjoin(ing)? bars?\b", re.I))]
 
 
+def is_verified(competitor: str | None, sku: str | None, url: str | None) -> bool:
+    """Match check (6 Dec 2026, user): a rival listing counts as a verified same-product match only when it
+    is a hand-checked page in competitor_urls.csv or the user confirmed it (config verified_matches:
+    {competitor, sku, url optional}). Everything else shows "Unverified" and gives no Suggested price."""
+    if not competitor or not sku:
+        return False
+    try:
+        if hand_checked(competitor, url):
+            return True
+    except Exception:  # noqa: BLE001
+        pass
+    for v in CFG.get("verified_matches") or []:
+        if v.get("competitor") == competitor and norm(v.get("sku")) == norm(sku) and (
+                not v.get("url") or _url_key(v.get("url")) == _url_key(url)):
+            return True
+    return False
+
+
 def kit_diff(tf_name: str | None, title: str | None) -> str | None:
     """Short grey-tag text when the rival's title shows a different kit from Toolforce's name, else None."""
     a, b = tf_name or "", title or ""
@@ -1563,6 +1581,10 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
             c["kit"] = k
         else:
             c.pop("kit", None)
+        if is_verified(c.get("competitor"), p.get("sku"), c.get("url")):
+            c["verified"] = True
+        else:
+            c.pop("verified", None)
     # Stock watch: only a shop that can actually sell it counts as undercutting us.
     live = [c for c in found if c.get("in_stock") is not False and not c.get("kit")]
     cheapest = min(live, key=lambda c: c["price"]) if live else None
