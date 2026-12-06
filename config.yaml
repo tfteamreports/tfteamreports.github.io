@@ -502,6 +502,15 @@ verified_matches:
   - {competitor: Ray Grahams, sku: "M18FOPH-EXA", url: "https://www.raygrahams.com/products/160369-milwaukee-m18-foph-exa-extension-attachment-for-foph2-0-18v-outdoor-power-head-quik-lok.aspx", by: Hark, date: 2026-12-06, note: "Same 4932464960, extension only"}
   - {competitor: THMP, sku: "M18FPP2A3-502X", url: "https://thmp.ie/products/milwaukee-m18-fuel-power-pack-m18fpp2a3-502x", by: Hark, date: 2026-12-06, note: "Same 4933480876: FPD3 + FID3, 2×B5, M12-18FC; THMP lists HD box, Toolforce page omits case"}
   - {competitor: Ray Grahams, sku: "DCD796P1-GB", url: "https://www.raygrahams.com/products/145684-dewalt-dcd796p1-18v-xr-compact-brushless-hammer-drill-50ah-18v-xr-li-ion-battery.aspx", by: Hark, date: 2026-12-06, note: "Same kit: DCD796, 1×5Ah, charger, TSTAK (base 'Drill Kit' option)"}
+  - {competitor: THMP, sku: "M18FPD3-0", url: "https://thmp.ie/products/milwaukee-m18-fuel-percussion-drill-m18fpd3-0", by: Hark, date: 2026-12-06, note: "Same 4933498060, both body only"}
+  - {competitor: Munster Auto, sku: "GA9020S/2", url: "https://munsterauto.ie/ga9020s-2-makita-angle-grinder-230mm-2-000w-paddle-switch-soft-start-230v/", by: Hark, date: 2026-12-06, note: "Same Makita part, 230V, 5 in stock"}
+  - {competitor: THMP, sku: "AK70NBC", url: "https://thmp.ie/products/sealey-ak70nbc-metric-imperial-nut-bolt-thread-checker-26pc", by: Hark, date: 2026-12-06, note: "Same Sealey model, 26pc"}
+  - {competitor: THMP, sku: "M18ALIS-0", url: "https://thmp.ie/products/milwaukee-m18-service-area-light-m18alis-0", by: Hark, date: 2026-12-06, note: "Same 4933498148, body only"}
+  - {competitor: Powertool, sku: "DUH601Z", url: "https://www.powertool.ie/p/makita-duh601z----hedge-trimmer-lxt---18v---600-mm/duh601z", by: Hark, date: 2026-12-06, note: "Both bare, blade cover included"}
+  - {competitor: THMP, sku: "AK5816M", url: "https://thmp.ie/products/sealey-ak5816m-premier-deep-impact-socket-set-1-2-sq-drive-16pc", by: Hark, date: 2026-12-06, note: "Same Sealey model, 16pc"}
+  - {competitor: Ray Grahams, sku: "4932352299", url: "https://www.raygrahams.com/products/163823-milwaukee-fixtec-sds-plus-chuck-adapter.aspx", by: Hark, date: 2026-12-06, note: "Same article 4932352299"}
+  - {competitor: Toolfix, sku: "DCB546-XJ", url: "https://www.toolfix.ie/p/dewalt-dcb546-xj-18_54-volt-xr-flexvolt-60ah-battery-pack/dcb546-xj", by: Hark, date: 2026-12-06, note: "Same code, single battery"}
+  - {competitor: One Stop Motorshop, sku: "S01001", url: "https://onestopmotorshop.ie/products/sealey-siegen-auto-darkening-welding-helmet-shade-9-13", by: Hark, date: 2026-12-06, note: "Same Sealey S01001, shade 9-13"}
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
