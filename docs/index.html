@@ -1239,7 +1239,7 @@ finally{btn.disabled=false;btn.textContent="ENTER"}};})();
   </section>
   <section class="sec" id="descs" hidden>
     <div class="sech"><h2>Thin descriptions</h2><p id="descsub"></p></div>
-    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><select id="desctype" class="rgsel" aria-label="Product type" hidden><option value="">All types</option></select><select id="descissue" class="rgsel" aria-label="Problem"><option value="">All problems</option><option value="thin">Thin (&lt;50 words)</option><option value="missing">Missing</option><option value="same_as_title">Same as title</option><option value="rivalmore">Rivals have 30+ more words</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl dsun" id="descundo" hidden title="Reverse the last Done tick">Undo</button><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
+    <div class="rgbar"><select id="descbrand" class="rgsel" aria-label="Brand"><option value="">All brands</option></select><select id="desctype" class="rgsel" aria-label="Product type" hidden><option value="">All types</option></select><select id="descissue" class="rgsel" aria-label="Problem"><option value="">All problems</option><option value="thin">Thin (&lt;50 words)</option><option value="missing">Missing</option><option value="same_as_title">Same as title</option><option value="rivalmore">Rivals have 30+ more words</option><option value="photos">Few photos</option></select><label class="dshd"><input type="checkbox" id="deschide"> Hide done</label><button type="button" class="dsdl dsun" id="descundo" hidden title="Reverse the last Done tick">Undo</button><button type="button" class="dsdl" id="descdl" title="Spreadsheet of the rows in this list (all of them, not just the ones shown), opens in Excel">Download</button></div>
     <div class="card rgcard">
       <table>
         <thead><tr><th>Product</th><th>SKU</th><th>Brand</th><th class="num">Words</th><th>Issue</th><th class="dsdh">Done</th></tr></thead>
@@ -2806,7 +2806,7 @@ html.dark .pprr.oos .ppn,html.dark .pprr.oos .ppp,html.dark .pprr.oos .ppd{color
 #descs .dsi{display:inline-block;padding:2px 7px;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;border:1px solid currentColor;white-space:nowrap}
 #descs .dsi.missing{background:#ff0000;border-color:#ff0000;color:#fff}
 #descs .dsi.same_as_title{color:#b25e00}
-#descs .dsi.thin{color:var(--mut)}
+#descs .dsi.thin,#descs .dsi.photos{color:var(--mut)}
 #descs .lend{display:flex;justify-content:center;padding:14px}
 #descs .lend .tab{border-radius:0;border:1px solid var(--red);background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.04em;font:700 12px Montserrat,Arial,sans-serif;padding:9px 14px;cursor:pointer}
 #descs .lend .tab:hover{background:#111;color:#fff;border-color:#111}
@@ -2863,7 +2863,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   var body=document.getElementById("descrows"), sel=document.getElementById("descbrand"), more=document.getElementById("descmore"), sub=document.getElementById("descsub");
   var hide=document.getElementById("deschide"), dl=document.getElementById("descdl"), undo=document.getElementById("descundo"), LAST=null, UT=0, isel=document.getElementById("descissue"), tsel=document.getElementById("desctype");
   var OPEN="", HASH="", BYSKU={}; /* OPEN = key of the row whose description is expanded; HASH = BigCommerce store hash */
-  var D=null, LIM=(matchMedia("(max-width:760px)").matches?10:20), ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title"}, SUB="", CHK="";
+  var D=null, LIM=(matchMedia("(max-width:760px)").matches?10:20), ISS={missing:"Missing",thin:"Thin",same_as_title:"Same as title",photos:"Few photos"}, SUB="", CHK="";
   /* Done ticks: per browser only (no backend), localStorage tfDescDone = {SKU: ISO time ticked}; tfDescHide = "1" hides done rows */
   var DK="tfDescDone", DONE={};
   try{DONE=JSON.parse(localStorage.getItem(DK)||"{}")||{}}catch(e){DONE={}}
@@ -2873,15 +2873,15 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   var SK="tfDescStill", STILL={};
   try{STILL=JSON.parse(localStorage.getItem(SK)||"{}")||{}}catch(e){STILL={}}
   function saveStill(){try{localStorage.setItem(SK,JSON.stringify(STILL))}catch(e){}}
-  function key(i){return String(i.sku||i.url||"")}
+  function key(i){return (i.issue==="photos"?"p:":"")+String(i.sku||i.url||"")} /* Few photos (6 Dec): own Done ticks, "p:"+SKU */
   function isDone(i){return Object.prototype.hasOwnProperty.call(DONE,key(i))}
   function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function day(u){try{return new Date(u).toLocaleDateString("en-IE",{day:"numeric",month:"short",timeZone:"Europe/Dublin"})}catch(e){return ""}}
   function tyOf(i){try{return (typeof TYPES!=="undefined"&&i.sku&&TYPES[i.sku])||""}catch(e){return ""}} /* Type (user 4 Dec): same types as Price check, data/types.json */
   function fillTypes(){if(!D||tsel.options.length>1)return;var c={};D.items.forEach(function(i){var t=tyOf(i);if(t)c[t]=(c[t]||0)+1});var k=Object.keys(c);if(!k.length)return;
     k.sort(function(a,b){return (a==="Other")-(b==="Other")||a.localeCompare(b)}).forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t+" ("+c[t]+")";tsel.appendChild(o)});tsel.hidden=false}
-  function brandRows(){var b=sel.value,q=isel.value,ty=tsel.value;return D.items.filter(function(i){return (!b||(i.brand||"No brand")===b)&&(!q||(q==="rivalmore"?rGap(i)>=30:i.issue===q))&&(!ty||tyOf(i)===ty)})} /* brand + problem filters (list, subtitle and CSV) */
-  var ISL={thin:"thin",missing:"missing",same_as_title:"same as title",rivalmore:"rival-longer"};
+  function brandRows(){var b=sel.value,q=isel.value,ty=tsel.value;return (q==="photos"?(D.photos||[]):D.items).filter(function(i){return (!b||(i.brand||"No brand")===b)&&(!q||(q==="rivalmore"?rGap(i)>=30:i.issue===q))&&(!ty||tyOf(i)===ty)})} /* brand + problem filters (list, subtitle and CSV) */
+  var ISL={thin:"thin",missing:"missing",same_as_title:"same as title",rivalmore:"rival-longer",photos:"few-photos"};
   function rTop(i){var rs=D&&D.rival_copy&&D.rival_copy[(i.sku||"").toUpperCase()];return rs&&rs.length?rs[0]:null}
   function rGap(i){var r=rTop(i);return r?r.w-i.words:0} /* words the longest rival description has over Toolforce */
   function rTag(i){var g=rGap(i),r=rTop(i);return g>=30?'<span class="dsrg" title="'+esc(r.c)+' has '+r.w+' words of description, Toolforce '+i.words+'">Rival +'+g+' words</span>':""}
@@ -2903,6 +2903,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
       '<p class="rcs">'+'Aim for '+Math.max(100,top+10)+'+ words of your own'+(gap>=30?': '+esc(rs[0].c)+' has '+gap+' more than Toolforce.':top<50?'. Rivals are thin too, so good copy stands out.':'.')+'</p></div>';
   }
   function detail(i){
+    if(i.issue==="photos")return '<tr class="dsxp" data-x="'+esc(key(i))+'"><td colspan="6"><div class="dspv"><p class="none">'+(i.imgs?'Only one photo':'No photo')+' on the live page.</p><div class="dsmeta"><a class="dslv" href="'+esc(i.url)+'" target="_blank" rel="noopener">View live page \u2197</a>'+editLink(i,'Edit in BigCommerce \u2197')+'</div></div></td></tr>';
     var t=i.text!=null?i.text:(i.excerpt||""), f=function(x){return Number(x||0).toLocaleString("en-IE")};
     var body2=!t&&i.issue==="same_as_title"?'<p class="none">The description is just the product name: \u201c'+esc(i.name)+'\u201d.</p>':i.issue==="missing"||!t?'<p class="none">No product copy: the description is empty or only Toolforce\u2019s standard delivery text.</p>':'<p>'+esc(t)+'</p>';
     return '<tr class="dsxp" data-x="'+esc(key(i))+'"><td colspan="6"><div class="dspv"><h4>Current description (own copy, standard delivery text removed)</h4>'+body2+
@@ -2915,7 +2916,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     var R=B.filter(function(i){return i.rank!=null}), nr=R.filter(isDone).length, U=B.filter(function(i){return ucOf(i)}), nu=U.filter(isDone).length;
     /* progress (user 4 Dec): best sellers and rival-cheaper first, then everything in this view */
     sub.innerHTML=(R.length?"<b>"+f(nr)+" of "+f(R.length)+" best sellers done</b> \u00b7 ":"")+(U.length?"<span class=\"dsl\"><b>"+f(nu)+" of "+f(U.length)+" rival-cheaper done</b> \u00b7 </span>":"")+
-      esc(f(n)+" of "+f(B.length)+(sel.value?" "+sel.value:"")+(tsel.value?" "+tsel.value.toLowerCase():"")+(isel.value?" "+ISL[isel.value]:"")+"")+"<span class=\"dsl\"> done</span> in all<span class=\"dsl\"> \u00b7 "+esc(SUB)+"</span><span class=\"dss\"> \u00b7 checked "+esc(CHK)+"</span>";
+      esc(f(n)+" of "+f(B.length)+(sel.value?" "+sel.value:"")+(tsel.value?" "+tsel.value.toLowerCase():"")+(isel.value?" "+ISL[isel.value]:"")+"")+"<span class=\"dsl\"> done</span> in all"+(isel.value==="photos"?"":"<span class=\"dsl\"> \u00b7 "+esc(SUB)+"</span>")+"<span class=\"dss\"> \u00b7 checked "+esc(CHK)+"</span>";
   }
   function render(){
     setSub();
@@ -2924,11 +2925,11 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
       var ex=i.issue!=="missing"&&i.excerpt?'<span class="dsx">\u201c'+esc(i.excerpt.length>110?i.excerpt.slice(0,110)+"\u2026":i.excerpt)+'\u201d</span>':"";
       var dn=isDone(i), k=esc(key(i));
       var op=OPEN===key(i);
-      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product"><span class="dscv" aria-hidden="true">\u25be</span>'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>'+(i.rank<=100?'<span class="dstop" title="One of Toolforce\u2019s 100 best sellers: fix these first">Top 100</span>':''):'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+ucTag(i)+rTag(i)+(!dn&&STILL[key(i)]?'<span class="dsuc" title="You ticked this as done, but the weekly check still finds under 50 words of copy">Still thin after recheck</span>':'')+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'</td>'+
+      return '<tr class="dsrow'+(dn?' done':'')+(op?' open':'')+'" data-k="'+k+'" tabindex="0" aria-expanded="'+op+'" title="Click to '+(op?'hide':'see')+' the current description"><td data-l="Product"><span class="dscv" aria-hidden="true">\u25be</span>'+(i.rank?'<span class="dsr" title="Best-seller rank">#'+i.rank+'</span>'+(i.rank<=100?'<span class="dstop" title="One of Toolforce\u2019s 100 best sellers: fix these first">Top 100</span>':''):'')+'<a class="dsn" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+ex+ucTag(i)+(i.issue==='photos'?'':rTag(i))+(!dn&&STILL[key(i)]?(i.issue==="photos"?'<span class="dsuc" title="You ticked this as done, but the weekly check still finds one photo or none">Still few photos after recheck</span>':'<span class="dsuc" title="You ticked this as done, but the weekly check still finds under 50 words of copy">Still thin after recheck</span>'):'')+(dn?'<span class="dsok">\u2713 Done</span>':'')+editLink(i)+'</td>'+
         '<td data-l="SKU" class="dsk">'+esc(i.sku||"\u2013")+'</td>'+
         '<td data-l="Brand">'+esc(i.brand||"\u2013")+'</td>'+
         '<td data-l="Words" class="num">'+i.words+'</td>'+
-        '<td data-l="Issue"><span class="dsi '+esc(i.issue)+'">'+(ISS[i.issue]||esc(i.issue))+'</span></td>'+
+        '<td data-l="Issue"><span class="dsi '+(i.issue==="photos"&&!i.imgs?'missing':esc(i.issue))+'">'+(i.issue==="photos"?(i.imgs?'1 photo':'No photo'):(ISS[i.issue]||esc(i.issue)))+'</span></td>'+
         '<td data-l="Done" class="dsdc"><input type="checkbox" class="dsc" data-k="'+k+'"'+(dn?' checked':'')+' aria-label="Mark '+esc(i.sku||i.name)+' as fixed" title="Tick when the description is fixed (saved in this browser only)"></td></tr>'+(op?detail(i):'');
     }).join(""):'<tr><td colspan="6" class="rgnone">'+(hide.checked&&brandRows().length?"All done for this brand.":isel.value?"Nothing with this problem"+(sel.value?" for this brand.":"."):tsel.value?"No thin descriptions for this type"+(sel.value?" and brand.":"."):"No thin descriptions for this brand.")+'</td></tr>';
     var left=R.length-LIM; more.hidden=left<=0; more.textContent="Show "+Math.min(left,20)+" more ("+R.length+" in all)";
@@ -2940,10 +2941,10 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
     if(!HASH){try{var im=(typeof data!=="undefined"&&data&&data.products||[]).map(function(p){return p.image||""}).join(" ").match(/\/s-(\w+)\//);if(im)HASH=im[1]}catch(e){}} /* older audit data: hash from the Price check images */
     if(d.thin_words&&d.thin_words!==50)isel.options[1].textContent="Thin (<"+d.thin_words+" words)";
     d.items.sort(function(a,b){return ((a.rank==null)-(b.rank==null))||((a.rank||0)-(b.rank||0))||((Number(b.price)||0)-(Number(a.price)||0))||(a.words-b.words)||String(a.name).localeCompare(String(b.name))}); /* best sellers first (by rank), then highest price, then fewest words (user 4 Dec) */
-    var bs={}; d.items.forEach(function(i){var b=i.brand||"No brand";bs[b]=1});
+    var bs={}; d.items.concat(d.photos||[]).forEach(function(i){var b=i.brand||"No brand";bs[b]=1});
     Object.keys(bs).sort(function(a,b){return (a==="No brand")-(b==="No brand")||a.localeCompare(b,"en",{sensitivity:"base"})}).forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b;sel.appendChild(o)});
-    if(d.complete){var fl={},ch=false;d.items.forEach(function(i){fl[key(i)]=1});Object.keys(DONE).forEach(function(k){if(!fl[k]){delete DONE[k];ch=true}});if(ch)saveDone()} /* the latest full audit no longer flags it: drop the tick */
-    if(d.complete&&d.updated_utc){var au=Date.parse(d.updated_utc),c2=false,fl2={};d.items.forEach(function(i){fl2[key(i)]=1});Object.keys(DONE).forEach(function(k){var t=Date.parse(DONE[k]);if(fl2[k]&&au&&t&&t<au){delete DONE[k];STILL[k]=1;c2=true}});Object.keys(STILL).forEach(function(k){if(!fl2[k]){delete STILL[k];c2=true}});if(c2){saveDone();saveStill()}} /* ticked before this audit and still flagged: back on the list */
+    if(d.complete){var fl={},ch=false;d.items.concat(d.photos||[]).forEach(function(i){fl[key(i)]=1});Object.keys(DONE).forEach(function(k){if(!fl[k]){delete DONE[k];ch=true}});if(ch)saveDone()} /* the latest full audit no longer flags it: drop the tick */
+    if(d.complete&&d.updated_utc){var au=Date.parse(d.updated_utc),c2=false,fl2={};d.items.concat(d.photos||[]).forEach(function(i){fl2[key(i)]=1});Object.keys(DONE).forEach(function(k){var t=Date.parse(DONE[k]);if(fl2[k]&&au&&t&&t<au){delete DONE[k];STILL[k]=1;c2=true}});Object.keys(STILL).forEach(function(k){if(!fl2[k]){delete STILL[k];c2=true}});if(c2){saveDone();saveStill()}} /* ticked before this audit and still flagged: back on the list */
     var n=d.items.length, m=d.total_products||d.checked_products||0, c=d.counts||{}, f=function(x){return Number(x||0).toLocaleString("en-IE")};
     CHK=day(d.updated_utc);
     SUB=f(n)+" of "+f(m)+" products thin"+(d.checked_products&&d.checked_products<m?" \u00b7 "+f(d.checked_products)+" checked so far":""); /* 6 Dec: no explaining text (user) */
@@ -2975,7 +2976,7 @@ html.dark #descs .dsed:hover{background:#ececec;color:#111;border-color:#ececec}
   dl.onclick=function(){if(!D)return;
     var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
     var head=["Rank","SKU","Product","Brand","Type","Price","Rival cheaper by","Words (own copy)","Issue","Toolforce URL","Done"];
-    var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",tyOf(i),i.price==null?"":i.price,ucOf(i)?ucOf(i).gap_eur:"",i.words,ISS[i.issue]||i.issue||"",i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
+    var L=rows().map(function(i){return [i.rank==null?"":i.rank,i.sku||"",i.name||"",i.brand||"",tyOf(i),i.price==null?"":i.price,ucOf(i)?ucOf(i).gap_eur:"",i.words,i.issue==="photos"?(i.imgs?"1 photo":"No photo"):(ISS[i.issue]||i.issue||""),i.url||"",isDone(i)?"yes":"no"].map(q).join(",")});
     var blob=new Blob(["\ufeff"+[head.map(q).join(",")].concat(L).join("\r\n")],{type:"text/csv;charset=utf-8"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="toolforce-thin-descriptions"+(sel.value?"-"+sel.value.toLowerCase().replace(/\W+/g,"-"):"")+(tsel.value?"-"+tsel.value.toLowerCase().replace(/\W+/g,"-").replace(/-+$/,""):"")+(isel.value?"-"+isel.value.replace(/_/g,"-"):"")+"-"+new Date().toISOString().slice(0,10)+".csv";

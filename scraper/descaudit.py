@@ -199,7 +199,7 @@ def sitemap_urls() -> list[str]:
 # ------------------------------------------------------------- GraphQL
 Q = """query($a:String){ site { products(first: 50, after: $a) {
   pageInfo { hasNextPage endCursor }
-  edges { node { entityId name sku path brand { name } prices { price { value } } description } } } } }"""
+  edges { node { entityId name sku path brand { name } prices { price { value } } description images(first: 2) { edges { node { url(width: 50) } } } } } } } }"""
 
 
 STORE = {"hash": None}   # BigCommerce store hash (cdn11.bigcommerce.com/s-<hash>/), for admin edit links
@@ -250,7 +250,8 @@ def graphql_products(urls: list[str], cursor: str | None, deadline: float,
                         "sku": (p.get("sku") or "").strip(),
                         "brand": ((p.get("brand") or {}).get("name") or "").strip(),
                         "price": ((p.get("prices") or {}).get("price") or {}).get("value"),
-                        "url": SITE + (p.get("path") or "/"), "desc": desc})
+                        "url": SITE + (p.get("path") or "/"), "desc": desc,
+                        "imgs": len(((p.get("images") or {}).get("edges")) or [])})   # 0, 1 or 2 (2 = enough)
         n += 1
         if n % 20 == 0:
             print(f"  GraphQL {n} pages, {len(out)} products, {STATS['retries']} retries")
@@ -415,6 +416,20 @@ def main():
                       "issue": iss, "rank": rk, "excerpt": p.get("excerpt", ""),
                       "text": p.get("text", p.get("excerpt", ""))})
     items.sort(key=lambda i: (i["rank"] is None, i["rank"] or 0, -(i.get("price") or 0), i["words"], i["name"].lower()))  # best sellers, then highest price
+    # Few photos (user 6 Dec): best sellers with one photo or none, plus any product with no photo
+    if any(p.get("imgs") is not None for p in recs):
+        photos = []
+        for p in recs:
+            n = p.get("imgs")
+            if n is None or n > 1:
+                continue
+            rk = rank.get(p["sku"].upper()) or rank_url.get(path_of(p["url"]))
+            if n == 0 or rk:
+                photos.append({"id": p.get("id"), "name": p["name"], "sku": p["sku"], "brand": p["brand"], "price": p["price"],
+                               "url": p["url"], "words": p.get("words", 0), "imgs": n, "issue": "photos", "rank": rk})
+        photos.sort(key=lambda i: (i["rank"] is None, i["rank"] or 0, i["imgs"], -(i.get("price") or 0)))
+    else:
+        photos = prev.get("photos", [])   # page fallback has no photo counts: keep last week's
     cov = len(recs)
     out = {
         "updated_utc": now,
@@ -431,12 +446,13 @@ def main():
         "counts": counts,
         "ranked_thin": sum(i["rank"] is not None for i in items),
         "items": items,
+        "photos": photos,
         "rival_copy": prev.get("rival_copy", {}), "rival_copy_utc": prev.get("rival_copy_utc"),   # refreshed by rivalcopy.py
         # compact cache so the page fallback can work in batches across runs
         "cache": [] if (source == "graphql" and next_cursor is None) else [{"id": c.get("id"), "name": c["name"], "sku": c["sku"], "brand": c["brand"],
                    "price": c["price"], "url": c["url"],
                    "words": c["words"], "raw_words": c.get("raw_words"), "issue": c["issue"],
-                   "excerpt": c.get("excerpt", ""), "text": c.get("text", ""), "desc": "",
+                   "excerpt": c.get("excerpt", ""), "text": c.get("text", ""), "desc": "", "imgs": c.get("imgs"),
                    "checked": c.get("checked", now)} for c in recs],
         "stats": {**STATS, "seconds": round(time.time() - t0)},
     }
