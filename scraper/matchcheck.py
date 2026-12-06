@@ -243,7 +243,8 @@ def main():
             rv = got.get(c["url"])
             if tf and rv:
                 res = judge(sku, tf[0], tf[1] or p.get("name", ""), rv[0], rv[1] or c.get("title", ""))
-                res["t"] = norm(c.get("title"))  # run.py sends the listing back to review if its title changes
+                res["t"] = norm(c.get("title"))
+                res["d"] = dt.date.today().isoformat()  # when it was checked (popup: "Checked automatically 6 Dec")  # run.py sends the listing back to review if its title changes
             else:
                 res = (old.get(sku) or {}).get(k)
             if res:
