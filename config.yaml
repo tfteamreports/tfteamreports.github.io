@@ -482,6 +482,16 @@ verified_matches:
   - {competitor: Toolfix, sku: "4933478750", url: "https://www.toolfix.ie/p/milwaukee-l4-rlepb-301-redlithium-usb-bluetooth-jobsite-ear-buds-with-hearing-protection/4933478750", by: Hark, date: 2026-12-06, note: "Same article number; includes L4 B3 battery case"}
   - {competitor: Powertools Ireland, sku: "DCB547-XJ", url: "https://powertoolsireland.ie/products/dewalt-dcb547-xj-54v-9-0ah-li-ion-battery-dewalt-dcb547-xj-54v-9-0ah-li-ion", by: Hark, date: 2026-12-06, note: "Single 9Ah battery; may come without retail box"}
   - {competitor: Munster Auto, sku: "SP6000J/2", url: "https://munsterauto.ie/sp6000j-2-makita-165mm-plunge-cut-saw-in-makpac-case-230v/", by: Hark, date: 2026-12-06, note: "Same Makita part SP6000J/2, Makpac case"}
+  - {competitor: One Stop Motorshop, sku: "MX900C", url: "https://onestopmotorshop.ie/products/autel-mx900", by: Hark, date: 2026-12-06, note: "Same tablet. Toolforce adds 2-yr extended warranty + 2 yrs updates; OSM page doesn't mention either"}
+  - {competitor: Joe McKenna, sku: "DCG405N-XJ", url: "https://www.joemckenna.ie/p/dewalt-dcg405n-brushless-grinder-18v-125mm/dcg405n", by: Hark, date: 2026-12-06, note: "Both bare unit"}
+  - {competitor: Caulfield Industrial, sku: "M18FOPH-SHTA", url: "https://www.caulfieldindustrial.com/p/milwaukee-m18foph-shta-quik-lok-18v-short-hedge-trimmer-attachment/h14746", by: Hark, date: 2026-12-06, note: "Both attachment only"}
+  - {competitor: Powertool, sku: "DCR020-GB", url: "https://www.powertool.ie/p/dewalt-dcr020-18-volt-dab_fm-compact-radio/dcr020", by: Hark, date: 2026-12-06, note: "Both radio only, no battery"}
+  - {competitor: Ray Grahams, sku: "M18FOPH-BCA", url: "https://www.raygrahams.com/products/160366-milwaukee-m18-foph-bca-brush-cutter-attachment-for-foph2-0-18v-outdoor-power-head-quik-lok.aspx", by: Hark, date: 2026-12-06, note: "Same 4932479986, barrier bar + 4-tooth blade"}
+  - {competitor: Ray Grahams, sku: "M18FOPH-BBA", url: "https://www.raygrahams.com/products/160372-milwaukee-m18-foph-bba-bristle-broom-attachment-for-foph2-0-outdoor-power-head-18v-quik-lok.aspx", by: Hark, date: 2026-12-06, note: "Same attachment (4932479985)"}
+  - {competitor: Powertool, sku: "M18FCS552-0", url: "https://www.powertool.ie/p/milwaukee-m18fcs552-0---m18-fuel-compact-circular-saw---4933493587/4933493587", by: Hark, date: 2026-12-06, note: "Both bare (4933493587)"}
+  - {competitor: Ray Grahams, sku: "M18FOPH-CSA", url: "https://www.raygrahams.com/products/160367-milwaukee-m18-foph-csa-pole-chainsaw-attachment-for-foph2-0-18v-outdoor-power-head-quik-lok.aspx", by: Hark, date: 2026-12-06, note: "Same 4932464957, attachment only"}
+  - {competitor: Ray Grahams, sku: "DCK266P2T-GB", url: "https://www.raygrahams.com/products/142750-dewalt-dck266p2t-18v-brushless-50ah-impact-driver-hammer-drill-twinpack.aspx", by: Hark, date: 2026-12-06, note: "Same kit: DCD796 + DCF887, 2×DCB184 5Ah, charger, kit box"}
+  - {competitor: The Tool Shed, sku: "M18HB5.5", url: "https://www.thetoolshed.ie/products/milwaukee-m18-5-5-ah-high-output-battery-pack", by: Hark, date: 2026-12-06, note: "Single battery (4932464712)"}
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}
   - {competitor: Toolequip, sku: "DCB1104-GB", why: "listing is DCBP518H2 batteries + charger kit"}
