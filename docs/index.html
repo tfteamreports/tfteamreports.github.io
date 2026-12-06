@@ -1983,7 +1983,7 @@ function openHistory(sku, back){
         ${sg != null ? `<div class="ppsug">Suggested: <b>${eur(sg)}</b> <small>just under ${esc(p.cheapest)}</small></div>` : ""}
         ${wk}
         <div class="ppnote">${chkTxt(p)}${soldTxt(p)}${ageTxt(p)}</div>
-        <div class="ppbtns"><a class="ppbtn" href="${esc(p.url)}" target="_blank" rel="noopener">View on toolforce.ie</a>${ed}</div>
+        <div class="ppbtns"><a class="ppbtn" href="${esc(p.url)}" target="_blank" rel="noopener">View on toolforce.ie</a>${ed}<button type="button" class="ppbtn ghost ppcl" data-sku="${esc(p.sku)}" title="Copy a link that opens this product">Copy link</button></div>
       </div>
     </div>
     <h4 class="pph">Rival prices <small>${comps.length} rival${comps.length === 1 ? "" : "s"}${sf ? " + Screwfix" : ""}, cheapest first</small></h4>
@@ -1999,6 +1999,10 @@ function openHistory(sku, back){
   const hc = document.querySelector("#hmodal .hcard"); hc.classList.add("ppc"); hc.scrollTop = 0;
   document.getElementById("hmodal").hidden = false; document.body.style.overflow = "hidden";
   tfHistHover(pts);
+  const cl = document.querySelector("#hbody .ppcl"); if (cl) cl.onclick = () => { const u = location.origin + location.pathname + "?p=" + encodeURIComponent(p.sku); /* 6 Dec: product link, opened by the ?p= block below */
+    const ok = () => { cl.textContent = "Copied"; setTimeout(() => { cl.textContent = "Copy link"; }, 2000); };
+    if (navigator.share && matchMedia("(hover:none)").matches) { navigator.share({title: p.name, url: u}).catch(() => {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, () => prompt("Copy this link", u)); else prompt("Copy this link", u); };
 }
 /* 5 Dec: Price history chart drawn at its real size (no stretched text) + hover/tap readout: time, Toolforce, cheapest rival */
 function tfHistHover(pts){
@@ -2373,6 +2377,13 @@ window.scrollTo(0, 0); addEventListener("load", () => window.scrollTo(0, 0));
     const gone = !g || !g.isConnected || g.hidden || getComputedStyle(g).display === "none" || getComputedStyle(g).visibility === "hidden";
     if (gone && s && s.offsetHeight > 0 && (id !== "descs" || !document.getElementById("navdescs").hidden)) { let moved = false; const stop = () => moved = true; ["touchstart","wheel","keydown"].forEach(e => addEventListener(e, stop, {once: true, passive: true}));
       [400, 1500, 3000].forEach(ms => setTimeout(() => { if (!moved) s.scrollIntoView(); }, ms)); return; }
+    if (Date.now() - t0 < 120000) setTimeout(tick, 300); };
+  setTimeout(tick, 800); })();
+/* 6 Dec: product links ?p=SKU (popup Copy link) open that product's popup once the password screen has gone and the data is in, then tidy the address */
+(function(){ let sk; try { sk = new URLSearchParams(location.search).get("p"); } catch(e) {} if (!sk) return; sk = sk.trim().toUpperCase(); const t0 = Date.now();
+  const tick = () => { const g = document.getElementById("gate"); const gone = !g || !g.isConnected || g.hidden || getComputedStyle(g).display === "none" || getComputedStyle(g).visibility === "hidden";
+    let p = null; try { p = gone && typeof data !== "undefined" && data && data.products && data.products.find(x => String(x.sku || "").toUpperCase() === sk); } catch(e) {}
+    if (p) { history.replaceState(null, "", location.pathname); setTimeout(() => openHistory(p.sku), 400); return; }
     if (Date.now() - t0 < 120000) setTimeout(tick, 300); };
   setTimeout(tick, 800); })();
 document.querySelectorAll(".snav a[href^='#']").forEach(a => a.addEventListener("click", e => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; e.preventDefault(); t.scrollIntoView({behavior: "smooth"}); }));
