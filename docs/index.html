@@ -3274,6 +3274,8 @@ html.dark .trmore button{background:#202329;color:#ececec;border-color:#555}html
 html.dark #stockw tbody tr:hover,html.dark #gaps tbody tr:hover,html.dark #gaps tbody tr:hover td{background:rgba(255,255,255,.04)}
 /* 6 Dec: Range gaps hidden (user: keep it simple). Code and data kept; delete this rule to bring it back */
 #gaps,#navgaps{display:none!important}
+/* 6 Dec: dark mode, any table row hover stays dark (Price check rows went white) */
+html.dark tbody tr:not(.under):hover{background:rgba(255,255,255,.04)}
 html{touch-action:manipulation}
 </style>
 <script>
