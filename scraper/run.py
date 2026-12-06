@@ -1536,6 +1536,20 @@ _KIT_EXTRAS = [("rails", re.compile(r"\b(guide rails?|rails)\b", re.I)),
                ("joining bars", re.compile(r"\bjoin(ing)? bars?\b", re.I))]
 
 
+_MC = None
+
+
+def match_check(competitor: str | None, sku: str | None, url: str | None) -> dict | None:
+    """The weekly match check's verdict on one listing (scraper/matchcheck.py, docs/data/matchcheck.json)."""
+    global _MC
+    if _MC is None:
+        try:
+            _MC = json.loads((DATA / "matchcheck.json").read_text()).get("m", {})
+        except Exception:  # noqa: BLE001
+            _MC = {}
+    return (_MC.get(sku or "") or {}).get(f"{competitor}|{_url_key(url)}")
+
+
 def is_verified(competitor: str | None, sku: str | None, url: str | None) -> bool:
     """Match check (6 Dec 2026, user): a rival listing counts as a verified same-product match only when it
     is a hand-checked page in competitor_urls.csv or the user confirmed it (config verified_matches:
@@ -1547,6 +1561,9 @@ def is_verified(competitor: str | None, sku: str | None, url: str | None) -> boo
             return True
     except Exception:  # noqa: BLE001
         pass
+    mc = match_check(competitor, sku, url)
+    if mc and mc.get("v"):
+        return True
     for v in CFG.get("verified_matches") or []:
         if v.get("competitor") == competitor and norm(v.get("sku")) == norm(sku) and (
                 not v.get("url") or _url_key(v.get("url")) == _url_key(url)):
@@ -1581,10 +1598,17 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
             c["kit"] = k
         else:
             c.pop("kit", None)
+        mc = match_check(c.get("competitor"), p.get("sku"), c.get("url"))
+        if mc and mc.get("x") and not k and not is_verified(c.get("competitor"), p.get("sku"), c.get("url")):
+            c["kit"] = mc["x"]  # a clear kit conflict on the page (different batteries, bare vs kit, pack size)
         if is_verified(c.get("competitor"), p.get("sku"), c.get("url")):
             c["verified"] = True
         else:
             c.pop("verified", None)
+        if mc:  # the reasons, shown in the product popup
+            c["mc"] = {kk: mc[kk] for kk in ("r", "q") if mc.get(kk)}
+        else:
+            c.pop("mc", None)
     # Stock watch: only a shop that can actually sell it counts as undercutting us.
     live = [c for c in found if c.get("in_stock") is not False and not c.get("kit")]
     cheapest = min(live, key=lambda c: c["price"]) if live else None

@@ -1,0 +1,51 @@
+name: Match check
+
+# Weekly check that each matched rival listing is the same product as Toolforce's (scraper/matchcheck.py ->
+# docs/data/matchcheck.json.enc). run.py marks a listing Verified from it on the next hourly price check.
+on:
+  schedule:
+    - cron: "30 3 * * 1"   # Mondays 03:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: match-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Compare rival pages with Toolforce's
+        env:
+          DATA_PASS: ${{ secrets.DATA_PASS }}
+        run: |
+          python scraper/crypt.py decrypt docs/data/latest.json.enc
+          [ -f docs/data/matchcheck.json.enc ] && python scraper/crypt.py decrypt docs/data/matchcheck.json.enc || true
+          python scraper/matchcheck.py
+          python scraper/crypt.py encrypt docs/data/matchcheck.json
+          rm -f docs/data/matchcheck.json docs/data/latest.json
+      - name: Save matchcheck.json.enc only
+        run: |
+          git config user.name  "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --soft origin/main
+            git reset -q
+            git add docs/data/matchcheck.json.enc
+            if git diff --cached --name-only | grep -E '\.json$'; then echo "plaintext staged, refusing"; exit 1; fi
+            git diff --cached --quiet && { echo "no change"; exit 0; }
+            git commit -q -m "Match check $(date -u +%F)"
+            git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

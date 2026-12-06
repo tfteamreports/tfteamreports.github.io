@@ -1325,7 +1325,8 @@ const chkTxt = p => { const ps = (p.competitors || []).filter(c => c.in_stock !=
 /* 6 Dec (user): Suggested only when the cheapest listing is a verified match (c.verified from run.py: hand-checked or user-confirmed) */
 const cheapC = p => (p.competitors || []).find(c => c.competitor === p.cheapest && c.price === p.cheapest_price && c.in_stock !== false);
 const suggP = p => { const c = p.undercut && p.cheapest_price > 1 ? cheapC(p) : null; return c && c.verified ? Math.floor(p.cheapest_price) - 0.01 : null; };
-const vTag = c => c.verified ? `<span class="stag vtag" title="Same product confirmed">Verified</span>` : `<span class="stag vtag" title="Same part number, but the match has not been confirmed. It gives no Suggested price">Unverified</span>`;
+const mcTxt = c => c.mc && c.mc.r ? c.mc.r.join(" ✓ · ") + " ✓" : "";
+const vTag = c => c.verified ? `<span class="stag vtag" title="${c.mc && c.mc.r ? "Matches Toolforce's page: " + esc(mcTxt(c)) : "Hand-checked or confirmed match"}">Verified</span>` : `<span class="stag vtag" title="Same part number, but the match has not been confirmed. It gives no Suggested price">Unverified</span>`;
 const sugTxt = p => { const v = suggP(p); return v == null ? "" : `<span class="sugg" title="A .99 price just under ${esc(p.cheapest || "the cheapest rival")} at ${eur(p.cheapest_price)}">Suggested: <b>${eur(v)}</b></span>`; };
 // Rolling checks: most products are re-checked at rivals every 3 hours; say how old the rival prices are when > 50 min
 const ageTxt = p => { const t = p.rivals_checked_utc && Date.parse(p.rivals_checked_utc); if (!t || !(p.competitors || []).length) return "";
@@ -1496,7 +1497,7 @@ Promise.all([sfxP, trendP, typP]).then(() => tfGet("data/latest.json", {cache: "
   const avgPct = ug.length ? ug.reduce((a,p) => a + (p.gap_pct || 0), 0) / ug.length : 0;
   document.getElementById("k-avg").textContent = eur(avg);
   { const al = document.getElementById("avgl"); /* 5 Dec: KPI tiles removed; their one unique fact lives here, Rivals cheaper tab only */
-    if (al) { al.innerHTML = ug.length ? `<span class="avst" title="Average amount Toolforce is dearer on these products"><small>Avg gap</small><b>${eur(avg)}</b><em>${avgPct.toFixed(1)}%</em></span>` : "";
+    if (al) { al.innerHTML = ug.length ? `<span class="avst" title="Average amount Toolforce is dearer on these products"><small>Avg gap</small><b>${eur(avg)}</b><em>${avgPct.toFixed(1)}%</em></span><span class="avst" title="Verified: the cheapest rival's page matches Toolforce's (model, batteries, kit) or the match was confirmed. Verified products are listed first"><small>Verified</small><b>${ug.filter(p => (cheapC(p) || {}).verified).length}</b><em>${ug.filter(p => !(cheapC(p) || {}).verified).length} awaiting check</em></span>` : "";
       const u = al.querySelector(".avsale"); if (u) u.onclick = () => { saleF = !saleF; render(); }; } }
   document.getElementById("k-avgpct").innerHTML = ug.length ? `<span class="kx">Toolforce </span>${avgPct.toFixed(1)}% dearer<span class="kx"> on those ${ug.length}</span>` : "";
   const goTab = v => { const PP=document.getElementById("products"); view = v; markSeen(v); comp = ""; compSale = false; saleF = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v)); render(); document.getElementById("products").scrollIntoView({behavior: "smooth", block: "start"}); };
@@ -1755,7 +1756,8 @@ function rowsFor(){
   /* 5 Dec: sale-only undercuts go to the bottom of Rivals cheaper whatever the sort (they vanish when the sale ends) */
   /* 5 Dec: in a rival's sale view, products that rival still undercuts at its normal (was) price go first */
   if (compSale && comp) { const st = p => { const c = p.competitors.find(c => c.competitor === comp && c.was && c.in_stock !== false); return !!c && UC(p.price - c.was); }; return srt.filter(st).concat(srt.filter(p => !st(p))); }
-  if (view === "under" && !saleF && typeof tfSaleOnly === "function") { const tmp = srt.filter(p => !tfSaleOnly(p)); return tmp.concat(srt.filter(p => tfSaleOnly(p))); }
+  if (view === "under" && !saleF && typeof tfSaleOnly === "function") { const vf = p => !!(cheapC(p) || {}).verified; /* 6 Dec (user): verified undercuts first */
+    const tmp = srt.filter(p => !tfSaleOnly(p)); return tmp.filter(vf).concat(tmp.filter(p => !vf(p)), srt.filter(p => tfSaleOnly(p))); }
   return srt;
 }
 
@@ -1973,7 +1975,7 @@ function openHistory(sku, back){
   const ed = bcEdit(p).replace('class="bced"', 'class="ppbtn ghost"').replace('<span class="bcar"> ↗</span>', "");
   const diff = c => { if (c.kit) return `<span class="ppd">Not compared</span>`; const g = c.gap != null ? c.gap : p.price - c.price;
     return g > 0.005 ? `<span class="ppd bad">−${eur(g)} cheaper</span>` : g < -0.005 ? `<span class="ppd">+${eur(-g)} dearer</span>` : `<span class="ppd">Same price</span>`; };
-  const rrow = (c, extra) => `<div class="pprr${c.in_stock === false ? " oos" : ""}"><span class="ppn">${rlogo(c.competitor)}<span>${esc(c.competitor)}${extra || ""}${extra ? "" : " " + staleTag(c) + " " + vTag(c)}${!extra && c.was && c.in_stock !== false ? ` <span class="stag" title="On sale: was ${eur(c.was)}, now ${eur(c.price)}"><i>Was </i><s>${eur(c.was)}</s></span>` : ""}${!extra && window.tfCheapSince ? window.tfCheapSince(p.sku, c.competitor) : ""}${!extra && EXV[c.competitor] ? ` <span class="exv">${eur(c.price / 1.23)} ex VAT on site</span>` : ""}</span></span><b class="ppp"${exvT(c)}>${eur(c.price)}</b>${diff(c)}<span class="pps ${c.in_stock === true ? "in" : ""}">${c.in_stock === false ? "Out of stock" : c.in_stock == null ? "Stock unknown" : "In stock"}</span>${c.url ? `<a class="ppv" href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>` : "<span></span>"}</div>`;
+  const rrow = (c, extra) => `<div class="pprr${c.in_stock === false ? " oos" : ""}"><span class="ppn">${rlogo(c.competitor)}<span>${esc(c.competitor)}${extra || ""}${extra ? "" : " " + staleTag(c) + " " + vTag(c) + (c.mc ? `<span class="mcr">${c.verified ? esc(mcTxt(c)) : (c.mc.r ? esc(mcTxt(c)) + " · " : "") + "Unclear: " + esc(c.mc.q || "not checked")}</span>` : "")}${!extra && c.was && c.in_stock !== false ? ` <span class="stag" title="On sale: was ${eur(c.was)}, now ${eur(c.price)}"><i>Was </i><s>${eur(c.was)}</s></span>` : ""}${!extra && window.tfCheapSince ? window.tfCheapSince(p.sku, c.competitor) : ""}${!extra && EXV[c.competitor] ? ` <span class="exv">${eur(c.price / 1.23)} ex VAT on site</span>` : ""}</span></span><b class="ppp"${exvT(c)}>${eur(c.price)}</b>${diff(c)}<span class="pps ${c.in_stock === true ? "in" : ""}">${c.in_stock === false ? "Out of stock" : c.in_stock == null ? "Stock unknown" : "In stock"}</span>${c.url ? `<a class="ppv" href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>` : "<span></span>"}</div>`;
   const sf = SFX.items && SFX.items[p.sku];
   const sfr = sf ? rrow({competitor: "Screwfix", price: sf.price, url: sf.url, in_stock: null}, ` <small>checked weekly${SFX.checked ? " (" + esc(SFX.checked) + ")" : ""}</small>`) : "";
   const rtab = comps.length || sf || (p.other_kits || []).length ? `<div class="pptab"><div class="pprr pphd"><span>Rival</span><span>Price</span><span>vs Toolforce</span><span>Stock</span><span></span></div>${comps.map(c => rrow(c)).join("")}${(p.other_kits || []).map(c => rrow(c, ` <span class="stag ktag" title="${esc(c.title || "")}">${esc(c.kit)}</span>`)).join("")}${sfr}</div>` : '<div class="hnone">Not found at any rival we check.</div>';
@@ -2513,7 +2515,7 @@ addEventListener("beforeprint", () => { LIM = 1e9; render(); });
 @media (min-width:761px){#products td.comps{width:60%;min-width:340px}#products td.num .wkago{display:inline-block;white-space:normal;max-width:190px}}
 html.dark .cplist .otag{background:#2a2e35;color:#aab0b8}
 .stag{display:inline-block;font-size:12px;line-height:1;font-weight:600;color:#666;background:#f0f0f0;border-radius:3px;padding:3px 5px;white-space:nowrap;margin-right:4px}.stag i{font-style:normal}.stag s{text-decoration-color:#999}@media (max-width:420px){.cplist .stag i{display:none}}
-html.dark .stag{background:#2a2e35;color:#aab0b8}.cp.kitd .pv{color:#888;font-weight:500}html.dark .cp.kitd .pv{color:#8a9099}.pprr .exv{font-size:12px;color:#777;font-weight:400;white-space:nowrap}html.dark .pprr .exv{color:#9aa0a8}@media (max-width:760px){.pprr .exv{display:block;margin-top:2px}}html.dark .stag s{text-decoration-color:#7d838b}
+html.dark .stag{background:#2a2e35;color:#aab0b8}.cp.kitd .pv{color:#888;font-weight:500}.pprr .mcr{display:block;font-size:12px;color:#777;font-weight:400;margin-top:2px}html.dark .pprr .mcr{color:#9aa0a8}html.dark .cp.kitd .pv{color:#8a9099}.pprr .exv{font-size:12px;color:#777;font-weight:400;white-space:nowrap}html.dark .pprr .exv{color:#9aa0a8}@media (max-width:760px){.pprr .exv{display:block;margin-top:2px}}html.dark .stag s{text-decoration-color:#7d838b}
 html.dark .cplist .cp:has(.otag) .pv{color:#7d838b}
 @media print{.cplist .cp.sfrow{display:none}}
 .cplist .cp.xtra{display:none}.cplist.open .cp.xtra{display:grid}
