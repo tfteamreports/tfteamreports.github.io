@@ -1561,14 +1561,26 @@ def is_verified(competitor: str | None, sku: str | None, url: str | None) -> boo
             return True
     except Exception:  # noqa: BLE001
         pass
-    mc = match_check(competitor, sku, url)
-    if mc and mc.get("v"):
-        return True
     for v in CFG.get("verified_matches") or []:
         if v.get("competitor") == competitor and norm(v.get("sku")) == norm(sku) and (
                 not v.get("url") or _url_key(v.get("url")) == _url_key(url)):
             return True
     return False
+
+
+def verify_level(competitor: str | None, sku: str | None, url: str | None, title: str | None) -> str | None:
+    """6 Dec 2026 (user): "c" Confirmed (hand-checked or user-confirmed), "v" Verified (the match check found the
+    model number plus batteries / bare unit / pack / case agreeing), "m" Model only (model number found, nothing
+    else to compare), "chg" the rival's title changed since the last match check (back to review), else None.
+    Only "c" and "v" count as verified (Suggested price, listed first)."""
+    if is_verified(competitor, sku, url):
+        return "c"
+    mc = match_check(competitor, sku, url)
+    if not mc or not mc.get("v"):
+        return None
+    if mc.get("t") and title and norm(title) != mc["t"]:
+        return "chg"
+    return "v" if len(mc.get("r") or []) >= 2 else "m"
 
 
 def kit_diff(tf_name: str | None, title: str | None) -> str | None:
@@ -1599,12 +1611,17 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
         else:
             c.pop("kit", None)
         mc = match_check(c.get("competitor"), p.get("sku"), c.get("url"))
-        if mc and mc.get("x") and not k and not is_verified(c.get("competitor"), p.get("sku"), c.get("url")):
-            c["kit"] = mc["x"]  # a clear kit conflict on the page (different batteries, bare vs kit, pack size)
-        if is_verified(c.get("competitor"), p.get("sku"), c.get("url")):
+        vl = verify_level(c.get("competitor"), p.get("sku"), c.get("url"), c.get("title"))
+        if mc and mc.get("x") and not k and vl != "c":
+            c["kit"] = mc["x"]  # a clear kit conflict on the page (bare unit vs kit)
+        if vl in ("c", "v"):
             c["verified"] = True
         else:
             c.pop("verified", None)
+        if vl:
+            c["vl"] = vl
+        else:
+            c.pop("vl", None)
         if mc:  # the reasons, shown in the product popup
             c["mc"] = {kk: mc[kk] for kk in ("r", "q") if mc.get(kk)}
         else:
