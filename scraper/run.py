@@ -1525,14 +1525,49 @@ def is_bad(competitor: str, sku: str, url: str | None = None) -> bool:
     return False
 
 
+# Kit check (6 Dec 2026, user): a rival listing on the same part number whose title shows a different kit
+# from Toolforce's (guide rails, clamps or joining bars bundled; bare unit vs a battery kit; a different
+# battery count) is kept and shown with a grey tag, but never counts as cheapest, undercut or hold.
+# Title words only. "Rail compatible" / "rail circular saw" is the tool type, not rails included.
+_KIT_BARE = re.compile(r"\b(body only|bare( unit| tool)?|tool only|naked|skin only)\b", re.I)
+_KIT_BATTS = re.compile(r"\b(\d)\s*x\s*\d+(?:\.\d+)?\s*ah\b", re.I)
+_KIT_EXTRAS = [("rails", re.compile(r"\b(guide rails?|rails)\b", re.I)),
+               ("clamps", re.compile(r"\bclamps?\b", re.I)),
+               ("joining bars", re.compile(r"\bjoin(ing)? bars?\b", re.I))]
+
+
+def kit_diff(tf_name: str | None, title: str | None) -> str | None:
+    """Short grey-tag text when the rival's title shows a different kit from Toolforce's name, else None."""
+    a, b = tf_name or "", title or ""
+    if not a or not b:
+        return None
+    extras = [w for w, rx in _KIT_EXTRAS if rx.search(b) and not rx.search(a)]
+    if extras:
+        return "Includes " + " & ".join(extras[:2])
+    ta, tb = _KIT_BATTS.search(a), _KIT_BATTS.search(b)
+    if ta and _KIT_BARE.search(b) and not _KIT_BARE.search(a):
+        return "Bare unit"
+    if tb and _KIT_BARE.search(a) and not _KIT_BARE.search(b):
+        return "Includes batteries"
+    if ta and tb and ta.group(1) != tb.group(1):
+        return f"{tb.group(1)} batteries, not {ta.group(1)}"
+    return None
+
+
 def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: str) -> dict:
     # one central point for every adapter's stored title (4 Dec 2026): HTML entities decoded
     found = [{**c, "title": clean_title(c["title"])} if c.get("title") else c for c in found]
+    for c in found:  # kit check (6 Dec): re-judged every run from the current titles
+        k = kit_diff(p.get("name"), c.get("title"))
+        if k:
+            c["kit"] = k
+        else:
+            c.pop("kit", None)
     # Stock watch: only a shop that can actually sell it counts as undercutting us.
-    live = [c for c in found if c.get("in_stock") is not False]
+    live = [c for c in found if c.get("in_stock") is not False and not c.get("kit")]
     cheapest = min(live, key=lambda c: c["price"]) if live else None
     undercut = bool(cheapest and p["price"] - cheapest["price"] >= min_gap)
-    oos_cheaper = [c for c in found if c.get("in_stock") is False and p["price"] - c["price"] >= min_gap]
+    oos_cheaper = [c for c in found if c.get("in_stock") is False and not c.get("kit") and p["price"] - c["price"] >= min_gap]
     hold = bool(oos_cheaper) and not undercut
     row = {
         **{k: p.get(k) for k in ("name", "sku", "brand", "rank", "price", "url", "total_sold", "tf_in_stock")},
@@ -2274,7 +2309,7 @@ def _rival_point(out: dict, last: dict, skus: list) -> tuple[dict, dict, dict]:
         seen = set()
         for c in r.get("competitors") or []:
             n, pr = c.get("competitor"), c.get("price")
-            if not n or pr is None or (tf and pr < 0.4 * tf):
+            if not n or pr is None or (tf and pr < 0.4 * tf) or c.get("kit"):
                 continue
             key = f'{n}|{zlib.crc32(_url_key(c.get("url")).encode()):08x}'
             old = last.get(key)
