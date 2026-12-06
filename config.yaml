@@ -474,6 +474,7 @@ drop_codes:
 # hand-checked pages in competitor_urls.csv count as verified; every other rival row shows "Unverified" and
 # never sets the Suggested price. Add a line only when the user confirms the match.
 verified_matches:
+  - {competitor: ToolGuy, sku: "M18FPP2AQ2-564P", url: "https://www.toolguy.ie/p/4933498967-milwaukee-m18fpp2aq2-564p-power-pack/4933498967", by: you, date: 2026-12-06, hold: true, note: "Matches Milwaukee spec (2×M18B5, 1×M12B6, 1×M12B2, M12-18FC, Packout). Toolforce listing wrong (says 2×M12B6, no Packout): no Suggested until fixed"}
   - {competitor: MDS Tools, sku: "M18ONEPP2Q-502B", url: "https://www.mdstools.ie/product/m18-onepp2q-502b-m18-onepp2q-502b", by: you, date: 2026-12-06, note: "Differs: tool bag vs Toolforce wheelie bag"}
 bad_matches:
   - {competitor: Toolequip, sku: "DWE7485-LX", why: "listing includes DE7400 stand"}

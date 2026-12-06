@@ -1649,6 +1649,12 @@ def _row(p: dict, found: list[dict], min_gap: float, prev_img: dict, checked: st
             c["vh"] = vh
         else:
             c.pop("vh", None)
+        # 6 Dec (user): a confirmed match can hold back Suggested until Toolforce's own listing is fixed
+        if vl == "c" and any(v.get("hold") and v.get("competitor") == c.get("competitor") and norm(v.get("sku")) == norm(p.get("sku"))
+                             for v in CFG.get("verified_matches") or []):
+            c["hold"] = 1
+        else:
+            c.pop("hold", None)
         if mc:  # the reasons, shown in the product popup
             c["mc"] = {kk: mc[kk] for kk in ("r", "q") if mc.get(kk)}
         else:
